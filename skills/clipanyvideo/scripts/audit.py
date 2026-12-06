@@ -47,18 +47,40 @@ try:
     import numpy as np
 except ImportError:
     sys.exit("error: audit.py needs numpy (python3 -m pip install numpy)")
-from PIL import Image, ImageDraw, ImageOps
+try:
+    from PIL import Image, ImageDraw, ImageOps
+except ImportError:
+    sys.exit("error: audit.py needs Pillow (python3 -m pip install pillow)")
 
 from _media import need, probe
 
 W = 320
 
 
+_INFO: dict = {}
+
+
 def decode(path: Path, start: int, count: int, w: int, h: int, gray: bool = True) -> np.ndarray:
+    """Frames [start, start+count) of the video, scaled to w x h.
+
+    A constant-frame-rate video is entered about two seconds before `start` and the
+    frames are picked by their own timestamps, so a strip deep in a long film does not
+    decode the film from its first frame. A variable-rate video is decoded from the
+    start and picked by count, which is exact but slow.
+    """
     ch = 1 if gray else 3
-    vf = f"trim=start_frame={start}:end_frame={start + count},setpts=PTS-STARTPTS,scale={w}:{h}"
+    key = str(path)
+    if key not in _INFO:
+        _INFO[key] = probe(path)
+    info, seek = _INFO[key], []
+    trim = f"trim=start_frame={start}:end_frame={start + count}"
+    if start > 0 and info.get("cfr"):
+        fps, t0 = float(info["fps"]), info.get("start_time", 0.0)
+        seek = ["-ss", f"{max(0.0, t0 + (start - 2 * fps) / fps):.6f}", "-copyts"]
+        trim = f"trim=start={t0 + (start - 0.5) / fps:.6f}:end={t0 + (start + count - 0.5) / fps:.6f}"
+    vf = f"{trim},setpts=PTS-STARTPTS,scale={w}:{h}"
     import subprocess
-    raw = subprocess.run([need("ffmpeg"), "-v", "error", "-nostdin", "-i", str(path), "-vf", vf, "-fps_mode", "passthrough",
+    raw = subprocess.run([need("ffmpeg"), "-v", "error", "-nostdin", *seek, "-i", str(path), "-vf", vf, "-fps_mode", "passthrough",
                           "-f", "rawvideo", "-pix_fmt", "gray" if gray else "rgb24", "-"],
                          stdout=subprocess.PIPE, check=True).stdout
     a = np.frombuffer(raw, np.uint8)

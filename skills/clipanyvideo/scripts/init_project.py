@@ -3,8 +3,9 @@
 
   init_project.py TARGET --source clip.mp4 --cast A=blue.png --cast B=orange.png [--title "..."] [--link]
 
-TARGET must not exist or must be empty; the script never writes into a folder
-that already holds files. It creates the layout, copies the source clip and cast
+TARGET may be new, empty, or hold unrelated files (a launcher, notes, an agent's
+own folder): those are left alone and listed. It refuses a folder that already
+holds anything this script writes, so an existing project is never overwritten. It creates the layout, copies the source clip and cast
 pictures in (symlinks them with --link), copies this skill's scripts and model
 cards into TARGET/scripts so the project does not depend on where the skill is
 installed, writes clipanyvideo.json, starts the run log, and runs the doctor.
@@ -72,8 +73,13 @@ def main() -> None:
     args = p.parse_args()
 
     target = Path(args.target).resolve()
-    if target.exists() and any(x.name not in (".git", ".DS_Store") for x in target.iterdir()):
-        sys.exit(f"Target is not empty: {target}\nAsk the user whether to continue that project or pick a new folder.")
+    ours = {d.split("/")[0] for d in DIRS} | {"clipanyvideo.json", "progress.md", "brief.md", ".gitignore", ".trace"}
+    present = sorted(x.name for x in target.iterdir()) if target.exists() else []
+    clash = [n for n in present if n in ours]
+    if clash:
+        sys.exit(f"Target already holds project files ({', '.join(clash[:6])}): {target}\n"
+                 "Ask the user whether to continue that project or pick a new folder.")
+    others = [n for n in present if n not in (".git", ".DS_Store")]
     source = Path(args.source)
     if not source.is_file():
         sys.exit(f"error: no such video: {source}")
@@ -126,6 +132,8 @@ def main() -> None:
     doctor = subprocess.run([sys.executable, str(target / "scripts" / "doctor.py"), "--quiet"], cwd=target)
 
     print(f"project     {target}")
+    if others:
+        print(f"left alone  {', '.join(others[:8])}{' ...' if len(others) > 8 else ''}")
     print(f"source      {config['source']}")
     print(f"cast        {', '.join(c['id'] for c in cast_json) or '(none yet)'}")
     print("next        write brief.md verbatim, then: python3 scripts/trace.py artifact brief.md source cast --stage S1_input")

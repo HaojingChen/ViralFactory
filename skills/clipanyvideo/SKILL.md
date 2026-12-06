@@ -152,7 +152,9 @@ Use the **full path** otherwise.
    stage.
 2. **Set up before asking anything.** From the parent folder run
    `python3 <skill>/scripts/init_project.py TARGET --source CLIP --cast ID=IMAGE ...`
-   (one `--cast` per new character; short ids such as `A`, `B`, `blue`). It creates the
+   (one `--cast` per new character; short ids such as `A`, `B`, `blue`). `TARGET` may
+   already hold unrelated files, which are left alone; it refuses a folder that holds a
+   project. It creates the
    layout below, copies the clip and pictures in, copies the scripts, adapters and model
    cards into `TARGET/scripts/`, starts the run log and checks the machine. Work inside
    `TARGET` from then on, with the project's own `scripts/`.
@@ -161,7 +163,8 @@ Use the **full path** otherwise.
    `python3 scripts/trace.py artifact brief.md source cast --stage S1_input`.
 
 If the doctor reports something missing (ffmpeg, Pillow, numpy), say what is needed in one
-plain sentence and stop. A missing key or local runner only blocks the routes that need it.
+plain sentence and stop. When it names another Python on the machine that has Pillow and
+numpy, that is not a stop: run every script with that interpreter for the whole project. A missing key or local runner only blocks the routes that need it.
 
 ## Stages
 

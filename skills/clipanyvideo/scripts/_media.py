@@ -68,6 +68,8 @@ def probe(path: str | Path, count_frames: bool = False) -> dict:
         "duration": duration,
         "has_audio": audio is not None,
         "audio_duration": audio_duration,
+        "cfr": avg == 0 or abs(avg - nominal) / nominal < 0.01,
+        "start_time": float(video.get("start_time") or 0),
     }
 
 

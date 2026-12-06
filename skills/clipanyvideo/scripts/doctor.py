@@ -23,7 +23,7 @@ quiet = False
 
 
 def line(name: str, state: str, detail: str) -> None:
-    if not quiet or state == "MISSING":
+    if not quiet or state in ("MISSING", "FOUND"):
         print(f"{name:22} {state:9} {detail}")
 
 
@@ -34,6 +34,28 @@ def ffmpeg_major(tool: str) -> tuple[str, int]:
     out = subprocess.run([path, "-version"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True).stdout
     m = re.search(r"version\s+n?(\d+)\.", out)
     return path, int(m.group(1)) if m else 0
+
+
+def other_python() -> str:
+    """A Python on this machine that has Pillow and numpy, when this one lacks them."""
+    seen, names = set(), []
+    for env in ("CLIPANYVIDEO_PYTHON", "VIRTUAL_ENV", "CONDA_PREFIX"):
+        v = os.environ.get(env)
+        if v:
+            names.append(v if env == "CLIPANYVIDEO_PYTHON" else str(Path(v) / "bin" / "python"))
+    names += ["python3"] + [f"python3.{n}" for n in range(14, 8, -1)] + ["python"]
+    for name in names:
+        path = shutil.which(name) or (name if Path(name).is_file() else None)
+        if not path or os.path.realpath(path) in seen or os.path.realpath(path) == os.path.realpath(sys.executable):
+            continue
+        seen.add(os.path.realpath(path))
+        try:
+            if subprocess.run([path, "-c", "import PIL, numpy"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                              timeout=20).returncode == 0:
+                return path
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    return ""
 
 
 def channels() -> list[tuple[str, str, dict]]:
@@ -69,12 +91,18 @@ def main() -> None:
         line("Python", "OK", f"{v.major}.{v.minor}.{v.micro}")
     else:
         line("Python", "MISSING", f"{v.major}.{v.minor}; need 3.9+"); problems += 1
-    for mod, hint in (("PIL", "python3 -m pip install pillow"), ("numpy", "python3 -m pip install numpy")):
+    missing = []
+    for mod, pkg in (("PIL", "pillow"), ("numpy", "numpy")):
         try:
             m = __import__(mod)
             line("Pillow" if mod == "PIL" else mod, "OK", getattr(m, "__version__", ""))
         except ImportError:
-            line("Pillow" if mod == "PIL" else mod, "MISSING", hint); problems += 1
+            line("Pillow" if mod == "PIL" else mod, "MISSING", f"{sys.executable} -m pip install {pkg}"); problems += 1
+            missing.append(pkg)
+    if missing:
+        other = other_python()
+        if other:
+            line("Another Python", "FOUND", f"{other} has Pillow and numpy: run every script with it")
     for tool in ("ffmpeg", "ffprobe"):
         path, major = ffmpeg_major(tool)
         if not path:
