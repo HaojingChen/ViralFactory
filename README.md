@@ -33,7 +33,12 @@
 ClipAnyVideo is a procedure a coding agent follows from start to finish: cut the video into shots, draw character sheets, paint reference frames, generate each shot with a video model, review its own results and redo what fails. You approve a plan and a budget once; the agent does the rest and hands back a finished clip on the original timeline, with the original sound.
 
 > [!NOTE]
-> **This repository is just opening up.** It currently holds the project page and demos. The workflow spec and agent skill will be published here next. Watch the repo to get notified.
+> **The agent skill is here:** [`skills/clipanyvideo`](skills/clipanyvideo) (Codex, Claude Code, or any agent that reads Agent Skills folders). It is an early version: see its README for which models have run real jobs and which are written from vendor docs only.
+>
+> ```text
+> Install the clipanyvideo skill from:
+> https://github.com/HaojingChen/ClipAnyVideo/tree/main/skills/clipanyvideo
+> ```
 
 ## 🎬 Showcase
 
@@ -135,7 +140,8 @@ Each input gets exactly **one job** in the generation prompt:
 - [x] Wan 3.0 via DashScope and OpenAI-compatible relays
 - [x] Project page with drag-to-compare demos
 - [ ] Publish the workflow spec
-- [ ] Publish the agent skill (Codex / Claude Code)
+- [x] Publish the agent skill (Codex / Claude Code)
+- [x] MiniMax H3 run locally (ComfyUI), whole films end to end
 - [ ] More video models and providers
 
 ## ❓ FAQ

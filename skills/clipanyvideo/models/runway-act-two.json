@@ -1,0 +1,75 @@
+{
+  "schema": "clipanyvideo/model/v1",
+  "id": "runway-act-two",
+  "name": "Runway Act-Two",
+  "maker": "Runway",
+  "summary": "Performance transfer: a driving video of one performer animates one character given as an image or a video. No text prompt.",
+  "checked": "2026-12-06",
+  "sources": [
+    {
+      "what": "Runway API reference (OpenAPI), POST /v1/character_performance, model act_two",
+      "url": "https://docs.dev.runwayml.com/api"
+    }
+  ],
+  "slots": {
+    "driving": {"takes": "video", "max": 1, "each_s": [3, 30], "label": {}},
+    "character": {"takes": "image", "max": 1, "at": "first", "label": {}}
+  },
+  "rules": [],
+  "output": {
+    "length": {"unit": "input", "min_s": 3, "max_s": 30},
+    "fps": null,
+    "sizes": ["1280:720", "720:1280", "960:960", "1104:832", "832:1104", "1584:672"],
+    "aspects": [],
+    "audio": "none; lay the original soundtrack back"
+  },
+  "prompt": {"max_chars": 0, "languages": [], "numbering": "none"},
+  "strategies": {
+    "animate": {
+      "status": "docs",
+      "mode": "character_performance",
+      "inputs": {"source": "driving", "anchor": "character"},
+      "format": "runway",
+      "note": "One performer and one character per request. With a character image the output keeps that image's surroundings and they do not move, so this fits a locked-off shot of one person whose face stays in frame. The character image is a repainted first frame of the shot. The source is uploaded, so it is part of the agreement."
+    }
+  },
+  "behaviour": {
+    "keeps_cuts": {
+      "value": false,
+      "status": "docs",
+      "note": "One continuous performance per request: one shot per window."
+    },
+    "source_leak": {
+      "value": null,
+      "status": "unknown",
+      "note": "Only the performance is meant to transfer; check that nothing of the performer's look comes along."
+    }
+  },
+  "practical": {"max_s": 30, "note": "Documented maximum; not measured."},
+  "policy": "A recognisable face must be visible in the character input and stay in frame. Runway's usage policy applies to real people.",
+  "channels": {
+    "runway": {
+      "name": "Runway API, official",
+      "kind": "official",
+      "adapter": "runway",
+      "endpoint": "https://api.dev.runwayml.com",
+      "wire_model": "act_two",
+      "key_env": "RUNWAYML_API_SECRET",
+      "media": {"image": "inline", "video": "upload"},
+      "status": "docs",
+      "checked": "2026-12-06",
+      "overrides": {},
+      "params": {"bodyControl": true, "expressionIntensity": 3},
+      "price": {
+        "currency": "USD",
+        "per_output_s": 0.05,
+        "status": "docs",
+        "note": "List price per output second in December 2026; check the price page."
+      },
+      "limits": {"inline_mib": 5, "poll_s": 5},
+      "notes": [
+        "POST /v1/character_performance with character {type, uri}, reference {type: video, uri}, bodyControl, expressionIntensity and ratio, then GET /v1/tasks/{id}."
+      ]
+    }
+  }
+}

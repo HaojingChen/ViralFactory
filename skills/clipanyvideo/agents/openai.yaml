@@ -1,0 +1,4 @@
+interface:
+  display_name: "ClipAnyVideo"
+  short_description: "Recast the characters in any video, shot by shot"
+  default_prompt: "Use $clipanyvideo to replace the characters in this video with the characters in these images, keeping the background, motion, camera and audio."
