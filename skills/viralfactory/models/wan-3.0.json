@@ -1,0 +1,146 @@
+{
+  "schema": "viralfactory/model/v1",
+  "id": "wan-3.0",
+  "name": "Wan 3.0",
+  "maker": "Alibaba",
+  "summary": "Reference-to-video with several reference videos, images and audio clips; also text and first/last-frame modes.",
+  "checked": "2026-12-06",
+  "sources": [
+    {
+      "what": "official API reference (DashScope / Model Studio)",
+      "url": "https://help.aliyun.com/zh/model-studio/wan3-video-generation-api-reference"
+    },
+    {
+      "what": "request shapes checked against Viscraft's packaged mappings (openai-wan30, dashscope-wan30)",
+      "url": "https://github.com/yunncheng/Viscraft"
+    },
+    {"what": "our own runs through an OpenAI-compatible relay site, December 2026", "url": ""}
+  ],
+  "slots": {
+    "video": {"takes": "video", "max": 5, "total_s": 15, "min_fps": 16, "label": {"zh": "视频{n}", "en": "video {n}"}},
+    "image": {"takes": "image", "max": 10, "label": {"zh": "图{n}", "en": "image {n}"}},
+    "audio": {"takes": "audio", "max": 5, "total_s": 15, "label": {"zh": "音频{n}", "en": "audio {n}"}},
+    "first_frame": {"takes": "image", "max": 1, "at": "first"},
+    "last_frame": {"takes": "image", "max": 1, "at": "last"}
+  },
+  "rules": [
+    {"exclusive": [["first_frame", "last_frame"], ["video", "image", "audio"]]},
+    {"needs": "last_frame", "with": "first_frame"}
+  ],
+  "output": {
+    "length": {"unit": "seconds", "min": 2, "max": 30, "step": 1},
+    "fps": null,
+    "sizes": ["480P", "720P", "1080P"],
+    "aspects": ["16:9", "9:16", "1:1", "4:3", "3:4"],
+    "audio": "generated; discard it and keep the original soundtrack"
+  },
+  "prompt": {"max_chars": 20000, "languages": ["zh", "en"], "numbering": "per_slot"},
+  "strategies": {
+    "control": {
+      "status": "tested",
+      "mode": "reference",
+      "inputs": {"motion": "video", "scene": "video", "identity": "image", "anchor": "image"},
+      "format": "wan",
+      "note": "The depth map goes in as reference video 1 and drives motion, camera and timing. Anchors are listed images; the prompt names the second each one belongs to."
+    },
+    "refine": {
+      "status": "tested",
+      "mode": "reference",
+      "inputs": {"first_pass": "video", "motion": "video", "identity": "image"},
+      "format": "wan",
+      "note": "First-pass video as video 1 plus the sheets; fixes appearance only. Add the depth map as video 2 only if occlusion breaks."
+    },
+    "edit": {
+      "status": "avoid",
+      "mode": "reference",
+      "inputs": {"source": "video", "identity": "image", "anchor": "image"},
+      "format": "wan",
+      "note": "Measured: with the raw shot among the reference videos the original character stayed for the first 2 s and the source's dissolve was copied. Use control instead."
+    },
+    "keyframes": {
+      "status": "docs",
+      "mode": "frames",
+      "inputs": {"anchor": ["first_frame", "last_frame"]},
+      "format": "wan",
+      "note": "First frame (and optional last frame) only; motion comes from the prompt. One shot per request."
+    }
+  },
+  "behaviour": {
+    "structure_video_drives_motion": {
+      "value": true,
+      "status": "tested",
+      "note": "A depth map sent as a plain reference video drove motion, camera and cuts."
+    },
+    "keeps_cuts": {
+      "value": "with help",
+      "status": "tested",
+      "note": "A long window can swallow a short shot. Give every shot its own anchor and name every cut in the prompt."
+    },
+    "copies_grids": {"value": null, "status": "unknown", "note": "Storyboard grids were never tried on this model."},
+    "copies_marks": {
+      "value": true,
+      "status": "tested",
+      "note": "Watermarks, subtitles and labels in reference images come back in the video."
+    },
+    "silhouette_leak": {
+      "value": true,
+      "status": "tested",
+      "note": "Large original-only shapes in the depth map return as objects (a whale tail behind a recast person). Paint them out of the depth map."
+    }
+  },
+  "practical": {"max_s": 15, "note": "The reference videos may total 15 s, so a depth-driven window is at most 15 s."},
+  "channels": {
+    "openai-compatible": {
+      "name": "Any site that serves Wan 3.0 through an OpenAI-compatible Videos API",
+      "kind": "relay",
+      "adapter": "openai_videos",
+      "endpoint": "",
+      "endpoint_env": "OPENAI_VIDEOS_URL",
+      "wire_model": "wan3.0-video",
+      "key_env": "OPENAI_VIDEOS_API_KEY",
+      "media": {"image": "inline", "video": "inline", "audio": "inline"},
+      "status": "tested",
+      "checked": "2026-12-04",
+      "overrides": {"output": {"length": {"min": 4}, "aspects": ["16:9", "9:16", "1:1", "4:3", "3:4"]}},
+      "params": {},
+      "default_size": "720P",
+      "refuses": ["seed", "audio", "ratio=adaptive"],
+      "price": null,
+      "limits": {"body_mib": 64, "submit_timeout_s": 600, "poll_s": 15, "concurrency": 4},
+      "notes": [
+        "Set the site's URL (the full .../v1/videos path) in viralfactory.json video.overrides {\"channel\": {\"endpoint\": ...}} or in $OPENAI_VIDEOS_URL, and its key in $OPENAI_VIDEOS_API_KEY. Sites name the model differently: put theirs in channel.wire_model.",
+        "Price: read the site's price page and put it in video.overrides {\"channel\": {\"price\": ...}}; no budget is agreed without it. On the site we tested (December 2026, 720P) the bill counted output seconds plus every reference video's seconds, each rounded up (per_input_video_s, round_up_each_input), and each submission held a deposit of a few times the estimate until it settled, so a batch needs balance headroom.",
+        "Seed, audio inputs and ratio=adaptive were refused there, and outputs were at least 4 s; other sites may differ: change refuses and output in your project's overrides.",
+        "The create call may answer only after the upstream task is queued, which can take minutes.",
+        "A 4xx answer is normally not billed. A timed-out create call may have been billed: check the site's usage log before sending it again."
+      ]
+    },
+    "dashscope": {
+      "name": "Alibaba Cloud Model Studio (DashScope), official",
+      "kind": "official",
+      "adapter": "dashscope",
+      "endpoint": "https://dashscope.aliyuncs.com",
+      "wire_model": "wan3.0-video",
+      "key_env": "DASHSCOPE_API_KEY",
+      "media": {"image": "inline", "video": "url", "audio": "url"},
+      "status": "docs",
+      "checked": "2026-12-06",
+      "overrides": {
+        "output": {"length": {"min": 2, "auto": -1}, "aspects": ["adaptive", "16:9", "9:16", "1:1", "4:3", "3:4"]}
+      },
+      "params": {"watermark": false, "prompt_extend": false},
+      "default_size": "720P",
+      "price": {
+        "currency": "CNY",
+        "status": "unknown",
+        "note": "Read the current price page and put the numbers into the project's overrides before estimating."
+      },
+      "limits": {"body_mib": 64, "poll_s": 15},
+      "notes": [
+        "Reference videos and audio must be hosted: an HTTPS URL the service can fetch, or an oss://dashscope-instant/... address from the account's temporary upload space. Put them in the request's locators.",
+        "A workspace origin (https://<workspace-id>.cn-beijing.maas.aliyuncs.com) can replace the endpoint; the path stays /api/v1/services/aigc/video-generation/video-synthesis.",
+        "Task ids and result links last 24 hours."
+      ]
+    }
+  }
+}

@@ -2,42 +2,42 @@
 
 [English](../../README.md) · **简体中文**
 
-<img src="../assets/logo.svg" alt="ClipAnyVideo logo" width="96">
+<img src="../assets/logo.svg" alt="ViralFactory logo" width="96">
 
-# ClipAnyVideo
+# ViralFactory
 
-### Clip any video with agents.
+### 爆款工厂，交给 Agent 运转。
 
 **把一段视频和一个角色交给你的编程 Agent，它会替换每个镜头里的人物，动作、运镜和场景都和原片保持一致。**
 
 [![MIT license](https://img.shields.io/badge/license-MIT-ff3d8b?style=flat-square)](../../LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/HaojingChen/ClipAnyVideo?style=flat-square&logo=github&color=ff7a45)](https://github.com/HaojingChen/ClipAnyVideo/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/HaojingChen/ViralFactory?style=flat-square&logo=github&color=ff7a45)](https://github.com/HaojingChen/ViralFactory/stargazers)
 [![Agent](https://img.shields.io/badge/agent-Codex%20%C2%B7%20Claude%20Code-6c5cff?style=flat-square)](#-为什么交给-agent)
 [![Model](https://img.shields.io/badge/model-Wan%203.0-0ea5e9?style=flat-square)](#-为什么交给-agent)
 
-<a href="https://haojingchen.github.io/ClipAnyVideo/"><img alt="观看演示" src="https://img.shields.io/badge/%E2%96%B6%20%E8%A7%82%E7%9C%8B%E6%BC%94%E7%A4%BA-ff3d8b?style=for-the-badge" height="40"></a>
-<a href="https://github.com/HaojingChen/ClipAnyVideo/subscription"><img alt="关注发布" src="https://img.shields.io/badge/%E5%85%B3%E6%B3%A8%E5%8F%91%E5%B8%83-24292f?style=for-the-badge&logo=github&logoColor=white" height="40"></a>
+<a href="https://haojingchen.github.io/ViralFactory/"><img alt="观看演示" src="https://img.shields.io/badge/%E2%96%B6%20%E8%A7%82%E7%9C%8B%E6%BC%94%E7%A4%BA-ff3d8b?style=for-the-badge" height="40"></a>
+<a href="https://github.com/HaojingChen/ViralFactory/subscription"><img alt="关注发布" src="https://img.shields.io/badge/%E5%85%B3%E6%B3%A8%E5%8F%91%E5%B8%83-24292f?style=for-the-badge&logo=github&logoColor=white" height="40"></a>
 
 [效果展示](#-效果展示) · [工作原理](#-工作原理) · [为什么交给 Agent](#-为什么交给-agent) · [路线图](#️-路线图) · [常见问题](#-常见问题)
 
 <br>
 
-<a href="https://haojingchen.github.io/ClipAnyVideo/#showcase"><img src="../assets/readme/duel.gif" alt="左边是原片，右边是 Agent 替换后的结果" width="440"></a>
+<a href="https://haojingchen.github.io/ViralFactory/#showcase"><img src="../assets/readme/duel.gif" alt="左边是原片，右边是 Agent 替换后的结果" width="440"></a>
 
-<sub>左：原片 · 右：Agent 替换结果 · <a href="https://haojingchen.github.io/ClipAnyVideo/">带声音的拖动对比播放器 →</a></sub>
+<sub>左：原片 · 右：Agent 替换结果 · <a href="https://haojingchen.github.io/ViralFactory/">带声音的拖动对比播放器 →</a></sub>
 
 </div>
 
 ---
 
-ClipAnyVideo 是一套让编程 Agent 从头做到尾的流程：切分镜头、画角色设定图、画参考单帧、用视频模型逐镜生成、自己质检、重做不合格的部分。你只需要确认一次方案和预算，剩下的交给 Agent，它会把成片按原时间线拼好，并配上原声交给你。
+ViralFactory 的第一条流水线是角色替换。这是一套让编程 Agent 从头做到尾的流程：切分镜头、画角色设定图、画参考单帧、用视频模型逐镜生成、自己质检、重做不合格的部分。你只需要确认一次方案和预算，剩下的交给 Agent，它会把成片按原时间线拼好，并配上原声交给你。
 
 > [!NOTE]
 > **仓库刚刚开放。** 目前包含项目主页和演示，流程文档和 Agent Skill 接下来会发布在这里。关注仓库即可收到通知。
 
 ## 🎬 效果展示
 
-下面的结果都出自同一份流程文档。动图经过裁剪和压缩；**[项目主页](https://haojingchen.github.io/ClipAnyVideo/)** 上有完整、高清、带声音的版本，并且可以拖动对比。
+下面的结果都出自同一份流程文档。动图经过裁剪和压缩；**[项目主页](https://haojingchen.github.io/ViralFactory/)** 上有完整、高清、带声音的版本，并且可以拖动对比。
 
 <table>
 <tr>
@@ -45,8 +45,8 @@ ClipAnyVideo 是一套让编程 Agent 从头做到尾的流程：切分镜头、
 <th width="50%">舞台与采访</th>
 </tr>
 <tr>
-<td align="center"><a href="https://haojingchen.github.io/ClipAnyVideo/#showcase"><img src="../assets/readme/duel.gif" alt="夜店片段，二楼观众和舞者换成两个角色"></a></td>
-<td align="center"><a href="https://haojingchen.github.io/ClipAnyVideo/#showcase"><img src="../assets/readme/cxk.gif" alt="练习生舞蹈视频替换"></a></td>
+<td align="center"><a href="https://haojingchen.github.io/ViralFactory/#showcase"><img src="../assets/readme/duel.gif" alt="夜店片段，二楼观众和舞者换成两个角色"></a></td>
+<td align="center"><a href="https://haojingchen.github.io/ViralFactory/#showcase"><img src="../assets/readme/cxk.gif" alt="练习生舞蹈视频替换"></a></td>
 </tr>
 <tr>
 <td><sub>15 秒 · 9:16 · 3 个镜头 · 2 个角色。近景、远景和聚光镜头各自保留原有的景深、虚化和光线。</sub></td>
@@ -57,8 +57,8 @@ ClipAnyVideo 是一套让编程 Agent 从头做到尾的流程：切分镜头、
 <th width="50%">非凡之爱</th>
 </tr>
 <tr>
-<td align="center"><a href="https://haojingchen.github.io/ClipAnyVideo/#showcase"><img src="../assets/readme/mj.gif" alt="演唱会片段替换"></a></td>
-<td align="center"><a href="https://haojingchen.github.io/ClipAnyVideo/#showcase"><img src="../assets/readme/nol.gif" alt="动画短片，两个角色替换"></a></td>
+<td align="center"><a href="https://haojingchen.github.io/ViralFactory/#showcase"><img src="../assets/readme/mj.gif" alt="演唱会片段替换"></a></td>
+<td align="center"><a href="https://haojingchen.github.io/ViralFactory/#showcase"><img src="../assets/readme/nol.gif" alt="动画短片，两个角色替换"></a></td>
 </tr>
 <tr>
 <td><sub>50 秒 · 4:3 · 27 个镜头。烟火、雨幕灯光、观众镜头，只替换表演者。</sub></td>

@@ -1,0 +1,205 @@
+{
+  "schema": "viralfactory/model/v1",
+  "id": "minimax-h3",
+  "name": "MiniMax H3",
+  "maker": "MiniMax",
+  "summary": "Reference-to-video (Ref2VA) with images, videos and audio, a structured prompt, and frames that can be pinned at a position when run locally.",
+  "checked": "2026-12-06",
+  "sources": [
+    {
+      "what": "official API: create, query and the video guide",
+      "url": "https://platform.minimax.io/docs/guides/video-generation"
+    },
+    {
+      "what": "official prompt guide for reference mode",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md"
+    },
+    {
+      "what": "request shape checked against Viscraft's packaged mapping (minimax-official)",
+      "url": "https://github.com/yunncheng/Viscraft"
+    },
+    {
+      "what": "ComfyUI workflow and the source-edit method from codex-pv-character-replacement-skill (MIT)",
+      "url": "https://github.com/CXP-2024/codex-pv-character-replacement-skill"
+    },
+    {"what": "our own local runs (quantized Ref2VA, headless ComfyUI), December 2026", "url": ""}
+  ],
+  "slots": {
+    "image": {"takes": "image", "max": 9, "label": {"en": "<Picture {n}>"}},
+    "video": {"takes": "video", "max": 3, "each_s": [2, 15], "total_s": 15, "label": {"en": "<Video {n}>"}},
+    "audio": {"takes": "audio", "max": 3, "each_s": [2, 15], "total_s": 15, "label": {"en": "<Audio {n}>"}},
+    "first_frame": {"takes": "image", "max": 1, "at": "first"},
+    "last_frame": {"takes": "image", "max": 1, "at": "last"}
+  },
+  "rules": [
+    {"total": ["image", "video", "audio"], "max": 12},
+    {"exclusive": [["first_frame", "last_frame"], ["image", "video", "audio"]]}
+  ],
+  "output": {
+    "length": {"unit": "seconds", "min": 4, "max": 15, "step": 1},
+    "fps": 24,
+    "sizes": ["768P", "2K"],
+    "aspects": ["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+    "audio": "generated; discard it and keep the original soundtrack"
+  },
+  "prompt": {"max_chars": 7000, "languages": ["en"], "numbering": "per_slot"},
+  "strategies": {
+    "control": {
+      "status": "tested",
+      "mode": "reference",
+      "inputs": {"motion": "video", "identity": "image", "anchor": "image"},
+      "format": "h3",
+      "note": "The depth map is the reference video. Without it, cuts and camera are lost. Where frames can be pinned (the local channel), anchors are pinned at each shot's first clean frame (never a mix frame) instead of listed, and a kept shot inside the window is pinned with its own frame."
+    },
+    "edit": {
+      "status": "reported",
+      "mode": "reference",
+      "inputs": {"source": "video", "identity": "image", "anchor": "image"},
+      "format": "h3",
+      "note": "Reported by codex-pv-character-replacement-skill: the source clip as the reference video plus an edited first frame. Their notes list people turning back into the original at the end of chained segments, on small or half-hidden figures and after black frames. Not run by us."
+    },
+    "keyframes": {
+      "status": "docs",
+      "mode": "frames",
+      "inputs": {"anchor": ["first_frame", "last_frame"]},
+      "format": "h3",
+      "note": "First and/or last frame only (FL2VA); motion comes from the prompt."
+    }
+  },
+  "behaviour": {
+    "structure_video_drives_motion": {
+      "value": true,
+      "status": "tested",
+      "note": "The depth map as the reference video kept cuts, camera and positions."
+    },
+    "keeps_cuts": {
+      "value": "with pins",
+      "status": "tested",
+      "note": "One anchor pinned at each shot's first clean frame kept every cut within a few frames. On a 141-shot film (22 windows, local channel) cuts landed 1-3 frames late, a short last shot of a window was squeezed (9 of 15 frames, 4 of 8), and one unpinned 12-frame shot was swallowed until the seed changed. Do not end a window on a short shot: take the next shot in, or pin it."
+    },
+    "copies_grids": {
+      "value": true,
+      "status": "tested",
+      "note": "2x2 storyboard grids were copied into the video as collages. A character sheet on a plain background was read as identity, not copied."
+    },
+    "copies_marks": {
+      "value": true,
+      "status": "tested",
+      "note": "Watermarks and text on reference images are copied into the picture."
+    },
+    "silhouette_leak": {
+      "value": true,
+      "status": "tested",
+      "note": "Original-only outlines in the depth map come back as dark objects (a sleeve-like shape from a hat brim)."
+    },
+    "keeps_dissolves": {
+      "value": false,
+      "status": "tested",
+      "note": "A dissolve in the source came out as a hard cut, 1-3 frames late; three times the model added a dissolve where the source cuts. Rebuild the source's dissolves at assembly (audit.py transitions) instead of asking the model for them."
+    },
+    "repeats_anchor": {
+      "value": "sometimes",
+      "status": "tested",
+      "note": "Twice in 22 windows an extra cut inside a later shot jumped back to an earlier pinned frame. A new seed, or that one shot taken from another attempt, fixed both."
+    },
+    "short_pinned_shots": {
+      "value": "nearly static",
+      "status": "tested",
+      "note": "A pinned shot under about half a second barely moves: the pin holds it. Viewers did not notice at that length."
+    },
+    "seed_matters": {
+      "value": true,
+      "status": "tested",
+      "note": "The same inputs with another seed fixed 4 of 5 must-fix windows (extra cut, swallowed shot, dark opening without a pin at frame 0, likeness drift at a shot start). A local run costs minutes: queue a second seed for a risky window from the start."
+    }
+  },
+  "practical": {"max_s": 15, "note": "The reference videos may total 15 s."},
+  "policy": "Real-person likeness is subject to the service's moderation on the official API.",
+  "channels": {
+    "comfyui-local": {
+      "name": "Local, quantized Ref2VA in headless ComfyUI",
+      "kind": "local",
+      "adapter": "comfyui",
+      "endpoint": "http://127.0.0.1:8188",
+      "endpoint_env": "COMFYUI_ENDPOINT",
+      "wire_model": "MiniMax-H3 Ref2VA (NVFP4-HQ)",
+      "key_env": "",
+      "media": {"image": "path", "video": "path", "audio": "path"},
+      "status": "tested",
+      "checked": "2026-12-06",
+      "comfy": {
+        "builder": "h3_ref2va",
+        "workflow": "adapters/workflows/h3_ref2va_simple_api.json",
+        "input_dir_env": "COMFYUI_INPUT_DIR",
+        "output_dir_env": "COMFYUI_OUTPUT_DIR"
+      },
+      "overrides": {
+        "slots": {
+          "pin": {
+            "takes": "image",
+            "at": "frame",
+            "note": "MiniMaxH3AddGuide, chained; frame index in output frames."
+          }
+        },
+        "strategies": {
+          "control": {"inputs": {"anchor": ["pin", "image"]}},
+          "edit": {"inputs": {"anchor": ["pin", "image"]}}
+        },
+        "output": {
+          "length": {"unit": "frames", "multiple": 17, "offset": 5, "min": 39, "max": 365},
+          "sizes": ["1920x1088", "1344x768", "1024x576"],
+          "size_multiple": 32
+        },
+        "practical": {
+          "max_s": 6.6,
+          "note": "158 frames at 1920x1088 on one 96 GB card; longer windows were not tried."
+        }
+      },
+      "params": {"steps": 8},
+      "price": {
+        "currency": "",
+        "per_output_s": 0,
+        "status": "tested",
+        "minutes_per_request": 10,
+        "note": "No charge. At 1920x1088 and 8 steps, warm: about 10 minutes for 141 frames, 4-5 minutes for 90, under a minute for 22; about 5 minutes more for the first load; peak memory 58-62 GB. A 141-shot film took 27 requests and about 4 GPU-hours."
+      },
+      "limits": {"concurrency": 1, "poll_s": 2},
+      "notes": [
+        "Weights: NVFP4-HQ Ref2VA diffusion model, NVFP4-AWQ Qwen3-VL text encoder, INT8 video VAE; about 32 GB. NVFP4 needs a Blackwell GPU. The full bf16 release needs about 144 GB and four GPUs.",
+        "Start ComfyUI with --gpu-only --disable-dynamic-vram --fast fp16_accumulation so the models stay loaded. Drive it through /prompt and /history; no GUI.",
+        "Keep the workflow's default sparse attention for 56 frames or more. Aggressive sparsity blurred fast motion on long windows.",
+        "One ComfyUI per GPU. On a shared cluster take GPUs through the scheduler and release them when the batch ends.",
+        "Pin a frame at output frame 0 of every window: a window that opened without one started dark once.",
+        "The output is 24 fps. For a 30 fps source the conversion repeats frames; the final audit flags them as repeated frames and they are not visible.",
+        "Run through run.py and the comfyui adapter on 2026-12-06 (one window, 6 shots, 141 frames at 1920x1088, 8 steps, 6 pins of which 2 were kept shots' own frames): about 12 minutes including about 1 minute of loading, peak memory about 60 GB, cuts +2, +1, +1, -1 and +3 frames from the source's, all three people recognisable. The workflow sent was node for node the earlier runner's.",
+        "Run run.py on the node where ComfyUI listens. Several GPUs: one ComfyUI per GPU, each on its own port, and each job sets COMFYUI_ENDPOINT=http://127.0.0.1:<port> before run.py submit. Any port on this machine is within the agreement for a local channel; any other host is outside it."
+      ]
+    },
+    "minimax": {
+      "name": "MiniMax platform, official",
+      "kind": "official",
+      "adapter": "minimax",
+      "endpoint": "https://api.minimax.io",
+      "wire_model": "MiniMax-H3",
+      "key_env": "MINIMAX_API_KEY",
+      "media": {"image": "inline", "video": "inline", "audio": "inline"},
+      "status": "docs",
+      "checked": "2026-12-06",
+      "overrides": {},
+      "params": {},
+      "default_size": "768P",
+      "refuses": ["seed", "steps"],
+      "price": {
+        "currency": "USD",
+        "status": "unknown",
+        "note": "Read the current price page and put the numbers into the project's overrides before estimating."
+      },
+      "limits": {"body_mib": 64, "image_mib": 30, "video_mib": 50, "audio_mib": 15, "poll_s": 15},
+      "notes": [
+        "POST /v2/video_generation, then GET /v2/query/video_generation/{task_id}. Media go in content[] as data URIs or HTTPS URLs with roles reference_image, reference_video, reference_audio, first_frame, last_frame.",
+        "No pinned frames on this channel: anchors are listed images and the prompt names their time.",
+        "Input images: each side 256-5760 px, aspect ratio 0.4-2.5."
+      ]
+    }
+  }
+}

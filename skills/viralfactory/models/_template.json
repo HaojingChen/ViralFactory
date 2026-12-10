@@ -1,0 +1,59 @@
+{
+  "schema": "viralfactory/model/v1",
+  "id": "my-model",
+  "name": "Model name as its maker writes it",
+  "maker": "",
+  "summary": "One sentence: what the model takes and what it makes.",
+  "checked": "YYYY-MM-DD",
+  "sources": [{"what": "the page each number below was read from", "url": "https://"}],
+  "slots": {
+    "video": {"takes": "video", "max": 1, "each_s": [2, 15], "total_s": 15, "label": {"en": "video {n}"}},
+    "image": {"takes": "image", "max": 4, "label": {"en": "image {n}"}},
+    "first_frame": {"takes": "image", "max": 1, "at": "first"}
+  },
+  "rules": [{"total": ["video", "image"], "max": 5}, {"exclusive": [["first_frame"], ["video", "image"]]}],
+  "output": {
+    "length": {"unit": "seconds", "min": 4, "max": 10, "step": 1},
+    "fps": 24,
+    "sizes": ["720P"],
+    "aspects": ["16:9"],
+    "audio": "none"
+  },
+  "prompt": {"max_chars": 2000, "languages": ["en"], "numbering": "per_slot"},
+  "strategies": {
+    "control": {
+      "status": "unknown",
+      "mode": "reference",
+      "inputs": {"motion": "video", "identity": "image", "anchor": "image"},
+      "format": "generic",
+      "note": "What you expect and why; replace with what the probe showed."
+    }
+  },
+  "behaviour": {
+    "structure_video_drives_motion": {"value": null, "status": "unknown", "note": ""},
+    "keeps_cuts": {"value": null, "status": "unknown", "note": ""},
+    "copies_grids": {"value": null, "status": "unknown", "note": ""},
+    "copies_marks": {"value": null, "status": "unknown", "note": ""},
+    "silhouette_leak": {"value": null, "status": "unknown", "note": ""}
+  },
+  "practical": {"max_s": null, "note": ""},
+  "policy": "",
+  "channels": {
+    "my-channel": {
+      "name": "Who serves it",
+      "kind": "official",
+      "adapter": "openai_videos",
+      "endpoint": "https://",
+      "wire_model": "",
+      "key_env": "MY_API_KEY",
+      "media": {"image": "inline", "video": "inline"},
+      "status": "unknown",
+      "checked": "YYYY-MM-DD",
+      "overrides": {},
+      "params": {},
+      "price": {"currency": "", "per_output_s": null, "per_input_video_s": null, "status": "unknown", "note": ""},
+      "limits": {"poll_s": 15},
+      "notes": []
+    }
+  }
+}

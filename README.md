@@ -2,47 +2,47 @@
 
 **English** · [简体中文](docs/readme/README_zh.md)
 
-<img src="docs/assets/logo.svg" alt="ClipAnyVideo logo" width="96">
+<img src="docs/assets/logo.svg" alt="ViralFactory logo" width="96">
 
-# ClipAnyVideo
+# ViralFactory
 
-### Clip any video with agents.
+### A viral video factory, run by agents.
 
 **Hand your coding agent a video and a character. It recasts every shot, while the motion, camera and scene stay exactly as filmed.**
 
 [![MIT license](https://img.shields.io/badge/license-MIT-ff3d8b?style=flat-square)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/HaojingChen/ClipAnyVideo?style=flat-square&logo=github&color=ff7a45)](https://github.com/HaojingChen/ClipAnyVideo/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/HaojingChen/ViralFactory?style=flat-square&logo=github&color=ff7a45)](https://github.com/HaojingChen/ViralFactory/stargazers)
 [![Agent](https://img.shields.io/badge/agent-Codex%20%C2%B7%20Claude%20Code-6c5cff?style=flat-square)](#-works-with-your-agent)
 [![Model](https://img.shields.io/badge/model-Wan%203.0-0ea5e9?style=flat-square)](#-bring-your-provider)
 
-<a href="https://haojingchen.github.io/ClipAnyVideo/"><img alt="Watch the demos" src="https://img.shields.io/badge/%E2%96%B6%20Watch%20the%20demos-ff3d8b?style=for-the-badge" height="40"></a>
-<a href="https://github.com/HaojingChen/ClipAnyVideo/subscription"><img alt="Watch for release" src="https://img.shields.io/badge/Watch%20for%20release-24292f?style=for-the-badge&logo=github&logoColor=white" height="40"></a>
+<a href="https://haojingchen.github.io/ViralFactory/"><img alt="Watch the demos" src="https://img.shields.io/badge/%E2%96%B6%20Watch%20the%20demos-ff3d8b?style=for-the-badge" height="40"></a>
+<a href="https://github.com/HaojingChen/ViralFactory/subscription"><img alt="Watch for release" src="https://img.shields.io/badge/Watch%20for%20release-24292f?style=for-the-badge&logo=github&logoColor=white" height="40"></a>
 
 [Showcase](#-showcase) · [How it works](#-how-it-works) · [Why agents](#-why-an-agent) · [Roadmap](#-roadmap) · [FAQ](#-faq)
 
 <br>
 
-<a href="https://haojingchen.github.io/ClipAnyVideo/#showcase"><img src="docs/assets/readme/duel.gif" alt="Original clip on the left, the agent's recast on the right" width="440"></a>
+<a href="https://haojingchen.github.io/ViralFactory/#showcase"><img src="docs/assets/readme/duel.gif" alt="Original clip on the left, the agent's recast on the right" width="440"></a>
 
-<sub>Left: original · Right: recast by the agent · <a href="https://haojingchen.github.io/ClipAnyVideo/">Drag-to-compare player with sound →</a></sub>
+<sub>Left: original · Right: recast by the agent · <a href="https://haojingchen.github.io/ViralFactory/">Drag-to-compare player with sound →</a></sub>
 
 </div>
 
 ---
 
-ClipAnyVideo is a procedure a coding agent follows from start to finish: cut the video into shots, draw character sheets, paint reference frames, generate each shot with a video model, review its own results and redo what fails. You approve a plan and a budget once; the agent does the rest and hands back a finished clip on the original timeline, with the original sound.
+The first workflow in ViralFactory is character recasting, a procedure a coding agent follows from start to finish: cut the video into shots, draw character sheets, paint reference frames, generate each shot with a video model, review its own results and redo what fails. You approve a plan and a budget once; the agent does the rest and hands back a finished clip on the original timeline, with the original sound.
 
 > [!NOTE]
-> **The agent skill is here:** [`skills/clipanyvideo`](skills/clipanyvideo) (Codex, Claude Code, or any agent that reads Agent Skills folders). It is an early version: see its README for which models have run real jobs and which are written from vendor docs only.
+> **The agent skill is here:** [`skills/viralfactory`](skills/viralfactory) (Codex, Claude Code, or any agent that reads Agent Skills folders). It is an early version: see its README for which models have run real jobs and which are written from vendor docs only.
 >
 > ```text
-> Install the clipanyvideo skill from:
-> https://github.com/HaojingChen/ClipAnyVideo/tree/main/skills/clipanyvideo
+> Install the viralfactory skill from:
+> https://github.com/HaojingChen/ViralFactory/tree/main/skills/viralfactory
 > ```
 
 ## 🎬 Showcase
 
-Every result below came from the same written procedure. GIFs are trimmed and compressed; the **[project page](https://haojingchen.github.io/ClipAnyVideo/)** has full-length, full-quality clips with a drag-to-compare slider and sound.
+Every result below came from the same written procedure. GIFs are trimmed and compressed; the **[project page](https://haojingchen.github.io/ViralFactory/)** has full-length, full-quality clips with a drag-to-compare slider and sound.
 
 <table>
 <tr>
@@ -50,8 +50,8 @@ Every result below came from the same written procedure. GIFs are trimmed and co
 <th width="50%">Stage &amp; Interview</th>
 </tr>
 <tr>
-<td align="center"><a href="https://haojingchen.github.io/ClipAnyVideo/#showcase"><img src="docs/assets/readme/duel.gif" alt="Club clip: balcony spectator and dancer recast as two characters"></a></td>
-<td align="center"><a href="https://haojingchen.github.io/ClipAnyVideo/#showcase"><img src="docs/assets/readme/cxk.gif" alt="Trainee dance video recast"></a></td>
+<td align="center"><a href="https://haojingchen.github.io/ViralFactory/#showcase"><img src="docs/assets/readme/duel.gif" alt="Club clip: balcony spectator and dancer recast as two characters"></a></td>
+<td align="center"><a href="https://haojingchen.github.io/ViralFactory/#showcase"><img src="docs/assets/readme/cxk.gif" alt="Trainee dance video recast"></a></td>
 </tr>
 <tr>
 <td><sub>15 s · 9:16 · 3 shots · 2 characters. Close-up, wide shot and spotlight keep their own depth, blur and light.</sub></td>
@@ -62,8 +62,8 @@ Every result below came from the same written procedure. GIFs are trimmed and co
 <th width="50%">No Ordinary Love</th>
 </tr>
 <tr>
-<td align="center"><a href="https://haojingchen.github.io/ClipAnyVideo/#showcase"><img src="docs/assets/readme/mj.gif" alt="Concert footage recast"></a></td>
-<td align="center"><a href="https://haojingchen.github.io/ClipAnyVideo/#showcase"><img src="docs/assets/readme/nol.gif" alt="Animated short: two characters recast"></a></td>
+<td align="center"><a href="https://haojingchen.github.io/ViralFactory/#showcase"><img src="docs/assets/readme/mj.gif" alt="Concert footage recast"></a></td>
+<td align="center"><a href="https://haojingchen.github.io/ViralFactory/#showcase"><img src="docs/assets/readme/nol.gif" alt="Animated short: two characters recast"></a></td>
 </tr>
 <tr>
 <td><sub>50 s · 4:3 · 27 shots. Pyrotechnics, rain lights, crowd cutaways; only the performer is recast.</sub></td>

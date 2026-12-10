@@ -1,0 +1,73 @@
+{
+  "schema": "viralfactory/model/v1",
+  "id": "runway-gen-4.5",
+  "name": "Runway Gen-4.5 (and Gen-4 Turbo)",
+  "maker": "Runway",
+  "summary": "Image-to-video from one first frame and a short prompt. No reference video and no character references.",
+  "checked": "2026-12-06",
+  "sources": [
+    {
+      "what": "Runway API reference (OpenAPI), POST /v1/image_to_video, models gen4.5 and gen4_turbo",
+      "url": "https://docs.dev.runwayml.com/api"
+    },
+    {
+      "what": "request shape checked against Viscraft's packaged mapping (runway-gen45)",
+      "url": "https://github.com/yunncheng/Viscraft"
+    }
+  ],
+  "slots": {"first_frame": {"takes": "image", "max": 1, "at": "first", "label": {}}},
+  "rules": [],
+  "output": {
+    "length": {"unit": "seconds", "min": 2, "max": 10, "step": 1},
+    "fps": 24,
+    "sizes": ["1280:720", "720:1280", "1104:832", "960:960", "832:1104", "1584:672"],
+    "aspects": [],
+    "audio": "none; lay the original soundtrack back"
+  },
+  "prompt": {"max_chars": 1000, "languages": ["en"], "numbering": "none"},
+  "strategies": {
+    "keyframes": {
+      "status": "docs",
+      "mode": "image_to_video",
+      "inputs": {"anchor": "first_frame"},
+      "format": "runway",
+      "note": "The loosest method: a repainted first frame fixes who is in the shot and the prompt has to describe the motion. Timing will not match the original closely. One shot per request; use it only when no model with a motion input is available."
+    }
+  },
+  "behaviour": {
+    "keeps_cuts": {"value": false, "status": "docs", "note": "One shot per request."},
+    "copies_marks": {
+      "value": true,
+      "status": "docs",
+      "note": "The first frame is reproduced as given, marks included."
+    }
+  },
+  "practical": {"max_s": 10, "note": "Documented maximum."},
+  "policy": "Runway's usage policy applies to real people.",
+  "channels": {
+    "runway": {
+      "name": "Runway API, official",
+      "kind": "official",
+      "adapter": "runway",
+      "endpoint": "https://api.dev.runwayml.com",
+      "wire_model": "gen4.5",
+      "key_env": "RUNWAYML_API_SECRET",
+      "media": {"image": "inline"},
+      "status": "docs",
+      "checked": "2026-12-06",
+      "overrides": {},
+      "params": {},
+      "price": {
+        "currency": "USD",
+        "per_output_s": 0.12,
+        "status": "docs",
+        "note": "gen4.5 list price per second in December 2026; gen4_turbo is 0.05. Check the price page."
+      },
+      "limits": {"inline_mib": 5, "poll_s": 5},
+      "notes": [
+        "POST /v1/image_to_video with promptImage [{uri, position: first}], promptText, ratio and duration, then GET /v1/tasks/{id}.",
+        "For Gen-4 Turbo set channel.wire_model to gen4_turbo in the project's video.overrides."
+      ]
+    }
+  }
+}
