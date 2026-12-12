@@ -1,0 +1,136 @@
+{
+ "canvas": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30
+ },
+ "style": "neon",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Dylan",
+  "language": "Chinese",
+  "instruct": "年轻男声，语速稍快，干脆利落，带一点极客的兴奋"
+ },
+ "gap": 0.2,
+ "subtitles": {
+  "on": true,
+  "max_chars": 15
+ },
+ "template": "tech-decoded",
+ "schema": "viralfactory/explainer/v1",
+ "title": "AI 为什么离不开显卡",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "cover",
+   "kicker": "硬核拆解",
+   "title": "AI 为什么\n离不开**显卡**",
+   "search": "graphics card GPU",
+   "line": "为什么训练人工智能，离不开显卡？",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Graphics_Card_Diamond_Viper_330_with_Nvidia_(RIVA_128)_GPU.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Timothy Borkowski / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "credit": "Timothy Borkowski / Wikimedia Commons / CC BY-SA 3.0"
+  },
+  {
+   "id": "s02",
+   "layout": "compare",
+   "title": "**CPU** VS **GPU**",
+   "items": [
+    {
+     "label": "CPU",
+     "text": "几个到几十个强大的核心\n擅长复杂、按顺序的任务",
+     "search": "CPU processor die",
+     "image": "media/s02.1.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:HP-HP9000-PARISC-PA7100LC-CPU-Chip.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Thomas Schanz / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    },
+    {
+     "label": "GPU",
+     "text": "成千上万个小核心\n擅长同时做大量简单计算",
+     "search": "GPU chip die",
+     "image": "media/s02.2.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:ATI_RV670_die_shot_-_27808928717.jpg",
+      "license": "Public domain",
+      "credit": "Martijn Boer / Wikimedia Commons / Public domain"
+     }
+    }
+   ],
+   "line": "CPU 像几个特别聪明的教授，GPU 像几千个只会算术的小学生。",
+   "credit": "Thomas Schanz / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s03",
+   "layout": "qa",
+   "title": "AI 到底在算什么？",
+   "label": "几乎全是矩阵乘法：海量的乘法和加法",
+   "line": "而人工智能要算的，几乎全是矩阵乘法，也就是一大堆乘法和加法。"
+  },
+  {
+   "id": "s04",
+   "layout": "number",
+   "kicker": "举个例子",
+   "number": "16384",
+   "label": "一张 RTX 4090 的 **CUDA 核心**数",
+   "line": "比如一张 RTX 4090，有一万六千多个核心，可以同时开工。"
+  },
+  {
+   "id": "s05",
+   "layout": "keyword",
+   "title": "并行",
+   "label": "互不依赖的计算，全部同时算",
+   "line": "这些乘法彼此不依赖，正好可以全部同时算，这就叫并行。"
+  },
+  {
+   "id": "s06",
+   "layout": "timeline",
+   "title": "显卡怎么成了 AI 的引擎",
+   "items": [
+    {
+     "label": "2007",
+     "text": "CUDA 发布，显卡能做通用计算"
+    },
+    {
+     "label": "2012",
+     "text": "AlexNet 用两张 GTX 580 训练，一战成名"
+    },
+    {
+     "label": "2017",
+     "text": "专算矩阵的张量核心出现"
+    }
+   ],
+   "line": "二〇一二年，一个叫 AlexNet 的模型，用两张游戏显卡训练，一战成名。"
+  },
+  {
+   "id": "s07",
+   "layout": "split",
+   "title": "成千上万张\n**一起**训练",
+   "label": "今天的大模型训练集群",
+   "search": "data center server racks",
+   "line": "今天的大模型，要成千上万张显卡一起训练好几个月。",
+   "image": "media/s07.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Racks_Amravati_Data_Center.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "PiDatacenters / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "PiDatacenters / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s08",
+   "layout": "keyword",
+   "title": "人多力量大",
+   "label": "关注我，拆解更多硬核科技",
+   "line": "所以说，显卡不是更聪明，而是人多力量大。",
+   "pause_after": 0.5
+  }
+ ]
+}

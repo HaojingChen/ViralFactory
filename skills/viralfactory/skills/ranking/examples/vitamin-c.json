@@ -1,0 +1,399 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "bold",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Vivian",
+  "language": "Chinese",
+  "instruct": "热情有活力，像在主持盘点节目，揭晓时加重语气"
+ },
+ "gap": 0.15,
+ "subtitles": {
+  "on": true,
+  "max_chars": 13
+ },
+ "template": "ranking",
+ "schema": "viralfactory/explainer/v1",
+ "title": "水果维C从夯到拉",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "cover",
+   "kicker": "每 100 克",
+   "title": "水果维C\n**从夯到拉**",
+   "search": "fruit assortment",
+   "line": "常见水果的维生素C含量，按每一百克算，我们从夯到拉排一排。",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Assortment_of_fruits_including_mangoes_and_apples.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Owobusingye / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Owobusingye / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s02",
+   "layout": "tier",
+   "title": "水果维C **从夯到拉**",
+   "items": [
+    {
+     "label": "橙子",
+     "tier": 2,
+     "search": "orange fruit",
+     "image": "media/s02.1.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    }
+   ],
+   "line": "先上橙子，每一百克五十三毫克，人上人，稳。",
+   "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s03",
+   "layout": "tier",
+   "title": "水果维C **从夯到拉**",
+   "items": [
+    {
+     "label": "橙子",
+     "tier": 2,
+     "image": "media/s02.1.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    },
+    {
+     "label": "苹果",
+     "tier": 4,
+     "search": "red apple fruit",
+     "image": "media/s03.2.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0"
+     }
+    }
+   ],
+   "line": "苹果呢？只有四点六毫克，拉完了。",
+   "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0"
+  },
+  {
+   "id": "s04",
+   "layout": "tier",
+   "title": "水果维C **从夯到拉**",
+   "items": [
+    {
+     "label": "橙子",
+     "tier": 2,
+     "image": "media/s02.1.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    },
+    {
+     "label": "苹果",
+     "tier": 4,
+     "image": "media/s03.2.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0"
+     }
+    },
+    {
+     "label": "猕猴桃",
+     "tier": 1,
+     "search": "kiwifruit",
+     "image": "media/s04.3.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg",
+      "license": "CC BY-SA 2.5",
+      "credit": "Luc Viatour / Wikimedia Commons / CC BY-SA 2.5"
+     }
+    }
+   ],
+   "line": "猕猴桃，九十三毫克，顶级！",
+   "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0；Luc Viatour / Wikimedia Commons / CC BY-SA 2.5"
+  },
+  {
+   "id": "s05",
+   "layout": "tier",
+   "title": "水果维C **从夯到拉**",
+   "items": [
+    {
+     "label": "橙子",
+     "tier": 2,
+     "image": "media/s02.1.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    },
+    {
+     "label": "苹果",
+     "tier": 4,
+     "image": "media/s03.2.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0"
+     }
+    },
+    {
+     "label": "猕猴桃",
+     "tier": 1,
+     "image": "media/s04.3.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg",
+      "license": "CC BY-SA 2.5",
+      "credit": "Luc Viatour / Wikimedia Commons / CC BY-SA 2.5"
+     }
+    },
+    {
+     "label": "香蕉",
+     "tier": 4,
+     "search": "banana fruit",
+     "image": "media/s05.4.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Bananas_on_black_background_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Krzysztof Golik / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    }
+   ],
+   "line": "香蕉八点七毫克，和苹果一起，拉完了。",
+   "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0；Luc Viatour / Wikimedia Commons / CC BY-SA 2.5；Krzysztof Golik / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s06",
+   "layout": "tier",
+   "title": "水果维C **从夯到拉**",
+   "items": [
+    {
+     "label": "橙子",
+     "tier": 2,
+     "image": "media/s02.1.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    },
+    {
+     "label": "苹果",
+     "tier": 4,
+     "image": "media/s03.2.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0"
+     }
+    },
+    {
+     "label": "猕猴桃",
+     "tier": 1,
+     "image": "media/s04.3.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg",
+      "license": "CC BY-SA 2.5",
+      "credit": "Luc Viatour / Wikimedia Commons / CC BY-SA 2.5"
+     }
+    },
+    {
+     "label": "香蕉",
+     "tier": 4,
+     "image": "media/s05.4.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Bananas_on_black_background_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Krzysztof Golik / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    },
+    {
+     "label": "草莓",
+     "tier": 2,
+     "search": "strawberries",
+     "image": "media/s06.5.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    }
+   ],
+   "line": "草莓五十九毫克，比橙子还多一点，人上人。",
+   "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0；Luc Viatour / Wikimedia Commons / CC BY-SA 2.5；Krzysztof Golik / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s07",
+   "layout": "tier",
+   "title": "水果维C **从夯到拉**",
+   "items": [
+    {
+     "label": "橙子",
+     "tier": 2,
+     "image": "media/s02.1.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    },
+    {
+     "label": "苹果",
+     "tier": 4,
+     "image": "media/s03.2.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0"
+     }
+    },
+    {
+     "label": "猕猴桃",
+     "tier": 1,
+     "image": "media/s04.3.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg",
+      "license": "CC BY-SA 2.5",
+      "credit": "Luc Viatour / Wikimedia Commons / CC BY-SA 2.5"
+     }
+    },
+    {
+     "label": "香蕉",
+     "tier": 4,
+     "image": "media/s05.4.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Bananas_on_black_background_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Krzysztof Golik / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    },
+    {
+     "label": "草莓",
+     "tier": 2,
+     "image": "media/s06.5.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    },
+    {
+     "label": "芒果",
+     "tier": 3,
+     "search": "mango fruit",
+     "image": "media/s07.6.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    }
+   ],
+   "line": "芒果三十六毫克，NPC，中规中矩。",
+   "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0；Luc Viatour / Wikimedia Commons / CC BY-SA 2.5；Krzysztof Golik / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s08",
+   "layout": "tier",
+   "title": "水果维C **从夯到拉**",
+   "items": [
+    {
+     "label": "橙子",
+     "tier": 2,
+     "image": "media/s02.1.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    },
+    {
+     "label": "苹果",
+     "tier": 4,
+     "image": "media/s03.2.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0"
+     }
+    },
+    {
+     "label": "猕猴桃",
+     "tier": 1,
+     "image": "media/s04.3.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg",
+      "license": "CC BY-SA 2.5",
+      "credit": "Luc Viatour / Wikimedia Commons / CC BY-SA 2.5"
+     }
+    },
+    {
+     "label": "香蕉",
+     "tier": 4,
+     "image": "media/s05.4.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Bananas_on_black_background_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Krzysztof Golik / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    },
+    {
+     "label": "草莓",
+     "tier": 2,
+     "image": "media/s06.5.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    },
+    {
+     "label": "芒果",
+     "tier": 3,
+     "image": "media/s07.6.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    },
+    {
+     "label": "番石榴",
+     "tier": 0,
+     "search": "guava fruit",
+     "image": "media/s08.7.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Goiaba_vermelha.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Rodrigo.Argenton / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    }
+   ],
+   "line": "最后是番石榴，两百二十八毫克，是橙子的四倍多，直接夯爆！",
+   "pause_after": 0.4,
+   "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0；Luc Viatour / Wikimedia Commons / CC BY-SA 2.5；Krzysztof Golik / Wikimedia Commons / CC BY-SA 4.0；Rodrigo.Argenton / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s09",
+   "layout": "cover",
+   "title": "你爱吃的\n排**第几**？",
+   "credit": "数据：美国农业部 FoodData Central",
+   "line": "数据来自美国农业部食物成分库。你最爱吃的，排第几？",
+   "pause_after": 0.5
+  }
+ ]
+}

@@ -18,7 +18,7 @@
 <a href="https://haojingchen.github.io/ViralFactory/"><img alt="观看演示" src="https://img.shields.io/badge/%E2%96%B6%20%E8%A7%82%E7%9C%8B%E6%BC%94%E7%A4%BA-ff3d8b?style=for-the-badge" height="40"></a>
 <a href="https://github.com/HaojingChen/ViralFactory/subscription"><img alt="关注发布" src="https://img.shields.io/badge/%E5%85%B3%E6%B3%A8%E5%8F%91%E5%B8%83-24292f?style=for-the-badge&logo=github&logoColor=white" height="40"></a>
 
-[效果展示](#-效果展示) · [工作原理](#-工作原理) · [为什么交给 Agent](#-为什么交给-agent) · [路线图](#️-路线图) · [常见问题](#-常见问题)
+[效果展示](#-效果展示) · [讲解视频和技能](#️-讲解视频和技能) · [本地运行](#-在自己的电脑上运行) · [工作原理](#-工作原理) · [为什么交给 Agent](#-为什么交给-agent) · [路线图](#️-路线图) · [常见问题](#-常见问题)
 
 <br>
 
@@ -33,7 +33,36 @@
 ViralFactory 的第一条流水线是角色替换。这是一套让编程 Agent 从头做到尾的流程：切分镜头、画角色设定图、画参考单帧、用视频模型逐镜生成、自己质检、重做不合格的部分。你只需要确认一次方案和预算，剩下的交给 Agent，它会把成片按原时间线拼好，并配上原声交给你。
 
 > [!NOTE]
-> **仓库刚刚开放。** 目前包含项目主页和演示，流程文档和 Agent Skill 接下来会发布在这里。关注仓库即可收到通知。
+> **Agent Skill 在这里：** [`skills/viralfactory`](../../skills/viralfactory)（Codex、Claude Code 或任何读取 Agent Skills 文件夹的 Agent）。目前是早期版本。
+
+## 🎙️ 讲解视频和技能
+
+ViralFactory 也能做口播讲解视频（冷知识、一分钟看懂、排行盘点、历史解说、知识笔记、科技拆解）：给一个题目或你自己的稿子，Agent 写稿，本地配音（Qwen3-TTS，CPU 就能跑），从 Wikimedia Commons 或 Pexels 找图，每个镜头用代码画出来（15 种版式、7 种风格），字幕跟着配音走。不需要显卡，也不调用付费接口。
+
+<table>
+<tr>
+<td><img src="../../skills/viralfactory/skills/quick-science/examples/honey.jpg" width="160"></td>
+<td><img src="../../skills/viralfactory/skills/ranking/examples/planets.jpg" width="160"></td>
+<td><img src="../../skills/viralfactory/skills/study-notes/examples/pomodoro.jpg" width="160"></td>
+<td><img src="../../skills/viralfactory/skills/tech-decoded/examples/qrcode.jpg" width="160"></td>
+</tr>
+</table>
+
+**两种产出。** 每次都能得到一条视频：MP4，加上一个能在网页编辑器里继续改的工程（预览、改某一镜、和 Agent 对话、导出）。做视频的方法本身也能是产出：一个**技能**就是一类视频（画面、音色、节奏、结构和示例片），可以打包成一个 .zip 发给别人。内置 7 个技能；**做技能**可以把一条你喜欢的参考视频、一段描述或你自己的作品做成新技能。技能包里没有代码，导入是安全的。
+
+## 💻 在自己的电脑上运行
+
+做讲解视频，一台普通的 Linux、macOS 或 Windows 电脑就够。先用系统的包管理器装好 Python 3.10+、ffmpeg 6+、Node.js 18+ 和一个 Chromium 内核浏览器（Chrome；Windows 自带的 Edge 也行），然后：
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/HaojingChen/ViralFactory.git
+cd ViralFactory && git sparse-checkout set skills/viralfactory && cd skills/viralfactory
+python3 scripts/vf.py setup                                  # 检查缺什么
+python3 scripts/vf.py setup --install --tts --agent codex     # 渲染驱动、字体、配音环境、装技能
+python3 scripts/vf.py studio ~/my-videos                     # 打开 http://localhost:8780
+```
+
+Windows 上把 `python3` 换成 `py`（也可以全部放在 WSL2 里跑）。真人换角还需要视频模型：能用的 GPU 机器，或云端接口。各系统的详细说明见 [skills/viralfactory/README.md](../../skills/viralfactory/README.md#install)。目前只在 Linux 上实测过；macOS 和 Windows 代码已支持但还没实际跑过，遇到问题欢迎提 issue。
 
 ## 🎬 效果展示
 
@@ -135,7 +164,13 @@ flowchart LR
 - [x] 通过 DashScope 和 OpenAI 兼容中转调用 Wan 3.0
 - [x] 带拖动对比演示的项目主页
 - [ ] 发布流程文档
-- [ ] 发布 Agent Skill（Codex / Claude Code）
+- [x] 发布 Agent Skill（Codex / Claude Code）
+- [x] 本地运行量化 MiniMax H3（ComfyUI），整部片子跑通
+- [x] 讲解视频：本地配音、找图、代码画镜头、字幕
+- [x] 网页画廊和编辑器；技能作为第二种产出；从参考视频做技能
+- [x] Linux、macOS、Windows 单机安装（`vf setup`；已在 Linux 实测）
+- [ ] 在 macOS 和 Windows 上实测
+- [ ] 配乐和音效轨
 - [ ] 支持更多视频模型和渠道
 
 ## ❓ 常见问题
@@ -143,7 +178,7 @@ flowchart LR
 <details>
 <summary><b>需要显卡吗？</b></summary>
 
-不需要，视频生成调用的是云端模型。本地显卡只会让深度图那一步更快。
+做讲解视频不需要：配音在 CPU 上跑，镜头由浏览器画出来。真人换角要用视频模型，可以是云端模型（不需要显卡），也可以用自己的显卡本地跑；本地显卡也会让深度图那一步更快。
 </details>
 
 <details>

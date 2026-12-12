@@ -1,0 +1,65 @@
+{
+ "id": "history-story",
+ "name": "人文历史解说",
+ "version": "1.0.0",
+ "type": "explainer",
+ "tagline": "电影感的旁白，讲一段历史或一个地方的故事",
+ "summary": "黑边银幕、胶片颗粒、衬线字和低沉旁白，用老照片和文物讲一个人、一处古迹、一段往事。",
+ "tags": [
+  "人文历史",
+  "影视",
+  "知识"
+ ],
+ "author": "ViralFactory",
+ "input": {
+  "hint": "输入一段历史、一个人物或一处古迹，比如：敦煌莫高窟的一千六百年；郑和下西洋",
+  "accepts": [
+   "topic",
+   "script"
+  ]
+ },
+ "ratios": [
+  "9:16",
+  "16:9"
+ ],
+ "minute": {
+  "minutes": [
+   3,
+   5
+  ],
+  "cost": "本地运行，免费"
+ },
+ "explainer": {
+  "style": "cinema",
+  "voice": {
+   "mode": "preset",
+   "speaker": "Uncle_Fu",
+   "instruct": "低沉醇厚，语速舒缓，像纪录片旁白一样有故事感",
+   "language": "Chinese"
+  },
+  "gap": 0.35,
+  "subtitles": {
+   "on": true,
+   "max_chars": 14
+  }
+ },
+ "accent": "#d9a74a",
+ "examples": [
+  {
+   "slug": "dunhuang",
+   "studio": "history-story--dunhuang",
+   "title": "敦煌莫高窟",
+   "shots": 11,
+   "script": "examples/dunhuang.json",
+   "poster": "examples/dunhuang.jpg"
+  },
+  {
+   "slug": "zhenghe",
+   "studio": "history-story--zhenghe",
+   "title": "郑和下西洋",
+   "shots": 9,
+   "script": "examples/zhenghe.json",
+   "poster": "examples/zhenghe.jpg"
+  }
+ ]
+}

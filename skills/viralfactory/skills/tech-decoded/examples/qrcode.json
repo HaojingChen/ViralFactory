@@ -1,0 +1,121 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "neon",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Dylan",
+  "language": "Chinese",
+  "instruct": "年轻男声，语速稍快，干脆利落，带一点极客的兴奋"
+ },
+ "gap": 0.2,
+ "subtitles": {
+  "on": true,
+  "max_chars": 15
+ },
+ "template": "tech-decoded",
+ "schema": "viralfactory/explainer/v1",
+ "title": "二维码是怎么工作的",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "cover",
+   "kicker": "硬核拆解",
+   "title": "二维码\n是怎么**被读懂**的",
+   "image": "media/qr.png",
+   "line": "你每天扫的二维码，到底是怎么被手机读懂的？"
+  },
+  {
+   "id": "s02",
+   "layout": "headline",
+   "kicker": "1994 · 日本",
+   "title": "为追踪\n**汽车零件**而生",
+   "label": "电装公司工程师原昌宏发明",
+   "search": "automobile assembly line",
+   "line": "一九九四年，日本电装公司的工程师原昌宏发明了它，最早用来追踪汽车零件。",
+   "image": "media/s02.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Geely_assembly_line_in_Beilun,_Ningbo.JPG",
+    "license": "CC BY-SA 3.0",
+    "credit": "Siyuwj / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "credit": "Siyuwj / Wikimedia Commons / CC BY-SA 3.0"
+  },
+  {
+   "id": "s03",
+   "layout": "split",
+   "title": "三个**定位框**",
+   "label": "从任何角度扫，都能马上认出方向",
+   "image": "media/qr.png",
+   "line": "三个角上的大方框叫定位图案，不管你从哪个角度扫，手机都能马上找到它。"
+  },
+  {
+   "id": "s04",
+   "layout": "keyword",
+   "title": "黑=1 白=0",
+   "label": "每个小方块就是一位数据",
+   "line": "中间的黑白小方块叫模块，黑是一，白是零，信息就写在这里。"
+  },
+  {
+   "id": "s05",
+   "layout": "chart",
+   "title": "最大的二维码能装多少",
+   "unit": "个",
+   "active": 0,
+   "items": [
+    {
+     "label": "纯数字",
+     "value": 7089
+    },
+    {
+     "label": "字母和数字",
+     "value": 4296
+    },
+    {
+     "label": "字节",
+     "value": 2953
+    }
+   ],
+   "line": "最大的版本有一百七十七乘一百七十七个格子，能装七千多个数字。"
+  },
+  {
+   "id": "s06",
+   "layout": "number",
+   "kicker": "纠错",
+   "number": "30%",
+   "label": "最高纠错等级下，**弄脏这么多**也能扫",
+   "line": "就算被挡住、弄脏了三成，它照样能扫出来。"
+  },
+  {
+   "id": "s07",
+   "layout": "qa",
+   "title": "脏了\n也能扫？",
+   "label": "里德-所罗门纠错码：多存一份校验数据，丢了也能算回来",
+   "line": "秘密是里德-所罗门纠错码：多存一份校验数据，丢了一部分也能算回来。"
+  },
+  {
+   "id": "s08",
+   "layout": "list",
+   "title": "扫码四步",
+   "bullets": [
+    "找到**定位框**",
+    "校正角度和变形",
+    "读出黑白格",
+    "**纠错**后解码"
+   ],
+   "line": "所以扫码就是四步：找定位框，校正角度，读黑白格，纠错解码。"
+  },
+  {
+   "id": "s09",
+   "layout": "keyword",
+   "title": "比你想的聪明",
+   "label": "关注我，拆解更多日常科技",
+   "line": "下次扫码的时候记住，它比你想的聪明得多。",
+   "pause_after": 0.5
+  }
+ ]
+}

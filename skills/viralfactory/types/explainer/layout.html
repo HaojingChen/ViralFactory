@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<!--
+  Explainer shot layouts × styles. window.__DATA__ = {w, h, style, theme, brand, date, shot};
+  window.renderAt(t) draws the moment t (seconds from the shot's start). Pure function of t:
+  no timers, no CSS animation, no clock. Text marked **like this** is highlighted.
+
+  Styles (look): pop, news, paper, neon, bold, minimal, cinema  — STYLES below
+  Layouts (what is on screen): cover, photo, number, quote, list, split, headline, compare,
+    rank, timeline, chart, keyword, grid, qa, tier                 — L.* below
+  Any layout works in any style. Fonts beyond Noto come from fonts/ (get-fonts.sh).
+-->
+<style>
+  @font-face { font-family: "Smiley Sans"; src: url("fonts/SmileySans-Oblique.ttf"); }
+  @font-face { font-family: "LXGW WenKai"; src: url("fonts/LXGWWenKai-Medium.ttf"); }
+  :root { --bg: #0e0f13; --fg: #fff; --accent: #ffc83d; --accent2: #ff6b3d; --muted: rgba(255,255,255,.72);
+          --card: rgba(255,255,255,.07); --line: rgba(255,255,255,.18);
+          --ft: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; --fb: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; --fn: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; --tw: 900; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--fb); color: var(--fg); -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+  .abs { position: absolute; }
+  .bgimg { position: absolute; inset: -2%; width: 104%; height: 104%; object-fit: cover; transform-origin: 50% 50%; }
+  .shade { position: absolute; inset: 0; }
+  .t { transform-origin: 0% 50%; }
+  .title { position: absolute; font-family: var(--ft); font-weight: var(--tw); line-height: 1.18; letter-spacing: .01em; }
+  .body { position: absolute; font-weight: 700; line-height: 1.45; }
+  .muted { color: var(--muted); }
+  /* even lines: no lone last character (…多 / 身), no word split at the end (…印 / 刷书) */
+  .title, .body { text-wrap: balance; }
+  .item, .cap { text-wrap: pretty; }
+  mark { background: none; color: var(--accent); }
+  .kicker { position: absolute; display: inline-flex; align-items: center; padding: .26em .7em; border-radius: .3em;
+            background: var(--accent); color: #111; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+  .bar { position: absolute; background: var(--accent); border-radius: 999px; }
+  .num { position: absolute; font-family: var(--fn); font-weight: 900; line-height: 1; letter-spacing: -.02em; color: var(--accent);
+         font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .unit { font-size: .38em; margin-left: .08em; color: var(--fg); letter-spacing: 0; }
+  .unit.deg { font-size: .55em; margin-left: .02em; vertical-align: .62em; color: inherit; }
+  .pic { position: absolute; overflow: hidden; border-radius: 26px; box-shadow: 0 30px 80px rgba(0,0,0,.45); background: #222; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; display: block; }
+  .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: .5em .7em; font-weight: 800; color: #fff;
+         background: linear-gradient(180deg, transparent, rgba(0,0,0,.75)); }
+  .card { position: absolute; border-radius: 22px; background: var(--card); overflow: hidden; }
+  .badge { position: absolute; display: grid; place-items: center; border-radius: 999px; background: var(--accent); color: #111;
+           font-family: var(--ft); font-weight: 900; }
+  .dot { flex: none; width: 1.5em; height: 1.5em; border-radius: .35em; background: var(--accent); color: #111;
+         display: grid; place-items: center; font-weight: 900; font-size: .8em; margin-top: .12em; }
+  .item { position: absolute; display: flex; gap: .6em; align-items: flex-start; font-weight: 700; line-height: 1.35; }
+  .credit { position: absolute; right: 2.4%; bottom: 1.2%; color: var(--muted); opacity: .7; font-weight: 400; }
+
+  /* ---- news: light page, red accent, header bar */
+  .st-news .kicker { border-radius: 4px; color: #fff; }
+  .st-news .pic { border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+  .st-news .card { border-radius: 12px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .st-news mark { color: var(--accent); }
+  .st-news .dot { color: #fff; border-radius: 4px; }
+  /* ---- paper: notebook, highlighter, polaroids */
+  .st-paper mark { color: inherit; background: linear-gradient(180deg, transparent 58%, var(--accent) 58%, var(--accent) 92%, transparent 92%);
+                   background-size: var(--hl, 100%) 100%; background-repeat: no-repeat; }
+  .st-paper .kicker { background: none; color: var(--accent2); border: .12em solid var(--accent2); border-radius: .5em; transform: rotate(-3deg); }
+  .st-paper .pic { border-radius: 4px; border: 18px solid #fff; border-bottom-width: 64px; box-shadow: 0 18px 40px rgba(60,40,10,.25); background: #fff; }
+  .st-paper .card { background: rgba(255,255,255,.65); border: 2px dashed rgba(60,40,10,.25); }
+  .st-paper .dot { background: none; color: var(--accent2); border: .12em solid var(--accent2); border-radius: 50%; }
+  .st-paper .badge { color: #fff; background: var(--accent2); }
+  .st-paper .num { color: var(--accent2); }
+  .st-paper .quote-mark { color: var(--accent2) !important; }
+  .st-minimal .badge { background: var(--bg); }
+  /* ---- cinema: film look for narrated stories */
+  .st-cinema .title { text-shadow: 0 2px 18px rgba(0,0,0,.55); letter-spacing: .04em; }
+  .st-cinema .kicker { background: rgba(11,10,8,.55); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 0;
+                       letter-spacing: .32em; font-family: var(--ft); font-weight: 700; }
+  .st-cinema .pic { border-radius: 2px; box-shadow: 0 30px 80px rgba(0,0,0,.65); }
+  .st-cinema .card { border-radius: 2px; background: rgba(243,234,216,.05); border: 1px solid rgba(217,167,74,.3); }
+  .st-cinema .dot, .st-cinema .badge { background: none; color: var(--accent); border: 1.5px solid var(--accent); }
+  .st-cinema .bar { border-radius: 0; height: 3px !important; }
+  /* ---- tier board */
+  .tier-row { position: absolute; display: flex; overflow: visible; }
+  .tier-name { flex: none; display: grid; place-items: center; font-family: var(--ft); font-weight: 900; color: #111;
+               text-align: center; line-height: 1.05; }
+  .tier-lane { flex: 1; position: relative; background: var(--card); }
+  .tier-item { position: absolute; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 50%; }
+  .tier-item .ti { overflow: hidden; border-radius: 14%; background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
+  .tier-item .ti img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tier-item .tl { font-weight: 900; white-space: nowrap; margin-top: .25em; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+  .st-paper .tier-item .ti, .st-news .tier-item .ti, .st-minimal .tier-item .ti { box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+  .st-paper .tier-item .tl, .st-news .tier-item .tl, .st-minimal .tier-item .tl, .st-bold .tier-item .tl { text-shadow: none; }
+  .tape { position: absolute; width: 180px; height: 46px; background: rgba(255,230,140,.75); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  /* ---- neon: dark grid, glow, gradient text */
+  .st-neon .title mark, .st-neon .num { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; color: transparent; }
+  .st-neon .title { text-shadow: 0 0 28px rgba(60,240,255,.25); }
+  .st-neon .kicker { background: none; color: var(--accent); border: 2px solid var(--accent); border-radius: 2px; box-shadow: 0 0 18px rgba(60,240,255,.45); font-family: "Noto Sans Mono CJK SC", monospace; }
+  .st-neon .pic { border-radius: 6px; border: 2px solid var(--accent); box-shadow: 0 0 40px rgba(60,240,255,.35); }
+  .st-neon .card { border-radius: 6px; background: rgba(60,240,255,.06); border: 1px solid rgba(60,240,255,.35); }
+  .st-neon .dot, .st-neon .badge { background: none; color: var(--accent); border: 2px solid var(--accent); box-shadow: 0 0 14px rgba(60,240,255,.5); }
+  .st-neon .unit { color: var(--fg); -webkit-text-fill-color: var(--fg); }
+  /* ---- bold: colour blocks, stroked type, stickers */
+  .st-bold .title, .st-bold .num { color: #fff; -webkit-text-stroke: .085em #111; paint-order: stroke fill; text-shadow: .07em .07em 0 #111; }
+  .st-bold .title mark { color: var(--accent); }
+  .st-bold .num { color: #fff; }
+  .st-bold .unit { color: #fff; }
+  .st-bold .body { color: #111; }
+  .st-bold .kicker { color: #111; background: #fff; border: .14em solid #111; border-radius: .4em; transform: rotate(-4deg); box-shadow: .18em .18em 0 #111; }
+  .st-bold .pic { border-radius: 18px; border: 10px solid #111; box-shadow: 18px 18px 0 #111; }
+  .st-bold .card { border-radius: 18px; background: #fff; border: 8px solid #111; box-shadow: 12px 12px 0 #111; color: #111; }
+  .st-bold .dot, .st-bold .badge { background: #fff; color: #111; border: .12em solid #111; }
+  .st-bold .item { color: #111; }
+  .st-bold .muted { color: rgba(17,17,17,.75); }
+  /* ---- minimal: white page, serif titles, hairlines */
+  .st-minimal mark { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .1em; text-underline-offset: .14em; }
+  .st-minimal .kicker { background: none; color: var(--accent); padding: 0; font-weight: 700; letter-spacing: .25em; }
+  .st-minimal .pic { border-radius: 0; box-shadow: none; }
+  .st-minimal .card { border-radius: 0; background: none; border-top: 2px solid var(--fg); }
+  .st-minimal .dot, .st-minimal .badge { background: none; color: var(--accent); border: 2px solid var(--accent); }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+(() => {
+  const D = window.__DATA__ || { w: 1080, h: 1920, style: 'pop', shot: { layout: 'cover', title: '示例 **标题**', duration: 3 } };
+  const W = D.w, H = D.h, S = D.shot, idx = S.index || 0;
+  const u = Math.min(W, H) / 1080;              // 1 unit = 1 px at 1080 wide
+  const portrait = H >= W;
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const back = (x) => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const prog = (t, start, d = 0.45) => clamp((t - start) / d);   // linear 0 → 1
+  const px = (n) => `${n * u}px`;
+  const dur = +S.duration || 3;
+
+  // ================================================================ styles
+  const STYLES = {
+    pop: { vars: {}, enter: 'rise' },
+    news: { vars: { bg: '#f3f4f6', fg: '#111318', accent: '#e3262f', accent2: '#1d4ed8', muted: 'rgba(17,19,24,.62)', card: '#fff', line: 'rgba(0,0,0,.12)' },
+      enter: 'slide', shade: 'light', top: 150,
+      decor(stage, el) {
+        const bar = el('div', 'abs', { left: 0, right: 0, top: 0, height: px(150), background: 'var(--accent)', zIndex: 5 });
+        el('div', 'abs', { left: px(56), top: px(42), fontSize: px(52), fontWeight: 900, color: '#fff', letterSpacing: '.06em', zIndex: 6 }, esc(D.brand || '每日快报'));
+        el('div', 'abs', { right: px(56), top: px(58), fontSize: px(34), fontWeight: 700, color: 'rgba(255,255,255,.9)', zIndex: 6 }, esc(D.date || ''));
+        const live = el('div', 'abs', { left: 0, top: px(150), height: px(8), background: '#111318', zIndex: 5 });
+        return (t) => { live.style.width = `${clamp(t / dur) * W}px`; };
+      } },
+    paper: { vars: { bg: '#f6efe1', fg: '#2b2620', accent: 'rgba(255,196,0,.75)', accent2: '#d9480f', muted: 'rgba(43,38,32,.7)', card: 'rgba(255,255,255,.6)', line: 'rgba(43,38,32,.2)' },
+      fonts: { ft: '"LXGW WenKai", "Noto Serif CJK SC", "Songti SC", "SimSun", serif', fb: '"LXGW WenKai", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif', fn: '"LXGW WenKai", serif' },
+      tw: 700, enter: 'soft', shade: 'light', framedPhoto: true,
+      decor(stage, el) {
+        stage.style.backgroundImage = 'radial-gradient(rgba(43,38,32,.16) 1.6px, transparent 1.6px)';
+        stage.style.backgroundSize = `${42 * u}px ${42 * u}px`;
+        el('div', 'abs', { left: px(96), top: 0, bottom: 0, width: '2px', background: 'rgba(217,72,15,.35)' });
+        return null;
+      } },
+    neon: { vars: { bg: '#05060b', fg: '#eaf6ff', accent: '#3cf0ff', accent2: '#ff3cac', muted: 'rgba(234,246,255,.66)', card: 'rgba(60,240,255,.06)', line: 'rgba(60,240,255,.3)' },
+      fonts: { fn: '"Noto Sans Mono CJK SC", monospace' }, enter: 'wipe',
+      decor(stage, el) {
+        const grid = el('div', 'abs', { inset: 0, backgroundImage: 'linear-gradient(rgba(60,240,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(60,240,255,.07) 1px, transparent 1px)',
+          backgroundSize: `${90 * u}px ${90 * u}px` });
+        const g1 = el('div', 'abs', { width: px(700), height: px(700), borderRadius: '50%', background: 'radial-gradient(circle, rgba(60,240,255,.22), transparent 65%)' });
+        const g2 = el('div', 'abs', { width: px(800), height: px(800), borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,60,172,.18), transparent 65%)' });
+        return (t) => { const a = t * 0.35 + idx;
+          g1.style.left = `${W * 0.55 + Math.cos(a) * 80 * u - 350 * u}px`; g1.style.top = `${H * 0.18 + Math.sin(a) * 60 * u - 350 * u}px`;
+          g2.style.left = `${W * 0.1 + Math.sin(a) * 90 * u - 400 * u}px`; g2.style.top = `${H * 0.78 + Math.cos(a) * 70 * u - 400 * u}px`;
+          grid.style.backgroundPosition = `0 ${(t * 18 * u) % (90 * u)}px`; };
+      } },
+    bold: { vars: { fg: '#111', muted: 'rgba(17,17,17,.7)', card: '#fff', line: '#111' },
+      fonts: { ft: '"Smiley Sans", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif', fn: '"Smiley Sans", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif' },
+      enter: 'pop', palette: [['#ffd400', '#ff3d7f'], ['#2f6bff', '#ffd400'], ['#ff4f8b', '#ffd400'], ['#00c48c', '#ffd400'], ['#ff7a00', '#fff36b']],
+      decor(stage, el) {
+        el('div', 'abs', { right: px(-160), top: px(-160), width: px(620), height: px(620), borderRadius: '50%',
+          backgroundImage: 'radial-gradient(rgba(17,17,17,.22) 22%, transparent 24%)', backgroundSize: `${34 * u}px ${34 * u}px` });
+        el('div', 'abs', { left: px(-120), bottom: px(-120), width: px(420), height: px(420), borderRadius: '50%', border: `${26 * u}px solid rgba(255,255,255,.35)` });
+        return null;
+      } },
+    minimal: { vars: { bg: '#fafaf7', fg: '#111', accent: '#0a5cff', accent2: '#0a5cff', muted: 'rgba(17,17,17,.6)', card: 'transparent', line: 'rgba(17,17,17,.2)' },
+      fonts: { ft: '"Noto Serif CJK SC", "Songti SC", "SimSun", serif', fn: '"Noto Serif CJK SC", "Songti SC", "SimSun", serif' }, tw: 700, enter: 'fade', shade: 'light',
+      decor(stage, el) {
+        el('div', 'abs', { left: px(48), right: px(48), top: px(48), bottom: px(48), border: '1.5px solid rgba(17,17,17,.18)' });
+        if (D.count) el('div', 'abs', { right: px(80), top: px(76), fontSize: px(28), letterSpacing: '.2em', color: 'var(--muted)', fontFamily: 'var(--ft)', zIndex: 5 },
+          `${String(idx + 1).padStart(2, '0')} / ${String(D.count).padStart(2, '0')}`);
+        return null;
+      } },
+    cinema: { vars: { bg: '#0b0a08', fg: '#f3ead8', accent: '#d9a74a', accent2: '#c0563b', muted: 'rgba(243,234,216,.68)', card: 'rgba(243,234,216,.06)', line: 'rgba(217,167,74,.35)' },
+      fonts: { ft: '"Noto Serif CJK SC", "Songti SC", "SimSun", serif', fb: '"Noto Serif CJK SC", "Songti SC", "SimSun", "Noto Sans CJK SC", serif', fn: '"Noto Serif CJK SC", "Songti SC", "SimSun", serif' },
+      tw: 900, enter: 'cine', top: portrait ? 80 : 50,
+      decor(stage, el) {
+        el('div', 'abs', { inset: 0, zIndex: 4, background: 'radial-gradient(ellipse at 50% 45%, transparent 52%, rgba(0,0,0,.6) 100%)' });
+        const noise = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
+        // the grain stays still: noise that changes every frame costs the encoder many times more
+        el('div', 'abs', { inset: 0, zIndex: 4, opacity: 0.07, backgroundImage: noise, backgroundSize: `${240 * u}px` });
+        const bh = (portrait ? 80 : 50) * u;
+        el('div', 'abs', { left: 0, right: 0, top: 0, height: `${bh}px`, background: '#000', zIndex: 5 });
+        el('div', 'abs', { left: 0, right: 0, bottom: 0, height: `${bh}px`, background: '#000', zIndex: 5 });
+      } },
+  };
+  const ST = STYLES[D.style] || STYLES.pop;
+  document.body.className = `st-${STYLES[D.style] ? D.style : 'pop'}`;
+  const root = document.documentElement.style;
+  const vars = { ...ST.vars };
+  if (ST.palette) { const [bg, ac] = ST.palette[idx % ST.palette.length]; vars.bg = bg; vars.accent = ac; }
+  Object.assign(vars, D.theme || {});
+  for (const [k, v] of Object.entries(vars)) if (v && k !== 'font') root.setProperty('--' + k, v);
+  for (const [k, v] of Object.entries(ST.fonts || {})) root.setProperty('--' + k, v);
+  if (D.theme && D.theme.font && !ST.fonts) for (const k of ['ft', 'fb']) root.setProperty('--' + k, `"${D.theme.font}", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif`);
+  if (ST.tw) root.setProperty('--tw', ST.tw);
+  const light = ST.shade === 'light';
+
+  const stage = document.getElementById('stage');
+  const esc = (s) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const mark = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>').replace(/\n/g, '<br>');
+  const el = (tag, cls, css, html, parent) => { const e = document.createElement(tag); if (cls) e.className = cls;
+    if (css) Object.assign(e.style, css); if (html != null) e.innerHTML = html; (parent || stage).append(e); return e; };
+  const imgs = [];
+  const img = (src, cls, parent, focus) => { const i = new Image(); if (cls) i.className = cls; i.src = src || ''; imgs.push(i);
+    const f = focus || S.focus || [0.5, 0.5]; i.style.objectPosition = `${f[0] * 100}% ${f[1] * 100}%`; (parent || stage).append(i); return i; };
+
+  const ENTER = {
+    rise: (n, p) => { const e = ease(p); n.style.opacity = e; n.style.transform = `translateY(${(1 - e) * 40 * u}px)`; },
+    slide: (n, p) => { const e = ease(p); n.style.opacity = clamp(p * 2); n.style.transform = `translateX(${(1 - e) * -70 * u}px)`; },
+    soft: (n, p) => { const e = ease(p); n.style.opacity = e; n.style.transform = `translateY(${(1 - e) * 26 * u}px) rotate(${(1 - e) * -1.2}deg)`; },
+    wipe: (n, p) => { const e = ease(p); n.style.opacity = p > 0 ? 1 : 0; n.style.clipPath = `inset(-20% ${(1 - e) * 100}% -20% 0)`; n.style.transform = 'none'; },
+    pop: (n, p) => { const b = back(p); n.style.opacity = clamp(p * 4); n.style.transform = `scale(${0.55 + 0.45 * b}) rotate(${(1 - clamp(b)) * -5}deg)`; },
+    fade: (n, p) => { n.style.opacity = ease(p); n.style.transform = 'none'; },
+    cine: (n, p) => { const e = ease(p); n.style.opacity = e; n.style.transform = `translateY(${(1 - e) * 16 * u}px)`; n.style.filter = e < 1 ? `blur(${(1 - e) * 8 * u}px)` : 'none'; },
+  };
+  const enter = (n, p) => (ENTER[ST.enter] || ENTER.rise)(n, p);
+  // the highlighter in the paper style draws itself across the marked words
+  const sweep = (node, p) => { if (D.style === 'paper') node.style.setProperty('--hl', `${ease(p) * 100}%`); };
+
+  // Ken Burns: push, pull, left, right, up, down, none
+  const motion = (t, node, kind = S.motion || 'push', amt = 0.08) => {
+    const k = clamp(t / dur), m = kind;
+    const s = m === 'pull' ? 1 + amt * (1 - k) : m === 'none' ? 1 : 1 + amt * (m === 'push' ? k : 0.5);
+    const dx = m === 'left' ? -amt * 50 * k : m === 'right' ? amt * 50 * k : 0;
+    const dy = m === 'up' ? -amt * 50 * k : m === 'down' ? amt * 50 * k : 0;
+    node.style.transform = `translate(${dx}%, ${dy}%) scale(${s})`;
+  };
+  // a framed picture (style decides the frame); returns [frame, img]
+  const pic = (src, box, focus, tilt = 0) => {
+    const hold = el('div', 'abs', box); const f = el('div', 'pic', { inset: 0 }, null, hold); const i = img(src, '', f, focus);
+    if (D.style === 'paper') { f.style.transform = `rotate(${tilt || (idx % 2 ? 2 : -2)}deg)`;
+      el('div', 'tape', { left: '50%', top: px(-24), marginLeft: px(-90), transform: `rotate(${idx % 2 ? -4 : 3}deg)` }, null, hold); }
+    return [hold, i, f];
+  };
+  const top0 = (ST.top || 0) * u;               // space a style's header takes
+  // where a column of text goes: centred between the header and the subtitle zone (portrait)
+  const zoneTop = top0 + (portrait ? 150 : 70) * u, zoneBot = portrait ? H * 0.74 : H * 0.735;
+  const stackTop = (total) => Math.max(zoneTop, (zoneTop + zoneBot) / 2 - total / 2);
+  const credit = () => { if (S.credit) el('div', 'credit', { fontSize: px(18) }, esc(S.credit)); };
+  const fitText = (node, max, min = 60) => { let s = max * u; node.style.fontSize = `${s}px`;
+    while ((node.scrollWidth > node.clientWidth + 1) && s > min * u) { s *= 0.94; node.style.fontSize = `${s}px`; } };
+
+  // ================================================================ layouts
+  const L = {};
+  // cover: big title, optional picture behind
+  L.cover = () => {
+    const bg = S.image ? img(S.image, 'bgimg') : null;
+    // dark where the title sits: low in portrait, the left side in landscape (a busy picture otherwise eats the words)
+    if (bg) el('div', 'shade', { background: light ? 'linear-gradient(180deg, rgba(255,255,255,0) 20%, var(--bg) 78%)'
+      : portrait ? 'linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.42) 38%, rgba(0,0,0,.8) 58%, rgba(0,0,0,.9) 100%)'
+      : 'linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.6) 42%, rgba(0,0,0,.12) 78%), linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,.6) 100%)' });
+    const y = portrait ? H * 0.54 : 200 * u;
+    const k = S.kicker ? el('div', 'kicker t', { left: px(72), top: `${y}px`, fontSize: px(36) }, esc(S.kicker)) : null;
+    const t = el('div', 'title t', { left: px(72), right: px(72), top: `${y + 96 * u}px`, fontSize: px(S.size || 108) }, mark(S.title));
+    const b = el('div', 'bar', { left: px(72), height: px(10), top: 0 });
+    return (tt) => { if (bg) motion(tt, bg, S.motion || 'push', 0.1);
+      if (k) enter(k, prog(tt, 0.05)); enter(t, prog(tt, 0.15, 0.55)); sweep(t, prog(tt, 0.6, 0.6));
+      b.style.top = `${t.offsetTop + t.offsetHeight + 36 * u}px`; b.style.width = px(220 * ease(prog(tt, 0.45, 0.6))); };
+  };
+  // photo: the picture is the shot (a polaroid in the paper style)
+  L.photo = () => {
+    if (ST.framedPhoto) {
+      // a framed print with its title under it; the print gives up height so the title ends above the subtitles
+      const kTop = portrait ? Math.max(top0 + 40 * u, H * 0.08) : 40 * u;
+      const top = S.kicker ? kTop + 100 * u : (portrait ? Math.max(top0 + 60 * u, H * 0.12) : 100 * u);
+      const tallest = portrait ? H * 0.5 : H * 0.6;
+      const [f, i] = pic(S.image, { left: px(110), right: px(110), top: `${top}px`, height: `${tallest}px` });
+      const t = S.title ? el('div', 'title t', { left: px(110), right: px(90), fontSize: px(S.size || 70) }, mark(S.title)) : null;
+      const k = S.kicker ? el('div', 'kicker t', { left: px(120), top: `${kTop}px`, fontSize: px(36) }, esc(S.kicker)) : null;
+      let laid = false;
+      return (tt) => {
+        if (!laid) {
+          laid = true;
+          const ph = Math.min(tallest, zoneBot - top - (t ? t.offsetHeight + 60 * u : 0));
+          f.style.height = `${ph}px`;
+          if (t) t.style.top = `${top + ph + 60 * u}px`;
+        }
+        motion(tt, i, S.motion || 'push', 0.06); enter(f, prog(tt, 0, 0.5)); if (k) enter(k, prog(tt, 0.15));
+        if (t) { enter(t, prog(tt, 0.3, 0.5)); sweep(t, prog(tt, 0.7, 0.6)); } };
+    }
+    const bg = img(S.image, 'bgimg');
+    // dark behind the title: the top band in portrait; in landscape the title runs down the left, so the left side too
+    el('div', 'shade', { background: !(S.title || S.kicker)
+      ? 'linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 62%, rgba(0,0,0,.55) 100%)'
+      : portrait ? 'linear-gradient(180deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,.45) 26%, rgba(0,0,0,0) 48%, rgba(0,0,0,0) 62%, rgba(0,0,0,.55) 100%)'
+      : 'radial-gradient(ellipse 72% 66% at 0% 14%, rgba(0,0,0,.82) 0%, rgba(0,0,0,.68) 42%, rgba(0,0,0,0) 100%), linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 62%, rgba(0,0,0,.55) 100%)' });
+    const k = S.kicker ? el('div', 'kicker t', { left: px(64), top: `${top0 + (portrait ? 70 : 60) * u}px`, fontSize: px(36) }, esc(S.kicker)) : null;
+    const t = S.title ? el('div', 'title t', { left: px(64), right: px(64), top: `${top0 + (portrait ? 150 : 130) * u}px`, fontSize: px(S.size || 78),
+      color: '#fff', textShadow: '0 2px 4px rgba(0,0,0,.55), 0 4px 28px rgba(0,0,0,.7)' }, mark(S.title)) : null;
+    return (tt) => { motion(tt, bg); if (k) enter(k, prog(tt, 0.1)); if (t) enter(t, prog(tt, 0.2, 0.5)); };
+  };
+  // number: a figure counts up
+  L.number = () => {
+    const bg = S.image ? img(S.image, 'bgimg') : null;
+    if (bg) bg.style.filter = D.style === 'bold' ? 'blur(14px) saturate(1.2) opacity(.32)'
+      : light ? 'blur(22px) brightness(1.15) saturate(.6) opacity(.45)' : 'blur(18px) brightness(.38) saturate(1.1)';
+    const m = String(S.number ?? '').match(/^([^0-9\-+]*)([-+]?[0-9][0-9,]*\.?[0-9]*)(.*)$/);
+    const pre = m ? m[1] : '', target = m ? parseFloat(m[2].replace(/,/g, '')) : null, post = m ? m[3] : '';
+    const decimals = m && m[2].includes('.') ? m[2].split('.')[1].length : 0, comma = m && m[2].includes(',');
+    const fmt = (x) => { let s = x.toFixed(decimals); if (comma) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return s; };
+    const ucls = /^[°′″℃]/.test(post) ? 'unit deg' : 'unit';   // a degree sign sits up high, not on the baseline
+    const full = () => (target == null ? esc(S.number) : `${esc(pre)}${fmt(target)}<span class="${ucls}">${esc(post)}</span>`);
+    const n = el('div', 'num t', { left: px(72), right: px(72), top: portrait ? `${H * 0.36}px` : px(250) }, full());
+    fitText(n, S.size || 260);
+    const lab = el('div', 'body t', { left: px(76), right: px(72), fontSize: px(56) }, mark(S.label || ''));
+    const k = S.kicker ? el('div', 'kicker t', { left: px(76), fontSize: px(34) }, esc(S.kicker)) : null;
+    return (tt) => { if (bg) motion(tt, bg, 'push', 0.06);
+      n.style.top = `${stackTop((k ? 84 * u : 0) + n.offsetHeight + 30 * u + lab.offsetHeight) + (k ? 84 * u : 0)}px`;
+      const p = ease(prog(tt, 0.1, Math.min(1.2, dur * 0.45)));
+      n.innerHTML = target == null ? esc(S.number) : `${esc(pre)}${fmt(target * p)}<span class="${ucls}">${esc(post)}</span>`;
+      enter(n, prog(tt, 0.05, 0.35));
+      if (k) { k.style.top = `${n.offsetTop - 84 * u}px`; enter(k, prog(tt, 0)); }
+      lab.style.top = `${n.offsetTop + n.offsetHeight + 30 * u}px`; enter(lab, prog(tt, 0.35, 0.5)); sweep(lab, prog(tt, 0.8, 0.5)); };
+  };
+  // quote: a sentence appears character by character
+  L.quote = () => {
+    const bg = S.image ? img(S.image, 'bgimg') : null;
+    if (bg) bg.style.filter = D.style === 'bold' ? 'blur(6px) opacity(.25)' : light ? 'brightness(1.1) opacity(.18)' : 'brightness(.32)';
+    const y = portrait ? H * 0.27 : 90 * u;
+    const q = el('div', 'abs quote-mark', { left: px(64), top: `${y}px`, fontSize: px(220), fontWeight: 900, color: 'var(--accent)', lineHeight: 1, fontFamily: 'var(--ft)' }, '“');
+    const box = el('div', 'title', { left: px(80), right: px(80), top: `${y + 170 * u}px`, fontSize: px(S.size || 70), lineHeight: 1.42 });
+    const parts = [];
+    String(S.title || '').split(/(\*\*.+?\*\*)/).forEach((seg) => {
+      const hi = /^\*\*.+\*\*$/.test(seg); const txt = hi ? seg.slice(2, -2) : seg;
+      for (const ch of txt) {
+        if (ch === '\n') { box.append(document.createElement('br')); continue; }
+        const sp = document.createElement(hi ? 'mark' : 'span'); sp.textContent = ch; box.append(sp); parts.push(sp); }
+    });
+    const by = S.label ? el('div', 'body muted t', { left: px(80), right: px(80), fontSize: px(40), fontWeight: 400 }, '—— ' + esc(String(S.label).replace(/^[—–\-\s]+/, ''))) : null;
+    const span = Math.min(dur * 0.6, parts.length * 0.06);
+    return (tt) => { if (bg) motion(tt, bg, 'push', 0.05);
+      { const y1 = stackTop(170 * u + box.offsetHeight + (by ? 40 * u + by.offsetHeight : 0)); q.style.top = `${y1}px`; box.style.top = `${y1 + 170 * u}px`; }
+      enter(q, prog(tt, 0, 0.4));
+      parts.forEach((sp, i) => { sp.style.opacity = clamp((tt - 0.2 - (i / Math.max(1, parts.length)) * span) / 0.12); });
+      sweep(box, prog(tt, 0.3 + span, 0.5));
+      if (by) { by.style.top = `${box.offsetTop + box.offsetHeight + 40 * u}px`; enter(by, prog(tt, 0.3 + span, 0.4)); } };
+  };
+  // list: points appear one by one
+  L.list = () => {
+    const t = el('div', 'title t', { left: px(72), right: px(72), top: `${Math.max(top0 + 80 * u, portrait ? H * 0.2 : 90 * u)}px`, fontSize: px(S.size || 84) }, mark(S.title || ''));
+    const items = (S.bullets || []).map((b, i) => el('div', 'item t', { left: px(72), right: px(72), fontSize: px(portrait ? 58 : 52) },
+      `<span class="dot">${i + 1}</span><span>${mark(b)}</span>`));
+    const gap = Math.min(0.9, (dur - 0.8) / Math.max(1, items.length));
+    return (tt) => { t.style.top = `${stackTop(t.offsetHeight + items.reduce((a, it) => a + 70 * u + it.offsetHeight, 0) - (items.length ? 34 * u : 0))}px`;
+      enter(t, prog(tt, 0.05, 0.45)); sweep(t, prog(tt, 0.5, 0.5));
+      let y = t.offsetTop + t.offsetHeight + 70 * u;
+      items.forEach((it, i) => { it.style.top = `${y}px`; y += it.offsetHeight + 36 * u; enter(it, prog(tt, 0.45 + i * gap, 0.4)); sweep(it, prog(tt, 0.8 + i * gap, 0.4)); }); };
+  };
+  // split: a framed picture with its explanation
+  L.split = () => {
+    const fy = portrait ? Math.max(top0 + 60 * u, H * 0.14) : top0 + 60 * u;
+    const fh = portrait ? H * 0.4 : zoneBot - fy - 10 * u;
+    const [f, im] = pic(S.image, portrait ? { left: px(64), right: px(64), top: `${fy}px`, height: `${fh}px` }
+      : { left: px(70), top: `${fy}px`, width: `${W * 0.5}px`, height: `${fh}px` });
+    const k = S.kicker ? el('div', 'kicker t', { fontSize: px(34) }, esc(S.kicker)) : null;
+    const t = el('div', 'title t', { fontSize: px(S.size || 72) }, mark(S.title || ''));
+    const body = S.label ? el('div', 'body muted t', { fontSize: px(44) }, mark(S.label)) : null;
+    const place = (node, y) => Object.assign(node.style, portrait ? { left: px(70), right: px(64), top: `${y}px` } : { left: `${W * 0.5 + 130 * u}px`, right: px(70), top: `${y}px` });
+    return (tt) => { motion(tt, im, S.motion || 'push', 0.06); enter(f, prog(tt, 0, 0.5));
+      let y = portrait ? fy + fh + (D.style === 'paper' ? 110 : 70) * u : Math.max(fy + 20 * u, fy + fh / 2 - 150 * u);
+      if (k) { place(k, y); k.style.right = 'auto'; enter(k, prog(tt, 0.2)); y += k.offsetHeight + 28 * u; }
+      place(t, y); enter(t, prog(tt, 0.3, 0.5)); sweep(t, prog(tt, 0.7, 0.5)); y += t.offsetHeight + 28 * u;
+      if (body) { place(body, y); enter(body, prog(tt, 0.5, 0.5)); } };
+  };
+  // headline: a news-style picture with a headline block
+  L.headline = () => {
+    const ih = portrait ? H * 0.5 : H;
+    const bg = S.image ? img(S.image, 'bgimg') : null;
+    if (bg) Object.assign(bg.style, portrait ? { inset: 'auto', left: 0, top: `${top0}px`, width: '100%', height: `${ih}px` } : {});
+    el('div', 'shade', portrait ? { top: `${top0 + ih * 0.55}px`, height: `${ih * 0.45 + 2}px`, bottom: 'auto', background: 'linear-gradient(180deg, transparent, var(--bg))' }
+      : { background: 'linear-gradient(90deg, var(--bg) 35%, transparent 75%)' });
+    const y = portrait ? top0 + ih + 30 * u : H * 0.28;
+    const k = S.kicker ? el('div', 'kicker t', { left: px(64), top: `${y}px`, fontSize: px(34) }, esc(S.kicker)) : null;
+    const vbar = el('div', 'abs', { left: px(64), width: px(12), background: 'var(--accent)' });
+    const t = el('div', 'title t', { left: px(100), right: px(64), fontSize: px(S.size || 76), maxWidth: portrait ? 'none' : `${W * 0.55}px` }, mark(S.title || ''));
+    const lab = S.label ? el('div', 'body muted t', { left: px(100), right: px(64), fontSize: px(38), fontWeight: 400 }, mark(S.label)) : null;
+    return (tt) => { if (bg) motion(tt, bg, S.motion || 'push', 0.06); if (k) enter(k, prog(tt, 0.05));
+      const ty = y + (k ? 90 * u : 0); t.style.top = `${ty}px`; enter(t, prog(tt, 0.15, 0.5)); sweep(t, prog(tt, 0.6, 0.5));
+      vbar.style.top = `${ty + 8 * u}px`; vbar.style.height = `${(t.offsetHeight - 16 * u) * ease(prog(tt, 0.1, 0.5))}px`;
+      if (lab) { lab.style.top = `${ty + t.offsetHeight + 30 * u}px`; enter(lab, prog(tt, 0.45, 0.5)); } };
+  };
+  // compare: two sides with a VS in between
+  L.compare = () => {
+    const it = (S.items || []).slice(0, 2);
+    const t = S.title ? el('div', 'title t', { left: px(64), right: px(64), top: `${top0 + (portrait ? 110 : 50) * u}px`, fontSize: px(S.size || 70), textAlign: 'center', transformOrigin: '50% 50%' }, mark(S.title)) : null;
+    let y0 = top0 + (S.title ? (portrait ? 300 : 190) : (portrait ? 160 : 70)) * u;
+    const gap = (portrait ? 60 : 170) * u, pics = it.some((c) => c.image), vsz = (portrait ? 150 : 130) * u;
+    let ch = (portrait ? (zoneBot - y0 - gap) / 2 : zoneBot - y0);   // both cards end above the subtitles
+    const cw = portrait ? W - 128 * u : (W - 128 * u - gap) / 2;
+    if (!pics) {  // words only: cards as tall as their words need, the pair centred in the free space
+      const want = (portrait ? 360 : 400) * u, room = zoneBot - y0;
+      if (ch > want) { y0 += (room - (portrait ? 2 * want + gap : want)) / 2; ch = want; }
+    }
+    const cards = it.map((c, i) => {
+      const box = portrait ? { left: px(64), top: `${y0 + i * (ch + gap)}px`, width: `${cw}px`, height: `${ch}px` }
+        : { left: `${64 * u + i * (cw + gap)}px`, top: `${y0}px`, width: `${cw}px`, height: `${ch}px` };
+      const card = el('div', 'card', box);
+      let im = null;
+      if (c.image) { im = img(c.image, '', card, c.focus); Object.assign(im.style, { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' });
+        el('div', 'shade', { background: 'linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.78) 100%)' }, null, card); }
+      const txt = c.text ? el('div', 'abs', { left: px(36), right: px(36), bottom: px(36), fontSize: px(40), fontWeight: 700, lineHeight: 1.4,
+        color: c.image ? 'rgba(255,255,255,.88)' : 'var(--muted)' }, mark(c.text), card) : null;
+      const lab = el('div', 'abs', { left: px(36), right: px(36), bottom: px(36), fontSize: px(66), fontWeight: 900, fontFamily: 'var(--ft)', lineHeight: 1.15,
+        color: c.image ? '#fff' : 'var(--fg)' }, mark(c.label || ''), card);
+      return { card, im, lab, txt };
+    });
+    const vs = el('div', 'badge', { width: `${vsz}px`, height: `${vsz}px`, fontSize: `${vsz * 0.4}px`, left: `${W / 2 - vsz / 2}px`,
+      top: portrait ? `${y0 + ch + gap / 2 - vsz / 2}px` : `${y0 + ch / 2 - vsz / 2}px`, transformOrigin: '50% 50%' }, 'VS');
+    return (tt) => { if (t) enter(t, prog(tt, 0, 0.4));
+      cards.forEach((c, i) => { if (c.txt) c.lab.style.bottom = `${36 * u + c.txt.offsetHeight + 14 * u}px`;
+        enter(c.card, prog(tt, 0.15 + i * 0.35, 0.45)); if (c.im) motion(tt, c.im, 'push', 0.05); });
+      const p = back(prog(tt, 0.75, 0.4)); vs.style.opacity = clamp(prog(tt, 0.75, 0.1)); vs.style.transform = `scale(${p}) rotate(${(1 - clamp(p)) * -20}deg)`; };
+  };
+  // rank: one entry of a ranking
+  L.rank = () => {
+    const r = el('div', 'num t', { left: px(64), top: `${top0 + (portrait ? 120 : 60) * u}px`, fontSize: px(S.size || 230), lineHeight: 0.9 },
+      `<span class="unit" style="font-size:.32em;margin:0 .1em 0 0">TOP</span>${esc(S.rank ?? '')}`);
+    const fh = portrait ? H * 0.38 : H * 0.6, fy = portrait ? top0 + 420 * u : H * 0.2;
+    const [f, im] = S.image ? pic(S.image, portrait ? { left: px(64), right: px(64), top: `${fy}px`, height: `${fh}px` }
+      : { right: px(70), top: `${fy}px`, width: `${W * 0.45}px`, height: `${fh}px` }) : [null, null];
+    const t = el('div', 'title t', { left: px(64), right: px(64), fontSize: px(96), maxWidth: portrait ? 'none' : `${W * 0.45}px` }, mark(S.title || ''));
+    const lab = S.label ? el('div', 'body muted t', { left: px(66), right: px(64), fontSize: px(44), maxWidth: portrait ? 'none' : `${W * 0.45}px` }, mark(S.label)) : null;
+    return (tt) => { enter(r, prog(tt, 0, 0.45)); if (f) { enter(f, prog(tt, 0.15, 0.5)); motion(tt, im, S.motion || 'push', 0.06); }
+      const y = portrait ? (f ? fy + fh + (D.style === 'paper' ? 100 : 60) * u : H * 0.42) : r.offsetTop + r.offsetHeight + 40 * u;
+      t.style.top = `${y}px`; enter(t, prog(tt, 0.3, 0.5)); sweep(t, prog(tt, 0.7, 0.5));
+      if (lab) { lab.style.top = `${y + t.offsetHeight + 24 * u}px`; enter(lab, prog(tt, 0.5, 0.5)); } };
+  };
+  // timeline: dated steps down a line
+  L.timeline = () => {
+    const items = S.items || [];
+    const t = S.title ? el('div', 'title t', { left: px(72), right: px(72), top: `${top0 + (portrait ? 140 : 60) * u}px`, fontSize: px(S.size || 76) }, mark(S.title)) : null;
+    const x = 120 * u, line = el('div', 'abs', { left: `${x - 3 * u}px`, width: px(6), background: 'var(--line)', borderRadius: '6px' });
+    const fill = el('div', 'abs', { left: `${x - 3 * u}px`, width: px(6), background: 'var(--accent)', borderRadius: '6px' });
+    const rows = items.map((it, i) => {
+      const dot = el('div', 'abs', { width: px(34), height: px(34), borderRadius: '50%', left: `${x - 17 * u}px`, background: 'var(--bg)', border: `${6 * u}px solid var(--accent)` });
+      const when = el('div', 'abs t', { left: `${x + 50 * u}px`, right: px(64), fontSize: px(40), fontWeight: 900, color: D.style === 'paper' ? 'var(--accent2)' : D.style === 'bold' ? '#111' : 'var(--accent)', fontFamily: 'var(--fn)' }, esc(it.label || ''));
+      const txt = el('div', 'body t', { left: `${x + 50 * u}px`, right: px(64), fontSize: px(portrait ? 52 : 46) }, mark(it.text || ''));
+      return { dot, when, txt };
+    });
+    const step = Math.min(0.8, (dur - 0.9) / Math.max(1, rows.length));
+    return (tt) => {
+      const body = rows.reduce((a, r) => a + 52 * u + r.txt.offsetHeight + 56 * u, 0) - (rows.length ? 56 * u : 0);
+      const top = stackTop((t ? t.offsetHeight + 80 * u : 0) + body);
+      if (t) { t.style.top = `${top}px`; enter(t, prog(tt, 0, 0.45)); }
+      let y = t ? top + t.offsetHeight + 80 * u : top;
+      const y0 = y; let yEnd = y;
+      rows.forEach((r, i) => { r.dot.style.top = `${y + 6 * u}px`; r.when.style.top = `${y - 4 * u}px`; r.txt.style.top = `${y + 52 * u}px`;
+        const p = prog(tt, 0.35 + i * step, 0.4); enter(r.when, p); enter(r.txt, p); r.dot.style.opacity = ease(p);
+        const dim = S.active != null && i !== +S.active && tt > 0.35 + rows.length * step;
+        r.txt.style.color = dim ? 'var(--muted)' : ''; yEnd = y + 23 * u; y += 52 * u + r.txt.offsetHeight + 56 * u; });
+      line.style.top = `${y0 + 23 * u}px`; line.style.height = `${Math.max(0, yEnd - y0)}px`;
+      fill.style.top = line.style.top; fill.style.height = `${Math.max(0, yEnd - y0) * ease(prog(tt, 0.35, step * rows.length))}px`; };
+  };
+  // chart: horizontal bars grow to their values
+  L.chart = () => {
+    const items = S.items || [], max = Math.max(...items.map((i) => +i.value || 0), 1);
+    const t = S.title ? el('div', 'title t', { left: px(72), right: px(72), top: `${top0 + (portrait ? 160 : 60) * u}px`, fontSize: px(S.size || 72) }, mark(S.title)) : null;
+    const bw = W - 144 * u - 170 * u;
+    const rows = items.map((it, i) => {
+      const hi = S.active != null ? i === +S.active : (+it.value === max);
+      const lab = el('div', 'body t', { left: px(72), right: px(72), fontSize: px(portrait ? 46 : 42) }, mark(it.label || ''));
+      const track = el('div', 'abs', { left: px(72), width: `${bw}px`, height: px(54), borderRadius: px(10), background: 'var(--card)' });
+      const bar = el('div', 'abs', { left: px(72), height: px(54), borderRadius: px(10), background: hi ? 'var(--accent)' : 'var(--line)' });
+      if (D.style === 'bold') { Object.assign(bar.style, { border: `${5 * u}px solid #111`, background: hi ? '#111' : '#fff' });
+        track.style.background = 'rgba(17,17,17,.16)'; }   // a white track hid the white bars on the colour page
+      const val = el('div', 'abs', { fontSize: px(44), fontWeight: 900, fontFamily: 'var(--fn)', color: hi ? (D.style === 'paper' ? 'var(--accent2)' : 'var(--accent)') : 'var(--fg)', whiteSpace: 'nowrap' });
+      if (D.style === 'bold') val.style.color = '#111';
+      return { lab, track, bar, val, v: +it.value || 0, unit: it.unit ?? S.unit ?? '' };
+    });
+    const step = Math.min(0.5, (dur - 1.2) / Math.max(1, rows.length));
+    return (tt) => {
+      const body = rows.reduce((a, r) => a + r.lab.offsetHeight + 14 * u + 100 * u, 0) - (rows.length ? 46 * u : 0);
+      const top = stackTop((t ? t.offsetHeight + 80 * u : 0) + body);
+      if (t) { t.style.top = `${top}px`; enter(t, prog(tt, 0, 0.45)); }
+      let y = t ? top + t.offsetHeight + 80 * u : top;
+      rows.forEach((r, i) => { r.lab.style.top = `${y}px`; y += r.lab.offsetHeight + 14 * u;
+        r.track.style.top = r.bar.style.top = `${y}px`;
+        const p = ease(prog(tt, 0.4 + i * step, 0.8)), w = bw * (r.v / max) * p;
+        r.bar.style.width = `${Math.max(0, w)}px`; r.val.style.left = `${72 * u + w + 20 * u}px`; r.val.style.top = `${y}px`;
+        const dec = String(r.v).includes('.') ? String(r.v).split('.')[1].length : 0;
+        r.val.textContent = `${(r.v * p).toFixed(dec)}${r.unit}`; r.val.style.opacity = clamp(p * 3);
+        enter(r.lab, prog(tt, 0.3 + i * step, 0.4)); y += 54 * u + 46 * u; }); };
+  };
+  // keyword: one huge word lands with a punch
+  L.keyword = () => {
+    const w = el('div', 'title', { left: px(60), right: px(60), textAlign: 'center', whiteSpace: 'nowrap', transformOrigin: '50% 50%', lineHeight: 1.05 }, mark(S.title || ''));
+    fitText(w, S.size || 300, 80);
+    const lab = S.label ? el('div', 'body muted', { left: px(80), right: px(80), textAlign: 'center', fontSize: px(46) }, mark(S.label)) : null;
+    const k = S.kicker ? el('div', 'kicker', { fontSize: px(36), transformOrigin: '50% 50%' }, esc(S.kicker)) : null;
+    return (tt) => { const cy = portrait ? H * 0.44 : H * 0.42; w.style.top = `${cy - w.offsetHeight / 2}px`;
+      const p = prog(tt, 0.08, 0.35), s = 1.6 - 0.6 * back(p);
+      const shake = tt > 0.43 && tt < 0.7 ? Math.sin(tt * 90) * 10 * u * (0.7 - tt) / 0.27 : 0;
+      w.style.opacity = clamp(p * 3); w.style.transform = `translateX(${shake}px) scale(${s})`; sweep(w, prog(tt, 0.5, 0.5));
+      if (k) { k.style.left = `${W / 2 - k.offsetWidth / 2}px`; k.style.top = `${cy - w.offsetHeight / 2 - 110 * u}px`; enter(k, prog(tt, 0.45, 0.35)); }
+      if (lab) { lab.style.top = `${cy + w.offsetHeight / 2 + 40 * u}px`; enter(lab, prog(tt, 0.55, 0.45)); } };
+  };
+  // grid: two to four pictures land one after another
+  L.grid = () => {
+    const items = (S.items || []).slice(0, 4), n = items.length;
+    const t = S.title ? el('div', 'title t', { left: px(64), right: px(64), top: `${top0 + (portrait ? 130 : 50) * u}px`, fontSize: px(S.size || 70) }, mark(S.title)) : null;
+    const y0 = top0 + (S.title ? (portrait ? 330 : 190) : (portrait ? 170 : 60)) * u, g = 34 * u;
+    const aw = W - 128 * u, ah = (portrait ? H * 0.86 : H - 60 * u) - y0;
+    const boxes = n <= 2 ? (portrait ? [[0, 0, 1, .5], [0, .5, 1, .5]] : [[0, 0, .5, 1], [.5, 0, .5, 1]])
+      : n === 3 ? [[0, 0, 1, .55], [0, .55, .5, .45], [.5, .55, .5, .45]] : [[0, 0, .5, .5], [.5, 0, .5, .5], [0, .5, .5, .5], [.5, .5, .5, .5]];
+    const cells = items.map((it, i) => { const [bx, by, bw, bh] = boxes[i];
+      const [f, im] = pic(it.image, { left: `${64 * u + bx * aw + (bx ? g / 2 : 0)}px`, top: `${y0 + by * ah + (by ? g / 2 : 0)}px`,
+        width: `${bw * aw - (bw < 1 ? g / 2 : 0)}px`, height: `${bh * ah - (bh < 1 ? g / 2 : 0)}px` }, it.focus, (i % 2 ? 2.5 : -2));
+      if (it.label) el('div', 'cap', { fontSize: px(38) }, mark(it.label), f.firstChild);
+      return { f, im }; });
+    const step = Math.min(0.6, (dur - 0.8) / Math.max(1, n));
+    return (tt) => { if (t) enter(t, prog(tt, 0, 0.4));
+      cells.forEach((c, i) => { enter(c.f, prog(tt, 0.2 + i * step, 0.45)); motion(tt, c.im, 'push', 0.05); }); };
+  };
+  // qa: a question, then its answer
+  L.qa = () => {
+    const y = top0 + (portrait ? H * 0.2 : 70 * u);
+    const qb = el('div', 'badge', { left: px(64), top: `${y}px`, width: px(110), height: px(110), fontSize: px(64), transformOrigin: '50% 50%' }, 'Q');
+    const q = el('div', 'title t', { left: px(200), right: px(64), top: `${y}px`, fontSize: px(S.size || 70) }, mark(S.title || ''));
+    const card = el('div', 'card', { left: px(48), right: px(48) });
+    const ab = el('div', 'badge', { left: px(64), width: px(110), height: px(110), fontSize: px(64), transformOrigin: '50% 50%', background: 'var(--accent2)', color: '#fff' }, 'A');
+    const a = el('div', 'body t', { left: px(200), right: px(70), fontSize: px(54) }, mark(S.label || ''));
+    const at = Math.max(0.8, dur * 0.42);
+    return (tt) => {
+      const yq = stackTop(Math.max(q.offsetHeight, 110 * u) + 120 * u + Math.max(a.offsetHeight, 110 * u) + 40 * u);
+      q.style.top = qb.style.top = `${yq}px`;
+      enter(qb, prog(tt, 0, 0.35)); enter(q, prog(tt, 0.1, 0.45));
+      const ya = yq + Math.max(q.offsetHeight, 110 * u) + 120 * u;
+      ab.style.top = a.style.top = `${ya}px`; card.style.top = `${ya - 40 * u}px`; card.style.height = `${Math.max(a.offsetHeight, 110 * u) + 80 * u}px`;
+      enter(card, prog(tt, at - 0.1, 0.4)); enter(ab, prog(tt, at, 0.35)); enter(a, prog(tt, at + 0.1, 0.45)); sweep(a, prog(tt, at + 0.6, 0.5));
+      q.style.opacity = tt > at ? 1 - 0.3 * ease(prog(tt, at, 0.4)) : q.style.opacity; };
+  };
+
+  // tier: a tier board (夯 … 拉, or S … D); the item at `active` (default the last) lands this shot,
+  // the ones before it are already on the board
+  L.tier = () => {
+    const names = S.tiers || ['夯', '顶级', '人上人', 'NPC', '拉完了'];
+    const COLORS = ['#ff5a4e', '#ff9b3d', '#ffd84a', '#f4efd9', '#cfd6dc', '#b9c7f0', '#c9b6f2'];
+    const items = S.items || [], act = S.active != null ? +S.active : items.length - 1;
+    const t = S.title ? el('div', 'title t', { left: px(64), right: px(64), top: `${top0 + (portrait ? 110 : 40) * u}px`, fontSize: px(S.size || 64) }, mark(S.title)) : null;
+    const bx = 48 * u, by = top0 + (S.title ? (portrait ? 270 : 150) : (portrait ? 150 : 60)) * u;
+    const bh = (portrait ? H * 0.7 : H - 80 * u) - by, rh = bh / names.length, nw = (portrait ? 200 : 180) * u;
+    const rows = names.map((nm, i) => {
+      const r = el('div', 'tier-row', { left: `${bx}px`, right: `${bx}px`, top: `${by + i * rh}px`, height: `${rh - 6 * u}px` });
+      const name = el('div', 'tier-name', { width: `${nw}px`, background: COLORS[i % COLORS.length], fontSize: px(nm.length > 3 ? 40 : 58) }, esc(nm), r);
+      el('div', 'tier-lane', {}, null, r);
+      return { r, name, n: 0 };
+    });
+    const tierOf = (it) => { const k = typeof it.tier === 'number' ? it.tier : names.indexOf(it.tier); return Math.max(0, Math.min(names.length - 1, k < 0 ? names.length - 1 : k)); };
+    const ts = Math.min(rh - 26 * u - 40 * u, 150 * u);                       // tile size on the board
+    const slots = items.map((it) => { const row = rows[tierOf(it)]; const k = row.n++;
+      return { row, x: bx + nw + 24 * u + k * (ts + 26 * u), y: row.r.offsetTop + (rh - 6 * u - ts - 40 * u) / 2 }; });
+    const tiles = items.map((it, i) => {
+      const n = el('div', 'tier-item', { left: 0, top: 0, width: `${ts}px` });
+      const sq = el('div', 'ti', { width: `${ts}px`, height: `${ts}px` }, null, n);
+      if (it.image) img(it.image, '', sq, it.focus); else { sq.style.display = 'grid'; sq.style.placeItems = 'center'; sq.style.background = 'var(--accent)';
+        sq.innerHTML = `<span style="font-weight:900;color:#111;font-size:${ts * 0.32}px">${esc((it.label || '?').slice(0, 2))}</span>`; }
+      const lab = el('div', 'tl', { fontSize: `${Math.max(22 * u, ts * 0.2)}px` }, esc(it.label || ''), n);
+      return { n, lab, i };
+    });
+    const big = Math.min(W * 0.5, 460 * u), land = Math.max(0.9, Math.min(dur * 0.55, 2.2));
+    return (tt) => { if (t) enter(t, prog(tt, 0, 0.4));
+      rows.forEach((r, i) => { r.r.style.opacity = 1; });
+      tiles.forEach((c, i) => { const s = slots[i];
+        if (i !== act) { const vis = i < act || tt > land + 0.4; c.n.style.opacity = vis ? 1 : 0;
+          c.n.style.transform = `translate(${s.x}px, ${s.y}px)`; return; }
+        // the new one: appears big in the middle, then drops into its row
+        const a = back(prog(tt, 0.05, 0.45)), f = ease(prog(tt, land, 0.5));
+        const cx = W / 2 - big / 2, cy = portrait ? H * 0.36 - big / 2 : H * 0.42 - big / 2;
+        const sc = (big / ts) * (1 - f) + 1 * f;
+        const x = cx * (1 - f) + s.x * f, y = cy * (1 - f) + s.y * f;
+        c.n.style.opacity = clamp(prog(tt, 0.05, 0.15));
+        c.n.style.transform = `translate(${x}px, ${y}px) scale(${sc * (f < 1 ? Math.max(0.6, a) : 1)}) rotate(${(1 - f) * (idx % 2 ? 4 : -4)}deg)`;
+        c.n.style.transformOrigin = '0 0'; c.n.style.zIndex = 3;
+        const hit = prog(tt, land + 0.45, 0.35); const row = s.row;
+        row.name.style.transform = `scale(${1 + 0.12 * Math.sin(Math.PI * hit)})`; });
+    };
+  };
+
+  // Keep phrases whole: a line of title or body text breaks after punctuation (or at a **mark**), not inside a
+  // phrase — balance alone evens the lines but cuts words (…总 / 得…). A phrase too wide for one line may still break.
+  const PHRASE = /[^，、；：。？！,;:?!]+[，、；：。？！,;:?!]*|[，、；：。？！,;:?!]+/g;
+  const keepPhrases = () => {
+    for (const box of stage.querySelectorAll('.title, .body, .item')) {
+      const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), nodes = [];
+      while (walk.nextNode()) nodes.push(walk.currentNode);
+      const spans = [];
+      for (const n of nodes) {
+        if (!/[㐀-鿿]/.test(n.data) || n.parentElement.classList.contains('item')) continue;
+        const frag = document.createDocumentFragment();
+        for (const part of n.data.match(PHRASE) || []) {
+          const s = document.createElement('span'); s.style.whiteSpace = 'nowrap'; s.textContent = part; frag.append(s); spans.push(s);
+        }
+        n.replaceWith(frag);
+      }
+      const room = box.clientWidth - (box.classList.contains('item') ? box.firstElementChild.offsetWidth * 1.5 : 0);
+      for (const s of spans) if (s.getBoundingClientRect().width > room) s.style.whiteSpace = 'normal';
+    }
+  };
+
+  const decor = ST.decor ? ST.decor(stage, el) : null;
+  const draw = (L[S.layout] || L.photo)();
+  credit();
+  const fams = ['"Smiley Sans"', '"LXGW WenKai"'];
+  window.__ready = Promise.all([
+    ...imgs.map((i) => (i.complete ? Promise.resolve() : new Promise((r) => { i.onload = i.onerror = r; }))),
+    ...fams.map((f) => document.fonts.load(`700 64px ${f}`, '字').catch(() => null)),
+  ]).then(() => document.fonts.ready).then(keepPhrases);
+  window.renderAt = (t) => { const tt = clamp(t, 0, dur); if (decor) decor(tt); draw(tt); };
+})();
+</script>
+</body>
+</html>

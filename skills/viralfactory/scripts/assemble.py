@@ -37,9 +37,9 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-from _media import ffmpeg, fps_str, need, probe
+from _media import THREADS, ffmpeg, fps_str, need, probe
 
-ENCODE = ["-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
+ENCODE = ["-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", *THREADS,
           "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart"]
 
 

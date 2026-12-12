@@ -46,9 +46,9 @@ import tempfile
 from fractions import Fraction
 from pathlib import Path
 
-from _media import H264, ffmpeg, fps_str, need, probe
+from _media import H264, THREADS, ffmpeg, fps_str, need, probe
 
-FINE = ["-c:v", "libx264", "-preset", "slow", "-crf", "14", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
+FINE = ["-c:v", "libx264", "-preset", "slow", "-crf", "14", "-pix_fmt", "yuv420p", *THREADS, "-movflags", "+faststart"]
 SOURCES = {"motion": ("depth", "depth"), "scene": ("masked", "masked"), "source": ("shots", "windows")}
 
 

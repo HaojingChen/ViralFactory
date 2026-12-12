@@ -1,0 +1,151 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "bold",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Vivian",
+  "language": "Chinese",
+  "instruct": "热情有活力，像在主持盘点节目，揭晓时加重语气"
+ },
+ "gap": 0.15,
+ "subtitles": {
+  "on": true,
+  "max_chars": 13
+ },
+ "template": "ranking",
+ "schema": "viralfactory/explainer/v1",
+ "title": "太阳系最大的五颗行星",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "cover",
+   "kicker": "TOP 5",
+   "title": "太阳系\n最大的**5**颗行星",
+   "search": "solar system planets montage",
+   "line": "太阳系最大的五颗行星，第一名大到能装下一千多个地球。",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Solar_System_PIA00545.jpg",
+    "license": "Public domain",
+    "credit": "NASA/JPL / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s02",
+   "layout": "rank",
+   "rank": 5,
+   "title": "地球",
+   "label": "赤道直径约 **1.28 万** 公里",
+   "search": "The Blue Marble Earth",
+   "line": "第五名，我们的地球，赤道直径一万两千七百多公里。",
+   "image": "media/s02.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+    "license": "Public domain",
+    "credit": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s03",
+   "layout": "rank",
+   "rank": 4,
+   "title": "海王星",
+   "label": "约 **4.95 万** 公里，地球的近 4 倍",
+   "search": "Neptune Voyager 2",
+   "line": "第四名，海王星，直径大约四万九千五百公里，是地球的近四倍。",
+   "image": "media/s03.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Neptune_Full.jpg",
+    "license": "Public domain",
+    "credit": "NASA / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s04",
+   "layout": "rank",
+   "rank": 3,
+   "title": "天王星",
+   "label": "约 **5.11 万** 公里",
+   "search": "Uranus Voyager 2",
+   "line": "第三名，天王星，五万一千多公里，只比海王星大一点点。",
+   "image": "media/s04.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Uranus2.jpg",
+    "license": "Public domain",
+    "credit": "NASA/JPL-Caltech / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s05",
+   "layout": "rank",
+   "rank": 2,
+   "title": "土星",
+   "label": "约 **12.05 万** 公里，带着光环",
+   "search": "Saturn Cassini",
+   "line": "第二名，土星，十二万多公里，还带着一圈漂亮的光环。",
+   "image": "media/s05.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Saturn_global_view_from_Cassini,_rings_open_Better_Colour.png",
+    "license": "Public domain",
+    "credit": "NASA / JPL-Caltech / SSI / color composite by Gordan Ugarkovic / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s06",
+   "layout": "rank",
+   "rank": 1,
+   "title": "木星",
+   "label": "约 **14.3 万** 公里，能装下 1300 多个地球",
+   "search": "Jupiter Cassini true color",
+   "line": "第一名，木星！直径十四万三千公里，能装下一千三百多个地球。",
+   "image": "media/s06.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Jupiter_in_true_color.jpg",
+    "license": "Public domain",
+    "credit": "NASA / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s07",
+   "layout": "chart",
+   "title": "赤道直径（万公里）",
+   "unit": " 万",
+   "active": 0,
+   "items": [
+    {
+     "label": "木星",
+     "value": 14.3
+    },
+    {
+     "label": "土星",
+     "value": 12.05
+    },
+    {
+     "label": "天王星",
+     "value": 5.11
+    },
+    {
+     "label": "海王星",
+     "value": 4.95
+    },
+    {
+     "label": "地球",
+     "value": 1.28
+    }
+   ],
+   "line": "放在一起比一比，木星有地球的十一倍多宽。"
+  },
+  {
+   "id": "s08",
+   "layout": "cover",
+   "title": "你想看\n**什么排行**？",
+   "line": "你还想看什么排行？评论区告诉我。",
+   "pause_after": 0.5
+  }
+ ]
+}

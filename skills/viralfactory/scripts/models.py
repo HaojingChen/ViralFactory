@@ -238,23 +238,34 @@ def key_state(channel: dict) -> str:
     return f"{env} set" if os.environ.get(env) else f"{env} not set"
 
 
-def cmd_list(args) -> None:
-    files = card_files(Path(args.project) if args.project else None)
-    rows = []
+def rows(project: Path | None = None, strategy: str | None = None) -> list[dict]:
+    """Every model x channel x strategy, weakest evidence of strategy and channel, best first."""
+    files = card_files(project)
+    out = []
     for mid in sorted(files):
         card = json.loads(files[mid].read_text(encoding="utf-8"))
         for cid, ch in (card.get("channels") or {}).items():
-            prof = resolve(mid, cid, Path(args.project) if args.project else None)
+            prof = resolve(mid, cid, project)
+            pch = prof.get("channel") or ch
             for sid, st in prof["strategies"].items():
-                if args.strategy and sid != args.strategy:
+                if strategy and sid != strategy:
                     continue
                 worst = max(RANK.get(st.get("status"), 3), RANK.get(ch.get("status"), 3))
-                evidence = next(k for k, v in RANK.items() if v == worst)
-                rows.append((worst, mid, cid, sid, evidence, ch.get("kind", ""), key_state(ch)))
-    rows.sort()
+                env = ch.get("key_env")
+                out.append({"rank": worst, "model": mid, "model_name": card.get("name", mid),
+                            "channel": cid, "channel_name": ch.get("name", cid), "strategy": sid,
+                            "evidence": next(k for k, v in RANK.items() if v == worst),
+                            "kind": ch.get("kind", ""), "key_env": env,
+                            "key_ok": (not env) or bool(os.environ.get(env)), "key": key_state(ch),
+                            "price": pch.get("price") if isinstance(pch, dict) else ch.get("price")})
+    out.sort(key=lambda r: (r["rank"], r["model"], r["channel"], r["strategy"]))
+    return out
+
+
+def cmd_list(args) -> None:
     print(f"{'model':18} {'channel':15} {'strategy':10} {'evidence':9} {'kind':10} key")
-    for _, mid, cid, sid, ev, kind, key in rows:
-        print(f"{mid:18} {cid:15} {sid:10} {ev:9} {kind:10} {key}")
+    for r in rows(Path(args.project) if args.project else None, args.strategy):
+        print(f"{r['model']:18} {r['channel']:15} {r['strategy']:10} {r['evidence']:9} {r['kind']:10} {r['key']}")
     print("\nevidence is the weaker of the strategy's and the channel's: tested > reported > docs > unknown; "
           "'avoid' was measured to fail.\nAnything below 'tested' gets a probe before it carries a job (references/models.md).")
 

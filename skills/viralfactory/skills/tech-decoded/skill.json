@@ -1,0 +1,64 @@
+{
+ "id": "tech-decoded",
+ "name": "硬核科技拆解",
+ "version": "1.0.0",
+ "type": "explainer",
+ "tagline": "把一个技术拆开，看清里面的原理",
+ "summary": "黑底网格、霓虹光和数据图表，讲清一项技术是怎么工作的。适合芯片、AI、互联网、日常科技。",
+ "tags": [
+  "科技数码",
+  "知识"
+ ],
+ "author": "ViralFactory",
+ "input": {
+  "hint": "输入一个技术问题，比如：二维码是怎么工作的？GPU 为什么适合跑 AI？",
+  "accepts": [
+   "topic",
+   "script"
+  ]
+ },
+ "ratios": [
+  "9:16",
+  "16:9"
+ ],
+ "minute": {
+  "minutes": [
+   3,
+   5
+  ],
+  "cost": "本地运行，免费"
+ },
+ "explainer": {
+  "style": "neon",
+  "voice": {
+   "mode": "preset",
+   "speaker": "Dylan",
+   "instruct": "年轻男声，语速稍快，干脆利落，带一点极客的兴奋",
+   "language": "Chinese"
+  },
+  "gap": 0.2,
+  "subtitles": {
+   "on": true,
+   "max_chars": 15
+  }
+ },
+ "accent": "#3cf0ff",
+ "examples": [
+  {
+   "slug": "gpu",
+   "studio": "tech-decoded--gpu",
+   "title": "AI 为什么离不开显卡",
+   "shots": 8,
+   "script": "examples/gpu.json",
+   "poster": "examples/gpu.jpg"
+  },
+  {
+   "slug": "qrcode",
+   "studio": "tech-decoded--qrcode",
+   "title": "二维码是怎么工作的",
+   "shots": 9,
+   "script": "examples/qrcode.json",
+   "poster": "examples/qrcode.jpg"
+  }
+ ]
+}

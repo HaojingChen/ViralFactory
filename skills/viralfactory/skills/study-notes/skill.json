@@ -1,0 +1,65 @@
+{
+ "id": "study-notes",
+ "name": "手账知识笔记",
+ "version": "1.0.0",
+ "type": "explainer",
+ "tagline": "像翻一本手账，把方法讲得温柔又好记",
+ "summary": "点阵纸、荧光笔、拍立得相片和手写感字体，适合学习方法、效率技巧、生活小知识。",
+ "tags": [
+  "教育",
+  "知识",
+  "生活"
+ ],
+ "author": "ViralFactory",
+ "input": {
+  "hint": "输入一个想分享的方法或知识点，比如：艾宾浩斯遗忘曲线、番茄工作法",
+  "accepts": [
+   "topic",
+   "script"
+  ]
+ },
+ "ratios": [
+  "9:16",
+  "3:4"
+ ],
+ "minute": {
+  "minutes": [
+   3,
+   5
+  ],
+  "cost": "本地运行，免费"
+ },
+ "explainer": {
+  "style": "paper",
+  "voice": {
+   "mode": "preset",
+   "speaker": "Serena",
+   "instruct": "温柔亲切，像学姐在分享自己的笔记，语速适中",
+   "language": "Chinese"
+  },
+  "gap": 0.25,
+  "subtitles": {
+   "on": true,
+   "max_chars": 14
+  }
+ },
+ "accent": "#d9480f",
+ "examples": [
+  {
+   "slug": "forgetting-curve",
+   "studio": "study-notes--forgetting-curve",
+   "title": "艾宾浩斯遗忘曲线",
+   "shots": 8,
+   "script": "examples/forgetting-curve.json",
+   "poster": "examples/forgetting-curve.jpg"
+  },
+  {
+   "slug": "pomodoro",
+   "studio": "study-notes--pomodoro",
+   "title": "番茄工作法",
+   "shots": 8,
+   "script": "examples/pomodoro.json",
+   "poster": "examples/pomodoro.jpg"
+  }
+ ]
+}

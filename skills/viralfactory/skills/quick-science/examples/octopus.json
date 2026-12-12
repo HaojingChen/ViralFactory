@@ -1,0 +1,161 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "pop",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Vivian",
+  "language": "Chinese",
+  "instruct": "语速稍快，带着好奇和惊喜，像在给朋友讲一个有趣的发现"
+ },
+ "gap": 0.2,
+ "subtitles": {
+  "on": true,
+  "max_chars": 14
+ },
+ "template": "quick-science",
+ "schema": "viralfactory/explainer/v1",
+ "title": "章鱼为什么有三颗心",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "cover",
+   "kicker": "冷知识",
+   "title": "章鱼有\n**三颗心**",
+   "search": "octopus vulgaris",
+   "line": "章鱼有三颗心脏，流的还是蓝色的血。",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_03.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "H. Zell / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "credit": "H. Zell / Wikimedia Commons / CC BY-SA 3.0"
+  },
+  {
+   "id": "s02",
+   "layout": "qa",
+   "title": "为什么要长\n**三颗心**？",
+   "label": "答案藏在它蓝色的血里",
+   "line": "它为什么需要三颗心？答案，就藏在这蓝色的血里。"
+  },
+  {
+   "id": "s03",
+   "layout": "compare",
+   "title": "**人** VS **章鱼**",
+   "items": [
+    {
+     "label": "人",
+     "text": "血红蛋白 · 含铁\n所以血是红的",
+     "search": "red blood cells",
+     "image": "media/s03.1.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Red_Blood_Cell.jpg",
+      "license": "CC0",
+      "credit": "Arek Socha / Wikimedia Commons / CC0"
+     }
+    },
+    {
+     "label": "章鱼",
+     "text": "血蓝蛋白 · 含铜\n所以血是蓝的",
+     "search": "octopus close up",
+     "image": "media/s03.2.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Octopus_in_aquarium.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Vincent Niochet / Wikimedia Commons / CC BY-SA 4.0"
+     }
+    }
+   ],
+   "line": "人靠含铁的血红蛋白运氧，血是红的；章鱼靠含铜的血蓝蛋白，血是蓝的。",
+   "credit": "Vincent Niochet / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s04",
+   "layout": "keyword",
+   "kicker": "问题来了",
+   "title": "不够用",
+   "label": "血蓝蛋白运氧的本事，比血红蛋白差一截",
+   "line": "可血蓝蛋白运氧气的本事比较弱，只靠一颗心泵血，根本不够用。"
+  },
+  {
+   "id": "s05",
+   "layout": "photo",
+   "title": "两颗**鳃心**\n专门吸氧",
+   "search": "Octopus vulgaris aquarium",
+   "motion": "push",
+   "line": "所以章鱼长出了两颗鳃心，专门把血压过两片鳃，去吸收氧气。",
+   "image": "media/s05.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_-_5918.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Amada44 / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "credit": "Amada44 / Wikimedia Commons / CC BY-SA 3.0"
+  },
+  {
+   "id": "s06",
+   "layout": "split",
+   "title": "一颗**体心**\n送血到全身",
+   "label": "把吸饱氧气的血，泵往全身",
+   "search": "octopus swimming",
+   "line": "第三颗叫体心，负责把吸饱了氧气的血，送到全身。",
+   "image": "media/s06.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Three_Times_the_Love_%E2%99%A5%E2%99%A5%E2%99%A5_(48955284726).jpg",
+    "license": "CC BY 2.0",
+    "credit": "LASZLO ILYES from Cleveland, Ohio, USA / Wikimedia Commons / CC BY 2.0"
+   },
+   "credit": "LASZLO ILYES from Cleveland, Ohio, USA / Wikimedia Commons / CC BY 2.0"
+  },
+  {
+   "id": "s07",
+   "layout": "keyword",
+   "kicker": "更离谱的是",
+   "title": "停跳",
+   "label": "章鱼游泳的时候，体心会暂停跳动",
+   "line": "更离谱的是，章鱼一游起泳来，体心就会停止跳动。"
+  },
+  {
+   "id": "s08",
+   "layout": "photo",
+   "title": "能爬\n就**不游**",
+   "search": "octopus sea floor",
+   "motion": "left",
+   "line": "所以它游一会儿就累，平时更喜欢贴着海底爬。",
+   "image": "media/s08.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Enteroctopus_dolfeini.jpg",
+    "license": "Public domain",
+    "credit": "NOAA/R. N. Lea [1] / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s09",
+   "layout": "number",
+   "kicker": "顺便一提",
+   "number": "5亿",
+   "label": "个神经元，约 **2/3** 长在腕足里",
+   "search": "octopus arm suckers",
+   "line": "顺便一提，章鱼大约有五亿个神经元，三分之二都长在腕足上。",
+   "image": "media/s09.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Img_octopus_arm_and_suckers_057513.jpg",
+    "license": "CC BY 3.0",
+    "credit": "Henryhartley / Wikimedia Commons / CC BY 3.0"
+   },
+   "credit": "Henryhartley / Wikimedia Commons / CC BY 3.0"
+  },
+  {
+   "id": "s10",
+   "layout": "cover",
+   "title": "关注我\n每天一个**冷知识**",
+   "line": "关注我，每天一个反常识的冷知识。",
+   "pause_after": 0.6
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "viralfactory-render-html",
+  "private": true,
+  "description": "Render an HTML page that draws any time t (window.renderAt) into an MP4.",
+  "dependencies": { "puppeteer-core": "^24.0.0" }
+}

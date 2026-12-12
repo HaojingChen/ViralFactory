@@ -1,0 +1,149 @@
+{
+ "canvas": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30
+ },
+ "style": "cinema",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Uncle_Fu",
+  "language": "Chinese",
+  "instruct": "低沉醇厚，语速舒缓，像纪录片旁白一样有故事感"
+ },
+ "gap": 0.35,
+ "subtitles": {
+  "on": true,
+  "max_chars": 14
+ },
+ "template": "history-story",
+ "schema": "viralfactory/explainer/v1",
+ "title": "郑和下西洋",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "photo",
+   "title": "**六百年前**的远航",
+   "search": "Zheng He treasure ship replica",
+   "motion": "push",
+   "line": "六百多年前，一支庞大的船队从中国出发，驶向遥远的西洋。",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Treasure_boat_shipyard.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Rolfmueller / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "credit": "Rolfmueller / Wikimedia Commons / CC BY-SA 3.0"
+  },
+  {
+   "id": "s02",
+   "layout": "cover",
+   "kicker": "人文历史",
+   "title": "郑和\n**下西洋**",
+   "search": "Zheng He statue",
+   "line": "这，就是郑和下西洋。",
+   "image": "media/s02.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Zheng_He_statue_at_Malaysia_China_Frienship_Park_Kuching.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Cerevisae / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Cerevisae / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s03",
+   "layout": "timeline",
+   "title": "二十八年，七下西洋",
+   "items": [
+    {
+     "label": "1405 年",
+     "text": "第一次出发"
+    },
+    {
+     "label": "1405–1433",
+     "text": "前后七次远航"
+    },
+    {
+     "label": "最远",
+     "text": "抵达非洲东海岸"
+    }
+   ],
+   "line": "从一四〇五年到一四三三年，郑和七次远航，最远到达非洲东海岸。"
+  },
+  {
+   "id": "s04",
+   "layout": "number",
+   "kicker": "据《明史》记载",
+   "number": "27,800人",
+   "label": "第一次出航的**人数**",
+   "search": "Zheng He voyages map",
+   "line": "据《明史》记载，第一次出航，就有两万七千八百多人。",
+   "image": "media/s04.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Zheng_He.png",
+    "license": "CC BY-SA 3.0",
+    "credit": "Continentalis / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "credit": "Continentalis / Wikimedia Commons / CC BY-SA 3.0"
+  },
+  {
+   "id": "s05",
+   "layout": "photo",
+   "title": "宝船长四十四丈？\n**学界仍有争议**",
+   "search": "Zheng He ship model",
+   "line": "最大的宝船，史书说长四十四丈。不过这个尺寸，学界至今仍有争议。",
+   "image": "media/s05.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Zheng_He%27s_Treasure_Ship_3.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Photograph by Mike Peel (www.mikepeel.net). / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Photograph by Mike Peel (www.mikepeel.net). / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s06",
+   "layout": "compare",
+   "title": "**郑和** VS **哥伦布**",
+   "items": [
+    {
+     "label": "郑和 · 1405",
+     "text": "宝船 62 艘（据《明史》）\n两万七千多人"
+    },
+    {
+     "label": "哥伦布 · 1492",
+     "text": "3 艘船\n约 90 人"
+    }
+   ],
+   "line": "将近九十年后，哥伦布横渡大西洋，只有三艘船、九十来个人。"
+  },
+  {
+   "id": "s07",
+   "layout": "split",
+   "title": "长颈鹿\n被当成了**麒麟**",
+   "label": "明代沈度《瑞应麒麟图》",
+   "search": "Tribute Giraffe with Attendant Shen Du",
+   "line": "船队带回了珍奇异兽，其中一只长颈鹿，被当作传说中的麒麟，献给了皇帝。",
+   "image": "media/s07.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Tribute_Giraffe_with_Attendant_cropped.jpg",
+    "license": "Public domain",
+    "credit": "Shen Du (沈度, 1357–1434)Note: In contrast to the other references, the Philadelph / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s08",
+   "layout": "keyword",
+   "title": "停航",
+   "label": "1433 年后，大规模远航再没有继续",
+   "line": "一四三三年，郑和在第七次远航的归途中去世，大规模的远航从此停止。"
+  },
+  {
+   "id": "s09",
+   "layout": "quote",
+   "title": "那片海，见证过\n一个时代**最远的眺望**。",
+   "line": "那片海，见证过一个时代最远的眺望。",
+   "pause_after": 0.8
+  }
+ ]
+}

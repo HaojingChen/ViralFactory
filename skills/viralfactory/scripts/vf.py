@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""vf: one command for ViralFactory, for people and for agents (`--json` on the read commands).
+
+Two things come out of it: a video (an MP4, editable as a project), and a skill (a package
+that makes that kind of video, to keep or to give to someone else).
+
+  vf.py setup [--install] [--tts] [--agent claude|codex|agents]
+                                            get this computer ready (Linux, macOS, Windows): checks
+                                            ffmpeg, Node, a browser, fonts, the voice environment
+  vf.py skills [--json]                     the skills, built-in and yours: id, name, type, ratios, voice
+  vf.py voices [--json]                     the preset voices
+  vf.py new DIR --skill ID|DIR (--topic TEXT [--title T] | --script FILE) [--ratio 9:16] [--speaker NAME]
+                                            start a video with a skill (explainer skills; a recast
+                                            starts from a reference video, see SKILL.md)
+  vf.py pictures DIR [--n 6] [--only s03,s05.2] [--provider auto|pexels|wikimedia]
+  vf.py pick DIR s01=3 s05.2=1 ...          search and choose pictures (explainer.py pictures / pick)
+  vf.py make DIR [--jobs 3] [--only s02,s05] [--no-export]
+                                            check, voice, render, write project.json, export final.mp4
+  vf.py status DIR [--json]                 where a project stands and what is missing
+  vf.py open DIR [--port 8770]              the editor for one project (preview, change shots, chat)
+  vf.py studio [STUDIO] [--port 8780]       the gallery: skills with examples, "make one", my works
+
+  vf.py skill show REF                      a skill's page (REF: an id or a folder)
+  vf.py skill check DIR                     what is wrong with a skill folder
+  vf.py skill pack REF [-o FILE.zip] [--studio DIR] [--no-video]
+                                            a package to give to someone (one .zip)
+  vf.py skill install FILE.zip|DIR [--as ID] [--force] [--agent claude|codex|agents]
+                                            add someone's skill to yours (checked first; it holds
+                                            no code); --agent also lets that agent find it
+  vf.py skill from-work DIR --id ID --name NAME [--tagline T] [--no-video]
+                                            turn a finished video into a new skill: its look, voice
+                                            and shot structure, with the video as its example
+
+Making a new skill (from a reference video or a description; the steps: skills/MAKING.md):
+
+  vf.py skill study VIDEO -o DIR            measure a reference video: cuts, frames per shot, rhythm,
+                                            sound, colours (DIR/study.md and sheet-NN.jpg)
+  vf.py skill new ID --name NAME [--base REF] [--style S] [--speaker V] [--instruct T] [--ratio R] [--tagline T]
+                                            a draft skill of yours, starting from the closest one
+  vf.py use DIR --skill REF [--speaker V]   give a project that skill's look and voice (shots stay)
+  vf.py skill add-example REF DIR [--slug S] [--no-video] [--replace]
+                                            a finished trial video becomes one of the skill's examples
+
+The commands wrap explainer.py, project.py, editor.py and gallery.py; those stay the reference
+for every option. Nothing here leaves the machine except picture searches (Pexels with
+PEXELS_API_KEY_FILE, else Wikimedia Commons).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import explainer as X  # noqa: E402
+import skills as K     # noqa: E402
+import voice as V      # noqa: E402
+
+PY = sys.executable
+
+
+def run(script: str, *args: str) -> int:
+    return subprocess.call([PY, str(HERE / script), *args])
+
+
+def skills() -> list[dict]:
+    return [K.summary_row(s) for s in K.all_skills()]
+
+
+def duration(path: Path) -> float | None:
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                            str(path)], capture_output=True, text=True, timeout=30)
+        return round(float(r.stdout.strip()), 2)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+
+
+def status(root: Path) -> dict:
+    st: dict = {"dir": str(root)}
+    if (root / "explainer.json").is_file():
+        doc = X.load(root)
+        shots = doc.get("shots") or []
+        st.update(type="explainer", title=doc.get("title", ""), template=doc.get("template"),
+                  style=doc.get("style"), canvas=doc.get("canvas"), shots=len(shots),
+                  voice=(doc.get("voice") or {}).get("speaker"))
+        st["need_pictures"] = [k for k, _, _ in X.picture_slots(doc)]
+        st["problems"] = X.check(root, doc) if shots else []
+        try:
+            proj = json.loads((root / "project.json").read_text(encoding="utf-8"))
+            st["built_shots"] = len(proj["tracks"]["main"]["elements"])
+        except (OSError, ValueError, KeyError):
+            st["built_shots"] = 0
+        if not shots:
+            st["state"], st["next"] = "new", "write the script into explainer.json (see the skill's SKILL.md)"
+        elif st["need_pictures"]:
+            st["state"], st["next"] = "writing", f"vf.py pictures {root} then vf.py pick"
+        elif st["problems"]:
+            st["state"], st["next"] = "writing", "fix the problems listed, then vf.py make"
+        elif st["built_shots"] < len(shots):
+            st["state"], st["next"] = "ready to make", f"vf.py make {root}"
+        else:
+            st["state"], st["next"] = "made", f"vf.py open {root} to look and change"
+    elif (root / "clipanyvideo.json").is_file() or (root / "shots.json").is_file():
+        st.update(type="recast", state="recast project",
+                  next="follow the recast stages in SKILL.md (plan, confirm, generate, assemble)")
+        try:
+            proj = json.loads((root / "project.json").read_text(encoding="utf-8"))
+            st["built_shots"] = len(proj["tracks"]["main"]["elements"])
+        except (OSError, ValueError, KeyError):
+            pass
+    else:
+        sys.exit(f"error: {root} is not a ViralFactory project (no explainer.json or shots.json)")
+    fin = root / "final.mp4"
+    if fin.exists():
+        st["final"] = {"path": str(fin), "seconds": duration(fin)}
+        try:
+            if (root / "project.json").stat().st_mtime > fin.stat().st_mtime:
+                st["final"]["stale"] = True      # changed in the editor after the last export
+        except OSError:
+            pass
+    return st
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    a = sub.add_parser("setup"); a.add_argument("--install", action="store_true"); a.add_argument("--tts", action="store_true")
+    a.add_argument("--agent", action="append", choices=["agents", "claude", "codex"]); a.add_argument("--copy", action="store_true")
+    sub.add_parser("skills", aliases=["templates"]).add_argument("--json", action="store_true")
+    sub.add_parser("voices").add_argument("--json", action="store_true")
+    a = sub.add_parser("new"); a.add_argument("dir")
+    a.add_argument("--skill", "--template", dest="skill", required=True, help="a skill id or a skill folder")
+    g = a.add_mutually_exclusive_group(required=True); g.add_argument("--topic"); g.add_argument("--script")
+    a.add_argument("--title"); a.add_argument("--ratio"); a.add_argument("--speaker")
+    a = sub.add_parser("pictures"); a.add_argument("dir"); a.add_argument("--n", default="6")
+    a.add_argument("--only"); a.add_argument("--provider", default="auto")
+    a = sub.add_parser("pick"); a.add_argument("dir"); a.add_argument("picks", nargs="+")
+    a = sub.add_parser("make"); a.add_argument("dir"); a.add_argument("--jobs", default="3")
+    a.add_argument("--only"); a.add_argument("--no-export", action="store_true")
+    a = sub.add_parser("status"); a.add_argument("dir"); a.add_argument("--json", action="store_true")
+    a = sub.add_parser("open"); a.add_argument("dir"); a.add_argument("--port", default="8770")
+    a = sub.add_parser("studio"); a.add_argument("studio", nargs="?", default=".")
+    a.add_argument("--port", default="8780"); a.add_argument("--editor-port", default="8770")
+    sk = sub.add_parser("skill").add_subparsers(dest="action", required=True)
+    sk.add_parser("show").add_argument("ref")
+    sk.add_parser("check").add_argument("dir")
+    a = sk.add_parser("pack"); a.add_argument("ref"); a.add_argument("-o", "--out"); a.add_argument("--studio")
+    a.add_argument("--no-video", action="store_true")
+    a = sk.add_parser("install"); a.add_argument("src"); a.add_argument("--as", dest="as_id")
+    a.add_argument("--force", action="store_true"); a.add_argument("--agent", action="append", choices=sorted(K.AGENT_DIRS))
+    a = sk.add_parser("from-work"); a.add_argument("dir"); a.add_argument("--id", required=True)
+    a.add_argument("--name", required=True); a.add_argument("--tagline", default=""); a.add_argument("--summary", default="")
+    a.add_argument("--no-video", action="store_true")
+    a = sk.add_parser("study"); a.add_argument("video"); a.add_argument("-o", "--out", required=True)
+    a.add_argument("--threshold", default="0.3")
+    a = sk.add_parser("new"); a.add_argument("id"); a.add_argument("--name", required=True); a.add_argument("--base")
+    for o in ("--tagline", "--summary", "--style", "--speaker", "--instruct", "--made-from"):
+        a.add_argument(o)
+    a.add_argument("--ratio", action="append")
+    a = sk.add_parser("add-example"); a.add_argument("ref"); a.add_argument("dir"); a.add_argument("--slug")
+    a.add_argument("--no-video", action="store_true"); a.add_argument("--replace", action="store_true")
+    a = sub.add_parser("use"); a.add_argument("dir"); a.add_argument("--skill", required=True); a.add_argument("--speaker")
+    args = p.parse_args()
+
+    if args.cmd == "setup":
+        sys.exit(run("setup.py", *(["--install"] if args.install else []), *(["--tts"] if args.tts else []),
+                     *[x for g in (args.agent or []) for x in ("--agent", g)], *(["--copy"] if args.copy else [])))
+    if args.cmd in ("skills", "templates"):
+        ts = skills()
+        if args.json:
+            print(json.dumps(ts, ensure_ascii=False, indent=1))
+        else:
+            for t in ts:
+                mine = "" if t["origin"] == "built-in" else "  (yours)"
+                print(f"{t['id']:16} {t['name']:8} {t['type']:9} {'/'.join(t['ratios']):11} {t['tagline']}{mine}")
+        return
+    if args.cmd == "skill":
+        a = args.action
+        if a == "show":
+            sys.exit(run("skills.py", "show", args.ref))
+        if a == "check":
+            sys.exit(run("skills.py", "check", args.dir))
+        if a == "pack":
+            sys.exit(run("skills.py", "pack", args.ref, *(["-o", args.out] if args.out else []),
+                         *(["--studio", args.studio] if args.studio else []), *(["--no-video"] if args.no_video else [])))
+        if a == "install":
+            sys.exit(run("skills.py", "install", args.src, *(["--as", args.as_id] if args.as_id else []),
+                         *(["--force"] if args.force else []), *[x for g in (args.agent or []) for x in ("--agent", g)]))
+        if a == "from-work":
+            sys.exit(run("skills.py", "from-work", str(Path(args.dir).resolve()), "--id", args.id, "--name", args.name,
+                         "--tagline", args.tagline, "--summary", args.summary, *(["--no-video"] if args.no_video else [])))
+        if a == "study":
+            sys.exit(run("skills.py", "study", args.video, "-o", args.out, "--threshold", args.threshold))
+        if a == "new":
+            opt = [x for o in ("tagline", "summary", "style", "speaker", "instruct", "made_from") if getattr(args, o)
+                   for x in (f"--{o.replace('_', '-')}", getattr(args, o))]
+            sys.exit(run("skills.py", "new", args.id, "--name", args.name, *(["--base", args.base] if args.base else []),
+                         *opt, *[x for r in (args.ratio or []) for x in ("--ratio", r)]))
+        if a == "add-example":
+            sys.exit(run("skills.py", "add-example", args.ref, str(Path(args.dir).resolve()),
+                         *(["--slug", args.slug] if args.slug else []), *(["--no-video"] if args.no_video else []),
+                         *(["--replace"] if args.replace else [])))
+    if args.cmd == "voices":
+        vs = [{"speaker": n, "about": d, "language": lang} for n, d, lang in V.SPEAKERS]
+        if args.json:
+            print(json.dumps(vs, ensure_ascii=False, indent=1))
+        else:
+            for v in vs:
+                print(f"{v['speaker']:10} {v['about']}")
+        return
+    if args.cmd == "studio":
+        sys.exit(run("gallery.py", "serve", args.studio, "--port", args.port, "--editor-port", args.editor_port))
+
+    root = Path(args.dir).resolve()
+    if args.cmd == "use":
+        sys.exit(run("explainer.py", "use", str(root), "--skill", args.skill,
+                     *(["--speaker", args.speaker] if args.speaker else [])))
+    if args.cmd == "new":
+        t = K.resolve(args.skill)
+        if t.get("type", "explainer") != "explainer":
+            sys.exit(f"error: {t['name']} starts from a reference video, not a topic; see SKILL.md (recast)")
+        cmd = ["new", str(root), "--skill", t["dir"]]
+        if args.topic:
+            cmd += ["--topic", args.topic] + (["--title", args.title] if args.title else [])
+        else:
+            cmd += ["--script", args.script]
+        cmd += (["--ratio", args.ratio] if args.ratio else []) + (["--speaker", args.speaker] if args.speaker else [])
+        rc = run("explainer.py", *cmd)
+        if rc == 0:
+            print(f"next: write the script following {Path(t['dir']) / 'SKILL.md'}, then vf.py pictures / pick / make")
+        sys.exit(rc)
+    if args.cmd == "pictures":
+        sys.exit(run("explainer.py", "pictures", str(root), "--n", args.n, "--provider", args.provider,
+                     *(["--only", args.only] if args.only else [])))
+    if args.cmd == "pick":
+        sys.exit(run("explainer.py", "pick", str(root), *args.picks))
+    if args.cmd == "make":
+        if not (os.environ.get("VF_TTS_PYTHON") or os.environ.get("VF_TTS_CMD") or V.default_tts_python().is_file()):
+            print("note: no voice environment yet; run `vf.py setup --install --tts` first", file=sys.stderr)
+        rc = run("explainer.py", "build", str(root), "--jobs", args.jobs, *(["--only", args.only] if args.only else []))
+        if rc == 0 and not args.no_export:
+            rc = run("project.py", "export", str(root), "-o", str(root / "final.mp4"))
+        sys.exit(rc)
+    if args.cmd == "status":
+        st = status(root)
+        if args.json:
+            print(json.dumps(st, ensure_ascii=False, indent=1))
+            return
+        print(f"{st.get('title') or root.name}  [{st['type']}]  {st['state']}")
+        if st.get("shots") is not None:
+            print(f"  shots {st['shots']}, built {st.get('built_shots', 0)}, voice {st.get('voice')}, style {st.get('style')}")
+        for k in ("need_pictures", "problems"):
+            if st.get(k):
+                print(f"  {k.replace('_', ' ')}: {', '.join(st[k])}")
+        if st.get("final"):
+            f = st["final"]
+            print(f"  final.mp4 {f['seconds']} s{' (project.json changed after it; export again if those edits should be in it)' if f.get('stale') else ''}")
+        print(f"  next: {st['next']}")
+        return
+    if args.cmd == "open":
+        sys.exit(run("editor.py", str(root), "--port", args.port))
+
+
+if __name__ == "__main__":
+    main()

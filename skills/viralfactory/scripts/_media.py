@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -85,4 +86,7 @@ def short_side_scale(short_side: int | None) -> str:
     return (f"scale='if(gt(iw,ih),-2,min({s},iw))':'if(gt(iw,ih),min({s},ih),-2)':flags=lanczos")
 
 
-H264 = ["-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
+# x264 starts ~1.5 threads per core; on a loaded shared machine they spend their time in the kernel
+# (measured: 3 s of 1080x1920 took 163 s with the default, 1.6 s with 4). VF_FFMPEG_THREADS overrides.
+THREADS = ["-threads", os.environ.get("VF_FFMPEG_THREADS", "4")]
+H264 = ["-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", *THREADS, "-movflags", "+faststart"]

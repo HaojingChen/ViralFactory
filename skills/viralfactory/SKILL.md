@@ -1,6 +1,6 @@
 ---
 name: viralfactory
-description: Recast the characters in an existing video. Swaps the people or characters in a clip for new ones from user-supplied pictures while keeping the original background, motion, camera, cuts and sound, shot by shot, on whichever video model the user can reach (Wan, MiniMax H3, Seedance, Runway and others, cloud or local). Each model is described by a card, so nothing about one model is built into the method. Delivers the final video, a review record for every shot and a replay page of the whole run. Use this whenever the user asks to replace, swap or recast people or characters in a video (视频角色替换, 视频换人, 换角色, 把视频里的人换成这张图里的角色, character replacement, put my character into this clip), asks which video model such a job should use or how to add one, or wants to continue such a job. Always use it when the folder contains `viralfactory.json`. Not for generating a video from scratch, for dubbing or lip-sync alone, or for editing a single still image.
+description: Recast the characters in an existing video. Swaps the people or characters in a clip for new ones from user-supplied pictures while keeping the original background, motion, camera, cuts and sound, shot by shot, on whichever video model the user can reach (Wan, MiniMax H3, Seedance, Runway and others, cloud or local). Each model is described by a card, so nothing about one model is built into the method. Delivers the final video, a review record for every shot and a replay page of the whole run. Use this whenever the user asks to replace, swap or recast people or characters in a video (视频角色替换, 视频换人, 换角色, 把视频里的人换成这张图里的角色, character replacement, put my character into this clip), asks which video model such a job should use or how to add one, or wants to continue such a job. Always use it when the folder contains `viralfactory.json`. It also makes voice-over explainer videos (口播讲解, 知识科普, 冷知识, 资讯, a reading of the user's script or a topic): a local TTS voice, stock or generated pictures, code-drawn shots and subtitles, editable in its web editor; use it when the folder contains `explainer.json`. It also makes skills: a reusable way of making one kind of video, from a hit video the user wants to copy the form of (拆解爆款, 把这条视频做成模板/技能, 做同款), from a description, or from a finished video (skills/MAKING.md). Not for dubbing or lip-sync alone, or for editing a single still image.
 ---
 
 # ViralFactory — recast the characters in any video
@@ -10,6 +10,37 @@ Turn a short request such as "replace the two leads in this clip with these two 
 step yourself, and ask the user to confirm **once**, just before any video is generated.
 The deliverables are `final.mp4`, a review record for every shot, and
 `replay/index.html`, a page that shows the whole run from the real files.
+
+## Types
+
+ViralFactory makes several kinds of video. Each type has its own guide; everything below
+this section is the **recast** type.
+
+| Type | Makes | Starts from | Guide |
+| --- | --- | --- | --- |
+| recast | the same video with other people or characters | a video and the user's pictures | this file |
+| explainer (口播讲解) | a voice reads a script, one code-drawn shot per line (15 layouts, 7 styles), subtitles | a script, a topic, a skill, or a reference video of that kind | [types/explainer/README.md](types/explainer/README.md) |
+
+Shared by all types: `voice.py` (voice-over, cached per line), `search_media.py` (stock
+pictures and clips), `runners/render_html` (code-drawn shots), `project.py` and `editor.py`
+(the editable result), `card.py` (decisions in the editor's chat).
+
+**Two outputs: a video, and a skill.** A skill (`skills/<id>/`: SKILL.md, skill.json,
+DESCRIPTION.md, examples/; see [skills/README.md](skills/README.md)) is one way of making one
+kind of video: an explainer skill fixes the style, voice and pace and says how to write that
+kind of film (冷知识科普, 一分钟看懂, 手账知识笔记, 硬核科技拆解, 排行盘点, 人文历史解说); `真人换角`
+is the recast type. A project made with one has the skill's id in explainer.json `"template"`:
+read that skill's SKILL.md first (`vf skill show ID` finds it; yours are in
+`$VF_HOME/skills`, default `~/.viralfactory/skills`). The user can turn a finished explainer
+into a new skill (`vf skill from-work`), make one from a reference video or a description
+(**[skills/MAKING.md](skills/MAKING.md)**: `vf skill study` measures the reference, `vf skill new`
+starts the draft, `vf use` switches the trial project to it, `vf skill add-example` keeps the
+trial as its example), pack any skill into one .zip for someone else (`vf skill pack`) and
+import one (`vf skill install`: checked, text/data/pictures/films only, never code). `gallery.py serve STUDIO` (= `vf studio`) is the web page for all of it: skills
+with their example films, "用这个技能做视频" → a new project open in the editor with the agent
+started, 下载技能包, 导入技能包, 做技能 (from a reference video, a description or a work; it opens a
+project with you started on MAKING.md), and 我的作品 with 下载 MP4 and 做成技能 (ports: gallery 8780,
+editor 8770); `gallery.py prepare STUDIO` makes its posters and voice samples.
 
 ## How the skill is built
 
@@ -182,8 +213,8 @@ linked sections are what you follow.
 | 5 | `S3_sheets` | Per character, the face and body references the image model and the card call for. Identity first: nothing is made from a sheet that is not recognisable next to the user's picture. Prompt saved before each call; passes in `review/sheets.md`. | [§3](references/workflow.md#3-character-sheets) · [prompts §3](references/prompts.md#3-character-sheets) |
 | 6 | `S4_guides` | Anchors: as many and where the plan and the card allow, never from a mix frame. Clean, repaint, review each next to the user's picture; passes in `review/guides/<shot>.md`. | [§4](references/workflow.md#4-anchors) · [review](references/review.md#anchor-review) |
 | 7 | `S4_guides` | `plan.py fill` lists each window's inputs and says what was given up; `plan.py labels <window>` shows how the prompt names them; write `prompts/video/<window>.md` in the card's format; `plan.py check`. | [§5.2–5.3](references/workflow.md#52-windows) · [prompts §5](references/prompts.md#5-video-prompts) |
-| 8 | `S5_confirm` | Write the confirmation pack, `review/confirm.md` (likeness page first; `agreement.py draft` gives what is sent where and the cost). Then `check_project.py prep`: fix every FAIL before going on. | [§0.3](references/workflow.md#03-the-single-confirmation) |
-| ✋ | `S5_confirm` | `build_replay.py`, send the pack, **wait**. On a yes, record it as a decision and `agreement.py write --cap N`. | [§0.3](references/workflow.md#03-the-single-confirmation) |
+| 8 | `S5_confirm` | Write the confirmation pack, `review/confirm.md` (likeness page first; `agreement.py draft` gives what is sent where and the cost). Then `check_project.py prep`: fix every FAIL before going on. When the user works in the editor, the pack is also a card (`card.py new`): cast, shots, other people, options, the video model (filled from `models/`, so the user can pick any model and channel), likeness pictures, cost. | [§0.3](references/workflow.md#03-the-single-confirmation), [cards.md](references/cards.md) |
+| ✋ | `S5_confirm` | `build_replay.py`, send the pack (or show the card and end the turn), **wait**. On a yes (the card's confirm, or `card.py decide` for a yes in words), apply its values, record it as a decision and `agreement.py write --cap N`. If the user picked another model, plan for it and show a new card first. | [§0.3](references/workflow.md#03-the-single-confirmation) |
 | 9 | `S6_generate` | `run.py prepare`, `dry-run`, `submit`: the pilot window first (the hardest faces), then the rest together. For a real person, send the pilot's likeness rows and wait for a yes. `conform.py split` cuts each output back into `final-shots/`. | [§5.5–5.6](references/workflow.md#55-generate) · [adapters](references/adapters.md) |
 | 10 | `S7_review` | Per shot: frame count, likeness rows, the checklist, what the strategy tends to get wrong; then across shots. Find the cause before any redo; redo or refine only must-fix findings. | [§6](references/workflow.md#6-quality-checks) · [§7](references/workflow.md#7-redo-and-refine) · [review](references/review.md#video-qc) |
 | 11 | `S8_final` | `audit.py transitions --write` and decide every undecided entry; `assemble.py`; `audit.py final` with a finding for every flagged frame; the whole-file check in `review/final.md`; `check_project.py final`; `build_replay.py`; `trace.py finish ok` (or `partial`). | [§8](references/workflow.md#8-assembly) · [review](references/review.md#the-exported-file) |
@@ -244,6 +275,8 @@ your eyes disagree, the frames win and the disagreement becomes a finding.
 
 | Script | Use |
 | --- | --- |
+| `vf.py setup / skills / voices / new / pictures / pick / make / status / open / studio / skill …` | One command over the others, for people and agents (`--json` on the read commands): `setup` checks and prepares this computer (Linux, macOS, Windows); list skills and voices, start with a skill, find pictures, make the film, see where a project stands and what is next, open the editor or the gallery; `skill show / check / pack / install / from-work` for the second output |
+| `skills.py list / show / check / pack / install / from-work` | Skills: list built-in and yours, check a folder, pack one .zip to share, install a package (refuses anything but text, data, pictures and films), turn a finished explainer into a skill |
 | `init_project.py` | New project: layout, inputs, project-local scripts and cards, run log, doctor |
 | `doctor.py` | Python, Pillow, numpy, ffmpeg, and whether each channel's key is set (never prints one) |
 | `models.py list / show / resolve / check` | Every model, channel and strategy with its evidence; one card in plain words; the project's effective profile; validate a card |
@@ -255,6 +288,13 @@ your eyes disagree, the frames win and the disagreement becomes a finding.
 | `agreement.py draft / write / check / show` | The terms from the plan; save them on the user's yes; test one request; print them |
 | `run.py prepare / dry-run / submit / wait / poll / collect / status / settle / reset / locator` | One request per attempt folder, the same steps on every model and service |
 | `assemble.py` | Join the final shots, rebuild the listed dissolves, lay the original sound back |
+| `project.py init / sync / export` | The editable project: `project.json` (segments with their versions, text and audio tracks) from the finished shots; pick up new attempts and redone shots; render it to MP4 |
+| `card.py new / decide / show / list / models` | Decision cards in the editor's chat: check and show one, record a decision given in words, read it back; the video-model choice built from the model cards |
+| `editor.py` | The web editor on `project.json`: script column, storyboard, preview, versions, trim, text, volume, redo marks, export, and a chat with the agent (`.editor/agent.json`) |
+| `voice.py speakers / make / layout` | Voice-over: preset, described or cloned voice (Qwen3-TTS, local), each line cached; `voice/lines.json` (timings) and `voice/narration.wav` |
+| `search_media.py images / videos / providers` | Stock pictures and clips (Pexels with a key in PEXELS_API_KEY_FILE; pictures also from Wikimedia Commons, no key), downloaded with their credit and license, and a numbered sheet to look at before picking |
+| `explainer.py new / skills / check / pictures / pick / voice / render / still / build` | The explainer type: start with a skill (`--skill ID|DIR`), search and pick pictures for every slot at once, then from `explainer.json` to rendered shots with their voice and a `project.json` with subtitles |
+| `gallery.py prepare / serve` | The gallery: skills by category with their example films, "用这个技能做视频" → a new project open in the editor with the agent started; download a skill as a package, import one, download a work's MP4, turn a work into a skill |
 | `check_project.py prep / final` | Files, frame counts, the plan, prompts against inputs, the agreement, review verdicts; exit 1 on any FAIL |
 | `build_replay.py` | `replay/index.html`, the visual record of the run |
 | `trace.py init / decision / note / artifact / run / finish / status` | Append-only run log in `.trace/` |
@@ -286,6 +326,7 @@ One folder per job. Nothing is overwritten: a new version or attempt gets a new 
   review/   prep.md  cuts/  sheets.md  guides/<shot>.md  probe.md  confirm.md
             <shot>.md or <window>.md  cross-shot.md  final.md  final/
   final.mp4  final.assembly.json
+  project.json        the editable project (project.py init); uploads/  exports/  .editor/ (previews, history, cards/)
   replay/index.html
   models/   a card this project adds or corrects (optional)
   scripts/  .trace/
@@ -308,6 +349,29 @@ actual cost against the agreed cap. Do not call it finished while a must-fix pro
 open. Say that the replay page contains the brief, prompts and file names, so it should be
 checked before sharing. When the user cannot open a local page (a remote machine, a chat
 app), give the pack and the report's pictures as images made with `frames.py board`.
+
+After the final video, offer the editable project: `project.py init <project>` then
+`editor.py <project>` (port 8770 on 127.0.0.1; on a remote machine the user forwards the
+port, in VS Code from the Ports panel). There the user previews the whole film, swaps any
+segment between its versions (current result, other attempts, the original cut), trims,
+reorders, adds text and exports the MP4 themselves. Give each shot in `shots.json` a
+`summary_zh` (one short sentence in the user's language on what the viewer sees) before
+`init`; the editor's script column shows it.
+
+The project can be opened before generation ends, and should be as soon as the plan is
+agreed: `init` gives each shot without a result the status `pending` / `generating` /
+`failed` (from its window's requests in `gen/`) and shows its original cut meanwhile. The
+editor watches `final-shots/` and `gen/` and swaps each shot in as it lands, so write a
+finished shot to `final-shots/<shot>.mp4` in one step (render to a temporary name, then
+move it). A segment the user marks for redo carries `redo: {note, from, requestedAt}`:
+redo only those shots; the first clip of that shot made after the mark replaces it, and
+the rest of their edits stay. `project.py sync` does the same from the command line. Every
+write of `project.json` takes `.editor/project.lock`; never edit the file by hand.
+
+The editor's chat panel runs the agent in the project folder: a new thread per project,
+resumed for every message, with the editor's state (playhead, selected or marked shot) in
+brackets at the start of each message. `.editor/agent.json` sets the command (default
+`codex exec`); each message costs the user's agent credits, so say so when offering it.
 
 If you cannot finish, name the obstacle (a missing fact, an exhausted budget, a model
 limit, a shot that failed every redo) and say what you need.

@@ -1,0 +1,65 @@
+{
+ "id": "ranking",
+ "name": "排行盘点",
+ "version": "1.0.0",
+ "type": "explainer",
+ "tagline": "TOP 榜和从夯到拉，一个一个砸进去",
+ "summary": "撞色大字、贴纸和排名动画，倒数揭晓或按档位一个个砸进榜单。适合盘点、对比、谁最强。",
+ "tags": [
+  "盘点",
+  "知识",
+  "娱乐"
+ ],
+ "author": "ViralFactory",
+ "input": {
+  "hint": "输入要排的东西和标准，比如：太阳系最大的五颗行星；常见水果维C含量从夯到拉",
+  "accepts": [
+   "topic",
+   "script"
+  ]
+ },
+ "ratios": [
+  "9:16",
+  "16:9"
+ ],
+ "minute": {
+  "minutes": [
+   3,
+   5
+  ],
+  "cost": "本地运行，免费"
+ },
+ "explainer": {
+  "style": "bold",
+  "voice": {
+   "mode": "preset",
+   "speaker": "Vivian",
+   "instruct": "热情有活力，像在主持盘点节目，揭晓时加重语气",
+   "language": "Chinese"
+  },
+  "gap": 0.15,
+  "subtitles": {
+   "on": true,
+   "max_chars": 13
+  }
+ },
+ "accent": "#ff3d7f",
+ "examples": [
+  {
+   "slug": "planets",
+   "studio": "ranking--planets",
+   "title": "太阳系最大的五颗行星",
+   "shots": 8,
+   "script": "examples/planets.json",
+   "poster": "examples/planets.jpg"
+  },
+  {
+   "slug": "vitamin-c",
+   "studio": "ranking--vitamin-c",
+   "title": "水果维C从夯到拉",
+   "shots": 9,
+   "script": "examples/vitamin-c.json",
+   "poster": "examples/vitamin-c.jpg"
+  }
+ ]
+}

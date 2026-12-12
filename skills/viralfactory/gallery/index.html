@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ViralFactory 技能</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%276%27 fill=%27%23e63b2e%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/gallery.css">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="#/" aria-label="ViralFactory 首页">ViralFactory</a>
+  <nav class="nav" aria-label="主导航">
+    <a href="#/" data-nav="home">技能</a>
+    <a href="#/make" data-nav="make">做技能</a>
+    <a href="#/works" data-nav="works">我的作品<span class="count" id="work-count"></span></a>
+  </nav>
+  <label class="search">
+    <span class="sr">搜索技能</span>
+    <input id="q" type="search" placeholder="搜技能或示例，比如 历史、排行" autocomplete="off">
+  </label>
+  <button class="import" id="import" type="button" title="把别人发给你的技能包（.zip）加进来">导入技能包</button>
+  <input id="import-file" type="file" accept=".zip,application/zip" hidden>
+  <a class="editor-pill" id="editor-pill" hidden target="_blank" rel="noopener"></a>
+</header>
+
+<main id="view" tabindex="-1"><p class="loading">正在读取技能和示例片…</p></main>
+
+<template id="tpl-home">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>挑一个技能，<br>出一条视频</h1>
+      <p class="lede">每个技能是一种做视频的方法。写下题目，agent 照着它写稿、找图，配音、排版和渲染都在这台机器上跑，不花钱。</p>
+      <div class="loop" aria-label="做出来的东西：一条 MP4 成片；喜欢它的做法，还能做成技能包发给别人">
+        <div class="node">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="12" height="16" rx="2"/><path d="M8 21h11a2 2 0 0 0 2-2V7"/><path d="M8.5 8h5M8.5 11.5h5M8.5 15h3"/></svg>
+          <b>技能</b><small>一种做法</small>
+        </div>
+        <span class="edge" aria-hidden="true">写个题目</span>
+        <div class="node film">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4"/></svg>
+          <b>MP4 成片</b><small>导出就能发</small>
+        </div>
+        <span class="edge" aria-hidden="true">做成技能</span>
+        <div class="node">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg>
+          <b>技能包</b><small>发给别人做同款</small>
+        </div>
+      </div>
+      <p class="tally"><b data-k="tpl"></b> 个技能，<b data-k="ex"></b> 条示例片，全部可以在编辑器里改</p>
+      <a class="hero-make" href="#/make">有喜欢的视频？把它拆成技能</a>
+    </div>
+    <div class="wall" aria-label="示例片"></div>
+  </section>
+  <div class="filters" role="tablist" aria-label="分类"></div>
+  <section class="grid" aria-live="polite"></section>
+</template>
+
+<template id="tpl-detail">
+  <a class="back" href="#/">全部技能</a>
+  <section class="detail">
+    <div class="stage-col">
+      <div class="stage"><video class="player" controls playsinline preload="metadata"></video></div>
+      <div class="reel" aria-label="这个技能的示例片"></div>
+      <section class="script" hidden>
+        <h2></h2>
+        <ol></ol>
+      </section>
+    </div>
+    <aside class="side">
+      <h1 class="t-name"></h1>
+      <p class="t-tagline"></p>
+      <p class="t-summary"></p>
+      <dl class="facts"></dl>
+      <section class="panel make-panel">
+        <h2 class="panel-title">用它做一条视频</h2>
+        <form class="make" novalidate></form>
+      </section>
+      <section class="panel share">
+        <div class="share-head">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg>
+          <div><h2 class="panel-title">发给别人</h2><p class="share-size"></p></div>
+        </div>
+        <p class="share-what"></p>
+        <a class="btn solid share-get" download>下载技能包</a>
+      </section>
+    </aside>
+  </section>
+  <section class="steps-wrap">
+    <h2>点了之后会发生什么</h2>
+    <ol class="steps"></ol>
+  </section>
+</template>
+
+<template id="tpl-works">
+  <section class="works-head">
+    <h1>我的作品</h1>
+    <p class="lede">用技能做的每一条片子都在这里。打开就进编辑器：看进度、和 agent 对话、逐镜修改、导出。导出以后可以下载 MP4，也可以把这条片子的做法做成一个新技能。</p>
+  </section>
+  <section class="works"></section>
+</template>
+
+<template id="tpl-makeskill">
+  <section class="works-head">
+    <h1>做一个技能</h1>
+    <p class="lede">看到喜欢的视频，就把它的做法拆成技能：画面风格、节奏、镜头结构、音色的感觉。之后换个题目就能做同款。做好的技能出现在「技能」里，标着「我的」，也能打包发给别人。</p>
+  </section>
+  <section class="making-now" hidden>
+    <h2 class="sub">正在做</h2>
+    <div class="mn-list"></div>
+  </section>
+  <section class="ways">
+    <form class="panel way way-video" novalidate>
+      <h2 class="panel-title">从一条爆款视频</h2>
+      <p class="way-what">上传它。agent 拆镜头、看每一镜的画面和字幕，照它的样子写一个技能，再换个题目试做一条。</p>
+      <label class="drop">
+        <input type="file" name="file" accept="video/mp4,video/quicktime,video/webm,video/x-matroska,.mp4,.mov,.m4v,.webm,.mkv">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9.5v5l4.2-2.5z"/></svg>
+        <span class="drop-say"><b>把视频拖到这里</b>，或者点一下选文件</span>
+        <small>mp4、mov、webm，10 分钟以内</small>
+      </label>
+      <div class="ref" hidden>
+        <img class="ref-still" alt="">
+        <div class="ref-meta"><b class="ref-name"></b><small class="ref-info"></small></div>
+        <button class="btn ref-change" type="button">换一个</button>
+      </div>
+      <label class="field"><span>它好在哪、想学它什么（可不填）</span>
+        <textarea name="note" maxlength="600" placeholder="比如：开头三秒的数字很抓人；喜欢白底和蓝色强调字；男声很稳"></textarea></label>
+      <div class="two">
+        <label class="field"><span>先用哪个题目试做（可不填）</span><input name="topic" maxlength="200" placeholder="不填就让 agent 选"></label>
+        <label class="field"><span>技能名字（可不填）</span><input name="name" maxlength="16" placeholder="比如：极简科技"></label>
+      </div>
+      <div class="go-row"><button class="go" type="submit">开始拆解</button><p class="err" role="alert"></p></div>
+      <ol class="steps steps-sm">
+        <li><b>拆镜头</b><span>切点、节奏、配色、字幕</span></li>
+        <li><b>你确认方案</b><span>编辑器里的一张卡片</span></li>
+        <li><b>写技能、试做</b><span>换个题目，看像不像</span></li>
+        <li><b>放进「技能」</b><span>能做视频，也能发给别人</span></li>
+      </ol>
+      <p class="note">只学形式，不搬原片的文字、图片、品牌和人。agent 用的是 Codex 额度；拆解、配音、渲染都在本机，不花钱，一般 10–20 分钟。</p>
+    </form>
+    <div class="ways-side">
+      <form class="panel way way-describe" novalidate>
+        <h2 class="panel-title">从一段描述</h2>
+        <p class="way-what">没有现成的视频，就说说想要什么样的。</p>
+        <label class="field"><span>想要什么样的视频</span>
+          <textarea name="describe" maxlength="2000" placeholder="比如：像发布会一样的极简科技讲解，白底细线，男声沉稳，每条讲清一个原理"></textarea></label>
+        <label class="field"><span>先用哪个题目试做（可不填）</span><input name="topic" maxlength="200" placeholder="不填就让 agent 选"></label>
+        <label class="field"><span>技能名字（可不填）</span><input name="name" maxlength="16"></label>
+        <div class="go-row"><button class="go" type="submit">开始做</button><p class="err" role="alert"></p></div>
+      </form>
+      <section class="panel way way-works">
+        <h2 class="panel-title">从我的作品</h2>
+        <p class="way-what">导出过的片子，几秒钟就能存成技能，不用 agent。</p>
+        <div class="fw-list"></div>
+      </section>
+      <p class="way-pack">别人发给你的技能包？<button class="linkish" type="button" data-import>导入技能包</button></p>
+    </div>
+  </section>
+</template>
+
+<dialog class="mk-skill" aria-labelledby="mk-title">
+  <form method="dialog" novalidate>
+    <h2 id="mk-title">做成技能</h2>
+    <p class="note mk-what"></p>
+    <label class="field"><span>技能名字</span><input name="name" maxlength="16" required></label>
+    <label class="field"><span>一句话说明（可不填）</span><input name="tagline" maxlength="40"></label>
+    <p class="err" role="alert"></p>
+    <div class="mk-acts"><button class="btn" value="cancel" formnovalidate>取消</button><button class="btn solid" value="ok">做成技能</button></div>
+  </form>
+</dialog>
+<p class="toast" role="status" aria-live="polite" hidden></p>
+
+<script src="/static/gallery.js"></script>
+</body>
+</html>

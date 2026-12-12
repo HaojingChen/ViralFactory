@@ -18,7 +18,7 @@
 <a href="https://haojingchen.github.io/ViralFactory/"><img alt="Watch the demos" src="https://img.shields.io/badge/%E2%96%B6%20Watch%20the%20demos-ff3d8b?style=for-the-badge" height="40"></a>
 <a href="https://github.com/HaojingChen/ViralFactory/subscription"><img alt="Watch for release" src="https://img.shields.io/badge/Watch%20for%20release-24292f?style=for-the-badge&logo=github&logoColor=white" height="40"></a>
 
-[Showcase](#-showcase) · [How it works](#-how-it-works) · [Why agents](#-why-an-agent) · [Roadmap](#-roadmap) · [FAQ](#-faq)
+[Showcase](#-showcase) · [Explainers & skills](#️-explainer-videos-and-skills) · [Run it](#-run-it-on-your-computer) · [How it works](#-how-it-works) · [Why agents](#-why-an-agent) · [Roadmap](#-roadmap) · [FAQ](#-faq)
 
 <br>
 
@@ -39,6 +39,52 @@ The first workflow in ViralFactory is character recasting, a procedure a coding 
 > Install the viralfactory skill from:
 > https://github.com/HaojingChen/ViralFactory/tree/main/skills/viralfactory
 > ```
+
+## 🎙️ Explainer videos and skills
+
+ViralFactory also makes voice-over explainers (冷知识, 一分钟看懂, rankings, history, study notes,
+tech breakdowns) from a topic or your own script. The agent writes the lines, a local voice reads
+them (Qwen3-TTS, on the CPU), pictures come from Wikimedia Commons or Pexels, every shot is drawn
+by code in one of 15 layouts and 7 styles, and subtitles follow the voice. No GPU, no paid API.
+
+<table>
+<tr>
+<td><img src="skills/viralfactory/skills/quick-science/examples/honey.jpg" width="160"></td>
+<td><img src="skills/viralfactory/skills/ranking/examples/planets.jpg" width="160"></td>
+<td><img src="skills/viralfactory/skills/study-notes/examples/pomodoro.jpg" width="160"></td>
+<td><img src="skills/viralfactory/skills/tech-decoded/examples/qrcode.jpg" width="160"></td>
+</tr>
+</table>
+
+**Two outputs.** Every job ends in a video: an MP4, plus a project you keep editing in the web
+editor (preview, change one shot, talk to the agent, export). And the way a video was made can
+be the output too: a **skill** is one kind of video (look, voice, pacing, structure, example
+films) in a folder you can pack into one .zip and give to someone. Seven come built in, and
+**做技能** turns a reference video you like, a description, or one of your own videos into a
+new skill. A skill holds no code, so importing one is safe.
+
+```bash
+python3 scripts/vf.py studio ~/my-videos     # the gallery: pick a skill, make a video, make a skill
+```
+
+## 💻 Run it on your computer
+
+One ordinary Linux, macOS or Windows computer is enough for explainers. Install Python 3.10+,
+ffmpeg 6+, Node.js 18+ and a Chromium browser (Chrome, or Edge on Windows) with your system's
+package manager, then:
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/HaojingChen/ViralFactory.git
+cd ViralFactory && git sparse-checkout set skills/viralfactory && cd skills/viralfactory
+python3 scripts/vf.py setup                                  # what is there, what is missing
+python3 scripts/vf.py setup --install --tts --agent codex     # driver, fonts, voice env, the skill
+python3 scripts/vf.py studio ~/my-videos                     # http://localhost:8780
+```
+
+On Windows use `py` for `python3` (or run it all inside WSL2). Recasting people additionally
+needs a video model: a GPU machine you can reach, or a hosted API. Details per system:
+[skills/viralfactory/README.md](skills/viralfactory/README.md#install). Tested on Linux so
+far; macOS and Windows are supported in the code but not yet run, so reports are welcome.
 
 ## 🎬 Showcase
 
@@ -142,6 +188,11 @@ Each input gets exactly **one job** in the generation prompt:
 - [ ] Publish the workflow spec
 - [x] Publish the agent skill (Codex / Claude Code)
 - [x] MiniMax H3 run locally (ComfyUI), whole films end to end
+- [x] Explainer videos: local voice, picture search, code-drawn shots, subtitles
+- [x] Web gallery and editor; skills as a second output; making a skill from a reference video
+- [x] One-computer setup for Linux, macOS and Windows (`vf setup`; tested on Linux)
+- [ ] Tested on macOS and Windows
+- [ ] Music and sound-effect tracks
 - [ ] More video models and providers
 
 ## ❓ FAQ
@@ -149,7 +200,7 @@ Each input gets exactly **one job** in the generation prompt:
 <details>
 <summary><b>Do I need a GPU?</b></summary>
 
-Generation runs on a hosted video model, so no. A local GPU only speeds up the depth pass.
+Not for explainers: the voice runs on the CPU and the shots are drawn by a browser. Recasting runs on a video model, either hosted (no GPU) or local on your own GPU; a local GPU also speeds up the depth pass.
 </details>
 
 <details>

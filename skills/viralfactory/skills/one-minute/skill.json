@@ -1,0 +1,66 @@
+{
+ "id": "one-minute",
+ "name": "一分钟看懂",
+ "version": "1.0.0",
+ "type": "explainer",
+ "tagline": "新闻快报的节奏，讲清一件事的来龙去脉",
+ "summary": "红色栏目条、日期、进度线，像资讯快报一样干脆。适合讲一个规则、一个制度、一件事的由来。",
+ "tags": [
+  "资讯",
+  "人文历史",
+  "知识"
+ ],
+ "author": "ViralFactory",
+ "input": {
+  "hint": "输入一个想弄懂的事，比如：为什么二月只有 28 天？时区是怎么来的？",
+  "accepts": [
+   "topic",
+   "script"
+  ]
+ },
+ "ratios": [
+  "9:16",
+  "16:9"
+ ],
+ "minute": {
+  "minutes": [
+   3,
+   5
+  ],
+  "cost": "本地运行，免费"
+ },
+ "explainer": {
+  "style": "news",
+  "brand": "一分钟看懂",
+  "voice": {
+   "mode": "preset",
+   "speaker": "Serena",
+   "instruct": "像新闻主播一样字正腔圆，语速适中偏快，干脆利落",
+   "language": "Chinese"
+  },
+  "gap": 0.15,
+  "subtitles": {
+   "on": true,
+   "max_chars": 15
+  }
+ },
+ "accent": "#e3262f",
+ "examples": [
+  {
+   "slug": "february",
+   "studio": "one-minute--february",
+   "title": "二月为什么只有28天",
+   "shots": 10,
+   "script": "examples/february.json",
+   "poster": "examples/february.jpg"
+  },
+  {
+   "slug": "timezones",
+   "studio": "one-minute--timezones",
+   "title": "时区是怎么来的",
+   "shots": 9,
+   "script": "examples/timezones.json",
+   "poster": "examples/timezones.jpg"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "recast",
+ "name": "真人换角",
+ "version": "1.0.0",
+ "type": "recast",
+ "tagline": "保留原片的动作和镜头，把角色换成你的人",
+ "summary": "上传一段爆款视频和角色照片，逐镜换成新角色，背景、运镜、剪辑和声音都保留。视频模型可选本地或云端。",
+ "tags": [
+  "影视",
+  "AI换角"
+ ],
+ "author": "ViralFactory",
+ "input": {
+  "hint": "上传原视频和角色照片，说明谁换成谁，比如：女主换成照片 1，男主换成照片 2，去掉水印",
+  "accepts": [
+   "video",
+   "pictures"
+  ]
+ },
+ "ratios": [
+  "跟随原片"
+ ],
+ "minute": {
+  "minutes": [
+   60,
+   240
+  ],
+  "cost": "本地 GPU，或按所选模型计费"
+ },
+ "accent": "#8b5cf6",
+ "examples": []
+}

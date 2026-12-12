@@ -1,0 +1,135 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "news",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Serena",
+  "language": "Chinese",
+  "instruct": "像新闻主播一样字正腔圆，语速适中偏快，干脆利落"
+ },
+ "gap": 0.15,
+ "subtitles": {
+  "on": true,
+  "max_chars": 15
+ },
+ "brand": "一分钟看懂",
+ "template": "one-minute",
+ "schema": "viralfactory/explainer/v1",
+ "title": "时区是怎么来的",
+ "date": "12月12日",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "headline",
+   "kicker": "一分钟看懂",
+   "title": "每座城市\n都有自己的**时间**",
+   "label": "一百多年前，钟表各走各的",
+   "search": "19th century railway station clock",
+   "line": "一百多年前，每座城市都有自己的时间。",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Grand_Trunk_Railway_clock_in_Kingston_train_station.jpg",
+    "license": "CC0",
+    "credit": "Mr Serjeant Buzfuz / Wikimedia Commons / CC0"
+   }
+  },
+  {
+   "id": "s02",
+   "layout": "split",
+   "title": "看**太阳**\n定时间",
+   "label": "太阳最高的时候，就是正午",
+   "search": "sundial",
+   "line": "那时候大家看太阳定时间，太阳最高的时候，就是中午十二点。",
+   "image": "media/s02.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Sundial,_Meissen_(P1100892).jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Matti Blume / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Matti Blume / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s03",
+   "layout": "number",
+   "kicker": "算一算",
+   "number": "15°",
+   "label": "经度每差这么多，时间差 **1 小时**",
+   "line": "地球二十四小时转一圈，往东每走十五度，正午就早来一个小时。"
+  },
+  {
+   "id": "s04",
+   "layout": "headline",
+   "title": "火车来了\n时间**乱套**了",
+   "label": "每个车站的钟都不一样",
+   "search": "steam locomotive 19th century",
+   "line": "火车出现以后就乱套了：每站的钟都不一样，时刻表没法排。",
+   "image": "media/s04.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Wakataka_steam_locomotive_at_The_19th_Century_Hall_002.jpg",
+    "license": "CC0",
+    "credit": "Brakeet / Wikimedia Commons / CC0"
+   }
+  },
+  {
+   "id": "s05",
+   "layout": "timeline",
+   "title": "时间是怎么统一的",
+   "items": [
+    {
+     "label": "1847 年",
+     "text": "英国铁路统一使用格林尼治时间"
+    },
+    {
+     "label": "1883 年",
+     "text": "北美铁路划出标准时区"
+    },
+    {
+     "label": "1884 年",
+     "text": "国际子午线会议选定格林尼治"
+    }
+   ],
+   "line": "铁路带头统一时间；一八八四年，国际会议把本初子午线定在格林尼治。"
+  },
+  {
+   "id": "s06",
+   "layout": "photo",
+   "title": "全球\n**24 个**时区",
+   "search": "Greenwich prime meridian line",
+   "line": "从那以后，全世界按经度划成了二十四个时区。",
+   "image": "media/s06.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Tourists_taking_pictures_at_Prime_Meridian_monument,_Greenwich_Observatory,_London.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Daniel Case / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "credit": "Daniel Case / Wikimedia Commons / CC BY-SA 3.0"
+  },
+  {
+   "id": "s07",
+   "layout": "qa",
+   "title": "中国这么大\n为什么只用**一个**时间？",
+   "label": "1949 年起，\n全国统一用北京时间（东八区）",
+   "line": "那中国这么大，为什么只用一个北京时间？"
+  },
+  {
+   "id": "s08",
+   "layout": "number",
+   "kicker": "顺便一提",
+   "number": "5个",
+   "label": "中国东西横跨的**时区**数",
+   "line": "中国东西跨了大约五个时区，新疆的太阳，要比北京晚两个多小时才到头顶。"
+  },
+  {
+   "id": "s09",
+   "layout": "cover",
+   "title": "关注\n**一分钟看懂**",
+   "line": "关注一分钟看懂，下期见。",
+   "pause_after": 0.5
+  }
+ ]
+}

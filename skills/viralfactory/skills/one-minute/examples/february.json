@@ -1,0 +1,146 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "news",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Serena",
+  "language": "Chinese",
+  "instruct": "像新闻主播一样字正腔圆，语速适中偏快，干脆利落"
+ },
+ "gap": 0.15,
+ "subtitles": {
+  "on": true,
+  "max_chars": 15
+ },
+ "brand": "一分钟看懂",
+ "template": "one-minute",
+ "schema": "viralfactory/explainer/v1",
+ "title": "二月为什么只有28天",
+ "date": "12月12日",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "headline",
+   "kicker": "一分钟看懂",
+   "title": "二月为什么\n只有**28天**？",
+   "label": "一年十二个月，偏偏它最短",
+   "search": "Fasti Antiates",
+   "line": "一年十二个月，凭什么只有二月这么短？",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Fasti_Antiates_Maiores_(14786905184).jpg",
+    "license": "CC BY-SA 2.0",
+    "credit": "Amphipolis / Wikimedia Commons / CC BY-SA 2.0"
+   },
+   "credit": "Amphipolis / Wikimedia Commons / CC BY-SA 2.0"
+  },
+  {
+   "id": "s02",
+   "layout": "number",
+   "kicker": "最早的罗马历",
+   "number": "10个月",
+   "label": "一年只有十个月，冬天**不算**月份",
+   "line": "最早的罗马历，一年只有十个月，从三月开始，冬天干脆不算。"
+  },
+  {
+   "id": "s03",
+   "layout": "split",
+   "title": "补上\n**一月和二月**",
+   "label": "传说由罗马国王努马增设",
+   "search": "Numa Pompilius",
+   "line": "传说后来的国王努马补上了一月和二月，二月放在年底。",
+   "image": "media/s03.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Numa_Pompilius_Moitte_Cour_Carr%C3%A9e_Louvre.jpg",
+    "license": "Public domain",
+    "credit": "Marie-Lan Nguyen / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s04",
+   "layout": "qa",
+   "title": "为什么偏偏是\n**二月**吃亏？",
+   "label": "罗马人忌讳偶数，总得有一个月是偶数天",
+   "line": "罗马人忌讳偶数，可天数怎么也凑不齐，总得有一个月是偶数天。"
+  },
+  {
+   "id": "s05",
+   "layout": "number",
+   "number": "28天",
+   "label": "吃亏的，是用来祭祀亡灵的**二月**",
+   "search": "Roman Forum ruins",
+   "line": "吃亏的，就是用来祭祀亡灵的二月，只有二十八天。",
+   "image": "media/s05.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Claude_Lorrain_-_Capriccio_with_ruins_of_the_Roman_Forum_-_Google_Art_Project.jpg",
+    "license": "Public domain",
+    "credit": "Claude Lorrain / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s06",
+   "layout": "timeline",
+   "title": "历法怎么改成今天这样",
+   "items": [
+    {
+     "label": "公元前 46 年",
+     "text": "凯撒颁布儒略历，四年一闰"
+    },
+    {
+     "label": "1582 年",
+     "text": "格里高利历修订闰年规则"
+    },
+    {
+     "label": "今天",
+     "text": "全世界通用的公历"
+    }
+   ],
+   "line": "后来凯撒改历，四年一闰；一五八二年再修订，就是今天的公历。"
+  },
+  {
+   "id": "s07",
+   "layout": "list",
+   "title": "闰年怎么算",
+   "bullets": [
+    "能被 **4** 整除：闰年",
+    "整百年：不闰",
+    "能被 **400** 整除：又闰"
+   ],
+   "line": "规则是：四年一闰，整百年不闰，四百年又闰。"
+  },
+  {
+   "id": "s08",
+   "layout": "compare",
+   "title": "**2000** VS **1900**",
+   "items": [
+    {
+     "label": "2000 年",
+     "text": "能被 400 整除\n闰年 · 二月 29 天"
+    },
+    {
+     "label": "1900 年",
+     "text": "整百年\n平年 · 二月 28 天"
+    }
+   ],
+   "line": "所以二〇〇〇年是闰年，一九〇〇年却不是。"
+  },
+  {
+   "id": "s09",
+   "layout": "quote",
+   "title": "二月的短，\n是罗马人留下的**小麻烦**。",
+   "line": "二月的短，是两千多年前罗马人留下的一个小麻烦。"
+  },
+  {
+   "id": "s10",
+   "layout": "cover",
+   "title": "关注\n**一分钟看懂**",
+   "line": "关注一分钟看懂，下期见。",
+   "pause_after": 0.5
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "cinema",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Uncle_Fu",
+  "language": "Chinese",
+  "instruct": "低沉醇厚，语速舒缓，像纪录片旁白一样有故事感"
+ },
+ "gap": 0.35,
+ "subtitles": {
+  "on": true,
+  "max_chars": 14
+ },
+ "template": "history-story",
+ "schema": "viralfactory/explainer/v1",
+ "title": "敦煌莫高窟",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "photo",
+   "kicker": "敦煌 · 莫高窟",
+   "title": "沙漠里的\n**七百多个**洞窟",
+   "search": "Mogao Caves exterior",
+   "motion": "right",
+   "line": "沙漠的尽头，一面一千六百多米长的崖壁上，凿着七百多个洞窟。",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Mogao_Caves_Exterior_And_Chambers.jpeg",
+    "license": "CC BY 2.0",
+    "credit": "Flickr user: eviltomthai / Wikimedia Commons / CC BY 2.0"
+   },
+   "credit": "Flickr user: eviltomthai / Wikimedia Commons / CC BY 2.0"
+  },
+  {
+   "id": "s02",
+   "layout": "cover",
+   "kicker": "人文历史",
+   "title": "莫高窟\n**一千六百年**",
+   "search": "Mogao Caves mural",
+   "line": "这里，是敦煌莫高窟。",
+   "image": "media/s02.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Reproduced_Mural_of_220_cave,_Mogao_caves,_Dunhuang.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Hiroooooo / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "credit": "Hiroooooo / Wikimedia Commons / CC BY-SA 3.0"
+  },
+  {
+   "id": "s03",
+   "layout": "photo",
+   "title": "公元 **366** 年",
+   "search": "Mogao caves cliff Dunhuang",
+   "motion": "push",
+   "line": "据碑文记载，公元三六六年，僧人乐僔在这里凿下了第一个洞窟。",
+   "image": "media/s03.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Dunhuang_0507_324.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "G41rn8 / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "G41rn8 / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s04",
+   "layout": "timeline",
+   "title": "一千年的接力",
+   "items": [
+    {
+     "label": "366 年",
+     "text": "乐僔开凿第一窟"
+    },
+    {
+     "label": "北魏至隋",
+     "text": "洞窟越凿越多"
+    },
+    {
+     "label": "唐代",
+     "text": "开凿达到鼎盛"
+    },
+    {
+     "label": "元代",
+     "text": "最后一批洞窟"
+    }
+   ],
+   "line": "此后一千年，从北魏、隋唐到元代，人们不停地在这里开凿、绘画。"
+  },
+  {
+   "id": "s05",
+   "layout": "number",
+   "number": "45,000㎡",
+   "label": "壁画面积；彩塑另有 **2400** 多身",
+   "search": "Mogao Cave 254 mural",
+   "line": "今天保存下来的壁画有四万五千多平方米，彩塑两千四百多身。",
+   "image": "media/s05.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Mogao_Cave_254_panel.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Ismoon / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Ismoon / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s06",
+   "layout": "split",
+   "title": "**飞天**",
+   "label": "莫高窟第 285 窟，西魏",
+   "search": "Mogao flying apsaras mural",
+   "line": "其中最动人的，是在空中飘舞的飞天。",
+   "image": "media/s06.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Dunhuang_mural_flying_apsarasa.jpg",
+    "license": "Public domain",
+    "credit": "Unknown author Unknown author / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s07",
+   "layout": "photo",
+   "kicker": "1900 年，道士王圆箓",
+   "title": "藏经洞\n**五万**多件文书",
+   "search": "Wang Yuanlu",
+   "motion": "pull",
+   "line": "一九〇〇年，道士王圆箓偶然发现了藏经洞，里面封存着五万多件古代文书。",
+   "image": "media/s07.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Wang_Yuanlu.jpg",
+    "license": "Public domain",
+    "credit": "Aurel Stein[1] / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s08",
+   "layout": "photo",
+   "title": "流散\n**世界各地**",
+   "search": "Diamond Sutra Dunhuang 868",
+   "motion": "left",
+   "line": "没过几年，大批文书被外国探险家带走，至今散落在世界各地。",
+   "image": "media/s08.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Jingangjing.jpg",
+    "license": "Public domain",
+    "credit": "The colophon, at the inner end, reads: Reverently [caused to be] made for univer / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s09",
+   "layout": "number",
+   "kicker": "其中一件",
+   "number": "868年",
+   "label": "《金刚经》：现存最早有明确日期的**印刷书**",
+   "line": "其中一卷《金刚经》，印于公元八六八年，是现存最早有明确日期的印刷书。"
+  },
+  {
+   "id": "s10",
+   "layout": "split",
+   "title": "1987 年\n**世界文化遗产**",
+   "label": "今天，人们用数字化把它永远留住",
+   "search": "Mogao Caves visitors",
+   "line": "一九八七年，莫高窟成为世界文化遗产。今天，人们正用数字化，把它永远留住。",
+   "image": "media/s10.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:HKU_%E9%A6%99%E6%B8%AF%E5%A4%A7%E5%AD%B8_Pokfulam_compus_%E5%9C%96%E6%9B%B8%E9%A4%A8_Main_Library_Building_exhibition_Cave_045_Mogao_Caves_in_art_exhibition_visitors_August_2025_N13P_01.jpg",
+    "license": "CC0",
+    "credit": "Haihongu KWAM LaunEC 800 / Wikimedia Commons / CC0"
+   }
+  },
+  {
+   "id": "s11",
+   "layout": "quote",
+   "title": "一千六百年的风沙，\n没能抹去**这些颜色**。",
+   "line": "一千六百年的风沙，没能抹去这些颜色。",
+   "pause_after": 0.8
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "pop",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Vivian",
+  "language": "Chinese",
+  "instruct": "语速稍快，带着好奇和惊喜，像在给朋友讲一个有趣的发现"
+ },
+ "gap": 0.2,
+ "subtitles": {
+  "on": true,
+  "max_chars": 14
+ },
+ "template": "quick-science",
+ "schema": "viralfactory/explainer/v1",
+ "title": "蜂蜜为什么放不坏",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "cover",
+   "kicker": "冷知识",
+   "title": "几千年的蜂蜜\n居然**没坏**",
+   "search": "honey jar",
+   "line": "据报道，考古学家在古埃及墓里发现过几千年前的蜂蜜，居然没坏。",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Antique_Glass_Honey_Jar_With_Rusted_Metal_Cap_(31009798197).jpg",
+    "license": "CC BY 2.0",
+    "credit": "Cindy Shebley / Wikimedia Commons / CC BY 2.0"
+   },
+   "credit": "Cindy Shebley / Wikimedia Commons / CC BY 2.0"
+  },
+  {
+   "id": "s02",
+   "layout": "qa",
+   "title": "蜂蜜为什么\n**放不坏**？",
+   "label": "它给细菌设了三道防线",
+   "line": "蜂蜜凭什么放不坏？因为它给细菌设了三道防线。"
+  },
+  {
+   "id": "s03",
+   "layout": "number",
+   "kicker": "第一道 · 水少",
+   "number": "18%",
+   "label": "蜂蜜的含水量，通常**低于**这个数",
+   "search": "honeycomb",
+   "line": "第一道：水少。成熟蜂蜜的含水量，通常不到百分之十八。",
+   "image": "media/s03.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Honey_comb.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Merdal at Turkish Wikipedia / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "credit": "Merdal at Turkish Wikipedia / Wikimedia Commons / CC BY-SA 3.0"
+  },
+  {
+   "id": "s04",
+   "layout": "split",
+   "title": "蜜蜂\n**扇干**水分",
+   "label": "花蜜要扇到很浓，才会封上蜡盖",
+   "search": "bees honeycomb",
+   "line": "蜜蜂会不停扇动翅膀，把花蜜里的水分一点点扇干。",
+   "image": "media/s04.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Western_honey_bee_on_a_honeycomb.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Matthew T Rader / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Matthew T Rader / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s05",
+   "layout": "keyword",
+   "title": "脱水",
+   "label": "糖太浓，细菌体内的水反被吸走",
+   "line": "糖这么浓，细菌一掉进去，身体里的水反而被吸走，直接脱水。"
+  },
+  {
+   "id": "s06",
+   "layout": "number",
+   "kicker": "第二道 · 酸",
+   "number": "pH 3.9",
+   "label": "蜂蜜的平均酸碱度，和橙汁差不多**酸**",
+   "line": "第二道：酸。蜂蜜的平均酸碱度大约是三点九，和橙汁差不多。"
+  },
+  {
+   "id": "s07",
+   "layout": "split",
+   "title": "天然的\n**过氧化氢**",
+   "label": "葡萄糖氧化酶的功劳",
+   "search": "honey bee macro",
+   "line": "第三道：蜜蜂加进去的一种酶，会慢慢放出过氧化氢，能杀菌。",
+   "image": "media/s07.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Considering-busy-honey_bee-macro_-_Virginia_-_ForestWander.jpg",
+    "license": "CC BY-SA 3.0 us",
+    "credit": "ForestWander / Wikimedia Commons / CC BY-SA 3.0 us"
+   },
+   "credit": "ForestWander / Wikimedia Commons / CC BY-SA 3.0 us"
+  },
+  {
+   "id": "s08",
+   "layout": "list",
+   "title": "两个**提醒**",
+   "bullets": [
+    "开盖受潮会**发酵**，记得密封",
+    "一岁以下宝宝**不能吃**蜂蜜"
+   ],
+   "line": "不过要记住两点：一定要密封；一岁以下的宝宝，不能吃蜂蜜。"
+  },
+  {
+   "id": "s09",
+   "layout": "cover",
+   "title": "关注我\n每天一个**冷知识**",
+   "line": "关注我，每天一个反常识的冷知识。",
+   "pause_after": 0.6
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "paper",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Serena",
+  "language": "Chinese",
+  "instruct": "温柔亲切，像学姐在分享自己的笔记，语速适中"
+ },
+ "gap": 0.25,
+ "subtitles": {
+  "on": true,
+  "max_chars": 14
+ },
+ "template": "study-notes",
+ "schema": "viralfactory/explainer/v1",
+ "title": "艾宾浩斯遗忘曲线",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "cover",
+   "kicker": "学习笔记",
+   "title": "背了就忘\n**不是你笨**",
+   "search": "student studying library",
+   "line": "为什么昨天背的单词，今天就忘了一大半？",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Sias_Library_-_Students_Studying_2017.jpg",
+    "license": "CC0",
+    "credit": "Gary Todd / Wikimedia Commons / CC0"
+   }
+  },
+  {
+   "id": "s02",
+   "layout": "split",
+   "title": "艾宾浩斯的\n**记忆实验**",
+   "label": "1885 年，他出版了《论记忆》",
+   "search": "Hermann Ebbinghaus",
+   "line": "一百多年前，德国心理学家艾宾浩斯，拿自己做了个实验。",
+   "image": "media/s02.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ebbinghaus2.jpg",
+    "license": "Public domain",
+    "credit": "Unknown authorUnknown author / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s03",
+   "layout": "keyword",
+   "kicker": "他背的是",
+   "title": "WID ZOF",
+   "label": "一串串**没有意义**的音节，排除联想的干扰",
+   "line": "他背的是一串串没有意义的音节，再隔一段时间，测自己还记得多少。"
+  },
+  {
+   "id": "s04",
+   "layout": "chart",
+   "title": "还能记住多少",
+   "unit": "%",
+   "active": 2,
+   "items": [
+    {
+     "label": "20 分钟后",
+     "value": 58
+    },
+    {
+     "label": "1 小时后",
+     "value": 44
+    },
+    {
+     "label": "1 天后",
+     "value": 34
+    },
+    {
+     "label": "6 天后",
+     "value": 25
+    },
+    {
+     "label": "1 个月后",
+     "value": 21
+    }
+   ],
+   "line": "结果是：二十分钟后只剩一半多，一天后，只剩三分之一左右。"
+  },
+  {
+   "id": "s05",
+   "layout": "keyword",
+   "title": "先快后慢",
+   "label": "忘得最快的，是刚学完的**头一天**",
+   "line": "遗忘先快后慢，忘得最狠的，就是刚学完的头一天。"
+  },
+  {
+   "id": "s06",
+   "layout": "timeline",
+   "title": "复习时间表",
+   "items": [
+    {
+     "label": "当天",
+     "text": "睡前过一遍"
+    },
+    {
+     "label": "第 2 天",
+     "text": "再看一次"
+    },
+    {
+     "label": "第 4 天",
+     "text": "合上书默写"
+    },
+    {
+     "label": "第 7 天",
+     "text": "整体回顾"
+    }
+   ],
+   "line": "所以复习要趁早，比如学完当天、第二天、第四天、一周后，各复习一次。"
+  },
+  {
+   "id": "s07",
+   "layout": "split",
+   "title": "在**快忘时**\n复习",
+   "label": "间隔重复：每复习一次，就忘得更慢",
+   "search": "flash cards study",
+   "line": "每次都在快忘的时候复习，记忆就会一次比一次牢。",
+   "image": "media/s07.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:New_Desk_in_use_(15550685686).jpg",
+    "license": "CC BY-SA 2.0",
+    "credit": "brewbooks from near Seattle, USA / Wikimedia Commons / CC BY-SA 2.0"
+   },
+   "credit": "brewbooks from near Seattle, USA / Wikimedia Commons / CC BY-SA 2.0"
+  },
+  {
+   "id": "s08",
+   "layout": "cover",
+   "title": "收藏这条笔记\n今天就**试一试**",
+   "line": "收藏这条笔记，今天就试一试吧。",
+   "pause_after": 0.6
+  }
+ ]
+}

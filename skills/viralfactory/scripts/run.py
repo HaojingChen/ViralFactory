@@ -45,6 +45,7 @@ from pathlib import Path
 
 import adapters
 from _media import fps_str, probe
+import _compat as C
 from adapters.base import DONE, FAILED, ApiError, Ctx, Unknown, elide
 from agreement import endpoint_ok, load_agreement, need_endpoint, problems_for
 from conform import make_carrier
@@ -100,11 +101,7 @@ def locked(root: Path):
     """One process at a time changes the budget, so parallel submissions cannot pass the cap together."""
     f = open(root / ".viralfactory.lock", "w")
     try:
-        try:
-            import fcntl
-            fcntl.flock(f, fcntl.LOCK_EX)
-        except ImportError:
-            pass
+        C.lock(f)
         yield
     finally:
         f.close()

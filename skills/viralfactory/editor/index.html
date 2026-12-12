@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ViralFactory</title>
+<link rel="preload" href="/static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/editor.css">
+</head>
+<!-- Script | preview | agent chat over a storyboard strip. Components, theme and timeline geometry
+     follow OpenCut's editor (MIT, github.com/OpenCut-app/opencut-classic); see THIRD_PARTY.md. -->
+<body class="overflow-hidden">
+<div class="bg-background flex h-screen w-screen flex-col overflow-hidden">
+
+  <!-- header -->
+  <header class="grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b px-4">
+    <div class="flex items-center gap-1">
+      <div class="mr-3 flex items-center gap-2">
+        <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor"/><path d="M8 7.5 12 16.5 16 7.5" fill="none" stroke="var(--background)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="text-base font-semibold tracking-tight">ViralFactory</span>
+      </div>
+      <button id="undoBtn" type="button" data-tip="撤销　Ctrl Z" class="hd-btn" data-icon="undo"></button>
+      <button id="redoBtn" type="button" data-tip="重做　Ctrl Shift Z" class="hd-btn" data-icon="redo"></button>
+    </div>
+    <input id="projName" type="text" spellcheck="false" readonly style="field-sizing: content"
+      class="h-8 max-w-[44vw] cursor-pointer truncate rounded-sm bg-transparent px-2 text-center text-[0.95rem] font-semibold outline-none hover:bg-accent [&:not([readonly])]:cursor-text [&:not([readonly])]:ring-1 [&:not([readonly])]:ring-ring">
+    <div class="flex items-center justify-end gap-3">
+      <span id="saveState" class="text-muted-foreground text-xs"></span>
+      <button id="exportBtn" type="button" class="border-border bg-accent/60 hover:bg-accent inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border px-3 text-sm [&_svg]:size-4">
+        <span class="flex" data-icon="export"></span>导出
+      </button>
+    </div>
+  </header>
+
+  <div class="flex min-h-0 flex-1">
+    <!-- left + centre + bottom -->
+    <div id="leftArea" class="flex min-w-0 flex-1 flex-col">
+      <div class="flex min-h-0 flex-1">
+
+        <!-- script -->
+        <aside id="scriptPanel" class="flex w-[22rem] shrink-0 flex-col border-r">
+          <div class="flex shrink-0 flex-col gap-1.5 px-5 pt-4 pb-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-semibold">文稿字幕</h2>
+              <button id="scriptCollapse" type="button" data-tip="收起" class="hd-btn" data-icon="collapse"></button>
+            </div>
+            <div id="scriptStats" class="text-muted-foreground flex items-center gap-3 text-xs [&_svg]:size-3.5"></div>
+          </div>
+          <div id="scriptList" class="scrollbar-thin min-h-0 flex-1 overflow-y-auto px-3 pb-4"></div>
+        </aside>
+        <button id="scriptOpen" type="button" data-tip="展开文稿" data-tip-side="right" class="hd-btn m-2 hidden" data-icon="expand"></button>
+
+        <!-- centre -->
+        <main id="centre" class="relative flex min-w-0 flex-1 flex-col">
+          <div class="flex shrink-0 justify-center pt-3">
+            <div class="bg-accent/50 flex items-center rounded-lg border p-0.5">
+              <button id="markBtn" type="button" class="pill-btn" data-tip="把当前分镜交给右边的 agent 修改"><span class="flex" data-icon="mark"></span>标记修改</button>
+              <button id="quickBtn" type="button" class="pill-btn" data-tip="版本、剪辑、声音"><span class="flex" data-icon="edit"></span>快捷编辑</button>
+              <button id="assetsBtn" type="button" class="pill-btn" data-tip="素材、文字样式、音乐、设置"><span class="flex" data-icon="media"></span>素材</button>
+            </div>
+          </div>
+          <div class="flex min-h-0 flex-1 px-6 pt-3">
+            <div id="stage" class="relative flex size-full min-h-0 min-w-0 items-center justify-center overflow-hidden">
+              <canvas id="canvas" class="absolute block rounded-md"></canvas>
+              <div id="stageNote" class="pointer-events-none absolute top-3 left-3 rounded-md bg-black/65 px-2 py-1 text-xs text-white/90 empty:hidden"></div>
+            </div>
+          </div>
+          <div class="grid shrink-0 grid-cols-[1fr_auto_1fr] items-center px-6 pt-2 pb-1">
+            <div></div>
+            <div class="flex items-center gap-3">
+              <button id="prevBtn" type="button" data-tip="上一个分镜" class="ctl-btn" data-icon="prev"></button>
+              <button id="playBtn" type="button" data-tip="播放 / 暂停　空格" class="ctl-btn size-10 [&_svg]:size-6"></button>
+              <button id="nextBtn" type="button" data-tip="下一个分镜" class="ctl-btn" data-icon="next"></button>
+            </div>
+            <div class="flex items-center justify-end gap-3">
+              <span id="segCounter" class="text-muted-foreground text-xs tabular-nums"></span>
+              <button id="fullBtn" type="button" data-tip="全屏预览" class="ctl-btn" data-icon="full"></button>
+            </div>
+          </div>
+
+          <!-- quick edit (properties) and assets popovers -->
+          <div id="quickPop" class="bg-popover absolute top-14 right-4 z-40 hidden max-h-[calc(100%-4.5rem)] w-[23rem] flex-col overflow-hidden rounded-lg border shadow-2xl">
+            <div class="flex h-10 shrink-0 items-center justify-between border-b pr-1.5 pl-3.5">
+              <span class="text-sm font-medium">快捷编辑</span>
+              <button id="quickClose" type="button" class="hd-btn" data-icon="x"></button>
+            </div>
+            <div id="propsPanel" class="panel flex min-h-0 flex-1 overflow-hidden"></div>
+          </div>
+          <div id="assetsPop" class="bg-popover absolute top-14 left-4 z-40 hidden h-[min(32rem,calc(100%-4.5rem))] w-[24rem] flex-col overflow-hidden rounded-lg border shadow-2xl">
+            <div id="assetsPanel" class="panel bg-background flex h-full overflow-hidden">
+              <div class="relative flex">
+                <div id="assetTabs" class="scrollbar-hidden relative flex size-full p-1 flex-col items-center justify-start gap-0.5 overflow-y-auto"></div>
+              </div>
+              <div class="bg-border shrink-0 h-full w-px"></div>
+              <div class="flex-1 overflow-hidden">
+                <div class="relative flex h-full flex-col">
+                  <div class="bg-background h-11 shrink-0 pl-3 pr-2 flex items-center justify-between border-b">
+                    <span id="assetTitle" class="text-muted-foreground text-sm"></span>
+                    <div class="flex items-center gap-1.5"><div id="assetHeadActions" class="flex items-center gap-1.5"></div><button id="assetsClose" type="button" class="hd-btn" data-icon="x"></button></div>
+                  </div>
+                  <div class="scrollbar-hidden size-full overflow-y-auto pt-2">
+                    <div id="assetBody" class="w-full flex-1 px-2 pt-0 pb-4"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- time + scrub -->
+      <div class="flex h-9 shrink-0 items-center gap-4 px-5">
+        <div class="shrink-0 text-xs tabular-nums"><span id="tcNow" class="text-foreground">00:00:00</span><span class="text-muted-foreground"> / </span><span id="tcTotal" class="text-muted-foreground">00:00:00</span></div>
+        <div id="scrub" class="group relative h-4 flex-1 cursor-pointer">
+          <div class="bg-accent absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full"></div>
+          <div id="scrubFill" class="bg-foreground/60 absolute top-1/2 left-0 h-1 -translate-y-1/2 rounded-full"></div>
+        </div>
+        <div class="bg-accent/50 flex shrink-0 items-center rounded-md border p-0.5 text-xs">
+          <button id="viewStrip" type="button" class="seg-btn">分镜</button>
+          <button id="viewTracks" type="button" class="seg-btn">轨道</button>
+        </div>
+      </div>
+
+      <!-- bottom: storyboard strip or the full timeline -->
+      <div id="bottom" class="relative shrink-0 border-t" style="height: var(--bh, 128px)">
+        <div id="hResize" class="absolute inset-x-0 -top-1 z-30 h-2 cursor-row-resize"></div>
+
+        <div id="stripView" class="flex size-full flex-col">
+          <div id="stripScroll" class="scrollbar-thin relative min-h-0 flex-1 overflow-x-auto overflow-y-hidden">
+            <div id="stripInner" class="relative h-full py-3"></div>
+          </div>
+        </div>
+
+        <section id="tracksView" class="hidden size-full flex-col" aria-label="时间轴">
+          <div class="flex h-10 shrink-0 items-center justify-between border-b px-2 py-1">
+            <div class="flex items-center gap-1">
+              <button id="tlSplit" type="button" data-tip="在播放头处分割　S" class="tl-tool" data-icon="split"></button>
+              <button id="tlDup" type="button" data-tip="复制选中　Ctrl D" class="tl-tool" data-icon="copy"></button>
+              <button id="tlDelete" type="button" data-tip="删除选中　Delete" class="tl-tool" data-icon="trash"></button>
+              <div class="bg-border mx-1 h-6 w-px"></div>
+              <button id="tlAddText" type="button" data-tip="在播放头处加文字　T" class="tl-tool" data-icon="text"></button>
+              <button id="tlRedo" type="button" data-tip="标记修改" class="tl-tool" data-icon="refresh"></button>
+            </div>
+            <div class="border-foreground/10 border bg-accent inline-flex h-7 overflow-hidden rounded-lg">
+              <span id="sceneName" class="bg-accent flex h-full items-center px-3 text-sm font-normal cursor-default select-text"></span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button id="zoomOut" type="button" data-tip="缩小" class="tl-tool" data-icon="zout"></button>
+              <input id="zoom" type="range" min="1" max="16" step="0.25" value="1" class="oc-slider w-28">
+              <button id="zoomIn" type="button" data-tip="放大" class="tl-tool" data-icon="zin"></button>
+            </div>
+          </div>
+          <div class="relative flex min-h-0 flex-1 overflow-hidden">
+            <div class="flex shrink-0 flex-col border-r" style="width: 112px">
+              <div class="shrink-0" style="height: 24px"></div>
+              <div class="flex-1 overflow-hidden"><div id="tlHeadRows" class="flex flex-col" style="gap: 6px"></div></div>
+            </div>
+            <div id="tlScroll" class="scrollbar-thin relative isolate flex-1 overflow-auto">
+              <div id="tlInner" class="relative min-h-full">
+                <div id="ruler" class="bg-background sticky top-0 z-30 cursor-default select-none" style="height: 22px"></div>
+                <div id="tracks" class="relative" style="margin-top: 2px"></div>
+                <div id="playhead" class="pointer-events-none absolute top-0 bottom-0 z-40" style="width: 0">
+                  <div class="bg-primary pointer-events-none absolute left-0 h-full w-0.5 -translate-x-1/2"></div>
+                  <div id="playKnob" class="pointer-events-auto absolute top-1 left-0 size-3 -translate-x-1/2 transform cursor-col-resize rounded-full border-2 shadow-xs bg-primary border-primary/50"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- agent chat -->
+    <aside id="chatPanel" class="flex w-[26rem] shrink-0 flex-col border-l">
+      <div class="flex h-11 shrink-0 items-center justify-between border-b px-4">
+        <div class="flex items-center gap-2 text-sm font-medium"><span class="flex [&_svg]:size-4" data-icon="agent"></span>Agent<span id="chatState" class="text-muted-foreground text-xs font-normal"></span></div>
+        <button id="chatStop" type="button" class="hidden h-7 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 text-xs hover:bg-accent [&_svg]:size-3.5"><span class="flex" data-icon="stop"></span>停止</button>
+      </div>
+      <div id="chatScroll" class="scrollbar-thin min-h-0 flex-1 overflow-y-auto px-4 py-4">
+        <div id="chatList" class="flex flex-col gap-4"></div>
+      </div>
+      <div class="shrink-0 p-3 pt-0">
+        <div id="composer" class="bg-accent/40 focus-within:border-foreground/25 flex flex-col gap-2 rounded-xl border p-3">
+          <div id="chips" class="flex flex-wrap gap-1.5"></div>
+          <textarea id="chatInput" rows="2" placeholder="输入你的任何想法" class="placeholder:text-muted-foreground max-h-48 min-h-10 w-full resize-none bg-transparent text-sm leading-relaxed outline-none"></textarea>
+          <div class="flex items-center justify-between">
+            <button id="attachBtn" type="button" data-tip="附上图片或视频" class="hd-btn" data-icon="plus"></button>
+            <button id="sendBtn" type="button" data-tip="发送　Enter" class="bg-foreground text-background inline-flex size-8 cursor-pointer items-center justify-center rounded-lg hover:bg-foreground/85 disabled:cursor-default disabled:opacity-30 [&_svg]:size-4" data-icon="send"></button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div id="modal" class="fixed top-14 right-4 z-50 hidden w-80"><div id="modalBox" class="bg-popover text-popover-foreground flex flex-col rounded-md border p-0 shadow-md"></div></div>
+<div id="toast" class="bg-popover text-popover-foreground pointer-events-none fixed bottom-40 left-1/2 z-50 hidden -translate-x-1/2 rounded-md border px-4 py-2.5 text-sm shadow-lg"></div>
+<div id="tip" class="bg-popover text-popover-foreground pointer-events-none fixed z-50 hidden rounded-sm border px-3 py-1.5 text-sm shadow-md"></div>
+<input id="uploadInput" type="file" multiple accept="video/*,image/*,audio/*" hidden>
+<input id="attachInput" type="file" multiple accept="video/*,image/*,audio/*" hidden>
+<script src="/static/icons.js"></script>
+<script src="/static/editor.js"></script>
+</body>
+</html>

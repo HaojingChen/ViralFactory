@@ -55,7 +55,14 @@ A budget approved in advance answers the cost question only: the user still has 
 faces before anything is generated.
 
 Lead with pictures and keep the text short. Build each page as an image with
-`frames.py board` when the user cannot open a local HTML page.
+`frames.py board` when the user cannot open a local HTML page. When the user works in the
+editor, make the pack a card as well ([cards.md](cards.md)): the cast with the user's
+pictures to pick from, every shot set to replace or keep, each other person with its
+choice, the options, the video model (`"from": "models"`: every model and channel the
+skill has a card for, with what each sends and costs), the likeness pages as a gallery,
+and what is sent where with the cost as facts. Set every value to what you recommend; the
+card's confirm is the yes, unless the user changed the model: then plan for that model and
+show a new card ([cards.md](cards.md#the-video-model)).
 
 - **Likeness page, first.** Per new character, in one row at a size where the face reads:
   the user's picture, the character's sheet, and a face crop from every anchor the
