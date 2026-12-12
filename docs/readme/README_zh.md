@@ -36,7 +36,7 @@
 <tr>
 <td align="center" valign="top"><img src="../assets/skills/history-story.gif" width="180"><br><b>人文历史解说</b><br><sub>电影感的旁白，讲一个地方的故事</sub></td>
 <td align="center" valign="top"><img src="../assets/skills/one-minute.gif" width="180"><br><b>一分钟看懂</b><br><sub>新闻快报的节奏，讲清来龙去脉</sub></td>
-<td align="center" valign="top"><img src="../assets/skills/recast-zh.gif" width="180"><br><b>真人换角</b><br><sub>保留原片动作和镜头，换成你的角色</sub></td>
+<td align="center" valign="top"><a href="#-真人换角"><img src="../assets/skills/recast-zh.svg" width="180"></a><br><b>真人换角</b><br><sub>保留原片动作和镜头，换成你的角色</sub></td>
 <td align="center" valign="top"><a href="#-做自己的技能"><img src="../assets/skills/yours-zh.svg" width="180"></a><br><b>你的技能</b><br><sub>从任何一条喜欢的视频做出来</sub></td>
 </tr>
 </table>
@@ -85,41 +85,15 @@ python3 scripts/vf.py skill install my-style.zip              # 对方导入
 
 ## 🎭 真人换角
 
-<p align="center"><img src="../assets/readme/duel.gif" width="400"><br><sub><b>宿命对决</b> · 15 秒 · 3 个镜头 · 2 个角色</sub></p>
+给 Agent 一段视频和每个角色的一张照片，拿回来的还是同一段视频：镜头、节奏、运镜、背景和声音都不变，里面的人换成你的角色。
 
-<p align="center"><img src="../assets/readme/nol.gif" width="600"><br><sub><b>非凡之爱</b> · 15 秒 · 4 个镜头 · 保留手绘背景</sub></p>
-
-<p align="center"><img src="../assets/readme/cxk.gif" width="600"><br><sub><b>舞台与采访</b> · 59 秒 · 9 个镜头 · 服装跨镜头一致</sub></p>
-
-<p align="center"><img src="../assets/readme/mj.gif" width="600"><br><sub><b>演唱会现场</b> · 50 秒 · 27 个镜头 · 只换表演者</sub></p>
-
-<p align="center"><a href="https://haojingchen.github.io/ViralFactory/">带声音的完整视频，可拖动对比原片</a></p>
+- **视频模型。** 方法在所有模型上都一样，每个模型能接受什么写在各自的模型卡里。Wan 3.0 和本地运行的 MiniMax H3 已经跑过真实任务；Seedance、Runway 和 Wan Animate 目前是按官方文档写的。
+- **需要什么。** 一个视频模型：用云端的（不需要显卡），或者用自己的显卡在本地跑。花钱之前，Agent 会先给整个方案报价（含重做的预留）。
+- **你的视频。** 请用你拥有或已获授权的视频。ViralFactory 不去除水印、台标或平台标识：原片里有的，成片里也会有，开始生成之前 Agent 会告诉你。
 
 <details>
 <summary><b>换角是怎么做出来的</b></summary>
 <br>
-
-《宿命对决》中的一个镜头，以及 Agent 实际生成的文件：
-
-<table>
-<tr>
-<th>原镜头</th>
-<th colspan="2">角色设定图</th>
-<th colspan="3">参考帧</th>
-<th>深度图</th>
-<th>结果</th>
-</tr>
-<tr>
-<td><img src="../assets/pipeline/source.jpg" width="90"></td>
-<td><img src="../assets/pipeline/blue-head.jpg" width="170"></td>
-<td><img src="../assets/pipeline/blue-turnaround.jpg" width="170"></td>
-<td><img src="../assets/pipeline/guide-1.jpg" width="80"></td>
-<td><img src="../assets/pipeline/guide-2.jpg" width="80"></td>
-<td><img src="../assets/pipeline/guide-3.jpg" width="80"></td>
-<td><img src="../assets/pipeline/depth.jpg" width="90"></td>
-<td><img src="../assets/pipeline/result.jpg" width="90"></td>
-</tr>
-</table>
 
 每种输入在生成提示里只负责一件事：
 
@@ -130,7 +104,7 @@ python3 scripts/vf.py skill install my-style.zip              # 对方导入
 | 头部设定图和四视图 | 脸、发型、服装、身材、画风 | — |
 | 参考帧 | 对应时间点的构图和姿势 | 不能盖过设定图 |
 
-方法在所有模型上都一样，每个模型能接受什么写在各自的模型卡里。Wan 3.0 和本地运行的 MiniMax H3 已经跑过真实任务；Seedance、Runway 和 Wan Animate 目前是按官方文档写的。完整流程见 [types/recast](../../skills/viralfactory/types/recast/README.md)。
+完整流程见 [types/recast](../../skills/viralfactory/types/recast/README.md)。
 
 </details>
 
@@ -175,7 +149,7 @@ python3 scripts/vf.py skill install my-style.zip              # 对方导入
 
 ## ⚖️ 免责声明
 
-换角演示中的原片仅用于研究和效果演示，版权归原作者所有。如果你是版权方并希望删除，请提交 issue，我们会尽快处理。讲解示例中的图片来自 Wikimedia Commons，按各自的许可使用，并在视频中注明出处。
+请只对你拥有或已获授权的视频换角。ViralFactory 不去除视频里的水印、台标或平台标识：原片里有的，成片里也会有。讲解示例中的图片来自 Wikimedia Commons，按各自的许可使用，并在视频中注明出处。
 
 ## 📄 开源协议
 

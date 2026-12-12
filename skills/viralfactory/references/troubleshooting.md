@@ -24,7 +24,7 @@ Contents: [The original comes back](#the-original-comes-back) · [Shots and cuts
 | The original shows through a kept shot near a transition. | A dissolve was not rebuilt, or its `mix` range is too short. | [workflow §8.1](workflow.md#81-dissolves-and-fades): widen `mix`, or set `hold_from` / `hold_to` to a clean frame. | 141-shot film: the held frame had to move one frame earlier. |
 | A replaced character inside a kept shot: an overlay, a silhouette, a reflection. | The shot was listed as kept from a small thumbnail. | Make it a replaced shot. Look at every kept shot at full size before generating. | 141-shot film: three shots, found only after the first assembly. |
 | One uncovered frame of the original in the background. | The scene video's mask missed a frame. | Check the mask at 4 fps; regenerate the mask. | General. |
-| A watermark, subtitle or label in the result. | It was in an anchor, a sheet or the source that was sent. | Clean every picture and every sent clip. Look again where detection is weak: bright or busy frames, shot ends. | Wan 3.0 and H3. |
+| A watermark, subtitle or label in the result that the source does not have. | A repaint or a sheet added it, and the model copied it. | Make that picture again without it. A mark that is in the source stays: ViralFactory does not remove marks ([workflow §1](workflow.md#1-shots)). | Wan 3.0 and H3. |
 
 ## Shots and cuts
 

@@ -15,13 +15,16 @@ beside this one or wherever `$VF_ROOT` points; without it, tell the user this sk
 ViralFactory installed.
 
 What this skill adds is only the starting point people see: they bring a source video and one
-picture per character, and say who becomes whom ("女主换成照片 1，男主换成照片 2，去掉水印").
+picture per character, and say who becomes whom ("女主换成照片 1，男主换成照片 2").
 Ask for anything missing in that one confirmation card, not in a string of questions.
+
+ViralFactory does not remove watermarks, logos or platform marks. When the source carries
+one, say on the card that it will stay in the result, and that recasting someone else's
+video needs the owner's permission.
 
 Nothing is generated before the user confirms the card; the model, what is uploaded and the
 cost are on it. Show the result side by side with the source.
 
 ## Examples
 
-No example films ship with this skill. Recasts made with it are on the project page:
-https://haojingchen.github.io/ViralFactory/
+No example films ship with this skill.

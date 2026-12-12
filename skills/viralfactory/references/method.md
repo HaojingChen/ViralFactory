@@ -44,10 +44,10 @@ slot.
 | Role | Carries | Must not carry | Where it lives |
 | --- | --- | --- | --- |
 | `motion` | Timing, movement, camera, blocking and who is in front of whom, as a structure video (a depth map). | The original's look. Outlines of parts the new character does not have. | `depth/<window>.mp4` |
-| `source` | The window's own footage, for a model that edits a video or follows a performance. | Watermarks or text you do not want back. | `windows/<window>.mp4` |
+| `source` | The window's own footage, for a model that edits a video or follows a performance. | Anything added to it. A mark in the footage comes back in the result ([workflow §1](workflow.md#1-shots)). | `windows/<window>.mp4` |
 | `scene` | Background, effects and people who stay, with every replaced person hidden under a flat grey shape. | Any uncovered frame of a replaced person. | `masked/<window>.mp4` |
 | `identity` | Who a new character is: face, hair, clothes, build, drawing style. | A scene, a pose to copy, text, labels. | `sheets/<id>-…` |
-| `anchor` | What the picture looks like at one known moment: a frame of the result, repainted. | Any part of a replaced person. Marks, subtitles, borders. | `guides/<shot>-f<frame>-guide.png` |
+| `anchor` | What the picture looks like at one known moment: a frame of the result, repainted. | Any part of a replaced person. Text, a mark or a border the still does not have. | `guides/<shot>-f<frame>-guide.png` |
 | `first_pass` | An earlier result whose motion is right and whose look is not. | — | `gen/<window>/<attempt>/output.mp4` |
 
 Sound is not a role. The result always gets the original soundtrack back, and whatever a

@@ -549,7 +549,7 @@ def discover_anchors(root: Path, shot: str) -> tuple[list[tuple[int, Path]], str
 
 
 def discover_kept(root: Path, shot: str) -> list[tuple[int, Path]]:
-    """Original stills of a kept shot, cleaned of marks and not repainted: guides/<shot>-f<frame>-keep[-vN].<ext>."""
+    """Original stills of a kept shot, as they are and not repainted: guides/<shot>-f<frame>-keep[-vN].<ext>."""
     g = root / "guides"
     found: dict[int, tuple[int, Path]] = {}
     for f in sorted(g.glob(f"{shot}-f*-keep*")) if g.is_dir() else []:

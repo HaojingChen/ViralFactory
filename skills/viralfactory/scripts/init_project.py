@@ -117,7 +117,6 @@ def main() -> None:
         # What the image model you use can do; sheet layouts follow from it (references/workflow.md §3).
         "image_model": {"name": "", "max_reference_images": None, "note": ""},
         "style": "match-source",
-        "remove_watermark": False,
         "confirm": "once",
         "cast": cast_json,
         "budget": {"currency": "", "confirmed": None, "spent": 0},

@@ -88,12 +88,9 @@
     <div class="phone" id="phone" style="--acc:#f5b41a">
       <div class="screen">
         <video id="reel" src="media/skills/quick-science.mp4" poster="media/skills/quick-science.jpg" muted playsinline preload="metadata"></video>
-        <div class="compare vertical" id="reelCompare" data-compare data-start="50" hidden>
-          <video class="before" data-src="media/duel-before.mp4" poster="media/duel-poster.jpg" muted loop playsinline preload="none"></video>
-          <video class="after" data-src="media/duel-after.mp4" poster="media/duel-poster.jpg" muted loop playsinline preload="none"></video>
-          <div class="handle"><span></span></div>
-          <span class="tag l"><span lang="en">Original</span><span lang="zh">原片</span></span>
-          <span class="tag r"><span lang="en">Recast</span><span lang="zh">换角后</span></span>
+        <div class="art" id="reelArt" hidden>
+          <img lang="en" src="assets/skills/recast-en.svg" alt="Your clip plus your pictures gives the same clip back, with the same shots and timing and your characters in it." width="200" height="356">
+          <img lang="zh" src="assets/skills/recast-zh.svg" alt="你的视频加上你的照片，得到同一段视频：镜头和节奏不变，人换成你的角色" width="200" height="356">
         </div>
         <div class="bar" aria-hidden="true"><i id="reelBar"></i></div>
       </div>
@@ -106,7 +103,7 @@
       <p data-for="tech-decoded" hidden><span lang="en">Example: how a QR code is read. 47 seconds, narrated in Chinese.</span><span lang="zh">示例：二维码是怎么工作的，47 秒。</span></p>
       <p data-for="history-story" hidden><span lang="en">Example: the Mogao Caves of Dunhuang. 86 seconds, narrated in Chinese.</span><span lang="zh">示例：敦煌莫高窟，86 秒。</span></p>
       <p data-for="one-minute" hidden><span lang="en">Example: where time zones came from. 39 seconds, narrated in Chinese.</span><span lang="zh">示例：时区是怎么来的，39 秒。</span></p>
-      <p data-for="recast" hidden><span lang="en">Example: a club clip, two characters recast. Drag to compare with the original.</span><span lang="zh">示例：夜店片段，换了两个角色。拖动对比原片。</span></p>
+      <p data-for="recast" hidden><span lang="en">The same clip, with the same shots, timing and camera, and your own characters in it. Needs a video model, on your GPU or hosted.</span><span lang="zh">同一段视频，镜头、节奏和运镜都不变，人换成你自己的角色。需要视频模型，用自己的显卡或云端都可以。</span></p>
     </div>
   </div>
 </section>
@@ -182,196 +179,13 @@ python3 scripts/vf.py skill install my-style.zip</span></code></pre>
 <section class="section" id="recast">
   <div class="head">
     <h2><span lang="en">The recast skill</span><span lang="zh">真人换角技能</span></h2>
-    <p><span lang="en">Keep the motion, camera, cuts and sound of a clip, and change who is in it. This skill needs a video model: a local one on your own GPU, or one in the cloud. The agent prices the whole plan before anything is spent.</span><span lang="zh">保留原片的动作、运镜、剪辑和声音，只换里面的人。这个技能需要视频模型：可以用自己的显卡在本地跑，也可以用云端的。花钱之前，Agent 会先给整个方案报价。</span></p>
+    <p><span lang="en">Give the agent a clip and one picture of each character. You get the same clip back, with the same shots, timing and camera, and your characters in it.</span><span lang="zh">给 Agent 一段视频和每个角色的一张照片，拿回来的还是同一段视频：镜头、节奏和运镜都不变，里面的人换成你的角色。</span></p>
   </div>
-
-  <div class="tabs" role="tablist">
-    <button role="tab" class="on" data-case="cxk"><span lang="en">Stage and interview</span><span lang="zh">舞台与采访</span></button>
-    <button role="tab" data-case="mj"><span lang="en">Concert</span><span lang="zh">演唱会</span></button>
-    <button role="tab" data-case="duel"><span lang="en">Club, two characters</span><span lang="zh">夜店，双人</span></button>
-    <button role="tab" data-case="nol"><span lang="en">Animation, two characters</span><span lang="zh">动画，双人</span></button>
+  <div class="three">
+    <p><b><span lang="en">The video model you choose.</span><span lang="zh">视频模型由你选。</span></b> <span lang="en">Wan 3.0 and a locally run MiniMax H3 have carried real jobs; Seedance, Runway and Wan Animate are set up from their documentation.</span><span lang="zh">Wan 3.0 和本地运行的 MiniMax H3 已经跑过真实任务；Seedance、Runway 和 Wan Animate 目前按官方文档接入。</span></p>
+    <p><b><span lang="en">A GPU or a hosted model.</span><span lang="zh">自己的显卡，或者云端模型。</span></b> <span lang="en">Run the model on your own GPU, or use a hosted one and need no GPU. The agent prices the whole plan before anything is spent.</span><span lang="zh">可以用自己的显卡在本地跑，也可以用云端的（不需要显卡）。花钱之前，Agent 会先给整个方案报价。</span></p>
+    <p><b><span lang="en">Footage you may use.</span><span lang="zh">只用有权使用的视频。</span></b> <span lang="en">Recast footage you own or have permission to use. ViralFactory does not remove watermarks, logos or platform marks: a mark in the clip stays in the result.</span><span lang="zh">请用你自己拥有或已获授权的视频。ViralFactory 不去除水印、台标或平台标识，原片里有的，成片里也会有。</span></p>
   </div>
-
-  <div class="case" data-case="cxk">
-    <div class="player">
-      <div class="compare" data-compare data-start="50">
-        <video class="before" data-src="media/cxk-before.mp4" poster="media/cxk-poster.jpg" muted loop playsinline preload="none"></video>
-        <video class="after" data-src="media/cxk-after.mp4" poster="media/cxk-poster.jpg" muted loop playsinline preload="none"></video>
-        <div class="handle"><span></span></div>
-        <span class="tag l"><span lang="en">Original</span><span lang="zh">原片</span></span>
-        <span class="tag r"><span lang="en">Recast</span><span lang="zh">换角后</span></span>
-      </div>
-    </div>
-    <aside class="meta">
-      <h3><span lang="en">Stage and Interview</span><span lang="zh">舞台与采访</span></h3>
-      <p><span lang="en">A minute-long trainee video: an interview, a dance with a coat taken off mid-move, and a basketball. The costume and props stay the same across all nine shots.</span><span lang="zh">一分钟的练习生视频：采访、跳舞时脱外套、打篮球。九个镜头里服装和道具都保持一致。</span></p>
-      <dl>
-        <div><dt><span lang="en">Length</span><span lang="zh">时长</span></dt><dd><span lang="en">59 s</span><span lang="zh">59 秒</span></dd></div>
-        <div><dt><span lang="en">Shots</span><span lang="zh">镜头</span></dt><dd>9</dd></div>
-        <div><dt><span lang="en">Characters</span><span lang="zh">角色</span></dt><dd>1</dd></div>
-        <div><dt><span lang="en">Model</span><span lang="zh">模型</span></dt><dd>Wan 3.0, 720P</dd></div>
-      </dl>
-      <div class="controls">
-        <button data-view="split" class="on"><span lang="en">Compare</span><span lang="zh">对比</span></button>
-        <button data-view="before"><span lang="en">Original</span><span lang="zh">原片</span></button>
-        <button data-view="after"><span lang="en">Recast</span><span lang="zh">换角后</span></button>
-        <button data-sound class="snd" aria-label="Sound"><span class="off"><span lang="en">Sound on</span><span lang="zh">打开声音</span></span><span class="onx"><span lang="en">Sound off</span><span lang="zh">关闭声音</span></span></button>
-      </div>
-    </aside>
-  </div>
-
-  <div class="case" data-case="mj" hidden>
-    <div class="player">
-      <div class="compare four3" data-compare data-start="50">
-        <video class="before" data-src="media/mj-before.mp4" poster="media/mj-poster.jpg" muted loop playsinline preload="none"></video>
-        <video class="after" data-src="media/mj-after.mp4" poster="media/mj-poster.jpg" muted loop playsinline preload="none"></video>
-        <div class="handle"><span></span></div>
-        <span class="tag l"><span lang="en">Original</span><span lang="zh">原片</span></span>
-        <span class="tag r"><span lang="en">Recast</span><span lang="zh">换角后</span></span>
-      </div>
-    </div>
-    <aside class="meta">
-      <h3><span lang="en">Live Concert</span><span lang="zh">演唱会</span></h3>
-      <p><span lang="en">Fifty seconds of archival concert footage with pyrotechnics, rain lights, crowd cutaways and fast cuts. Each of the 27 shots is recast only where the performer appears.</span><span lang="zh">五十秒的演唱会资料片，有烟火、雨幕灯光、观众镜头和快速剪辑。27 个镜头里，只在表演者出现的地方换角。</span></p>
-      <dl>
-        <div><dt><span lang="en">Length</span><span lang="zh">时长</span></dt><dd><span lang="en">50 s</span><span lang="zh">50 秒</span></dd></div>
-        <div><dt><span lang="en">Shots</span><span lang="zh">镜头</span></dt><dd>27</dd></div>
-        <div><dt><span lang="en">Characters</span><span lang="zh">角色</span></dt><dd>1</dd></div>
-        <div><dt><span lang="en">Model</span><span lang="zh">模型</span></dt><dd>Wan 3.0, 720P</dd></div>
-      </dl>
-      <div class="controls">
-        <button data-view="split" class="on"><span lang="en">Compare</span><span lang="zh">对比</span></button>
-        <button data-view="before"><span lang="en">Original</span><span lang="zh">原片</span></button>
-        <button data-view="after"><span lang="en">Recast</span><span lang="zh">换角后</span></button>
-        <button data-sound class="snd" aria-label="Sound"><span class="off"><span lang="en">Sound on</span><span lang="zh">打开声音</span></span><span class="onx"><span lang="en">Sound off</span><span lang="zh">关闭声音</span></span></button>
-      </div>
-    </aside>
-  </div>
-
-  <div class="case" data-case="duel" hidden>
-    <div class="player vertical">
-      <div class="compare vertical" data-compare data-start="50">
-        <video class="before" data-src="media/duel-before.mp4" poster="media/duel-poster.jpg" muted loop playsinline preload="none"></video>
-        <video class="after" data-src="media/duel-after.mp4" poster="media/duel-poster.jpg" muted loop playsinline preload="none"></video>
-        <div class="handle"><span></span></div>
-        <span class="tag l"><span lang="en">Original</span><span lang="zh">原片</span></span>
-        <span class="tag r"><span lang="en">Recast</span><span lang="zh">换角后</span></span>
-      </div>
-    </div>
-    <aside class="meta">
-      <h3><span lang="en">Fated Duel</span><span lang="zh">宿命对决</span></h3>
-      <p><span lang="en">A vertical club clip with three cuts. The spectator on the balcony and the dancer on the floor become two different characters, and each shot keeps its own depth, blur and light.</span><span lang="zh">一段三个镜头的竖屏夜店片段。楼上的观众和舞池里的舞者换成两个不同的角色，每个镜头的景深、虚化和灯光都保留原样。</span></p>
-      <dl>
-        <div><dt><span lang="en">Length</span><span lang="zh">时长</span></dt><dd><span lang="en">15 s</span><span lang="zh">15 秒</span></dd></div>
-        <div><dt><span lang="en">Shots</span><span lang="zh">镜头</span></dt><dd>3</dd></div>
-        <div><dt><span lang="en">Characters</span><span lang="zh">角色</span></dt><dd>2</dd></div>
-        <div><dt><span lang="en">Model</span><span lang="zh">模型</span></dt><dd>Wan 3.0, 720P</dd></div>
-      </dl>
-      <div class="controls">
-        <button data-view="split" class="on"><span lang="en">Compare</span><span lang="zh">对比</span></button>
-        <button data-view="before"><span lang="en">Original</span><span lang="zh">原片</span></button>
-        <button data-view="after"><span lang="en">Recast</span><span lang="zh">换角后</span></button>
-        <button data-sound class="snd" aria-label="Sound"><span class="off"><span lang="en">Sound on</span><span lang="zh">打开声音</span></span><span class="onx"><span lang="en">Sound off</span><span lang="zh">关闭声音</span></span></button>
-      </div>
-    </aside>
-  </div>
-
-  <div class="case" data-case="nol" hidden>
-    <div class="player">
-      <div class="compare" data-compare data-start="50">
-        <video class="before" data-src="media/nol-before.mp4" poster="media/nol-poster.jpg" muted loop playsinline preload="none"></video>
-        <video class="after" data-src="media/nol-after.mp4" poster="media/nol-poster.jpg" muted loop playsinline preload="none"></video>
-        <div class="handle"><span></span></div>
-        <span class="tag l"><span lang="en">Original</span><span lang="zh">原片</span></span>
-        <span class="tag r"><span lang="en">Recast</span><span lang="zh">换角后</span></span>
-      </div>
-    </div>
-    <aside class="meta">
-      <h3><span lang="en">No Ordinary Love</span><span lang="zh">非凡之爱</span></h3>
-      <p><span lang="en">The opening of a hand-drawn animated short: a window, a poppy field, a top-down shot inside a heart and a walk down the street. Both leads become anime characters while every painted background stays.</span><span lang="zh">一部手绘动画短片的开头：窗边、罂粟花田、心形里的俯拍、走在街上。两位主角换成动漫角色，手绘背景全部保留。</span></p>
-      <dl>
-        <div><dt><span lang="en">Length</span><span lang="zh">时长</span></dt><dd><span lang="en">15 s</span><span lang="zh">15 秒</span></dd></div>
-        <div><dt><span lang="en">Shots</span><span lang="zh">镜头</span></dt><dd>4</dd></div>
-        <div><dt><span lang="en">Characters</span><span lang="zh">角色</span></dt><dd>2</dd></div>
-        <div><dt><span lang="en">Model</span><span lang="zh">模型</span></dt><dd>Wan 3.0, 720P</dd></div>
-      </dl>
-      <div class="controls">
-        <button data-view="split" class="on"><span lang="en">Compare</span><span lang="zh">对比</span></button>
-        <button data-view="before"><span lang="en">Original</span><span lang="zh">原片</span></button>
-        <button data-view="after"><span lang="en">Recast</span><span lang="zh">换角后</span></button>
-        <button data-sound class="snd" aria-label="Sound"><span class="off"><span lang="en">Sound on</span><span lang="zh">打开声音</span></span><span class="onx"><span lang="en">Sound off</span><span lang="zh">关闭声音</span></span></button>
-      </div>
-    </aside>
-  </div>
-
-  <details class="more">
-    <summary><span lang="en">Every step of one shot</span><span lang="zh">一个镜头的每一步</span></summary>
-    <p class="more-lead"><span lang="en">The middle shot of Fated Duel, with the files the agent made at each step.</span><span lang="zh">以《宿命对决》的中间镜头为例，每一步都是 Agent 实际做出的文件。</span></p>
-    <ol class="pipeline">
-      <li>
-        <div class="step"><h4><span lang="en">Cut into shots</span><span lang="zh">切分镜头</span></h4><p><span lang="en">Find every cut and decide which shots need a new character and which stay as they are.</span><span lang="zh">找出每个剪辑点，判断哪些镜头要换角色、哪些保持原样。</span></p></div>
-        <div class="stage tiles">
-          <figure class="dim"><img loading="lazy" src="assets/pipeline/shot-1.jpg" alt=""><figcaption><span lang="en">#1, 0–5 s</span><span lang="zh">第 1 镜，0–5 秒</span></figcaption></figure>
-          <figure class="cur"><video data-src="assets/pipeline/source.mp4" poster="assets/pipeline/source.jpg" muted loop playsinline preload="none"></video><figcaption><span lang="en">#2, 5–10 s</span><span lang="zh">第 2 镜，5–10 秒</span></figcaption></figure>
-          <figure class="dim"><img loading="lazy" src="assets/pipeline/shot-3.jpg" alt=""><figcaption><span lang="en">#3, 10–15 s</span><span lang="zh">第 3 镜，10–15 秒</span></figcaption></figure>
-        </div>
-      </li>
-      <li>
-        <div class="step"><h4><span lang="en">Character sheets</span><span lang="zh">角色设定图</span></h4><p><span lang="en">From a single picture, draw a head sheet for the face and a four-view turnaround for hair, outfit and body.</span><span lang="zh">从一张图画出头部设定图（脸）和四视图（发型、服装、身材）。</span></p></div>
-        <div class="stage sheets" data-sheets>
-          <div class="who" role="tablist">
-            <button type="button" class="on" data-who="blue"><i style="background:#4a5fd0"></i><span lang="en">Character A</span><span lang="zh">角色 A</span></button>
-            <button type="button" data-who="orange"><i style="background:#ee7a3a"></i><span lang="en">Character B</span><span lang="zh">角色 B</span></button>
-          </div>
-          <div class="sheet-pair on" data-who="blue">
-            <figure><img loading="lazy" src="assets/pipeline/blue-head.jpg" alt=""><figcaption><span lang="en">Head sheet</span><span lang="zh">头部设定图</span></figcaption></figure>
-            <figure><img loading="lazy" src="assets/pipeline/blue-turnaround.jpg" alt=""><figcaption><span lang="en">Turnaround</span><span lang="zh">四视图</span></figcaption></figure>
-          </div>
-          <div class="sheet-pair" data-who="orange">
-            <figure><img loading="lazy" src="assets/pipeline/orange-head.jpg" alt=""><figcaption><span lang="en">Head sheet</span><span lang="zh">头部设定图</span></figcaption></figure>
-            <figure><img loading="lazy" src="assets/pipeline/orange-turnaround.jpg" alt=""><figcaption><span lang="en">Turnaround</span><span lang="zh">四视图</span></figcaption></figure>
-          </div>
-        </div>
-      </li>
-      <li>
-        <div class="step"><h4><span lang="en">Reference frames</span><span lang="zh">参考帧</span></h4><p><span lang="en">Pick a few key moments and repaint each with the new characters, in the original framing and pose.</span><span lang="zh">挑几个关键时刻，按原片的构图和姿势，把新角色画进去。</span></p></div>
-        <div class="stage tiles">
-          <figure><img loading="lazy" src="assets/pipeline/guide-1.jpg" alt=""><figcaption><span lang="en">0.0 s</span><span lang="zh">0.0 秒</span></figcaption></figure>
-          <figure><img loading="lazy" src="assets/pipeline/guide-2.jpg" alt=""><figcaption><span lang="en">2.3 s</span><span lang="zh">2.3 秒</span></figcaption></figure>
-          <figure><img loading="lazy" src="assets/pipeline/guide-3.jpg" alt=""><figcaption><span lang="en">4.7 s</span><span lang="zh">4.7 秒</span></figcaption></figure>
-        </div>
-      </li>
-      <li>
-        <div class="step"><h4><span lang="en">Depth</span><span lang="zh">深度图</span></h4><p><span lang="en">A depth video of the shot, frame for frame, carries who is in front and who is behind.</span><span lang="zh">逐帧对齐的深度视频，说明谁在前、谁在后。</span></p></div>
-        <div class="stage tiles" data-sync>
-          <figure><video data-src="assets/pipeline/source.mp4" poster="assets/pipeline/source.jpg" muted loop playsinline preload="none"></video><figcaption><span lang="en">Shot</span><span lang="zh">原镜头</span></figcaption></figure>
-          <figure><video data-src="assets/pipeline/depth.mp4" poster="assets/pipeline/depth.jpg" muted loop playsinline preload="none"></video><figcaption><span lang="en">Depth</span><span lang="zh">深度图</span></figcaption></figure>
-        </div>
-      </li>
-      <li>
-        <div class="step"><h4><span lang="en">Generate</span><span lang="zh">生成</span></h4><p><span lang="en">Each input does one job in a short prompt to the video model you chose.</span><span lang="zh">每种输入在生成提示里只负责一件事，交给你选的视频模型。</span></p></div>
-        <div class="stage gen">
-          <ul class="inputs">
-            <li><img loading="lazy" src="assets/pipeline/source.jpg" alt=""><div><b><span lang="en">Original shot</span><span lang="zh">原镜头</span></b><span lang="en">motion, camera, background</span><span lang="zh">动作、运镜、背景</span></div></li>
-            <li><img loading="lazy" src="assets/pipeline/depth.jpg" alt=""><div><b><span lang="en">Depth</span><span lang="zh">深度图</span></b><span lang="en">who is in front</span><span lang="zh">前后遮挡</span></div></li>
-            <li><img loading="lazy" src="assets/pipeline/blue-head.jpg" alt="" style="object-position:0 30%"><div><b><span lang="en">Character sheets</span><span lang="zh">设定图</span></b><span lang="en">face, hair, outfit</span><span lang="zh">脸、发型、服装</span></div></li>
-            <li><img loading="lazy" src="assets/pipeline/guide-2.jpg" alt=""><div><b><span lang="en">Reference frames</span><span lang="zh">参考帧</span></b><span lang="en">the picture at key moments</span><span lang="zh">关键时刻的画面</span></div></li>
-          </ul>
-          <figure class="result"><video data-src="assets/pipeline/result.mp4" poster="assets/pipeline/result.jpg" muted loop playsinline preload="none"></video><figcaption><span lang="en">Result</span><span lang="zh">结果</span></figcaption></figure>
-        </div>
-      </li>
-      <li>
-        <div class="step"><h4><span lang="en">Check, redo, assemble</span><span lang="zh">质检、重做、拼接</span></h4><p><span lang="en">The agent checks faces and timing on its own, makes only the failed parts again, and puts the film back on the original sound.</span><span lang="zh">Agent 自己检查脸和动作节奏，只重做不合格的部分，最后按原片的声音拼回去。</span></p></div>
-        <div class="stage checklist">
-          <div class="chk ok"><span lang="en">Matches the character sheets</span><span lang="zh">和设定图一致</span></div>
-          <div class="chk ok"><span lang="en">No trace of the original actor</span><span lang="zh">没有原角色残留</span></div>
-          <div class="chk ok"><span lang="en">Motion on the original beat</span><span lang="zh">动作踩在原片节奏上</span></div>
-          <div class="chk ok"><span lang="en">Right people in front and behind</span><span lang="zh">遮挡和人数正确</span></div>
-          <div class="chk redo"><span lang="en">A failed part is cut again and made again</span><span lang="zh">不合格的片段重新截取、重新生成</span></div>
-        </div>
-      </li>
-    </ol>
-  </details>
 </section>
 
 <!-- ============================================================ get started -->
@@ -502,7 +316,7 @@ py scripts/vf.py studio $HOME\my-videos</code></pre>
     </div>
     <p><span lang="en">All pictures are from Wikimedia Commons and are used under the licence shown; each is also credited inside its video.</span><span lang="zh">所有图片均来自 Wikimedia Commons，按所示许可使用，并在视频里标注了出处。</span></p>
   </details>
-  <p><span lang="en">The original clips in the recast examples are shown for research and demonstration only; all rights remain with their owners. Contact us and we will take any clip down.</span><span lang="zh">换角示例中的原片仅用于研究和效果演示，版权归原作者所有。如需删除，请联系我们。</span></p>
+  <p><span lang="en">Recast only footage you own or have permission to use. ViralFactory does not remove watermarks, logos or platform marks from footage.</span><span lang="zh">请只对你拥有或已获授权的视频换角。ViralFactory 不去除视频里的水印、台标或平台标识。</span></p>
   <p><a href="https://github.com/HaojingChen/ViralFactory">GitHub</a> <span class="sep" aria-hidden="true"></span> <a href="https://github.com/HaojingChen/ViralFactory/blob/main/LICENSE"><span lang="en">MIT License</span><span lang="zh">MIT 协议</span></a> <span class="sep" aria-hidden="true"></span> © 2026 ViralFactory</p>
 </footer>
 

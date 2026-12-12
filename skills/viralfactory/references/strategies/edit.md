@@ -37,7 +37,7 @@ footage or a real person's photo may be refused at input review.
 
 | Role | What you prepare | Notes |
 | --- | --- | --- |
-| `source` | `windows/<window>.mp4`: the window's shots joined (`conform.py join plan.json --role source`). | From the cleaned shots when a watermark was removed. Some services want a hosted address: [adapters.md](../adapters.md#hosted-files-locators). |
+| `source` | `windows/<window>.mp4`: the window's shots joined (`conform.py join plan.json --role source`). | The shots as they are: a mark in them comes back in the result. Some services want a hosted address: [adapters.md](../adapters.md#hosted-files-locators). |
 | `identity` | Each character's sheets, where the model has a slot for character pictures. | On a model without one (Runway Aleph), identity rides on the anchors. |
 | `anchor` | A repainted frame, placed at its time where the model can place one. | Optional where character pictures exist; required where they do not: one per shot at least. |
 
@@ -73,6 +73,6 @@ Another project's notes on H3 name the places, and they are where to look on any
 | A figure that was never replaced. | Small, distant or half-hidden people; people who enter late. |
 | The original returning after a break in the picture. | The frames after a black frame, a flash or a fast pan. |
 | Traits that blend rather than replace: the original's eye colour, hat or hair on the new face. | Every likeness row, next to the keep-and-remove list. |
-| The source's watermark or subtitles. | They were in the footage you sent: clean it first. |
+| Text or a mark that is not in the source. | Corners and edges of every window. A mark that is in the source stays. |
 
 Check every second, not samples. Record what you find in the card (`source_leak`).

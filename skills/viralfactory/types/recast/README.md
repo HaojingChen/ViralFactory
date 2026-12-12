@@ -3,7 +3,7 @@
 Replace the people or characters in an existing video with the user's own, keeping the
 original background, motion, camera, cuts and sound. This guide is the whole procedure; the
 built-in skill `skills/recast/` is its gallery entry. Turn a short request such as "replace
-the two leads in this clip with these two pictures, 15 s, remove the watermark" into a
+the two leads in this clip with these two pictures, 15 s" into a
 finished video. You plan, run, review and repair every step yourself, and ask the user to
 confirm **once**, just before any video is generated. The deliverables are `final.mp4`, a
 review record for every shot, and `replay/index.html`, a page that shows the whole run from
@@ -93,7 +93,9 @@ a card cannot override them.
    first half of a shot. So the original footage is an input only when the strategy is
    built on it (`edit`, `animate`), the user agreed to that upload, and every second of
    the result is then checked for the original returning. Anchors and sheets never show a
-   replaced person, and carry no text, mark or label, because models copy those too.
+   replaced person, and add no text, mark or label, because models copy those too. A mark
+   already in the source is left alone: ViralFactory does not remove watermarks, logos or
+   platform marks, so the user is told it will stay ([workflow §1](../../references/workflow.md#1-shots)).
 6. **Read the card; probe what is not tested.** Before planning, read the whole card
    (`models.py show`): its notes hold what cost somebody a failed run. Evidence is one of
    `tested`, `reported`, `docs`, `unknown`, `avoid`. A model, channel or strategy below
@@ -136,7 +138,7 @@ a card cannot override them.
 ## Choose the path
 
 Use the **quick path** when the range is one continuous shot that fits one request on the
-chosen model, has one or two characters to replace, and no watermark must be removed.
+chosen model and has one or two characters to replace.
 Then `shots.json` has one shot, the plan has one window, the pilot is the job itself, and
 the cross-shot check is skipped. Everything else, including the confirmation, stays.
 
@@ -177,12 +179,12 @@ linked sections are what you follow.
 
 | # | Stage | What you do | Follow |
 | --- | --- | --- | --- |
-| 1 | `S1_input` | Fill `viralfactory.json`: range, watermark, each cast member's `name`, `replaces`, `real_person`, `faceless`. Choose the model, channel and strategy (`models.py list`, then `models.py show`) and set `video`. Plan a probe if the route is below `tested`. | [workflow §0](../../references/workflow.md#0-ground-rules) · [method](../../references/method.md) · [models](../../references/models.md) |
-| 2 | `S2_shots` | `shots.py detect`, `audit.py cuts`, open every strip, correct `shots.json` (merge same-drawing splits, boundaries on the jump, inserts, dissolves, still shots), then `shots.py split` and `audio`. Remove the watermark if asked. | [§1](../../references/workflow.md#1-shots) |
+| 1 | `S1_input` | Fill `viralfactory.json`: range, each cast member's `name`, `replaces`, `real_person`, `faceless`. Choose the model, channel and strategy (`models.py list`, then `models.py show`) and set `video`. Plan a probe if the route is below `tested`. | [workflow §0](../../references/workflow.md#0-ground-rules) · [method](../../references/method.md) · [models](../../references/models.md) |
+| 2 | `S2_shots` | `shots.py detect`, `audit.py cuts`, open every strip, correct `shots.json` (merge same-drawing splits, boundaries on the jump, inserts, dissolves, still shots), then `shots.py split` and `audio`. Note any watermark, logo or platform mark: it stays, and the pack says so. | [§1](../../references/workflow.md#1-shots) |
 | 3 | `S2_shots` | In `review/prep.md`: the shot list (replace / still / keep, who), switch points, props and wardrobe, head angles, the keep-and-remove list. Look at every kept shot at full size. | [§2](../../references/workflow.md#2-preparation) |
 | 4 | `S2_shots` | `plan.py windows` writes `plan.json`: the windows this model allows. Build what the strategy needs as a carrier and `conform.py join` it per window. | [§5.1–5.2](../../references/workflow.md#5-plan-and-generate) · the strategy's page |
 | 5 | `S3_sheets` | Per character, the face and body references the image model and the card call for. Identity first: nothing is made from a sheet that is not recognisable next to the user's picture. Prompt saved before each call; passes in `review/sheets.md`. | [§3](../../references/workflow.md#3-character-sheets) · [prompts §3](../../references/prompts.md#3-character-sheets) |
-| 6 | `S4_guides` | Anchors: as many and where the plan and the card allow, never from a mix frame. Clean, repaint, review each next to the user's picture; passes in `review/guides/<shot>.md`. | [§4](../../references/workflow.md#4-anchors) · [review](../../references/review.md#anchor-review) |
+| 6 | `S4_guides` | Anchors: as many and where the plan and the card allow, never from a mix frame. Repaint (adding no text or mark), review each next to the user's picture; passes in `review/guides/<shot>.md`. | [§4](../../references/workflow.md#4-anchors) · [review](../../references/review.md#anchor-review) |
 | 7 | `S4_guides` | `plan.py fill` lists each window's inputs and says what was given up; `plan.py labels <window>` shows how the prompt names them; write `prompts/video/<window>.md` in the card's format; `plan.py check`. | [§5.2–5.3](../../references/workflow.md#52-windows) · [prompts §5](../../references/prompts.md#5-video-prompts) |
 | 8 | `S5_confirm` | Write the confirmation pack, `review/confirm.md` (likeness page first; `agreement.py draft` gives what is sent where and the cost). Then `check_project.py prep`: fix every FAIL before going on. When the user works in the editor, the pack is also a card (`card.py new`): cast, shots, other people, options, the video model (filled from `models/`, so the user can pick any model and channel), likeness pictures, cost. | [§0.3](../../references/workflow.md#03-the-single-confirmation), [cards.md](../../references/cards.md) |
 | ✋ | `S5_confirm` | `build_replay.py`, send the pack (or show the card and end the turn), **wait**. On a yes (the card's confirm, or `card.py decide` for a yes in words), apply its values, record it as a decision and `agreement.py write --cap N`. If the user picked another model, plan for it and show a new card first. | [§0.3](../../references/workflow.md#03-the-single-confirmation) |
@@ -260,7 +262,7 @@ One folder per job. Nothing is overwritten: a new version or attempt gets a new 
   masked/<shot>.mp4  -> masked/<window>.mp4    scene, replaced people hidden (optional)
   sheets/<id>-head.png  <id>-turnaround[-<outfit>].png  <id>-sheet[-<outfit>].png
   guides/<shot>-f<frame>.png (stills)  <shot>-f<frame>-guide[-vN].png (anchors)
-          <shot>-f<frame>-keep.png (a kept shot's own frame, cleaned, used as its anchor)
+          <shot>-f<frame>-keep.png (a kept shot's own frame, as it is, used as its anchor)
   prompts/sheets/  prompts/guides/  prompts/video/<window>.md      exact prompt text
   gen/<window>/<attempt>/   request.json  wire.json  output.mp4  (split record next to it)
   final-shots/<shot>.mp4

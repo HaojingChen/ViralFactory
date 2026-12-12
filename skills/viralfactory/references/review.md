@@ -72,11 +72,12 @@ speed?
   little higher, an effect arriving slightly early, a weaker push-in.
 - Small differences in background, lighting or colour that keep the scene readable.
 
-A free local fix (a quick inpaint, an original frame where no replaced character is
-visible) is fine for a log-only item when it takes minutes. The final report lists every
-log-only item, so the user can promote one. When unsure, view the stretch at playback
-size (a 4 fps sheet, not a full-size crop) and judge by what is noticeable there. The user
-can move the bar either way at any time; what they say outranks this list.
+A free local fix (a quick touch-up of a small leftover of the original character, or an
+original frame where no replaced character is visible) is fine for a log-only item when it
+takes minutes. The final report lists every log-only item, so the user can promote one.
+When unsure, view the stretch at playback size (a 4 fps sheet, not a full-size crop) and
+judge by what is noticeable there. The user can move the bar either way at any time; what
+they say outranks this list.
 
 ## Who is this?
 
@@ -117,7 +118,8 @@ pair images and crops.
 - **Props:** story props are in the right hand or place and match the continuity list.
 - **Scene:** background, lighting, composition, framing, occlusion and the people's size
   in frame match the original; nothing added or lost.
-- **Clean:** no watermark, subtitle, label or border; not a mix of two shots.
+- **Nothing added:** no text, subtitle, label, border or mark that the still does not
+  have; not a mix of two shots.
 
 On failure, fix the filled-in fields and generate again (at most 3 times), then try a
 neighbouring frame.

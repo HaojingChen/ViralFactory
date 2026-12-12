@@ -145,11 +145,12 @@ of its own needs a small adapter ([references/adapters.md](references/adapters.m
 > the Pomodoro technique with it.
 
 > Replace the two leads in `input/clip.mp4` with `cast/blue.png` and `cast/orange.png`.
-> Cut 15 seconds, remove the watermark, use Wan 3.0 at 720P, and put everything in
-> `projects/rainy-day/`.
+> Cut 15 seconds, use Wan 3.0 at 720P, and put everything in `projects/rainy-day/`.
 
 For a recast, leaving the model out is fine: the agent picks the best-evidenced route it can
-reach and says which.
+reach and says which. Recast footage you own or have permission to use. ViralFactory does
+not remove watermarks, logos or platform marks: a mark in the clip stays in the result, and
+the agent tells you so before anything is generated.
 
 ## What you get
 

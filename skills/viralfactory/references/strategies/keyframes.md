@@ -70,4 +70,4 @@ a short prompt.
 | Sync with the sound: steps, impacts, any open mouth. | Against the original at the same frames. |
 | Identity drifting away from the first frame as the shot goes on. | Likeness rows, the last second most of all. |
 | A jump at a seam between two parts of a split shot. | 2 frames either side. |
-| The first frame's marks reproduced: watermark, subtitle. | The first frame is shown as given: clean it. |
+| Text or a mark that is not in the source. | The first frame: it is reproduced as given, so whatever the repaint added runs through the shot. |

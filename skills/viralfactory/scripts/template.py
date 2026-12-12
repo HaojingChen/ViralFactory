@@ -2,12 +2,14 @@
 """Make, look at and check a remake template (template.json).
 
 A template describes one source video once: its shots, the things in it that can be
-replaced (slots), and the regions to clean before the footage is used as a reference.
+replaced (slots), and the marks burned into it (a logo, a watermark, a handle). Marks are
+found so the user can be told the source carries them and the result will too; nothing
+here removes them.
 Each remake then fills the slots (remake.json) and reuses everything else.
 
   template.py init      DIR --source VIDEO
   template.py from-rea  DIR REA_OUT [--merge-below 0.5]     # shots from a rea-video breakdown
-  template.py watermark DIR [--every 0.5] [--threshold 4]    # find marks that stay put across cuts
+  template.py watermark DIR [--every 0.5] [--threshold 4]    # find marks that stay put across cuts, to tell the user
   template.py sheet     DIR                                  # one review JPG per shot + pages
   template.py check     DIR [--min-window 2.0]
 
@@ -87,7 +89,7 @@ def cmd_init(a: argparse.Namespace) -> None:
             "has_audio": info["has_audio"],
         },
         "style": "",            # 3d-animation | 2d-animation | live-action | mixed
-        "cleanup": [],
+        "cleanup": [],          # marks found by `watermark`: reported to the user, never removed
         "slots": [],
         "shots": [],
         "audio": {"music": "keep", "voice": "keep"},
@@ -197,10 +199,12 @@ def merge_close(boxes: list[list[int]], gap: int) -> list[list[int]]:
 
 
 def cmd_watermark(a: argparse.Namespace) -> None:
-    """A burned-in mark adds the same edges to every frame while the picture under it
-    changes. Per pixel, the median of the signed brightness gradient over many frames is
-    near zero for the moving picture and keeps the mark's edges, even for faint,
-    semi-transparent marks (the idea behind multi-image watermark estimation)."""
+    """Find the marks burned into the source, so the user can be told the result will carry
+    them too; nothing here removes them. A burned-in mark adds the same edges to every
+    frame while the picture under it changes. Per pixel, the median of the signed
+    brightness gradient over many frames is near zero for the moving picture and keeps the
+    mark's edges, even for faint, semi-transparent marks (the idea behind multi-image
+    watermark estimation)."""
     d = Path(a.dir)
     t = load(d)
     src = d / t["source"]["file"]
@@ -272,6 +276,8 @@ def cmd_watermark(a: argparse.Namespace) -> None:
         when = "all shots" if c["time"] == "all" else f"{len(c['time'])} shots"
         print(f"  box {c['box']}  pattern present in {c['seen_share']:.0%} of samples, "
               f"{c['shots_seen']}/{len(shot_ranges)} shots -> {when}")
+    if found:
+        print("these stay in the result (ViralFactory does not remove marks): tell the user the source carries them")
     (d / "review").mkdir(exist_ok=True)
     mid = round(mid_k * a.every * fps_of(t))
     draws = ",".join(f"drawbox=x={c['box'][0]}:y={c['box'][1]}:w={c['box'][2] - c['box'][0]}:h={c['box'][3] - c['box'][1]}:color=red:t=6"
@@ -392,12 +398,12 @@ def cmd_check(a: argparse.Namespace) -> int:
     for c in t["cleanup"]:
         x0, y0, x1, y1 = c["box"]
         if not (0 <= x0 < x1 <= W and 0 <= y0 < y1 <= H):
-            problems.append(f"cleanup box {c['box']} is outside the {W}x{H} frame")
+            problems.append(f"mark box {c['box']} is outside the {W}x{H} frame")
     for p in problems:
         print("PROBLEM", p)
     for p in notes:
         print("note   ", p)
-    print(f"{len(t['shots'])} shots, {len(t['slots'])} slots, {len(t['cleanup'])} cleanup regions: "
+    print(f"{len(t['shots'])} shots, {len(t['slots'])} slots, {len(t['cleanup'])} marks: "
           f"{len(problems)} problem(s), {len(notes)} note(s)")
     return 1 if problems else 0
 

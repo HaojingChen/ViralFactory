@@ -368,8 +368,9 @@ function renderMake(form, t) {
 function renderRecastHow(form, t) {
   form.replaceWith(h('div', { class: 'recast-how' },
     h('p', {}, h('b', {}, '这个技能要从一段原视频开始。'), ' 网页上传还没做好，现在在 Codex 或 Claude Code 里说一句就行，比如：'),
-    h('p', {}, h('code', {}, '用 viralfactory 把 原视频.mp4 里的女主换成 照片1.jpg，男主换成 照片2.png，去水印')),
-    h('p', { class: 'note' }, `agent 会先拆镜头、出一张确认卡片（谁换成谁、换哪些镜头、用哪个模型、花多少），你在编辑器里点确认才开始生成。${(t.minute || {}).cost || ''}。`)));
+    h('p', {}, h('code', {}, '用 viralfactory 把 原视频.mp4 里的女主换成 照片1.jpg，男主换成 照片2.png')),
+    h('p', { class: 'note' }, `agent 会先拆镜头、出一张确认卡片（谁换成谁、换哪些镜头、用哪个模型、花多少），你在编辑器里点确认才开始生成。${(t.minute || {}).cost || ''}。`),
+    h('p', { class: 'note' }, '请用你自己拥有或已获授权的视频。ViralFactory 不去除水印、台标或平台标识：原片里有的，成片里也会有。')));
 }
 
 function toggleSample(v, btn) {

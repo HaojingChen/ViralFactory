@@ -39,7 +39,7 @@
     "copies_marks": {
       "value": null,
       "status": "unknown",
-      "note": "Treat as true until probed: clean every guidance image."
+      "note": "Treat as true until probed: a mark in a guidance image comes back in the video. Add none the source does not have; a mark already in the source stays (references/workflow.md §1)."
     },
     "source_leak": {
       "value": null,

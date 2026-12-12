@@ -14,7 +14,7 @@ Contents: [0 Ground rules](#0-ground-rules) · [1 Shots](#1-shots) ·
 ## 0. Ground rules
 
 The user usually gives a short instruction: "replace these characters in this video with
-these pictures, cut N seconds, remove the watermark, use model X, put it in folder Y". You
+these pictures, cut N seconds, use model X, put it in folder Y". You
 expand it into the whole job, run it on your own and make it look good. The user confirms
 once, before video generation (§0.3). Where this skill disagrees with general advice from
 a tool you use, this skill wins; the tool's own rules on credentials and data safety
@@ -30,7 +30,7 @@ still apply.
 | Which shots | Every shot in the range where a replaced character appears (§2.1). A limit such as "where both are on screen" is a preference for choosing the range, not a reason to skip shots inside it. |
 | Video model | The user's choice. Otherwise choose by [method.md](method.md#strategies-what-carries-the-timing): what you can reach, by evidence. Write it into `viralfactory.json` (`video`) before planning. A route below `tested` gets a probe ([models.md](models.md#the-probe)). |
 | Size | Deliver at the source's size; generate at the profile's closest size at or above it. |
-| Watermark | Remove only when asked (§1). |
+| Marks | Never removed: ViralFactory does not remove watermarks, logos or platform marks. A mark in the source stays in the result, and the pack says so (§1). |
 | Sound | The result keeps the original soundtrack. Whatever a model generates is discarded. |
 | Project folder | The name the user gave. Reuse nothing from folders the user says to ignore. |
 
@@ -92,6 +92,9 @@ show a new card ([cards.md](cards.md#the-video-model)).
   with `edit` and `animate`, and then the user is agreeing to exactly that. Name any place
   a file is hosted for the service to fetch. New material of the same kinds made during
   redos is covered; a new kind or another service is not.
+- **Marks in the source**, if any (§1): a frame showing each one, the plain fact that it
+  stays in the result, and that recasting someone else's video needs the owner's
+  permission.
 - **Cost**: image generation already spent; for video the number of requests, their
   length and size, the unit price and the total, plus a reserve for retries and redos
   (`agreement.py draft --reserve 0.5`). For a local model, GPU time instead of money.
@@ -196,14 +199,17 @@ python3 scripts/shots.py audio shots.json -o original-audio.wav
 
 A source without a sound track gives a silent result: `shots.py audio` says so and
 writes nothing, and the film is assembled without `--audio`. When the picture you work
-from has lost its sound (a cleaned copy), take the sound from the user's original file,
+from has lost its sound, take the sound from the user's original file,
 cut to the same range.
 
-**Watermark.** If the user asked for removal: check sampled frames for burned-in text,
-station logos or platform marks; remove them locally from the cut shots (locate, then
-inpaint) and use the cleaned shots from here on. Look again where a detector is weak:
-bright or busy backgrounds, the first and last frames of a shot. If there is none, the
-report says "no burned-in watermark, nothing removed".
+**Marks in the source.** ViralFactory does not remove watermarks, logos or platform marks
+from footage, and a mark in the footage or pictures sent to a video model comes back in the
+result. Check sampled frames for burned-in text, station logos and platform marks, and look
+again where they are hard to see: bright or busy backgrounds, the first and last frames of
+a shot. When the source carries one, write it in `review/prep.md` and tell the user in the
+pack (§0.3) that it will stay in the result, and that recasting someone else's video needs
+the owner's permission. If the user asked for a mark to be removed, say that ViralFactory
+does not do that.
 
 ## 2. Preparation
 
@@ -353,7 +359,7 @@ Not a fixed number. Read it from the plan (§5.2 comes first for this reason):
   picture per request gets one. Spend extra anchors, in this order, on: a big change of
   pose, the largest face, the clearest head turn in a long shot.
 - A kept shot inside a window gets an anchor too, where frames can be placed: its own
-  frame, cleaned of marks and not repainted, saved as `guides/<shot>-f<frame>-keep.png`.
+  frame as it is, not repainted, saved as `guides/<shot>-f<frame>-keep.png`.
   It holds the cut and the kept picture in place (the tested local runs pinned one per
   kept shot). `plan.py fill` adds it, marked as an original still. It must show no
   replaced character: review it like any anchor (`review/guides/<shot>.md`); it has no
@@ -372,10 +378,11 @@ the template in [prompts.md §4](prompts.md#4-anchor-repaint), word for word. Fi
 names, positions, features and props. Positions only: never describe the original person.
 If a new character is absent from a still, replace only those present.
 
-**Clean every anchor.** Models copy what is in their reference pictures: watermarks,
-platform logos, subtitles, labels and panel borders come back in the video. Remove them
-from the still before repainting, or from the repaint before it is used. Nothing is ever
-written into a picture that goes to a video model.
+**Add nothing to an anchor.** Models copy what is in their reference pictures: text,
+labels, panel borders and marks come back in the video. A repaint must not add any that
+the still does not have (a sheet's label or border, a caption, a signature); if it does,
+repaint it. Nothing is ever written into a picture that goes to a video model. A mark that
+is already in the source is not removed: it stays, as the user was told (§1).
 
 ### 4.3 Review each anchor
 

@@ -27,7 +27,7 @@ The pack says so. A local model sends nothing out.
 
 | Role | What you prepare | Notes |
 | --- | --- | --- |
-| `source` | `windows/<window>.mp4`, one shot per window. | The driving video. Clean a watermark first. |
+| `source` | `windows/<window>.mp4`, one shot per window. | The driving video, as it is: a mark in it stays in the result. |
 | `identity` or `anchor` | **One** picture: who the character is. | Which of the two the card asks for decides what the picture is, below. |
 
 **Read the card's note for which picture.** It differs by model, and it changes what you

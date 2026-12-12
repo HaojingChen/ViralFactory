@@ -36,7 +36,7 @@ A skill is one kind of video: its look, voice, pacing, structure and example fil
 <tr>
 <td align="center" valign="top"><img src="docs/assets/skills/history-story.gif" width="180"><br><b>History Stories</b><br><sub>A cinematic narration of a place or an era</sub></td>
 <td align="center" valign="top"><img src="docs/assets/skills/one-minute.gif" width="180"><br><b>One-Minute Brief</b><br><sub>The background of one story, at a news pace</sub></td>
-<td align="center" valign="top"><img src="docs/assets/skills/recast-en.gif" width="180"><br><b>Recast</b><br><sub>Your clip, with your own characters in it</sub></td>
+<td align="center" valign="top"><a href="#-the-recast-skill"><img src="docs/assets/skills/recast-en.svg" width="180"></a><br><b>Recast</b><br><sub>Your clip, with your own characters in it</sub></td>
 <td align="center" valign="top"><a href="#-make-your-own-skill"><img src="docs/assets/skills/yours-en.svg" width="180"></a><br><b>Your own</b><br><sub>Made from any video you like</sub></td>
 </tr>
 </table>
@@ -85,41 +85,15 @@ python3 scripts/vf.py skill install my-style.zip              # on the other sid
 
 ## 🎭 The recast skill
 
-<p align="center"><img src="docs/assets/readme/duel.gif" width="400"><br><sub><b>Fated Duel</b> · 15 s · 3 shots · 2 characters</sub></p>
+Give the agent a clip and one picture of each character. You get the same clip back: the same shots, timing and camera, the same background and sound, with your characters in it.
 
-<p align="center"><img src="docs/assets/readme/nol.gif" width="600"><br><sub><b>No Ordinary Love</b> · 15 s · 4 shots · the hand-drawn backgrounds kept</sub></p>
-
-<p align="center"><img src="docs/assets/readme/cxk.gif" width="600"><br><sub><b>Stage &amp; Interview</b> · 59 s · 9 shots · the costume tracked across shots</sub></p>
-
-<p align="center"><img src="docs/assets/readme/mj.gif" width="600"><br><sub><b>Live Concert</b> · 50 s · 27 shots · only the performer recast</sub></p>
-
-<p align="center"><a href="https://haojingchen.github.io/ViralFactory/">Full-length clips with sound and a drag-to-compare slider</a></p>
+- **Video models.** The method is the same on every model; what a model accepts lives in a model card. Wan 3.0 and a locally run MiniMax H3 have carried real jobs; Seedance, Runway and Wan Animate are written from their documentation.
+- **What it needs.** A video model: a hosted one (no GPU needed), or one on your own GPU. The agent prices the whole plan, with a reserve for redos, before anything is spent.
+- **Your footage.** Recast footage you own or have permission to use. ViralFactory does not remove watermarks, logos or platform marks: a mark in the clip stays in the result, and the agent tells you so before anything is generated.
 
 <details>
 <summary><b>How a recast is made</b></summary>
 <br>
-
-One shot from *Fated Duel*, with the files the agent produced:
-
-<table>
-<tr>
-<th>Source shot</th>
-<th colspan="2">Character sheets</th>
-<th colspan="3">Reference frames</th>
-<th>Depth</th>
-<th>Result</th>
-</tr>
-<tr>
-<td><img src="docs/assets/pipeline/source.jpg" width="90"></td>
-<td><img src="docs/assets/pipeline/blue-head.jpg" width="170"></td>
-<td><img src="docs/assets/pipeline/blue-turnaround.jpg" width="170"></td>
-<td><img src="docs/assets/pipeline/guide-1.jpg" width="80"></td>
-<td><img src="docs/assets/pipeline/guide-2.jpg" width="80"></td>
-<td><img src="docs/assets/pipeline/guide-3.jpg" width="80"></td>
-<td><img src="docs/assets/pipeline/depth.jpg" width="90"></td>
-<td><img src="docs/assets/pipeline/result.jpg" width="90"></td>
-</tr>
-</table>
 
 Each input has exactly one job in the generation prompt:
 
@@ -130,7 +104,7 @@ Each input has exactly one job in the generation prompt:
 | Head sheet and turnaround | face, hair, outfit, body, art style | — |
 | Reference frames | composition and pose at their timestamps | overriding the sheets |
 
-The method is the same on every model; what a model accepts lives in a model card. Wan 3.0 and a locally run MiniMax H3 have carried real jobs; Seedance, Runway and Wan Animate are written from their documentation. The full procedure: [types/recast](skills/viralfactory/types/recast/README.md).
+The full procedure: [types/recast](skills/viralfactory/types/recast/README.md).
 
 </details>
 
@@ -175,7 +149,7 @@ Use characters you own or have permission to use, and don't use it to impersonat
 
 ## ⚖️ Disclaimer
 
-The original clips in the recast demos are shown for research and demonstration only; all rights remain with their owners. If you own one and want it removed, open an issue and it will be taken down. Pictures in the explainer examples come from Wikimedia Commons under their stated licences, credited in each video.
+Recast only footage you own or have permission to use. ViralFactory does not remove watermarks, logos or platform marks from footage: a mark in a source clip stays in the result. Pictures in the explainer examples come from Wikimedia Commons under their stated licences, credited in each video.
 
 ## 📄 License
 
