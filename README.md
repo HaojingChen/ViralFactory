@@ -45,11 +45,7 @@ A skill is one kind of video: its look, voice, pacing, structure and example fil
 
 Every job has two possible outputs: a **video**, and a **skill** that makes more videos like it. A new skill joins your list next to the built-in ones.
 
-```mermaid
-flowchart LR
-    A["Topic, script,<br>or clip + pictures"] --> S(["A skill"]) --> V["🎬 Video<br>MP4 + editable project"]
-    R["A video you like,<br>or one you made"] --> M(["Make a skill"]) --> K["📦 New skill<br>one .zip to share"]
-```
+<p align="center"><img src="docs/assets/skills/flow-en.svg" alt="A topic, script or clip goes through a skill to a video; a video you like goes through Make a skill to a new skill" width="720"></p>
 
 **Explainer skills.** The agent writes the script line by line. A local voice reads it (Qwen3-TTS, on the CPU). Pictures come from Wikimedia Commons or Pexels, with their credits. Each line becomes one shot drawn by code, in one of 15 layouts and 7 styles, with subtitles that follow the voice. A one-minute video takes a few minutes and costs nothing.
 

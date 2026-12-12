@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="236" viewBox="0 0 780 236">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ff3d8b"/></linearGradient>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa1ab"/></marker></defs>
+<rect x="4" y="18" width="236" height="82" rx="14" fill="#f4f5f7" stroke="#d6dae0"/>
+<text x="122" y="54.0" text-anchor="middle" font-family="-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Helvetica,Arial,sans-serif" font-size="16" fill="#2b2f36">题目、稿子，</text>
+<text x="122" y="76.0" text-anchor="middle" font-family="-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Helvetica,Arial,sans-serif" font-size="16" fill="#2b2f36">或原视频 + 角色图</text>
+<line x1="246" y1="59.0" x2="300" y2="59.0" stroke="#9aa1ab" stroke-width="2" marker-end="url(#a)"/>
+<rect x="306" y="35" width="164" height="48" rx="24" fill="url(#g)"/>
+<text x="388" y="65.0" text-anchor="middle" font-family="-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#fff">一个技能</text>
+<line x1="476" y1="59.0" x2="530" y2="59.0" stroke="#9aa1ab" stroke-width="2" marker-end="url(#a)"/>
+<rect x="536" y="18" width="240" height="82" rx="14" fill="#fff1f6" stroke="#ff3d8b" stroke-width="1.5"/>
+<text x="656" y="54.0" text-anchor="middle" font-family="-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#c2185b">视频</text>
+<text x="656" y="78.0" text-anchor="middle" font-family="-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Helvetica,Arial,sans-serif" font-size="14" fill="#5b6270">MP4 + 可编辑工程</text>
+<rect x="4" y="130" width="236" height="82" rx="14" fill="#f4f5f7" stroke="#d6dae0"/>
+<text x="122" y="166.0" text-anchor="middle" font-family="-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Helvetica,Arial,sans-serif" font-size="16" fill="#2b2f36">一条喜欢的视频，</text>
+<text x="122" y="188.0" text-anchor="middle" font-family="-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Helvetica,Arial,sans-serif" font-size="16" fill="#2b2f36">或自己的作品</text>
+<line x1="246" y1="171.0" x2="300" y2="171.0" stroke="#9aa1ab" stroke-width="2" marker-end="url(#a)"/>
+<rect x="306" y="147" width="164" height="48" rx="24" fill="url(#g)"/>
+<text x="388" y="177.0" text-anchor="middle" font-family="-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#fff">做技能</text>
+<line x1="476" y1="171.0" x2="530" y2="171.0" stroke="#9aa1ab" stroke-width="2" marker-end="url(#a)"/>
+<rect x="536" y="130" width="240" height="82" rx="14" fill="#fff1f6" stroke="#ff3d8b" stroke-width="1.5"/>
+<text x="656" y="166.0" text-anchor="middle" font-family="-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#c2185b">新技能</text>
+<text x="656" y="190.0" text-anchor="middle" font-family="-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',Helvetica,Arial,sans-serif" font-size="14" fill="#5b6270">一个 .zip 发给别人</text>
+</svg>
