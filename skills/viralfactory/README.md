@@ -1,26 +1,26 @@
 # ViralFactory skill
 
-Recast the characters in any video with a coding agent. You give the agent a clip and
-pictures of the new characters. It measures the shots, makes character sheets and
-repainted frames, generates each stretch with the video model you choose, checks the
-result frame by frame and puts it back together under the original sound. It asks you to
-confirm once, before any video is generated.
+Short videos from skills, made on your own computer by a coding agent. A skill is one kind
+of video (its look, voice, pacing and structure, with example films). Pick one, give it a
+topic, a script, a clip or pictures, and you get a finished film you can keep editing.
 
-The skill is not built around one model. The method (how to cut, what each input is for,
-how to check, when to ask) is the same everywhere; what a model accepts lives in a **model
-card**, and the planner reads the card to decide how long a request is, how many pictures
-fit, where a frame can be placed and how the prompt names each input.
+| Skill | What it makes | Needs |
+| --- | --- | --- |
+| Quick Science, One-Minute Brief, Rankings, History Stories, Study Notes, Tech Decoded | A voiced explainer from a topic or your script: a local voice, real pictures, code-drawn shots, subtitles | CPU only |
+| Recast | Your clip with your own people or characters in it; background, motion, camera and sound stay | A video model (local GPU or a hosted API) |
+| Yours | Made from a video you like, a description, or a video you finished | Same as the kind it is |
 
-It also makes voice-over explainer videos (口播讲解, 冷知识, 一分钟看懂, rankings) from a topic or
-your own script: a local voice, real pictures, code-drawn shots and subtitles, editable in its
-web editor.
+**Two outputs.** Every job ends in a video: an MP4, plus a project you keep editing in the web
+editor. And the way a video was made can be the output too: a **skill** in a folder of its own
+that you pack into one .zip and give to someone, who imports it and makes videos like it. A
+skill holds no code, only text, data, pictures and films, so importing one is safe. See
+[skills/README.md](skills/README.md) and, for making one, [skills/MAKING.md](skills/MAKING.md).
 
-**Two outputs.** Every job ends in a video (a project you can keep editing, exported as an
-MP4). And the way a video was made can itself be the output: a **skill** is one kind of video
-(its look, voice, pacing and structure, with example films) in a folder of its own. Seven come
-with ViralFactory; you can turn any finished explainer into a new one, pack it into one .zip
-and give it to someone, who imports it and makes videos like it. A skill holds no code, only
-text, data, pictures and films, so importing one is safe. See [skills/README.md](skills/README.md).
+The recast skill is not built around one model. The method (how to cut, what each input is
+for, how to check, when to ask) is the same everywhere; what a model accepts lives in a
+**model card**, and the planner reads the card to decide how long a request is, how many
+pictures fit, where a frame can be placed and how the prompt names each input. The procedure:
+[types/recast/README.md](types/recast/README.md).
 
 ```bash
 python3 scripts/vf.py skills                                   # what there is
@@ -109,9 +109,9 @@ handling for each) but have not been run yet; please open an issue if something 
   `control` strategy, a video depth model run locally (for example Video Depth Anything).
 - API keys in environment variables or files. Do not paste them into the chat.
 
-## Models
+## Video models (recast)
 
-`python3 scripts/models.py list` prints every model, service and strategy with its
+Explainers need none. For recasting, `python3 scripts/models.py list` prints every model, service and strategy with its
 evidence and whether its key is set.
 
 | Model | Reached through | How it is driven | Evidence |
@@ -137,18 +137,26 @@ from the model's documentation, and probe it
 ([references/models.md](references/models.md#adding-a-model)). A service with a protocol
 of its own needs a small adapter ([references/adapters.md](references/adapters.md#a-new-adapter)).
 
-## Example request
+## Example requests
+
+> Make a one-minute Quick Science video: why do octopuses have three hearts? A calm female voice.
+
+> Here is a video I like (`ref.mp4`). Turn its form into a skill of mine and make one about
+> the Pomodoro technique with it.
 
 > Replace the two leads in `input/clip.mp4` with `cast/blue.png` and `cast/orange.png`.
 > Cut 15 seconds, remove the watermark, use Wan 3.0 at 720P, and put everything in
 > `projects/rainy-day/`.
 
-Leaving the model out is fine: the agent picks the best-evidenced route it can reach and
-says which.
+For a recast, leaving the model out is fine: the agent picks the best-evidenced route it can
+reach and says which.
 
 ## What you get
 
-Each job is one folder. Besides `final.mp4` it keeps the plan, every prompt, every request
+Each job is one folder with `final.mp4` and `project.json`, which opens in the web editor:
+preview, change a shot, a picture or a line, change the voice, talk to the agent, export
+again. An explainer also keeps its script (`explainer.json`), the voice per line and every
+drawn shot, so a change remakes only what changed. A recast also keeps the plan, every prompt, every request
 as it was sent, and every review pass, and `replay/index.html` shows the run stage by
 stage: request, shots, character sheets, repainted frames, confirmation, generation
 attempts, review and the final video. The replay contains the brief, prompts and file
@@ -157,7 +165,9 @@ names; check it before sharing.
 ## Contents
 
 ```text
-SKILL.md                    entry point: principles, stages, what to read when, deliverables
+SKILL.md                    entry point: the routes, the skills, setup, the scripts
+types/recast/README.md      the recast procedure: principles, stages, what to read when, deliverables
+types/explainer/README.md   the explainer type: layouts, styles, writing, pictures, voice
 references/method.md        what is constant and what is data: roles, strategies, evidence
 references/models.md        cards and channels, choosing, the probe, adding a model
 references/workflow.md      the full procedure, stage by stage
@@ -170,7 +180,7 @@ references/troubleshooting.md   symptom, cause, fix, and where each was seen
 models/                     one card per model, plus _template.json
 skills/                     the built-in skills (one kind of video each); README.md: the format;
                             MAKING.md: making a new skill from a reference video
-types/explainer/            the explainer type: layouts, styles, fonts
+types/explainer/            the explainer type's layouts, styles and fonts
 editor/, gallery/           the web editor and the skills gallery
 scripts/                    init_project, doctor, models, shots, audit, frames, plan, conform,
                             agreement, run, assemble, check_project, build_replay, trace;

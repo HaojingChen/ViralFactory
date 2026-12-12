@@ -1,4 +1,4 @@
 interface:
   display_name: "ViralFactory"
-  short_description: "Recast the characters in any video, shot by shot"
-  default_prompt: "Use $viralfactory to replace the characters in this video with the characters in these images, keeping the background, motion, camera and audio."
+  short_description: "Short videos from skills: explainers, recasts, and new skills from videos you like"
+  default_prompt: "Use $viralfactory to make a one-minute explainer video about why octopuses have three hearts."

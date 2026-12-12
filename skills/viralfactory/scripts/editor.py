@@ -67,7 +67,7 @@ The person talks to you from the editor's chat panel; they watch the film and ed
   shots): read {skill}/types/explainer/README.md (and the skill's SKILL.md when explainer.json
   names one in "template": `python3 {skill}/scripts/vf.py skill show ID` finds it), change explainer.json and run
   `python3 {skill}/scripts/explainer.py build {root}`; only what changed is made again and the
-  editor reloads by itself. Otherwise it is a recast (SKILL.md), and what follows applies.
+  editor reloads by itself. Otherwise it is a recast ({skill}/types/recast/README.md), and what follows applies.
 - New clips show up in the editor by themselves: it watches final-shots/ and gen/ and adds a new
   final shot or attempt as a version within seconds; a shot still being made switches to its result,
   and a shot marked for redo switches to the first clip made after the mark. Write a finished shot to

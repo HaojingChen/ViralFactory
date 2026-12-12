@@ -1,6 +1,6 @@
 # ViralFactory workflow
 
-The full procedure, stage by stage. [SKILL.md](../SKILL.md) is the summary; this is what
+The full procedure, stage by stage. [types/recast/README.md](../types/recast/README.md) is the summary; this is what
 you follow. It is the same on every model. Wherever a step depends on the model, it says
 "the profile" (what `models.py resolve` prints) or "the plan" (what `plan.py` wrote), and
 you read the number there instead of here.
@@ -142,7 +142,7 @@ the rest and report it at the end.
 
 ### 0.6 Final report
 
-Pass `check_project.py final`, rebuild the replay page, then report as in SKILL.md
+Pass `check_project.py final`, rebuild the replay page, then report as in types/recast/README.md
 "Deliver".
 
 ## 1. Shots

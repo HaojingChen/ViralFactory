@@ -7,7 +7,7 @@ description: "真人换角（ViralFactory 技能）：保留原片的动作和�
 
 保留原片的动作和镜头，把角色换成你的人。
 
-The method is the ViralFactory skill itself: read `<viralfactory>/SKILL.md` and follow it from
+The method is the ViralFactory skill itself: read `<viralfactory>/types/recast/README.md` and follow it from
 step 0 (cut the source into shots, find the cast, plan generation windows, one confirmation
 card with the model, the shots and the cost, generate, review shot by shot, redo what fails,
 assemble with the original sound). `<viralfactory>` is the `viralfactory` skill, installed

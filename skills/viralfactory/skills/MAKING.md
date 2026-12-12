@@ -53,7 +53,7 @@ Write `DIR/reference/study/notes.md`:
   金句, 知识卡片, 盘点): an explainer skill. Go on.
 - **People or characters performing, where the performance is the point** (剧情, 舞蹈, 角色短片):
   that is the recast type: the reference itself becomes the template the user's people go into
-  (the root SKILL.md). Tell the user; do not imitate it with layouts.
+  (types/recast/README.md). Tell the user; do not imitate it with layouts.
 - **Real footage cut to music, a talking head with no graphics, a screen or game recording**:
   ViralFactory cannot make that kind yet. Say so plainly, in one or two sentences, and stop.
 - **Mixed**: make the explainer part; say what is left out and why.

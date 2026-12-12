@@ -11,7 +11,7 @@ that makes that kind of video, to keep or to give to someone else).
   vf.py voices [--json]                     the preset voices
   vf.py new DIR --skill ID|DIR (--topic TEXT [--title T] | --script FILE) [--ratio 9:16] [--speaker NAME]
                                             start a video with a skill (explainer skills; a recast
-                                            starts from a reference video, see SKILL.md)
+                                            starts from a reference video, see types/recast/README.md)
   vf.py pictures DIR [--n 6] [--only s03,s05.2] [--provider auto|pexels|wikimedia]
   vf.py pick DIR s01=3 s05.2=1 ...          search and choose pictures (explainer.py pictures / pick)
   vf.py make DIR [--jobs 3] [--only s02,s05] [--no-export]
@@ -105,9 +105,9 @@ def status(root: Path) -> dict:
             st["state"], st["next"] = "ready to make", f"vf.py make {root}"
         else:
             st["state"], st["next"] = "made", f"vf.py open {root} to look and change"
-    elif (root / "clipanyvideo.json").is_file() or (root / "shots.json").is_file():
+    elif (root / "viralfactory.json").is_file() or (root / "shots.json").is_file():
         st.update(type="recast", state="recast project",
-                  next="follow the recast stages in SKILL.md (plan, confirm, generate, assemble)")
+                  next="follow the recast stages in types/recast/README.md (plan, confirm, generate, assemble)")
         try:
             proj = json.loads((root / "project.json").read_text(encoding="utf-8"))
             st["built_shots"] = len(proj["tracks"]["main"]["elements"])
@@ -223,7 +223,7 @@ def main() -> None:
     if args.cmd == "new":
         t = K.resolve(args.skill)
         if t.get("type", "explainer") != "explainer":
-            sys.exit(f"error: {t['name']} starts from a reference video, not a topic; see SKILL.md (recast)")
+            sys.exit(f"error: {t['name']} starts from a reference video, not a topic; see types/recast/README.md")
         cmd = ["new", str(root), "--skill", t["dir"]]
         if args.topic:
             cmd += ["--topic", args.topic] + (["--title", args.title] if args.title else [])
