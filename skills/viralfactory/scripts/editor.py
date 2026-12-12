@@ -89,6 +89,7 @@ class State:
     def __init__(self, root: Path):
         self.root = root
         self.lock = threading.Lock()
+        self.preview_lock = threading.Lock()
         self.export = {"state": "idle"}
         self.uploads_file = root / P.EDITOR_DIR / "uploads.json"
 
@@ -124,6 +125,18 @@ class State:
     def media(self, mid: str) -> dict | None:
         m = self.load().get("media", {}).get(mid)
         return m or self.uploads().get(mid)
+
+    def ensure_preview(self, mid: str, m: dict, f: Path) -> None:
+        """Build a missing preview on first request: a project copied without its hidden
+        .editor folder still opens, the pictures just arrive a moment later."""
+        if f.exists():
+            return
+        with self.preview_lock:              # one ffmpeg at a time; the rest find the file made
+            if not f.exists():
+                try:
+                    P.make_preview(self.root, mid, m)
+                except (SystemExit, OSError, ValueError) as e:
+                    print(f"preview for {mid} failed: {e}", file=sys.stderr, flush=True)
 
     def add_upload(self, name: str, body_reader, length: int) -> tuple[str, dict]:
         stem = re.sub(r"[^\w.\-]+", "_", Path(name).stem, flags=re.UNICODE)[:60] or "file"
@@ -460,12 +473,18 @@ def make_handler(state: State, agent: Agent):
                         f = ed / "proxy" / f"{P.safe_name(mid)}.m4a"
                     else:
                         f = (state.root / m["path"]).resolve()
+                    if want == "proxy":
+                        state.ensure_preview(mid, m, f)
                     return self.send_file(f)
                 if path.startswith("/thumb/"):
                     mid = path[len("/thumb/"):]
                     kind = (q.get("k") or [""])[0]
                     name = {"strip": "-strip.jpg", "wave": "-wave.png"}.get(kind, ".jpg")
-                    return self.send_file(state.root / P.EDITOR_DIR / "thumbs" / f"{P.safe_name(mid)}{name}")
+                    f = state.root / P.EDITOR_DIR / "thumbs" / f"{P.safe_name(mid)}{name}"
+                    m = state.media(mid)
+                    if m:
+                        state.ensure_preview(mid, m, f)
+                    return self.send_file(f)
                 if path.startswith("/file/"):
                     # Pictures inside the project (cards, review pages, uploads), nothing else.
                     f = (state.root / path[len("/file/"):]).resolve()

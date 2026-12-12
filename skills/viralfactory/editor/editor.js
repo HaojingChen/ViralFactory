@@ -906,13 +906,14 @@
         style: { left: `${x}px`, top: '12px', width: `${w}px`, height: `${H}px` } });
       const tile = h('div', { class: 'pointer-events-none absolute inset-0 transition-transform duration-300 group-hover:scale-105' });
       Object.assign(tile.style, { backgroundImage: `url("${thumbUrl(e.mediaId)}")`, backgroundSize: 'cover', backgroundPosition: 'center' });
-      card.append(tile,
+      card.append(...[tile,
         h('div', { class: 'pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-linear-to-t from-black/70 to-transparent' }),
         h('span', { class: 'pointer-events-none absolute bottom-1.5 left-1.5 rounded-sm bg-black/55 px-1.5 text-[0.7rem] leading-5 whitespace-nowrap text-white' }, w < 76 ? String(i + 1).padStart(2, '0') : shotLabel(i)),
         w > 110 ? h('span', { class: 'pointer-events-none absolute right-2 bottom-1.5 text-[0.7rem] leading-5 text-white/90 tabular-nums' }, `00:${String(Math.round(e.duration)).padStart(2, '0')}`) : null,
         making(e) ? h('div', { class: 'pointer-events-none absolute inset-0 flex items-center justify-center bg-black/50' }, statusPill(e, w < 84)) : null,
         e.redo ? h('span', { class: 'bg-caution text-caution-foreground pointer-events-none absolute top-1.5 left-2 rounded-sm px-1.5 text-[0.65rem] leading-4' }, '待修改') : null,
-        m && m.variant && m.variant !== 'result' && variantName(m) && !making(e) ? h('span', { class: 'pointer-events-none absolute top-1.5 right-2 rounded-sm bg-black/60 px-1.5 text-[0.65rem] leading-4 text-white/90' }, variantName(m)) : null);
+        m && m.variant && m.variant !== 'result' && variantName(m) && !making(e) ? h('span', { class: 'pointer-events-none absolute top-1.5 right-2 rounded-sm bg-black/60 px-1.5 text-[0.65rem] leading-4 text-white/90' }, variantName(m)) : null]
+        .filter(Boolean));   // Element.append() would print a null as the text "null"
       card.addEventListener('click', () => { S.sel = { kind: 'main', track: 'main', id: e.id }; seek(e.startTime + 0.001); renderAll(); });
       card.addEventListener('dblclick', () => openQuick());
       inner.append(card); stripBoxes.push({ e, x, w });
@@ -1026,7 +1027,7 @@
     for (const sec of card.sections || []) {
       const box = h('div', { class: 'border-b px-3.5 py-3 last:border-b-0' });
       const v = vals[sec.id] || {};
-      if (sec.type === 'text') box.append(sec.title ? head(sec) : null, h('p', { class: 'text-foreground/85 text-[0.82rem] leading-relaxed whitespace-pre-wrap' }, sec.text));
+      if (sec.type === 'text') box.append(...[sec.title ? head(sec) : null, h('p', { class: 'text-foreground/85 text-[0.82rem] leading-relaxed whitespace-pre-wrap' }, sec.text)].filter(Boolean));
       else if (sec.type === 'facts') box.append(head(sec), h('div', { class: 'grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-[0.82rem]' },
         ...sec.items.flatMap((it) => [h('span', { class: 'text-muted-foreground whitespace-nowrap' }, it.label), h('span', { class: 'text-foreground/90' }, String(it.value))])));
       else if (sec.type === 'gallery') box.append(head(sec), h('div', { class: cx('grid gap-2', sec.items.length > 1 ? 'grid-cols-2' : 'grid-cols-1') },
