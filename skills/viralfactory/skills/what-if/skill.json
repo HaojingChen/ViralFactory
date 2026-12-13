@@ -256,6 +256,192 @@
    ],
    "poster": "examples/sleep.jpg",
    "film_url": "https://haojingchen.github.io/ViralFactory/media/films/sleep.mp4"
+  },
+  {
+   "slug": "battery",
+   "title": "假如电池每天进步1%",
+   "script": "examples/battery.json",
+   "shots": 35,
+   "studio": "what-if--battery",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "假如从今天起，电池每天进步1%",
+     "layout": "scene"
+    },
+    {
+     "t": 2.4,
+     "text": "你28岁，开一辆能跑500公里的电动车",
+     "layout": "scene"
+    },
+    {
+     "t": 5.57,
+     "text": "手机5000毫安，撑一天就得充",
+     "layout": "scene"
+    },
+    {
+     "t": 8.13,
+     "text": "规则只有一条：同样大的电池，每天多装1%的电",
+     "layout": "scene"
+    },
+    {
+     "t": 11.47,
+     "text": "70天翻一倍，一年后是今天的37.8倍",
+     "layout": "line"
+    },
+    {
+     "t": 15.47,
+     "text": "城南一家充电宝公司，每天收到「租借日报」",
+     "layout": "scene"
+    },
+    {
+     "t": 18.47,
+     "text": "第7天，老板看了一眼：没事",
+     "layout": "scene"
+    },
+    {
+     "t": 20.57,
+     "text": "第30天：睡前看一眼，手机还剩26%",
+     "layout": "scene"
+    },
+    {
+     "t": 23.27,
+     "text": "第70天：电池翻倍，手机两天才充一次",
+     "layout": "scene"
+    },
+    {
+     "t": 26.13,
+     "text": "你的车，一次充满能跑1000公里",
+     "layout": "scene"
+    },
+    {
+     "t": 28.83,
+     "text": "租借日报：借充电宝的人少了一半",
+     "layout": "scene"
+    },
+    {
+     "t": 31.4,
+     "text": "商场里的充电宝柜，一整天没人碰",
+     "layout": "scene"
+    },
+    {
+     "t": 33.97,
+     "text": "第100天：开车从北京到上海，中间不用充",
+     "layout": "route"
+    },
+    {
+     "t": 37.13,
+     "text": "高速服务区的充电桩，排队的车不见了",
+     "layout": "scene"
+    },
+    {
+     "t": 40.0,
+     "text": "第150天：无人机一次能飞2个多小时",
+     "layout": "scene"
+    },
+    {
+     "t": 43.0,
+     "text": "你点的外卖，开始从天上飞来",
+     "layout": "scene"
+    },
+    {
+     "t": 45.23,
+     "text": "可充电桩的功率没变，充满一辆车要近3小时",
+     "layout": "scene"
+    },
+    {
+     "t": 48.57,
+     "text": "电网也没变：发电厂不会每天多发1%的电",
+     "layout": "scene"
+    },
+    {
+     "t": 51.57,
+     "text": "同样大的充电宝，超过100Wh，上不了飞机",
+     "layout": "scene"
+    },
+    {
+     "t": 54.9,
+     "text": "第200天：你的手机，一周才充一次",
+     "layout": "scene"
+    },
+    {
+     "t": 57.6,
+     "text": "充电器被你塞进了抽屉最里面",
+     "layout": "scene"
+    },
+    {
+     "t": 60.0,
+     "text": "租借日报：只剩一成，老板坐不住了",
+     "layout": "scene"
+    },
+    {
+     "t": 62.57,
+     "text": "他盯着满城的柜子，想到一个主意",
+     "layout": "scene"
+    },
+    {
+     "t": 65.13,
+     "text": "把充电宝柜，改成无人机的外卖柜",
+     "layout": "scene"
+    },
+    {
+     "t": 67.7,
+     "text": "第300天：车充满一次，能跑将近1万公里",
+     "layout": "scene"
+    },
+    {
+     "t": 70.87,
+     "text": "第一架电动客机，从上海飞到北京",
+     "layout": "scene"
+    },
+    {
+     "t": 73.43,
+     "text": "加油站的老板，把油枪换成了咖啡机",
+     "layout": "scene"
+    },
+    {
+     "t": 76.13,
+     "text": "第365天：电池能装今天37.8倍的电",
+     "layout": "number"
+    },
+    {
+     "t": 79.13,
+     "text": "手机充满一次，能用37天",
+     "layout": "scene"
+    },
+    {
+     "t": 81.23,
+     "text": "外卖柜日报：订单×15，老板请全公司吃饭",
+     "layout": "scene"
+    },
+    {
+     "t": 84.23,
+     "text": "满城最难找的东西，变成了充电器",
+     "layout": "scene"
+    },
+    {
+     "t": 86.8,
+     "text": "一个多月后的晚上，手机第一次没电了",
+     "layout": "scene"
+    },
+    {
+     "t": 89.67,
+     "text": "你翻遍了整个家，找不到充电器",
+     "layout": "scene"
+    },
+    {
+     "t": 92.07,
+     "text": "最后在抽屉最里面，找到了它",
+     "layout": "scene"
+    },
+    {
+     "t": 94.3,
+     "text": "上面，落了一层灰。",
+     "layout": "scene"
+    }
+   ],
+   "poster": "examples/battery.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/battery.mp4"
   }
  ]
 }

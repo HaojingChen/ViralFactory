@@ -110,3 +110,4 @@ Facts:
 Finished scripts made with this skill: follow their rhythm and layouts, not their words.
 
 - `examples/sleep.json` — 假如人类每天少睡1% (27 shots)
+- `examples/battery.json` — 假如电池每天进步1% (35 shots)

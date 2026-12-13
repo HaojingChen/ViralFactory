@@ -350,7 +350,8 @@ window.VFScene = (C) => {
   });
   const TAGS = (Array.isArray(S.tags) ? S.tags : []).map((t, i) => {
     if (!t) return null;
-    const kind = t.kind || (t.old != null ? 'price' : 'tag');
+    // a price with no old value has nothing to strike through: show it as a plain tag
+    const kind = t.kind === 'price' && t.old == null ? 'tag' : (t.kind || (t.old != null ? 'price' : 'tag'));
     const n = el('div', `scene-tag st-${kind}`, { position: 'absolute', left: 0, top: 0, whiteSpace: 'nowrap', fontFamily: 'var(--ft)' }, null, front);
     const big = kind === 'big' || kind === 'strike';
     const size = num(t.size, big ? 0.085 : kind === 'label' ? 0.04 : 0.05) * H;

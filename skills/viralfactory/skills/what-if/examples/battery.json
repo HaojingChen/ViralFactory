@@ -1,0 +1,1311 @@
+{
+ "canvas": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30
+ },
+ "style": "pop",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Vivian",
+  "language": "Chinese",
+  "off": true,
+  "read_cps": 6.5,
+  "read_min": 1.6
+ },
+ "gap": 0,
+ "subtitles": {
+  "on": true,
+  "max_chars": 22
+ },
+ "sfx": {
+  "on": true,
+  "volume": 0.5
+ },
+ "look": {
+  "name": "扁平动画",
+  "colors": {
+   "bg": "#ece9e2",
+   "fg": "#2a2c38",
+   "accent": "#d9485f",
+   "accent2": "#3aa39a",
+   "muted": "rgba(42,44,56,.68)",
+   "card": "rgba(255,255,255,.65)",
+   "line": "rgba(42,44,56,.18)"
+  },
+  "fonts": {
+   "title": "sans",
+   "body": "sans",
+   "number": "sans"
+  },
+  "title": {
+   "weight": 900,
+   "bar": false
+  },
+  "number": {
+   "color": "#2f7d5b"
+  },
+  "mark": "color",
+  "kicker": "box",
+  "enter": "fade",
+  "transition": "cut",
+  "speed": 1.1,
+  "subtitles": {
+   "y": 0.913,
+   "size": 0.049,
+   "color": "#f4f4f2",
+   "stroke": "#1b191e",
+   "strokeWidth": 0.7
+  },
+  "background": {
+   "kind": "solid",
+   "color": "#ece9e2"
+  },
+  "base": "pop"
+ },
+ "export": {
+  "loudness": -14,
+  "subtitles": {
+   "box": false
+  }
+ },
+ "music": {
+  "src": "media/music/got-funk.ogg",
+  "volume": 1.0,
+  "fade": 1.5,
+  "credit": "Got Funk — Kevin MacLeod (incompetech.com) / Wikimedia Commons / CC BY 3.0",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Got_Funk_(ISRC_USUAN1200005).mp3",
+   "license": "CC BY 3.0"
+  }
+ },
+ "template": "what-if",
+ "schema": "viralfactory/explainer/v1",
+ "title": "假如电池每天进步1%",
+ "request": "假如电池每天进步1%",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "scene",
+   "line": "假如从今天起，电池每天进步1%",
+   "set": "space",
+   "planet": "earth",
+   "title": "假如电池\n每天**进步 1%**",
+   "props": [
+    {
+     "icon": "battery",
+     "x": 0.8,
+     "y": 0.34,
+     "size": 0.13,
+     "rot": -10
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 0 天"
+    ],
+    [
+     "电池能装",
+     "×1.00"
+    ],
+    [
+     "手机一充能用",
+     "1.0 天"
+    ]
+   ]
+  },
+  {
+   "id": "s02",
+   "layout": "scene",
+   "line": "你28岁，开一辆能跑500公里的电动车",
+   "set": "street",
+   "people": [
+    {
+     "x": 0.3,
+     "pose": "wave",
+     "k": 3,
+     "hair": "bun"
+    }
+   ],
+   "props": [
+    {
+     "icon": "automobile",
+     "x": 0.62,
+     "y": 0.78,
+     "size": 0.24,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "tag",
+     "text": "续航 500公里",
+     "sub": "充满一次",
+     "x": 0.66,
+     "y": 0.36,
+     "color": "#3f8f6b"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "layout": "scene",
+   "line": "手机5000毫安，撑一天就得充",
+   "set": "room",
+   "people": [
+    {
+     "x": 0.36,
+     "pose": "phone",
+     "k": 3,
+     "hair": "bun"
+    }
+   ],
+   "props": [
+    {
+     "icon": "low-battery",
+     "x": 0.62,
+     "y": 0.46,
+     "size": 0.12
+    },
+    {
+     "icon": "electric-plug",
+     "x": 0.8,
+     "y": 0.83,
+     "size": 0.1,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "每晚充电",
+     "x": 0.76,
+     "y": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "layout": "scene",
+   "line": "规则只有一条：同样大的电池，每天多装1%的电",
+   "set": "plain",
+   "props": [
+    {
+     "icon": "battery",
+     "x": 0.5,
+     "y": 0.52,
+     "size": 0.26,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "tag",
+     "text": "大小不变",
+     "sub": "还是那么大",
+     "x": 0.24,
+     "y": 0.42,
+     "color": "#3f8f6b"
+    },
+    {
+     "kind": "tag",
+     "text": "多装 1%",
+     "sub": "每天都多一点",
+     "x": 0.76,
+     "y": 0.42,
+     "color": "#d9485f"
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 1 天"
+    ],
+    [
+     "电池能装",
+     "×1.01"
+    ],
+    [
+     "手机一充能用",
+     "1.0 天"
+    ]
+   ]
+  },
+  {
+   "id": "s05",
+   "layout": "line",
+   "line": "70天翻一倍，一年后是今天的37.8倍",
+   "title": "电池能装多少电",
+   "unit": "倍",
+   "active": 3,
+   "duration": 4.0,
+   "label": "一年后是今天的**37.8倍**",
+   "items": [
+    {
+     "label": "今天",
+     "value": 1,
+     "x": 0
+    },
+    {
+     "label": "第70天",
+     "value": 2.0,
+     "x": 70
+    },
+    {
+     "label": "第200天",
+     "value": 7.3,
+     "x": 200
+    },
+    {
+     "label": "第1年",
+     "value": 37.8,
+     "x": 365
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "layout": "scene",
+   "line": "城南一家充电宝公司，每天收到「租借日报」",
+   "set": "control",
+   "transition": "dissolve",
+   "screen": {
+    "title": "租借日报",
+    "note": "第 1 天",
+    "value": "租借 ×1.00",
+    "from": "1.00",
+    "curve": false
+   },
+   "people": [
+    {
+     "x": 0.12,
+     "pose": "stand",
+     "role": "office",
+     "size": 0.5,
+     "k": 6,
+     "hair": "short"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "layout": "scene",
+   "line": "第7天，老板看了一眼：没事",
+   "set": "control",
+   "screen": {
+    "title": "租借日报",
+    "note": "第 7 天",
+    "value": "租借 ×0.95",
+    "from": "1.00",
+    "down": true
+   },
+   "people": [
+    {
+     "x": 0.12,
+     "pose": "shrug",
+     "role": "office",
+     "size": 0.5,
+     "k": 6,
+     "hair": "short",
+     "say": "没事"
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 7 天"
+    ],
+    [
+     "电池能装",
+     "×1.07"
+    ],
+    [
+     "手机一充能用",
+     "1.1 天"
+    ]
+   ]
+  },
+  {
+   "id": "s08",
+   "layout": "scene",
+   "line": "第30天：睡前看一眼，手机还剩26%",
+   "set": "night",
+   "kicker": "第30天",
+   "people": [
+    {
+     "x": 0.4,
+     "pose": "phone",
+     "k": 3,
+     "hair": "bun"
+    }
+   ],
+   "tags": [
+    {
+     "kind": "badge",
+     "sub": "睡前电量",
+     "text": "26%",
+     "x": 0.7,
+     "y": 0.36
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 30 天"
+    ],
+    [
+     "电池能装",
+     "×1.35"
+    ],
+    [
+     "手机一充能用",
+     "1.3 天"
+    ]
+   ]
+  },
+  {
+   "id": "s09",
+   "layout": "scene",
+   "line": "第70天：电池翻倍，手机两天才充一次",
+   "set": "office",
+   "people": [
+    {
+     "x": 0.3,
+     "pose": "cheer",
+     "k": 3,
+     "hair": "bun"
+    }
+   ],
+   "props": [
+    {
+     "icon": "mobile-phone",
+     "x": 0.62,
+     "y": 0.42,
+     "size": 0.12
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "2天一充",
+     "x": 0.78,
+     "y": 0.3
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 70 天"
+    ],
+    [
+     "电池能装",
+     "×2.01"
+    ],
+    [
+     "手机一充能用",
+     "2.0 天"
+    ]
+   ]
+  },
+  {
+   "id": "s10",
+   "layout": "scene",
+   "line": "你的车，一次充满能跑1000公里",
+   "set": "field",
+   "people": [
+    {
+     "x": 0.22,
+     "pose": "point",
+     "k": 3,
+     "hair": "bun"
+    }
+   ],
+   "props": [
+    {
+     "icon": "automobile",
+     "x": 0.55,
+     "y": 0.8,
+     "size": 0.24,
+     "float": false,
+     "to": [
+      0.62,
+      0.8
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "kind": "price",
+     "label": "续航",
+     "old": "500公里",
+     "text": "1000公里",
+     "x": 0.74,
+     "y": 0.34
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "layout": "scene",
+   "line": "租借日报：借充电宝的人少了一半",
+   "set": "control",
+   "screen": {
+    "title": "租借日报",
+    "note": "第 70 天",
+    "value": "租借 ×0.50",
+    "from": "0.95",
+    "down": true,
+    "label": "腰斩"
+   },
+   "people": [
+    {
+     "x": 0.12,
+     "pose": "think",
+     "role": "office",
+     "size": 0.5,
+     "k": 6,
+     "hair": "short"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "layout": "scene",
+   "line": "商场里的充电宝柜，一整天没人碰",
+   "set": "shop",
+   "sign": "充电宝租借",
+   "props": [
+    {
+     "icon": "battery",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.09,
+     "n": 4,
+     "float": false
+    }
+   ],
+   "people": [
+    {
+     "n": 3,
+     "x0": 0.12,
+     "x1": 0.88,
+     "pose": "walk"
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "今日 0 单",
+     "x": 0.8,
+     "y": 0.3,
+     "color": "#d9485f"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "layout": "route",
+   "line": "第100天：开车从北京到上海，中间不用充",
+   "title": "一次充满，北京到上海",
+   "label": "约1200公里，续航1350公里",
+   "items": [
+    {
+     "label": "北京",
+     "x": 0.33,
+     "y": 0.16
+    },
+    {
+     "label": "济南",
+     "x": 0.38,
+     "y": 0.38
+    },
+    {
+     "label": "南京",
+     "x": 0.52,
+     "y": 0.71
+    },
+    {
+     "label": "上海",
+     "x": 0.74,
+     "y": 0.77
+    }
+   ],
+   "transition": "dissolve",
+   "hud": [
+    [
+     "时间",
+     "第 100 天"
+    ],
+    [
+     "电池能装",
+     "×2.70"
+    ],
+    [
+     "手机一充能用",
+     "2.7 天"
+    ]
+   ]
+  },
+  {
+   "id": "s14",
+   "layout": "scene",
+   "line": "高速服务区的充电桩，排队的车不见了",
+   "set": "field",
+   "props": [
+    {
+     "icon": "electric-plug",
+     "x": 0.4,
+     "y": 0.84,
+     "size": 0.14,
+     "n": 3,
+     "float": false
+    },
+    {
+     "icon": "automobile",
+     "x": 0.74,
+     "y": 0.84,
+     "size": 0.2,
+     "float": false,
+     "to": [
+      0.86,
+      0.84
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "kind": "label",
+     "text": "服务区充电桩",
+     "x": 0.4,
+     "y": 0.56
+    },
+    {
+     "kind": "sticker",
+     "text": "不用排队",
+     "x": 0.78,
+     "y": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "layout": "scene",
+   "line": "第150天：无人机一次能飞2个多小时",
+   "set": "city",
+   "kicker": "第150天",
+   "props": [
+    {
+     "icon": "helicopter",
+     "x": 0.3,
+     "y": 0.3,
+     "size": 0.14,
+     "to": [
+      0.5,
+      0.26
+     ]
+    },
+    {
+     "icon": "package",
+     "x": 0.3,
+     "y": 0.42,
+     "size": 0.07,
+     "to": [
+      0.5,
+      0.38
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "kind": "price",
+     "label": "无人机续航",
+     "old": "半小时",
+     "text": "2小时+",
+     "x": 0.76,
+     "y": 0.34
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 150 天"
+    ],
+    [
+     "电池能装",
+     "×4.45"
+    ],
+    [
+     "手机一充能用",
+     "4.4 天"
+    ]
+   ]
+  },
+  {
+   "id": "s16",
+   "layout": "scene",
+   "line": "你点的外卖，开始从天上飞来",
+   "set": "street",
+   "people": [
+    {
+     "x": 0.62,
+     "pose": "wave",
+     "k": 3,
+     "hair": "bun",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "icon": "helicopter",
+     "x": 0.2,
+     "y": 0.22,
+     "size": 0.12,
+     "to": [
+      0.4,
+      0.3
+     ]
+    },
+    {
+     "icon": "takeout-box",
+     "x": 0.2,
+     "y": 0.33,
+     "size": 0.07,
+     "to": [
+      0.4,
+      0.41
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "layout": "scene",
+   "line": "可充电桩的功率没变，充满一辆车要近3小时",
+   "set": "street",
+   "kicker": "但是",
+   "props": [
+    {
+     "icon": "electric-plug",
+     "x": 0.36,
+     "y": 0.86,
+     "size": 0.14,
+     "float": false
+    },
+    {
+     "icon": "automobile",
+     "x": 0.58,
+     "y": 0.8,
+     "size": 0.22,
+     "float": false
+    },
+    {
+     "icon": "hourglass-not-done",
+     "x": 0.34,
+     "y": 0.32,
+     "size": 0.11
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "充满 近3小时",
+     "x": 0.6,
+     "y": 0.32,
+     "color": "#d9485f"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "layout": "scene",
+   "line": "电网也没变：发电厂不会每天多发1%的电",
+   "set": "field",
+   "props": [
+    {
+     "icon": "factory",
+     "x": 0.34,
+     "y": 0.72,
+     "size": 0.3,
+     "float": false
+    },
+    {
+     "icon": "high-voltage",
+     "x": 0.44,
+     "y": 0.44,
+     "size": 0.1
+    }
+   ],
+   "tags": [
+    {
+     "kind": "tag",
+     "text": "电池只存电",
+     "sub": "不会自己发电",
+     "x": 0.76,
+     "y": 0.36,
+     "color": "#d9485f"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "layout": "scene",
+   "line": "同样大的充电宝，超过100Wh，上不了飞机",
+   "set": "plain",
+   "props": [
+    {
+     "icon": "battery",
+     "x": 0.22,
+     "y": 0.52,
+     "size": 0.18,
+     "float": false
+    },
+    {
+     "icon": "airplane",
+     "x": 0.22,
+     "y": 0.26,
+     "size": 0.1
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sign",
+     "rows": [
+      [
+       "≤ 100Wh",
+       "随身带"
+      ],
+      [
+       "100–160Wh",
+       "要批准"
+      ],
+      [
+       "> 160Wh",
+       "不能带"
+      ]
+     ],
+     "x": 0.62,
+     "y": 0.4
+    },
+    {
+     "kind": "price",
+     "label": "2万毫安",
+     "old": "74Wh",
+     "text": "329Wh",
+     "x": 0.25,
+     "y": 0.76
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "layout": "scene",
+   "line": "第200天：你的手机，一周才充一次",
+   "set": "room",
+   "transition": "dissolve",
+   "people": [
+    {
+     "x": 0.34,
+     "pose": "cheer",
+     "k": 3,
+     "hair": "bun"
+    }
+   ],
+   "props": [
+    {
+     "icon": "battery",
+     "x": 0.66,
+     "y": 0.46,
+     "size": 0.13
+    }
+   ],
+   "tags": [
+    {
+     "kind": "badge",
+     "sub": "充一次能用",
+     "text": "7天",
+     "x": 0.8,
+     "y": 0.3
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 200 天"
+    ],
+    [
+     "电池能装",
+     "×7.32"
+    ],
+    [
+     "手机一充能用",
+     "7.3 天"
+    ]
+   ]
+  },
+  {
+   "id": "s21",
+   "layout": "scene",
+   "line": "充电器被你塞进了抽屉最里面",
+   "set": "room",
+   "people": [
+    {
+     "x": 0.3,
+     "pose": "carry",
+     "k": 3,
+     "hair": "bun"
+    }
+   ],
+   "props": [
+    {
+     "icon": "file-cabinet",
+     "x": 0.66,
+     "y": 0.79,
+     "size": 0.2,
+     "float": false
+    },
+    {
+     "icon": "electric-plug",
+     "x": 0.48,
+     "y": 0.56,
+     "size": 0.08,
+     "to": [
+      0.66,
+      0.74
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "layout": "scene",
+   "line": "租借日报：只剩一成，老板坐不住了",
+   "set": "control",
+   "screen": {
+    "title": "租借日报",
+    "note": "第 200 天",
+    "value": "租借 ×0.10",
+    "from": "0.50",
+    "down": true
+   },
+   "people": [
+    {
+     "x": 0.12,
+     "pose": "sad",
+     "role": "office",
+     "size": 0.5,
+     "k": 6,
+     "hair": "short",
+     "say": "怎么办"
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "layout": "scene",
+   "line": "他盯着满城的柜子，想到一个主意",
+   "set": "city",
+   "people": [
+    {
+     "x": 0.3,
+     "pose": "think",
+     "role": "office",
+     "k": 6,
+     "hair": "short",
+     "say": "柜子还能干嘛？",
+     "think": true
+    }
+   ],
+   "props": [
+    {
+     "icon": "helicopter",
+     "x": 0.7,
+     "y": 0.3,
+     "size": 0.12
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "layout": "scene",
+   "line": "把充电宝柜，改成无人机的外卖柜",
+   "set": "shop",
+   "sign": "空投外卖柜",
+   "kicker": "转行",
+   "people": [
+    {
+     "x": 0.22,
+     "pose": "point",
+     "role": "office",
+     "k": 6,
+     "hair": "short"
+    }
+   ],
+   "props": [
+    {
+     "icon": "package",
+     "x": 0.55,
+     "y": 0.64,
+     "size": 0.1,
+     "n": 3,
+     "float": false
+    },
+    {
+     "icon": "helicopter",
+     "x": 0.72,
+     "y": 0.3,
+     "size": 0.1
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "无人机停这里",
+     "x": 0.8,
+     "y": 0.48
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "layout": "scene",
+   "line": "第300天：车充满一次，能跑将近1万公里",
+   "set": "sunset",
+   "people": [
+    {
+     "x": 0.18,
+     "pose": "cheer",
+     "k": 3,
+     "hair": "bun"
+    }
+   ],
+   "props": [
+    {
+     "icon": "automobile",
+     "x": 0.36,
+     "y": 0.77,
+     "size": 0.22,
+     "float": false,
+     "to": [
+      0.6,
+      0.77
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "kind": "badge",
+     "sub": "续航 公里",
+     "text": "9900",
+     "x": 0.75,
+     "y": 0.32
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 300 天"
+    ],
+    [
+     "电池能装",
+     "×19.8"
+    ],
+    [
+     "手机一充能用",
+     "19.8 天"
+    ]
+   ]
+  },
+  {
+   "id": "s26",
+   "layout": "scene",
+   "line": "第一架电动客机，从上海飞到北京",
+   "set": "sunset",
+   "kicker": "第300天",
+   "props": [
+    {
+     "icon": "airplane",
+     "x": 0.2,
+     "y": 0.55,
+     "size": 0.18,
+     "to": [
+      0.72,
+      0.3
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "kind": "tag",
+     "text": "电动客机",
+     "sub": "一路不加油",
+     "x": 0.76,
+     "y": 0.56,
+     "color": "#3f8f6b"
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "layout": "scene",
+   "line": "加油站的老板，把油枪换成了咖啡机",
+   "set": "shop",
+   "sign": "加油站咖啡",
+   "people": [
+    {
+     "x": 0.3,
+     "pose": "shrug",
+     "role": "worker",
+     "k": 8
+    }
+   ],
+   "props": [
+    {
+     "icon": "fuel-pump",
+     "x": 0.55,
+     "y": 0.78,
+     "size": 0.18,
+     "float": false
+    },
+    {
+     "icon": "hot-beverage",
+     "x": 0.74,
+     "y": 0.62,
+     "size": 0.12,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "tag",
+     "text": "美式 ¥15",
+     "sub": "充电等车时喝",
+     "x": 0.78,
+     "y": 0.3,
+     "color": "#3f8f6b"
+    }
+   ]
+  },
+  {
+   "id": "s28",
+   "layout": "number",
+   "line": "第365天：电池能装今天37.8倍的电",
+   "number": "×37.8",
+   "label": "第365天，同样大的电池能装的电",
+   "hud": [
+    [
+     "时间",
+     "第 365 天"
+    ],
+    [
+     "电池能装",
+     "×37.8"
+    ],
+    [
+     "手机一充能用",
+     "37.8 天"
+    ]
+   ]
+  },
+  {
+   "id": "s29",
+   "layout": "scene",
+   "line": "手机充满一次，能用37天",
+   "set": "room",
+   "people": [
+    {
+     "x": 0.36,
+     "pose": "phone",
+     "k": 3,
+     "hair": "bun"
+    }
+   ],
+   "props": [
+    {
+     "icon": "battery",
+     "x": 0.62,
+     "y": 0.46,
+     "size": 0.13
+    }
+   ],
+   "tags": [
+    {
+     "kind": "badge",
+     "sub": "充一次能用",
+     "text": "37天",
+     "x": 0.8,
+     "y": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s30",
+   "layout": "scene",
+   "line": "外卖柜日报：订单×15，老板请全公司吃饭",
+   "set": "control",
+   "screen": {
+    "title": "外卖柜日报",
+    "note": "第 365 天",
+    "value": "订单 ×15.0",
+    "from": "1.0"
+   },
+   "people": [
+    {
+     "x": 0.12,
+     "pose": "cheer",
+     "role": "office",
+     "size": 0.5,
+     "k": 6,
+     "hair": "short",
+     "say": "今晚我请！"
+    }
+   ]
+  },
+  {
+   "id": "s31",
+   "layout": "scene",
+   "line": "满城最难找的东西，变成了充电器",
+   "set": "city",
+   "people": [
+    {
+     "n": 4,
+     "x0": 0.15,
+     "x1": 0.85,
+     "pose": "shrug"
+    }
+   ],
+   "props": [
+    {
+     "icon": "magnifying-glass-tilted-left",
+     "x": 0.5,
+     "y": 0.28,
+     "size": 0.12
+    }
+   ]
+  },
+  {
+   "id": "s32",
+   "layout": "scene",
+   "line": "一个多月后的晚上，手机第一次没电了",
+   "set": "night",
+   "transition": "dissolve",
+   "people": [
+    {
+     "x": 0.42,
+     "pose": "sad",
+     "k": 3,
+     "hair": "bun"
+    }
+   ],
+   "props": [
+    {
+     "icon": "mobile-phone-off",
+     "x": 0.66,
+     "y": 0.46,
+     "size": 0.12
+    }
+   ]
+  },
+  {
+   "id": "s33",
+   "layout": "scene",
+   "line": "你翻遍了整个家，找不到充电器",
+   "set": "room",
+   "people": [
+    {
+     "x": 0.4,
+     "pose": "shrug",
+     "k": 3,
+     "hair": "bun",
+     "say": "充电器呢？"
+    }
+   ],
+   "props": [
+    {
+     "icon": "magnifying-glass-tilted-left",
+     "x": 0.7,
+     "y": 0.5,
+     "size": 0.1
+    }
+   ]
+  },
+  {
+   "id": "s34",
+   "layout": "scene",
+   "line": "最后在抽屉最里面，找到了它",
+   "set": "room",
+   "people": [
+    {
+     "x": 0.32,
+     "pose": "point",
+     "k": 3,
+     "hair": "bun"
+    }
+   ],
+   "props": [
+    {
+     "icon": "file-cabinet",
+     "x": 0.62,
+     "y": 0.79,
+     "size": 0.2,
+     "float": false
+    },
+    {
+     "icon": "electric-plug",
+     "x": 0.62,
+     "y": 0.665,
+     "size": 0.09,
+     "float": false
+    }
+   ]
+  },
+  {
+   "id": "s35",
+   "layout": "scene",
+   "line": "上面，落了一层灰。",
+   "set": "room",
+   "hud": false,
+   "duration": 3.2,
+   "people": [
+    {
+     "x": 0.4,
+     "pose": "stand",
+     "k": 3,
+     "hair": "bun"
+    }
+   ],
+   "props": [
+    {
+     "icon": "file-cabinet",
+     "x": 0.62,
+     "y": 0.79,
+     "size": 0.2,
+     "float": false
+    },
+    {
+     "icon": "electric-plug",
+     "x": 0.62,
+     "y": 0.665,
+     "size": 0.09,
+     "float": false
+    },
+    {
+     "icon": "spider-web",
+     "x": 0.665,
+     "y": 0.63,
+     "size": 0.08,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "strike",
+     "text": "每晚充电",
+     "x": 0.5,
+     "y": 0.26
+    }
+   ]
+  }
+ ]
+}
