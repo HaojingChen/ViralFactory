@@ -24,7 +24,7 @@
 
 ## 🧩 技能
 
-一个技能就是一类视频：画面风格、音色、节奏、结构和示例片，都装在一个文件夹里。内置 7 个：6 个讲解类，只用 CPU 就能做；1 个真人换角，需要视频模型。
+一个技能就是一类视频：画面风格、音色、节奏、结构和示例片，都装在一个文件夹里。内置 9 个：8 个讲解类，只用 CPU 就能做；1 个真人换角，需要视频模型。
 
 <table>
 <tr>
@@ -34,8 +34,12 @@
 <td align="center" valign="top" width="25%"><img src="../assets/skills/tech-decoded.gif" width="180"><br><b>硬核科技拆解</b><br><sub>把一个技术拆开，看清里面的原理</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top"><img src="../assets/skills/history-story.gif" width="180"><br><b>人文历史解说</b><br><sub>电影感的旁白，讲一个地方的故事</sub></td>
-<td align="center" valign="top"><img src="../assets/skills/one-minute.gif" width="180"><br><b>一分钟看懂</b><br><sub>新闻快报的节奏，讲清来龙去脉</sub></td>
+<td align="center" valign="top" width="25%"><img src="../assets/skills/history-story.gif" width="180"><br><b>人文历史解说</b><br><sub>电影感的旁白，讲一个地方的故事</sub></td>
+<td align="center" valign="top" width="25%"><img src="../assets/skills/one-minute.gif" width="180"><br><b>一分钟看懂</b><br><sub>新闻快报的节奏，讲清来龙去脉</sub></td>
+<td align="center" valign="top" width="25%"><img src="../assets/skills/fallacy-debunk.gif" width="180"><br><b>谬误拆解</b><br><sub>一个看似成立的结论，用数字和图一步步推翻</sub></td>
+<td align="center" valign="top" width="25%"><img src="../assets/skills/history-film.gif" width="180"><br><b>胶片冷知识</b><br><sub>历史人物的冷知识，装进一格木纹胶片里</sub></td>
+</tr>
+<tr>
 <td align="center" valign="top"><a href="#-真人换角"><img src="../assets/skills/recast-zh.svg" width="180"></a><br><b>真人换角</b><br><sub>保留原片动作和镜头，换成你的角色</sub></td>
 <td align="center" valign="top"><a href="#-做自己的技能"><img src="../assets/skills/yours-zh.svg" width="180"></a><br><b>你的技能</b><br><sub>从任何一条喜欢的视频做出来</sub></td>
 </tr>
@@ -47,7 +51,7 @@
 
 <p align="center"><img src="../assets/skills/flow-zh.svg" alt="题目、稿子或原视频经过技能变成视频；喜欢的视频经过做技能变成新技能" width="720"></p>
 
-**讲解类技能。** Agent 一句一句写稿，本地配音模型朗读（Qwen3-TTS，在 CPU 上跑），配图来自 Wikimedia Commons 或 Pexels 并标注出处。每句话是一个镜头，用代码画出来：15 种版式、7 种风格，字幕跟着配音走。一分钟的视频几分钟做完，不花钱。
+**讲解类技能。** Agent 一句一句写稿，本地配音模型朗读（Qwen3-TTS，在 CPU 上跑），配图和动态片段来自 Wikimedia Commons、NASA 或 Pexels 并标注出处，画面缓缓移动。每句话是一个镜头，用代码画出来：18 种版式、7 种风格，字幕跟着配音走，数字显示成阿拉伯数字。柱状图、曲线图、步骤、地图上的路线、时间线和排行榜，会在配音念到每一项时画出来。每个技能有自己的免费、署名的配乐，音效落在画面出现的地方。声音统一到 -14 LUFS（短视频平台的响度），真峰值低于 -1 dBTP；文件里带一个小小的「AI生成」标识和 AIGC 说明（可以关掉）。也可以录下自己的声音当旁白，自动转成镜头。一分钟的视频几分钟做完，不花钱。
 
 **真人换角。** Agent 把原片切成镜头，画角色设定图和参考帧，用你选的视频模型（本地或云端）逐段生成，逐镜质检，不合格的重做。背景、运镜、剪辑和声音都保留原片的。生成之前，方案和费用只需要你确认一次。[详见下文](#-真人换角)。
 
@@ -112,12 +116,15 @@ python3 scripts/vf.py skill install my-style.zip              # 对方导入
 
 - [x] 真人换角：切镜、设定图、参考帧、生成、自查、重做
 - [x] 通过 DashScope 和 OpenAI 兼容中转调用 Wan 3.0；本地运行 MiniMax H3
-- [x] 6 个讲解类技能：本地配音、找图、代码画镜头、字幕
+- [x] 8 个讲解类技能：本地配音、找图和找片段、代码画镜头、字幕
+- [x] 画出来的图表、路线、时间线和排行榜，随配音逐项出现
+- [x] 每个技能自带配乐，加上音效，并标注出处
+- [x] 响度统一到 -14 LUFS，带小小的「AI生成」标识和 AIGC 说明
+- [x] 录音模式：用自己的声音当旁白
 - [x] 网页画廊和编辑器，旁边就能和 Agent 对话
 - [x] 技能作为第二种产出：从视频做技能、打包、分享
 - [x] Linux、macOS、Windows 单机安装
 - [ ] 在 macOS 和 Windows 上实测
-- [ ] 配乐和音效轨
 - [ ] 英文视频的技能
 - [ ] 支持更多视频模型和渠道
 

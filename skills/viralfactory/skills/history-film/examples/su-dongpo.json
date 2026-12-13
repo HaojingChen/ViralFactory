@@ -1,0 +1,405 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "cinema",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Uncle_Fu",
+  "language": "Chinese",
+  "instruct": "嗓音低沉浑厚的中年男声，语气平稳，像在给朋友讲历史故事",
+  "loudness": -14,
+  "rate": 1.3,
+  "trim": true
+ },
+ "gap": 0.25,
+ "subtitles": {
+  "on": true,
+  "max_chars": 8
+ },
+ "look": {
+  "name": "胶片木框",
+  "base": "cinema",
+  "colors": {
+   "bg": "#7a4c24",
+   "fg": "#f2efe8",
+   "accent": "#c8102e",
+   "accent2": "#a37445",
+   "muted": "#d9c7a8"
+  },
+  "fonts": {
+   "title": "sans",
+   "body": "sans",
+   "number": "sans"
+  },
+  "title": {
+   "weight": 700,
+   "color": "#f4f4f2",
+   "stroke": "#141414",
+   "strokeWidth": 0.06,
+   "shadow": "soft",
+   "align": "center",
+   "valign": "middle",
+   "bar": false,
+   "scale": 1.42
+  },
+  "picture": {
+   "layout": "full",
+   "radius": 0,
+   "border": 0,
+   "shadow": "none",
+   "dim": 0,
+   "shade": 0.45
+  },
+  "background": {
+   "kind": "image",
+   "image": "look/wood.jpg",
+   "fit": "cover"
+  },
+  "window": {
+   "x": 0,
+   "y": 0.14,
+   "w": 1,
+   "h": 0.535,
+   "subs": "below",
+   "bg": "#000000"
+  },
+  "decor": [
+   {
+    "kind": "film",
+    "top": 0.105,
+    "bottom": 0.735,
+    "h": 0.035,
+    "color": "#141414",
+    "hole": "#f4f1ea",
+    "numbers": true
+   },
+   {
+    "kind": "rect",
+    "x": 0,
+    "y": 0.675,
+    "w": 1,
+    "h": 0.06,
+    "color": "#000000"
+   },
+   {
+    "kind": "image",
+    "src": "look/landscape.png",
+    "x": 0.04,
+    "y": 0.78,
+    "w": 0.92,
+    "h": 0.15,
+    "opacity": 0.95
+   }
+  ],
+  "enter": "none",
+  "transition": "dissolve",
+  "subtitles": {
+   "x": 0.5,
+   "y": 0.705,
+   "size": 0.095,
+   "color": "#ececec",
+   "strokeWidth": 0,
+   "bold": true
+  },
+  "kicker": "box",
+  "mark": "box"
+ },
+ "music": {
+  "src": "media/music/shenyang.mp3",
+  "under": 16,
+  "fade": 1.2,
+  "credit": "Shenyang — Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "template": "history-film",
+ "schema": "viralfactory/explainer/v1",
+ "title": "苏东坡的冷知识",
+ "request": "苏东坡有哪些你不知道的冷知识",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "cover",
+   "title": "苏东坡有哪些\n你不知道的\n冷知识？",
+   "line": "苏东坡有哪些你不知道的冷知识？",
+   "subtitles": false,
+   "search": "Zhao Mengfu Su Dongpo portrait",
+   "transition": "cut",
+   "image": "media/s01-zhao-pan.jpg",
+   "video": "media/s01-zhao-pan.mp4",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Zhao_Mengfu,_Former_Ode_on_the_Red_Cliff_and_Portrait_of_Su_Dongpo,_National_Palace_Museum.jpg",
+    "license": "Public domain",
+    "credit": "Zhao Mengfu / Wikimedia Commons / Public domain"
+   },
+   "focus": [
+    1.0,
+    0.5
+   ]
+  },
+  {
+   "id": "s02",
+   "layout": "photo",
+   "line": "苏轼，字子沾，北宋的大文学家，",
+   "search": "The Chinese Poet Su Shi",
+   "transition": "cut",
+   "image": "media/s02-portrait-push.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:The_Chinese_Poet_Su_Shi,_anonymous_Korean,_c._16th_-_17th_century,_Honolulu_Museum_of_Art,_2006.254.jpg",
+    "license": "Public domain",
+    "credit": "Anonymous Unknown author / Wikimedia Commons / Public domain"
+   },
+   "video": "media/s02-portrait-push.mp4",
+   "show": {
+    "子沾": "子瞻"
+   }
+  },
+  {
+   "id": "s03",
+   "layout": "photo",
+   "line": "诗、词、文章、书法、绘画样样精通。",
+   "search": "Su Shi painting",
+   "image": "media/s03-arts.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Letter_to_Filial_Gentleman_Guo_Tingping,_by_Su_Shi_(decorated_paper).jpg",
+    "license": "Public domain",
+    "credit": "Su Shi 蘇軾 (1037–1101) / Wikimedia Commons / Public domain",
+    "also": [
+     {
+      "page": "https://commons.wikimedia.org/wiki/File:%E8%98%87%E8%BB%BE_%E6%9C%A8%E7%9F%B3%E5%9C%96.jpg",
+      "license": "Public domain",
+      "credit": "Su Shi / Wikimedia Commons / Public domain",
+      "what": "Su Shi, Wood and Rock (木石圖), from 2.4 s"
+     }
+    ]
+   },
+   "video": "media/s03-arts.mp4"
+  },
+  {
+   "id": "s04",
+   "layout": "photo",
+   "line": "可你知道，“东坡”这个名字是怎么来的吗？",
+   "search": "Su Dongpo statuette",
+   "transition": "cut",
+   "image": "media/s04-statuette.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Portrait_du_po%C3%A8te_et_calligraphe_chinois_Su_Dongpo,_Japon,_fin_du_XIXe_si%C3%A8cle.jpg",
+    "license": "CC BY 4.0",
+    "credit": "Zythème / Wikimedia Commons / CC BY 4.0"
+   },
+   "credit": "Zythème / Wikimedia Commons / CC BY 4.0"
+  },
+  {
+   "id": "s05",
+   "layout": "route",
+   "line": "乌台诗案之后，他被贬到黄州，",
+   "search": "Blue Marble East Asia",
+   "image": "media/s05-map.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg",
+    "license": "Public domain",
+    "credit": "NASA Goddard Space Flight Center (Blue Marble) / Wikimedia Commons / Public domain",
+    "what": "cropped to East Asia, squeezed to true proportions and toned sepia; the route is drawn by the layout"
+   },
+   "title": "贬谪黄州",
+   "pause_after": 0.5,
+   "items": [
+    {
+     "label": "汴京",
+     "text": "今开封",
+     "x": 0.4759,
+     "y": 0.37
+    },
+    {
+     "label": "黄州",
+     "text": "今湖北黄冈",
+     "x": 0.4991,
+     "y": 0.805
+    }
+   ],
+   "label": "**1080年**到此，一住四年多"
+  },
+  {
+   "id": "s06",
+   "layout": "photo",
+   "line": "在城东一块坡地上|开荒种地，",
+   "search": "Gengzhi tu ploughing",
+   "image": "media/s06-plough-pan.jpg",
+   "video": "media/s06-plough-pan.mp4",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Yu_zhi_Geng_zhi_tu_-_(Qing_sheng_zu_Xuan_ye_ti_shi)_%3B_Jiao_Bing_zhen_hui_-_btv1b10545722c_(028_of_132).jpg",
+    "license": "Public domain",
+    "credit": "Jiao Bingzhen / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s07",
+   "layout": "keyword",
+   "line": "从此自号“东坡居士”。",
+   "search": "东坡赤壁",
+   "image": "media/s07-plaque-push.jpg",
+   "video": "media/s07-plaque-push.mp4",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:%E6%B9%96%E5%8C%97%E9%BB%84%E5%86%88%E4%B8%9C%E5%9D%A1%E8%B5%A4%E5%A3%81.jpg",
+    "license": "CC0",
+    "credit": "Walter Grassroot / Wikimedia Commons / CC0"
+   },
+   "title": "东坡居士",
+   "label": "东坡：黄州城东的坡地",
+   "transition": "cut",
+   "pause_after": 0.5
+  },
+  {
+   "id": "s08",
+   "layout": "photo",
+   "line": "在黄州的第三个寒食节，",
+   "search": "北宋蘇東坡書黃州寒食詩",
+   "transition": "cut",
+   "image": "media/s08-hanshi-col1.jpg",
+   "video": "media/s08-hanshi-col1.mp4",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E5%AE%8B%E8%98%87%E6%9D%B1%E5%9D%A1%E6%9B%B8%E9%BB%83%E5%B7%9E%E5%AF%92%E9%A3%9F%E8%A9%A9_%E5%8D%B7.jpg",
+    "license": "CC0",
+    "credit": "國立故宮博物院 / Wikimedia Commons / CC0"
+   }
+  },
+  {
+   "id": "s09",
+   "layout": "photo",
+   "line": "他写下两首诗，就是《寒食帖》，",
+   "search": "Su Shi Cold Food Observance calligraphy",
+   "image": "media/s09-hanshi-big.jpg",
+   "video": "media/s09-hanshi-big.mp4",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Su_shi-calligraphy.jpg",
+    "license": "Public domain",
+    "credit": "Su Shi / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s10",
+   "layout": "photo",
+   "line": "被后人称为“天下第三行书”，",
+   "search": "Su Shi Cold Food Observance",
+   "image": "media/s10-hanshi-seals.jpg",
+   "video": "media/s10-hanshi-seals.mp4",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E5%AE%8B%E8%98%87%E6%9D%B1%E5%9D%A1%E6%9B%B8%E9%BB%83%E5%B7%9E%E5%AF%92%E9%A3%9F%E8%A9%A9_%E5%8D%B7.png",
+    "license": "CC0",
+    "credit": "Su Shi / Wikimedia Commons / CC0"
+   }
+  },
+  {
+   "id": "s11",
+   "layout": "grid",
+   "line": "排在《兰亭序》和《祭侄文稿》之后。",
+   "items": [
+    {
+     "image": "media/s11-lanting.jpg",
+     "label": "第一 · 兰亭序",
+     "search": "Lantingji Xu Shenlong",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:LangTingXu_3rd_1_before_Restration.JPG",
+      "license": "Public domain",
+      "credit": "copyist after Wang Xizhi / Wikimedia Commons / Public domain"
+     }
+    },
+    {
+     "image": "media/s11-jizhi.jpg",
+     "label": "第二 · 祭侄文稿",
+     "search": "祭侄文稿",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:%E5%94%90%E9%A1%8F%E7%9C%9F%E5%8D%BF%E7%A5%AD%E5%A7%AA%E6%96%87%E7%A8%BF_%E5%8D%B7.png",
+      "license": "CC0",
+      "credit": "Yan Zhenqing / Wikimedia Commons / CC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "layout": "photo",
+   "line": "后来他到杭州做官，疏浚西湖，",
+   "search": "李嵩 西湖图卷",
+   "transition": "cut",
+   "image": "media/s12-lisong-pan.jpg",
+   "video": "media/s12-lisong-pan.mp4",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E5%B5%A9_%E8%A5%BF%E6%B9%96%E5%9B%BE%E5%8D%B7.jpg",
+    "license": "Public domain",
+    "credit": "Li Song / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s13",
+   "layout": "photo",
+   "line": "用挖出的淤泥筑起一道长堤，",
+   "search": "West Lake aerial Su Causeway",
+   "image": "media/s13-drone-push.jpg",
+   "video": "media/s13-drone-push.mp4",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:West_Lake_DJI_0613_(2).jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "David290 / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "David290 / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s14",
+   "layout": "keyword",
+   "line": "就是今天的苏堤。",
+   "search": "Su Causeway",
+   "image": "media/s14-sudi.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Su_Causeway_near_West_Lake,_looking_towards_north_20120529_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "DXR / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "DXR / Wikimedia Commons / CC BY-SA 4.0",
+   "title": "苏堤",
+   "label": "杭州西湖",
+   "transition": "cut",
+   "pause_after": 0.5
+  },
+  {
+   "id": "s15",
+   "layout": "photo",
+   "line": "被贬到惠州，他却写下|“日啖荔枝三百颗”。",
+   "search": "Bird on a Lychee Branch",
+   "transition": "cut",
+   "image": "media/s15-lychee-pan.jpg",
+   "video": "media/s15-lychee-pan.mp4",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Bird_on_a_Lychee_Branch_-_13.100.107_-_Metropolitan_Museum_of_Art.jpg",
+    "license": "Public domain",
+    "credit": "anonymous / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s16",
+   "layout": "cover",
+   "search": "Red Cliff painting",
+   "image": "media/s16-redcliff-pull.jpg",
+   "video": "media/s16-redcliff-pull.mp4",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Yamamoto_Baiitsu_-_Red_Cliff_-_2013.29.779_-_Minneapolis_Institute_of_Art.jpg",
+    "license": "Public domain",
+    "credit": "Yamamoto Baiitsu / Wikimedia Commons / Public domain"
+   },
+   "line": "晚年他自题画像：问汝平生功业？黄州惠州丹州。",
+   "show": {
+    "丹州": "儋州"
+   },
+   "title": "问汝平生功业\n黄州惠州儋州",
+   "kicker": "苏轼《自题金山画像》",
+   "subtitles": false,
+   "pause_after": 1.8
+  }
+ ],
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ }
+}

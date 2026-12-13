@@ -4,7 +4,7 @@
  "version": "1.0.0",
  "type": "explainer",
  "tagline": "像翻一本手账，把方法讲得温柔又好记",
- "summary": "点阵纸、荧光笔、拍立得相片和手写感字体，适合学习方法、效率技巧、生活小知识。",
+ "summary": "点阵纸、荧光笔、拍立得相片、手绘小动画和手写感字体，适合学习方法、效率技巧、生活小知识。",
  "tags": [
   "教育",
   "知识",
@@ -24,8 +24,8 @@
  ],
  "minute": {
   "minutes": [
-   3,
-   5
+   4,
+   8
   ],
   "cost": "本地运行，免费"
  },
@@ -35,30 +35,127 @@
    "mode": "preset",
    "speaker": "Serena",
    "instruct": "温柔亲切，像学姐在分享自己的笔记，语速适中",
-   "language": "Chinese"
+   "language": "Chinese",
+   "loudness": -14,
+   "rate": 1.07,
+   "trim": true
   },
   "gap": 0.25,
   "subtitles": {
    "on": true,
    "max_chars": 14
+  },
+  "music": {
+   "src": "media/music/study-and-relax.mp3",
+   "under": 18,
+   "fade": 1.2,
+   "credit": "Study And Relax — Kevin MacLeod (incompetech.com), CC BY 4.0",
+   "source": {
+    "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900030",
+    "license": "CC BY 4.0"
+   }
   }
  },
  "accent": "#d9480f",
  "examples": [
   {
    "slug": "forgetting-curve",
-   "studio": "study-notes--forgetting-curve",
    "title": "艾宾浩斯遗忘曲线",
-   "shots": 8,
    "script": "examples/forgetting-curve.json",
+   "shots": 8,
+   "studio": "study-notes--forgetting-curve",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "为什么昨天背的单词，今天就忘了一大半？",
+     "layout": "cover"
+    },
+    {
+     "t": 3.57,
+     "text": "100多年前，德国心理学家艾宾浩斯，拿自己做了个实验。",
+     "layout": "split"
+    },
+    {
+     "t": 10.0,
+     "text": "他背的是一串串没有意义的音节，再隔一段时间，测自己还记得多少。",
+     "layout": "split"
+    },
+    {
+     "t": 16.57,
+     "text": "结果是：20分钟后只剩一半多，一天后，只剩三分之一左右。",
+     "layout": "line"
+    },
+    {
+     "t": 22.63,
+     "text": "遗忘先快后慢，忘得最狠的，就是刚学完的头一天。",
+     "layout": "split"
+    },
+    {
+     "t": 26.83,
+     "text": "所以复习要趁早，比如学完当天、第二天、第四天、一周后，各复习一次。",
+     "layout": "steps"
+    },
+    {
+     "t": 33.2,
+     "text": "每次都在快忘的时候复习，记忆就会一次比一次牢。",
+     "layout": "cover"
+    },
+    {
+     "t": 37.17,
+     "text": "背了就忘，不是你笨，只是复习没跟上。今天就试试吧。",
+     "layout": "photo"
+    }
+   ],
    "poster": "examples/forgetting-curve.jpg"
   },
   {
    "slug": "pomodoro",
-   "studio": "study-notes--pomodoro",
    "title": "番茄工作法",
-   "shots": 8,
    "script": "examples/pomodoro.json",
+   "shots": 8,
+   "studio": "study-notes--pomodoro",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "总是坐下没多久就想刷手机？试试番茄工作法。",
+     "layout": "cover"
+    },
+    {
+     "t": 3.93,
+     "text": "上世纪80年代末，一位意大利大学生，用番茄形状的厨房定时器逼自己学习。",
+     "layout": "split"
+    },
+    {
+     "t": 10.33,
+     "text": "规则很简单：专注25分钟，中间不做任何别的事。",
+     "layout": "cover"
+    },
+    {
+     "t": 15.13,
+     "text": "然后休息5分钟；每做完四个番茄钟，就长休息15到30分钟。",
+     "layout": "steps"
+    },
+    {
+     "t": 21.6,
+     "text": "开始前，先把手机静音放远，写下这一轮只做的那一件事。",
+     "layout": "split"
+    },
+    {
+     "t": 26.83,
+     "text": "它为什么有用？因为25分钟很短，开始一件事就没那么难了。",
+     "layout": "cover"
+    },
+    {
+     "t": 31.8,
+     "text": "做完一个，就在纸上画一个番茄，看着它们变多，很有成就感。",
+     "layout": "photo"
+    },
+    {
+     "t": 36.83,
+     "text": "下次再想刷手机，就先定一个番茄钟，25分钟后再看吧。",
+     "layout": "cover"
+    }
+   ],
    "poster": "examples/pomodoro.jpg"
   }
  ]

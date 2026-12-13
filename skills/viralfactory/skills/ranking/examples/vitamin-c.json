@@ -10,7 +10,10 @@
   "mode": "preset",
   "speaker": "Vivian",
   "language": "Chinese",
-  "instruct": "热情有活力，像在主持盘点节目，揭晓时加重语气"
+  "instruct": "热情有活力，像在主持盘点节目，揭晓时加重语气",
+  "loudness": -14,
+  "rate": 1.24,
+  "trim": true
  },
  "gap": 0.15,
  "subtitles": {
@@ -23,18 +26,23 @@
  "shots": [
   {
    "id": "s01",
-   "layout": "cover",
+   "layout": "photo",
    "kicker": "每 100 克",
    "title": "水果维C\n**从夯到拉**",
-   "search": "fruit assortment",
-   "line": "常见水果的维生素C含量，按每一百克算，我们从夯到拉排一排。",
+   "search": "Mercat de la boqueria fruit",
+   "line": "想补维C，只知道吃橙子？常见水果的维C含量，从夯到拉排一排！",
    "image": "media/s01.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Assortment_of_fruits_including_mangoes_and_apples.jpg",
-    "license": "CC BY-SA 4.0",
-    "credit": "Owobusingye / Wikimedia Commons / CC BY-SA 4.0"
+    "page": "https://commons.wikimedia.org/wiki/File:Mercat_de_la_boqueria.2.jpg",
+    "license": "Public domain",
+    "credit": "Bautsch / Wikimedia Commons / Public domain"
    },
-   "credit": "Owobusingye / Wikimedia Commons / CC BY-SA 4.0"
+   "size": 140,
+   "focus": [
+    0.42,
+    0.5
+   ],
+   "motion": "push"
   },
   {
    "id": "s02",
@@ -42,19 +50,19 @@
    "title": "水果维C **从夯到拉**",
    "items": [
     {
-     "label": "橙子",
+     "label": "橙子 53mg",
      "tier": 2,
      "search": "orange fruit",
-     "image": "media/s02.1.jpg",
+     "image": "media/s02.1.png",
      "source": {
-      "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
-      "license": "CC BY-SA 4.0",
-      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+      "page": "https://commons.wikimedia.org/wiki/File:Orange-Fruit-Pieces.jpg",
+      "license": "CC BY-SA 3.0",
+      "credit": "Evan-Amos / Wikimedia Commons / CC BY-SA 3.0（抠图）"
      }
     }
    ],
    "line": "先上橙子，每一百克五十三毫克，人上人，稳。",
-   "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+   "credit": "Evan-Amos / Wikimedia Commons / CC BY-SA 3.0（抠图）"
   },
   {
    "id": "s03",
@@ -62,29 +70,30 @@
    "title": "水果维C **从夯到拉**",
    "items": [
     {
-     "label": "橙子",
+     "label": "橙子 53mg",
      "tier": 2,
-     "image": "media/s02.1.jpg",
+     "image": "media/s02.1.png",
      "source": {
-      "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
-      "license": "CC BY-SA 4.0",
-      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+      "page": "https://commons.wikimedia.org/wiki/File:Orange-Fruit-Pieces.jpg",
+      "license": "CC BY-SA 3.0",
+      "credit": "Evan-Amos / Wikimedia Commons / CC BY-SA 3.0（抠图）"
      }
     },
     {
-     "label": "苹果",
+     "label": "苹果 4.6mg",
      "tier": 4,
      "search": "red apple fruit",
-     "image": "media/s03.2.jpg",
+     "image": "media/s03.2.png",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
       "license": "CC BY 2.0",
-      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0"
+      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0（抠图）"
      }
     }
    ],
    "line": "苹果呢？只有四点六毫克，拉完了。",
-   "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0"
+   "credit": "Evan-Amos / Wikimedia Commons / CC BY-SA 3.0（抠图）；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0（抠图）",
+   "pause_after": 0.3
   },
   {
    "id": "s04",
@@ -92,39 +101,40 @@
    "title": "水果维C **从夯到拉**",
    "items": [
     {
-     "label": "橙子",
+     "label": "橙子 53mg",
      "tier": 2,
-     "image": "media/s02.1.jpg",
+     "image": "media/s02.1.png",
      "source": {
-      "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
-      "license": "CC BY-SA 4.0",
-      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+      "page": "https://commons.wikimedia.org/wiki/File:Orange-Fruit-Pieces.jpg",
+      "license": "CC BY-SA 3.0",
+      "credit": "Evan-Amos / Wikimedia Commons / CC BY-SA 3.0（抠图）"
      }
     },
     {
-     "label": "苹果",
+     "label": "苹果 4.6mg",
      "tier": 4,
-     "image": "media/s03.2.jpg",
+     "image": "media/s03.2.png",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
       "license": "CC BY 2.0",
-      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0"
+      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0（抠图）"
      }
     },
     {
-     "label": "猕猴桃",
+     "label": "猕猴桃 93mg",
      "tier": 1,
      "search": "kiwifruit",
-     "image": "media/s04.3.jpg",
+     "image": "media/s04.3.png",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg",
       "license": "CC BY-SA 2.5",
-      "credit": "Luc Viatour / Wikimedia Commons / CC BY-SA 2.5"
+      "credit": "Luc Viatour / Wikimedia Commons / CC BY-SA 2.5（抠图）"
      }
     }
    ],
    "line": "猕猴桃，九十三毫克，顶级！",
-   "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0；Luc Viatour / Wikimedia Commons / CC BY-SA 2.5"
+   "credit": "Evan-Amos / Wikimedia Commons / CC BY-SA 3.0（抠图）；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0（抠图）；Luc Viatour / Wikimedia Commons / CC BY-SA 2.5（抠图）",
+   "pause_after": 0.3
   },
   {
    "id": "s05",
@@ -132,49 +142,49 @@
    "title": "水果维C **从夯到拉**",
    "items": [
     {
-     "label": "橙子",
+     "label": "橙子 53mg",
      "tier": 2,
-     "image": "media/s02.1.jpg",
+     "image": "media/s02.1.png",
      "source": {
-      "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
-      "license": "CC BY-SA 4.0",
-      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+      "page": "https://commons.wikimedia.org/wiki/File:Orange-Fruit-Pieces.jpg",
+      "license": "CC BY-SA 3.0",
+      "credit": "Evan-Amos / Wikimedia Commons / CC BY-SA 3.0（抠图）"
      }
     },
     {
-     "label": "苹果",
+     "label": "苹果 4.6mg",
      "tier": 4,
-     "image": "media/s03.2.jpg",
+     "image": "media/s03.2.png",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
       "license": "CC BY 2.0",
-      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0"
+      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0（抠图）"
      }
     },
     {
-     "label": "猕猴桃",
+     "label": "猕猴桃 93mg",
      "tier": 1,
-     "image": "media/s04.3.jpg",
+     "image": "media/s04.3.png",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg",
       "license": "CC BY-SA 2.5",
-      "credit": "Luc Viatour / Wikimedia Commons / CC BY-SA 2.5"
+      "credit": "Luc Viatour / Wikimedia Commons / CC BY-SA 2.5（抠图）"
      }
     },
     {
-     "label": "香蕉",
+     "label": "香蕉 8.7mg",
      "tier": 4,
-     "search": "banana fruit",
-     "image": "media/s05.4.jpg",
+     "search": "banana bunch white background",
+     "image": "media/s05.4.png",
      "source": {
-      "page": "https://commons.wikimedia.org/wiki/File:Bananas_on_black_background_02.jpg",
-      "license": "CC BY-SA 4.0",
-      "credit": "Krzysztof Golik / Wikimedia Commons / CC BY-SA 4.0"
+      "page": "https://commons.wikimedia.org/wiki/File:Banana_bunch.jpeg",
+      "license": "CC BY 3.0",
+      "credit": "NW Indian Language Institute / Wikimedia Commons / CC BY 3.0（抠图）"
      }
     }
    ],
-   "line": "香蕉八点七毫克，和苹果一起，拉完了。",
-   "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0；Luc Viatour / Wikimedia Commons / CC BY-SA 2.5；Krzysztof Golik / Wikimedia Commons / CC BY-SA 4.0"
+   "line": "香蕉八点七毫克，和苹果一起，拉完了！",
+   "credit": "Evan-Amos / Wikimedia Commons / CC BY-SA 3.0（抠图）；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0（抠图）；Luc Viatour / Wikimedia Commons / CC BY-SA 2.5（抠图）；NW Indian Language Institute / Wikimedia Commons / CC BY 3.0（抠图）"
   },
   {
    "id": "s06",
@@ -182,59 +192,59 @@
    "title": "水果维C **从夯到拉**",
    "items": [
     {
-     "label": "橙子",
+     "label": "橙子 53mg",
      "tier": 2,
-     "image": "media/s02.1.jpg",
+     "image": "media/s02.1.png",
      "source": {
-      "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
-      "license": "CC BY-SA 4.0",
-      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+      "page": "https://commons.wikimedia.org/wiki/File:Orange-Fruit-Pieces.jpg",
+      "license": "CC BY-SA 3.0",
+      "credit": "Evan-Amos / Wikimedia Commons / CC BY-SA 3.0（抠图）"
      }
     },
     {
-     "label": "苹果",
+     "label": "苹果 4.6mg",
      "tier": 4,
-     "image": "media/s03.2.jpg",
+     "image": "media/s03.2.png",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
       "license": "CC BY 2.0",
-      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0"
+      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0（抠图）"
      }
     },
     {
-     "label": "猕猴桃",
+     "label": "猕猴桃 93mg",
      "tier": 1,
-     "image": "media/s04.3.jpg",
+     "image": "media/s04.3.png",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg",
       "license": "CC BY-SA 2.5",
-      "credit": "Luc Viatour / Wikimedia Commons / CC BY-SA 2.5"
+      "credit": "Luc Viatour / Wikimedia Commons / CC BY-SA 2.5（抠图）"
      }
     },
     {
-     "label": "香蕉",
+     "label": "香蕉 8.7mg",
      "tier": 4,
-     "image": "media/s05.4.jpg",
+     "image": "media/s05.4.png",
      "source": {
-      "page": "https://commons.wikimedia.org/wiki/File:Bananas_on_black_background_02.jpg",
-      "license": "CC BY-SA 4.0",
-      "credit": "Krzysztof Golik / Wikimedia Commons / CC BY-SA 4.0"
+      "page": "https://commons.wikimedia.org/wiki/File:Banana_bunch.jpeg",
+      "license": "CC BY 3.0",
+      "credit": "NW Indian Language Institute / Wikimedia Commons / CC BY 3.0（抠图）"
      }
     },
     {
-     "label": "草莓",
+     "label": "草莓 59mg",
      "tier": 2,
      "search": "strawberries",
-     "image": "media/s06.5.jpg",
+     "image": "media/s06.5.png",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg",
       "license": "CC BY-SA 4.0",
-      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0（抠图）"
      }
     }
    ],
    "line": "草莓五十九毫克，比橙子还多一点，人上人。",
-   "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0；Luc Viatour / Wikimedia Commons / CC BY-SA 2.5；Krzysztof Golik / Wikimedia Commons / CC BY-SA 4.0"
+   "credit": "Evan-Amos / Wikimedia Commons / CC BY-SA 3.0（抠图）；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0（抠图）；Luc Viatour / Wikimedia Commons / CC BY-SA 2.5（抠图）；NW Indian Language Institute / Wikimedia Commons / CC BY 3.0（抠图）；Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0（抠图）"
   },
   {
    "id": "s07",
@@ -242,69 +252,70 @@
    "title": "水果维C **从夯到拉**",
    "items": [
     {
-     "label": "橙子",
+     "label": "橙子 53mg",
      "tier": 2,
-     "image": "media/s02.1.jpg",
+     "image": "media/s02.1.png",
      "source": {
-      "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
-      "license": "CC BY-SA 4.0",
-      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+      "page": "https://commons.wikimedia.org/wiki/File:Orange-Fruit-Pieces.jpg",
+      "license": "CC BY-SA 3.0",
+      "credit": "Evan-Amos / Wikimedia Commons / CC BY-SA 3.0（抠图）"
      }
     },
     {
-     "label": "苹果",
+     "label": "苹果 4.6mg",
      "tier": 4,
-     "image": "media/s03.2.jpg",
+     "image": "media/s03.2.png",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
       "license": "CC BY 2.0",
-      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0"
+      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0（抠图）"
      }
     },
     {
-     "label": "猕猴桃",
+     "label": "猕猴桃 93mg",
      "tier": 1,
-     "image": "media/s04.3.jpg",
+     "image": "media/s04.3.png",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg",
       "license": "CC BY-SA 2.5",
-      "credit": "Luc Viatour / Wikimedia Commons / CC BY-SA 2.5"
+      "credit": "Luc Viatour / Wikimedia Commons / CC BY-SA 2.5（抠图）"
      }
     },
     {
-     "label": "香蕉",
+     "label": "香蕉 8.7mg",
      "tier": 4,
-     "image": "media/s05.4.jpg",
+     "image": "media/s05.4.png",
      "source": {
-      "page": "https://commons.wikimedia.org/wiki/File:Bananas_on_black_background_02.jpg",
-      "license": "CC BY-SA 4.0",
-      "credit": "Krzysztof Golik / Wikimedia Commons / CC BY-SA 4.0"
+      "page": "https://commons.wikimedia.org/wiki/File:Banana_bunch.jpeg",
+      "license": "CC BY 3.0",
+      "credit": "NW Indian Language Institute / Wikimedia Commons / CC BY 3.0（抠图）"
      }
     },
     {
-     "label": "草莓",
+     "label": "草莓 59mg",
      "tier": 2,
-     "image": "media/s06.5.jpg",
+     "image": "media/s06.5.png",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg",
       "license": "CC BY-SA 4.0",
-      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0（抠图）"
      }
     },
     {
-     "label": "芒果",
+     "label": "芒果 36mg",
      "tier": 3,
      "search": "mango fruit",
-     "image": "media/s07.6.jpg",
+     "image": "media/s07.6.png",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg",
       "license": "CC BY-SA 4.0",
-      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0（抠图）"
      }
     }
    ],
    "line": "芒果三十六毫克，NPC，中规中矩。",
-   "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0；Luc Viatour / Wikimedia Commons / CC BY-SA 2.5；Krzysztof Golik / Wikimedia Commons / CC BY-SA 4.0"
+   "credit": "Evan-Amos / Wikimedia Commons / CC BY-SA 3.0（抠图）；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0（抠图）；Luc Viatour / Wikimedia Commons / CC BY-SA 2.5（抠图）；NW Indian Language Institute / Wikimedia Commons / CC BY 3.0（抠图）；Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0（抠图）",
+   "pause_after": 0.45
   },
   {
    "id": "s08",
@@ -312,88 +323,119 @@
    "title": "水果维C **从夯到拉**",
    "items": [
     {
-     "label": "橙子",
+     "label": "橙子 53mg",
      "tier": 2,
-     "image": "media/s02.1.jpg",
+     "image": "media/s02.1.png",
      "source": {
-      "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
-      "license": "CC BY-SA 4.0",
-      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+      "page": "https://commons.wikimedia.org/wiki/File:Orange-Fruit-Pieces.jpg",
+      "license": "CC BY-SA 3.0",
+      "credit": "Evan-Amos / Wikimedia Commons / CC BY-SA 3.0（抠图）"
      }
     },
     {
-     "label": "苹果",
+     "label": "苹果 4.6mg",
      "tier": 4,
-     "image": "media/s03.2.jpg",
+     "image": "media/s03.2.png",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
       "license": "CC BY 2.0",
-      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0"
+      "credit": "Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0（抠图）"
      }
     },
     {
-     "label": "猕猴桃",
+     "label": "猕猴桃 93mg",
      "tier": 1,
-     "image": "media/s04.3.jpg",
+     "image": "media/s04.3.png",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg",
       "license": "CC BY-SA 2.5",
-      "credit": "Luc Viatour / Wikimedia Commons / CC BY-SA 2.5"
+      "credit": "Luc Viatour / Wikimedia Commons / CC BY-SA 2.5（抠图）"
      }
     },
     {
-     "label": "香蕉",
+     "label": "香蕉 8.7mg",
      "tier": 4,
-     "image": "media/s05.4.jpg",
+     "image": "media/s05.4.png",
      "source": {
-      "page": "https://commons.wikimedia.org/wiki/File:Bananas_on_black_background_02.jpg",
-      "license": "CC BY-SA 4.0",
-      "credit": "Krzysztof Golik / Wikimedia Commons / CC BY-SA 4.0"
+      "page": "https://commons.wikimedia.org/wiki/File:Banana_bunch.jpeg",
+      "license": "CC BY 3.0",
+      "credit": "NW Indian Language Institute / Wikimedia Commons / CC BY 3.0（抠图）"
      }
     },
     {
-     "label": "草莓",
+     "label": "草莓 59mg",
      "tier": 2,
-     "image": "media/s06.5.jpg",
+     "image": "media/s06.5.png",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg",
       "license": "CC BY-SA 4.0",
-      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0（抠图）"
      }
     },
     {
-     "label": "芒果",
+     "label": "芒果 36mg",
      "tier": 3,
-     "image": "media/s07.6.jpg",
+     "image": "media/s07.6.png",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg",
       "license": "CC BY-SA 4.0",
-      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0"
+      "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0（抠图）"
      }
     },
     {
-     "label": "番石榴",
+     "label": "番石榴 228mg",
      "tier": 0,
-     "search": "guava fruit",
-     "image": "media/s08.7.jpg",
+     "search": "Psidium guajava cross section",
+     "image": "media/s08.7.png",
      "source": {
-      "page": "https://commons.wikimedia.org/wiki/File:Goiaba_vermelha.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Psidium_guajava,_deursnit_van_vrug,_Pretoria,_a.jpg",
       "license": "CC BY-SA 4.0",
-      "credit": "Rodrigo.Argenton / Wikimedia Commons / CC BY-SA 4.0"
+      "credit": "JMK / Wikimedia Commons / CC BY-SA 4.0（抠图）"
      }
     }
    ],
    "line": "最后是番石榴，两百二十八毫克，是橙子的四倍多，直接夯爆！",
    "pause_after": 0.4,
-   "credit": "Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0；Luc Viatour / Wikimedia Commons / CC BY-SA 2.5；Krzysztof Golik / Wikimedia Commons / CC BY-SA 4.0；Rodrigo.Argenton / Wikimedia Commons / CC BY-SA 4.0"
+   "credit": "Evan-Amos / Wikimedia Commons / CC BY-SA 3.0（抠图）；Abhijit Tembhekar from Mumbai, India / Wikimedia Commons / CC BY 2.0（抠图）；Luc Viatour / Wikimedia Commons / CC BY-SA 2.5（抠图）；NW Indian Language Institute / Wikimedia Commons / CC BY 3.0（抠图）；Ivar Leidus / Wikimedia Commons / CC BY-SA 4.0（抠图）；JMK / Wikimedia Commons / CC BY-SA 4.0（抠图）",
+   "transition": "flash",
+   "sfx": [
+    {
+     "at": 3.9,
+     "kind": "hit"
+    }
+   ]
   },
   {
    "id": "s09",
-   "layout": "cover",
-   "title": "你爱吃的\n排**第几**？",
-   "credit": "数据：美国农业部 FoodData Central",
-   "line": "数据来自美国农业部食物成分库。你最爱吃的，排第几？",
-   "pause_after": 0.5
+   "layout": "split",
+   "title": "补维C\n别只盯着**橙子**",
+   "credit": "数据：美国农业部 FoodData Central；Mikani / Wikimedia Commons / CC BY-SA 4.0",
+   "line": "数据来自美国农业部。想补维C，别只盯着橙子！",
+   "pause_after": 0.8,
+   "search": "Strawberries by Mikani",
+   "video": "media/s09.webm",
+   "image": "media/s09.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Strawberries_by_Mikani.webm",
+    "license": "CC BY-SA 4.0",
+    "credit": "Mikani / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "kicker": "数据：美国农业部",
+   "size": 104
   }
- ]
+ ],
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/voice-over-under.mp3",
+  "under": 22,
+  "fade": 1.2,
+  "credit": "Voice Over Under — Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "source": {
+   "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600001",
+   "license": "CC BY 4.0"
+  }
+ }
 }

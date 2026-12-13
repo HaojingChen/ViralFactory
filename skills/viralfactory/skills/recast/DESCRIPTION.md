@@ -10,7 +10,7 @@
 
 ## 效果展示
 
-暂时没有示例片。
+换角效果见项目主页（可拖动对比原片）：https://haojingchen.github.io/ViralFactory/
 
 ## 如何使用
 

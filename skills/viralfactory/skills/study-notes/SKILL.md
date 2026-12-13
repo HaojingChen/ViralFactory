@@ -1,11 +1,11 @@
 ---
 name: vf-study-notes
-description: "手账知识笔记（ViralFactory 技能）：像翻一本手账，把方法讲得温柔又好记。点阵纸、荧光笔、拍立得相片和手写感字体，适合学习方法、效率技巧、生活小知识。 Makes a voice-over explainer video (9:16/3:4, MP4, about a minute) from a topic or the user's own script: a local TTS voice, real pictures, code-drawn shots and subtitles. Use it when the user asks for a 手账知识笔记 video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf)."
+description: "手账知识笔记（ViralFactory 技能）：像翻一本手账，把方法讲得温柔又好记。点阵纸、荧光笔、拍立得相片、手绘小动画和手写感字体，适合学习方法、效率技巧、生活小知识。 Makes a voice-over explainer video (9:16/3:4, MP4, 40–50 seconds) from a topic or the user's own script: a local TTS voice, real pictures, code-drawn shots and subtitles. Use it when the user asks for a 手账知识笔记 video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf)."
 ---
 
 # 手账知识笔记 (study-notes) — a ViralFactory skill
 
-像翻一本手账，把方法讲得温柔又好记。点阵纸、荧光笔、拍立得相片和手写感字体，适合学习方法、效率技巧、生活小知识。
+像翻一本手账，把方法讲得温柔又好记。点阵纸、荧光笔、拍立得相片、手绘小动画和手写感字体，适合学习方法、效率技巧、生活小知识。
 
 ## Make a video with it
 
@@ -21,8 +21,11 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
    words on screen and a picture search. Facts must be right.
 3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
+   Clips: `vf pictures DIR --videos --only s03,s05`, look at the sheet, pick the same way.
+   Draw the clips that no search finds (see "How to write it").
 4. Make it: `vf make DIR` → `DIR/final.mp4` (voice, render, subtitles, export; a few minutes).
-   `vf open DIR` is the editor: preview, change any shot, chat, export again.
+   `vf open DIR` is the editor: preview, change any shot, chat, export again. Look at a frame
+   of every shot before you hand it over (the checks at the end of "How to write it").
 
 Nothing costs money; only picture searches leave the machine. Show the user the film and the
 script shot by shot when done.
@@ -30,30 +33,76 @@ script shot by shot when done.
 ## How to write it
 
 A warm, notebook-like explainer of one method or one piece of knowledge, ending with
-something the viewer can do today. Tone: gentle, encouraging, second person (你).
+something the viewer can do today. Tone: gentle, encouraging, second person (你), like a
+senior student sharing her notes. 8–10 lines, about 180–230 characters: 40–50 seconds.
 
-Structure (9–14 lines):
-1. A relatable pain (1 line): "背了就忘？" `cover` or `qa`.
-2. The idea and where it comes from (1–2 lines): who found it, when (`split` with a
-   picture, or `quote`).
-3. How it works (3–5 lines): the core numbers on `chart` or `number`, the steps on `list`
-   or `timeline`.
-4. How to use it (2–4 lines): concrete steps (`list`), an example (`photo`, `split`).
-5. Encouragement + call to action (1–2 lines): `cover` or `keyword`.
+Structure (one line a shot):
+1. Hook (1 line): a pain the viewer knows, as a question ("为什么昨天背的单词，今天就忘了一大半？").
+   `cover` over a drawn clip that shows it happening (a phone that keeps buzzing, a word list
+   whose meanings blur into ??); the title is the promise (背了就忘 / **不是你笨**).
+2. Where it comes from (1–2 lines): who found it and when. `split` with a public-domain
+   portrait of that person, or a clip of the thing itself; name and year in `label`.
+3. How it works (3–4 lines), each drawn while the voice says it:
+   - the one rule: `cover` over a drawn clip (a timer wound to 25:00 that runs down);
+   - a procedure or a schedule: `steps`, 2–4 cards (`label` a few words, `text` one short line);
+   - figures that change over time: `line` with the source's numbers, `active` on the one the
+     line stresses, the takeaway in `label`; amounts side by side: `chart`;
+   - the idea in motion: `split` with a real clip (an eraser rubbing a pencil circle out).
+4. Why it works, or how to start (1–2 lines): `split` or `photo`, a real photo or a clip.
+5. Ending (1 line): back to the hook, with one thing to do today ("下次再想刷手机，就先定一个
+   番茄钟，二十五分钟后再看吧。"): `cover` over a drawn clip that answers the hook's, or `photo`,
+   with `"pause_after": 0.6`. The film ends there: no 关注 or 收藏 card.
 
 Rules:
 - The method must be real and correctly attributed; give its numbers as the source gives
-  them, rounded. Advice stays practical and safe; no medical claims.
-- Pictures: real study or daily-life photos, or public-domain portraits of the people
-  named; the paper style frames them as polaroids. Text-only shots are fine here, but
-  not three in a row.
-- Highlight the one word to remember in each title with **…** (it becomes a highlighter).
+  them, rounded. A drawn sketch that is not measured data says 示意 on it. Advice stays
+  practical and safe; no medical claims.
+- Motion carries this look: at least half the shots carry a clip, and no two shots use the
+  same picture. Use a free clip where one fits; draw the rest.
+- A drawn clip is a page `media/<name>.html` whose `window.renderAt(t)` sets the whole picture
+  for any moment (no timers or CSS animations), rendered with `node
+  <viralfactory>/runners/render_html/render.cjs media/<name>.html media/sNN-<name>.mp4
+  --duration S --width 1080 --height 1920`, a second longer than the shot; `--still T --jpg
+  media/sNN-<name>.jpg` makes its `image`. Draw it like the page: #f6efe1 with a dot grid, ink
+  #2b2620, orange #d9480f, 霞鹜文楷 (`<viralfactory>/types/explainer/fonts/LXGWWenKai-Medium.ttf`).
+  Under a `cover`, keep it in the top half and 60 px from the sides and the top (the cover
+  shows the clip 4% larger and sets its title below). Its key moment lands as the line says
+  it; after that something keeps moving (a pulse, a tick) until the cut. Say what it shows in
+  the shot's `drawn`, and give its moments sounds with the shot's `sfx`
+  (`[{"at": 1.3, "kind": "tick"}]`; tick, pop, ding, whoosh).
+- Pictures: real study and daily-life photos (desks, notebooks, hands, timers) and
+  public-domain portraits of the people named, from Wikimedia Commons: CC0, public domain,
+  CC BY or CC BY-SA, each with the `credit` and `source` that `vf pick` writes (a picture or
+  clip added by hand also keeps a `search` line, or `vf status` leaves its credit out). No
+  faces of living people. The page frames pictures as taped polaroids; behind `steps`, `line`
+  and `chart` it frosts them to a faint texture.
+- No word-only cards: `keyword`, `number`, `qa`, `list` and `quote` come out as a nearly empty
+  page in this look. Say a question, a figure or a rule as a `cover` title over a clip.
+- `steps`, `line` and `chart` bring each item up as the voice names it (its label, text or
+  value heard in the line). Name the items in the line, in their order, the first one early,
+  or give an item `"at"` (seconds into the shot). A card whose `text` is said before its
+  `label` comes up on the `text`.
+- Titles: 2 rows of 2–8 characters, the one word to remember in `**…**` (a highlighter); a
+  `label` adds a fact, it does not repeat the line. Put a `|` in a long line where its subtitle
+  may break (用番茄形状的|厨房定时器逼自己学习).
+- Listen for misread characters (长休息 came out zhǎng): write a homophone the voice gets right
+  in `line` and show the real word with `"show": {"常休息": "长休息"}`.
+- Before handing over, look at a frame of every shot: each item up when it is named, nothing
+  cut at an edge, subtitles clear of titles and labels, no stretch where nothing moves.
 
 ## Look and voice (already set by `vf new`)
 
-- style `paper` (手账)
-- voice Serena: 温柔亲切，像学姐在分享自己的笔记，语速适中
-- subtitles at most 14 characters a line
+- style `paper` (手账): dotted paper, 霞鹜文楷, highlighter marks, pictures as taped polaroids
+- voice Serena: 温柔亲切，像学姐在分享自己的笔记，语速适中; played at 1.07× (keep it); `trim` on
+  (pauses inside a line 0.15 s); 0.25 s between lines: about 4.5 characters a second
+- subtitles at most 14 characters a line; a see-through plate comes behind them by itself over
+  light or busy pictures
+- music: Study And Relax — Kevin MacLeod (incompetech.com), CC BY 4.0, 18 dB under the voice,
+  fading out over the last 1.2 s, credited in the post's description (`vf status` lists every
+  credit the film owes); another piece only if it is CC0, public domain or CC BY, with its `credit`
+- sound effects on: a whoosh into each cut, a soft hit under each cover title, a tick as each
+  item comes up, and each shot's own `sfx`
+- the export is levelled to -14 LUFS (true peak at most -1 dBTP) and carries 「AI生成」 top right
 
 ## Examples
 

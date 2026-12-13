@@ -430,8 +430,11 @@ def message(card: dict, root: Path | None = None) -> str:
         sid, iid = ref.split(".", 1)
         sec = next(x for x in card["sections"] if x["id"] == sid)
         it = next(x for x in sec["items"] if x["id"] == iid)
-        old_v = _label(it.get("options"), it.get("value")) if it.get("kind") == "select" else it.get("value")
-        new_v = _label(it.get("options"), d["values"][sid][iid]) if it.get("kind") == "select" else d["values"][sid][iid]
+        def shown(v):
+            if it.get("kind") == "select":
+                return _label(it.get("options"), v)
+            return ("是" if v else "否") if isinstance(v, bool) else v
+        old_v, new_v = shown(it.get("value")), shown(d["values"][sid][iid])
         lines.append(f"注意：{it.get('label', iid)}从「{old_v}」改成了「{new_v}」，这次的计划和报价是按原来的做的。"
                      "先按新的重新规划、重新报价，再出一张新卡片；在那之前不要生成。")
     lines.append(f"完整决定在 {CARDS}/{card['id']}.json 的 decision 里。")

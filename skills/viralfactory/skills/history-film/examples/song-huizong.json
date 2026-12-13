@@ -1,0 +1,393 @@
+{
+ "title": "宋徽宗的冷知识",
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "cinema",
+ "look": {
+  "name": "胶片木框",
+  "base": "cinema",
+  "colors": {
+   "bg": "#7a4c24",
+   "fg": "#f2efe8",
+   "accent": "#c8102e",
+   "accent2": "#a37445",
+   "muted": "#d9c7a8"
+  },
+  "fonts": {
+   "title": "sans",
+   "body": "sans",
+   "number": "sans"
+  },
+  "title": {
+   "weight": 700,
+   "color": "#f4f4f2",
+   "stroke": "#141414",
+   "strokeWidth": 0.06,
+   "shadow": "soft",
+   "align": "center",
+   "valign": "middle",
+   "bar": false,
+   "scale": 1.42
+  },
+  "picture": {
+   "layout": "full",
+   "radius": 0,
+   "border": 0,
+   "shadow": "none",
+   "dim": 0,
+   "shade": 0.45
+  },
+  "background": {
+   "kind": "image",
+   "image": "look/wood.jpg",
+   "fit": "cover"
+  },
+  "window": {
+   "x": 0,
+   "y": 0.14,
+   "w": 1,
+   "h": 0.535,
+   "subs": "below",
+   "bg": "#000000"
+  },
+  "decor": [
+   {
+    "kind": "film",
+    "top": 0.105,
+    "bottom": 0.735,
+    "h": 0.035,
+    "color": "#141414",
+    "hole": "#f4f1ea",
+    "numbers": true
+   },
+   {
+    "kind": "rect",
+    "x": 0,
+    "y": 0.675,
+    "w": 1,
+    "h": 0.06,
+    "color": "#000000"
+   },
+   {
+    "kind": "image",
+    "src": "look/landscape.png",
+    "x": 0.04,
+    "y": 0.78,
+    "w": 0.92,
+    "h": 0.15,
+    "opacity": 0.95
+   }
+  ],
+  "enter": "none",
+  "transition": "dissolve",
+  "subtitles": {
+   "x": 0.5,
+   "y": 0.705,
+   "size": 0.095,
+   "color": "#ececec",
+   "strokeWidth": 0,
+   "bold": true
+  },
+  "kicker": "box",
+  "mark": "box"
+ },
+ "voice": {
+  "mode": "preset",
+  "speaker": "Uncle_Fu",
+  "language": "Chinese",
+  "instruct": "嗓音低沉浑厚的中年男声，语气平稳，像在给朋友讲历史故事",
+  "loudness": -14,
+  "rate": 1.3,
+  "trim": true
+ },
+ "gap": 0.25,
+ "subtitles": {
+  "on": true,
+  "max_chars": 8
+ },
+ "music": {
+  "src": "media/music/shenyang.mp3",
+  "under": 16,
+  "fade": 1.2,
+  "credit": "Shenyang — Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "cover",
+   "title": "宋徽宗有哪些\n让你意想不到\n的冷知识？",
+   "line": "宋徽宗有哪些让你意想不到的冷知识？",
+   "subtitles": false,
+   "search": "Auspicious Cranes Huizong",
+   "transition": "cut",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:%E7%91%9E%E9%B9%A4%E5%9B%BE%EF%BC%88%E4%BA%AE%E7%89%88%EF%BC%89.jpg",
+    "license": "Public domain",
+    "credit": "Emperor Huizong of Song / Wikimedia Commons / Public domain"
+   },
+   "video": "media/s01.mp4"
+  },
+  {
+   "id": "s02",
+   "layout": "photo",
+   "line": "宋徽宗赵吉，是北宋的第八位皇帝，",
+   "search": "Emperor Huizong of Song portrait",
+   "transition": "cut",
+   "image": "media/s02.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:HuizongHui.jpg",
+    "license": "Public domain",
+    "credit": "Unknown court painter / Wikimedia Commons / Public domain"
+   },
+   "video": "media/s02.mp4",
+   "show": {
+    "赵吉": "赵佶"
+   }
+  },
+  {
+   "id": "s03",
+   "layout": "photo",
+   "line": "也是中国历史上艺术造诣最高的皇帝之一。",
+   "search": "Huizong Hibiscus golden pheasant",
+   "image": "media/s03.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Songhuizong4.jpg",
+    "license": "Public domain",
+    "credit": "Emperor Huizong of Song / Wikimedia Commons / Public domain"
+   },
+   "video": "media/s03.mp4"
+  },
+  {
+   "id": "s04",
+   "layout": "photo",
+   "line": "他自创了一种书法，笔画瘦硬挺拔，",
+   "search": "Huizong calligraphy slender gold",
+   "transition": "cut",
+   "image": "media/s04.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Songhuizong.jpg",
+    "license": "Public domain",
+    "credit": "Zhao Ji / Wikimedia Commons / Public domain"
+   },
+   "video": "media/s04.mp4"
+  },
+  {
+   "id": "s05",
+   "layout": "keyword",
+   "line": "后人叫它瘦金体。",
+   "search": "Huizong Hibiscus golden pheasant poem",
+   "image": "media/s05.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:%E8%B5%B5%E4%BD%B6%E8%8A%99%E8%93%89%E9%94%A6%E9%B8%A1%E5%9B%BE%E8%BD%B4.png",
+    "license": "Public domain",
+    "credit": "Emperor Huizong of Song / Wikimedia Commons / Public domain"
+   },
+   "video": "media/s05.mp4",
+   "title": "瘦金体",
+   "transition": "cut"
+  },
+  {
+   "id": "s06",
+   "layout": "photo",
+   "line": "他画的瑞鹤图，宫门上空飞着二十只仙鹤，",
+   "search": "Auspicious Cranes",
+   "transition": "cut",
+   "image": "media/s06.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:%E7%91%9E%E9%B9%A4%E5%9B%BE%EF%BC%88%E4%BA%AE%E7%89%88%EF%BC%89.jpg",
+    "license": "Public domain",
+    "credit": "Emperor Huizong of Song / Wikimedia Commons / Public domain"
+   },
+   "video": "media/s06.mp4"
+  },
+  {
+   "id": "s07",
+   "layout": "photo",
+   "line": "画上的题记说，这是众人|亲眼所见的祥瑞。",
+   "search": "Auspicious Cranes inscription Huizong",
+   "image": "media/s07.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Songhuizong5.jpg",
+    "license": "Public domain",
+    "credit": "Emperor Huizong of Song / Wikimedia Commons / Public domain"
+   },
+   "video": "media/s07.mp4"
+  },
+  {
+   "id": "s08",
+   "layout": "photo",
+   "line": "十八岁的少年王希孟，得到他亲自指点，",
+   "search": "Thousand Li of Rivers and Mountains Cai Jing colophon",
+   "transition": "cut",
+   "image": "media/s08.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Wang_Ximeng._A_Thousand_Li_of_Rivers_and_Mountains._(Complete,_51,3x1191,5_cm)._1113._Palace_museum,_Beijing.jpg",
+    "license": "Public domain",
+    "credit": "Cai Jing (蔡京) colophon, Wang Ximeng scroll / Wikimedia Commons / Public domain"
+   },
+   "video": "media/s08.mp4"
+  },
+  {
+   "id": "s09",
+   "layout": "photo",
+   "line": "半年就画出了将近十二米长的千里江山图。",
+   "search": "Wang Ximeng Thousand Li",
+   "image": "media/s09.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Wang_Ximeng._A_Thousand_Li_of_Rivers_and_Mountains._(Complete,_51,3x1191,5_cm)._1113._Palace_museum,_Beijing.jpg",
+    "license": "Public domain",
+    "credit": "Wang Ximeng (王希孟) / Wikimedia Commons / Public domain"
+   },
+   "video": "media/s09.mp4"
+  },
+  {
+   "id": "s10",
+   "layout": "photo",
+   "line": "可他太爱奇石了，",
+   "search": "祥龙石图",
+   "transition": "cut",
+   "image": "media/s10.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Songhuizong6.jpg",
+    "license": "Public domain",
+    "credit": "Emperor Huizong of Song / Wikimedia Commons / Public domain"
+   },
+   "video": "media/s10.mp4"
+  },
+  {
+   "id": "s11",
+   "layout": "photo",
+   "line": "派人从江南|一船一船往京城运，",
+   "search": "Qingming Shanghe Tu boats bridge",
+   "image": "media/s11.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Along_the_River_During_the_Qingming_Festival_(detail_of_original).jpg",
+    "license": "Public domain",
+    "credit": "Zhang Zeduan / Wikimedia Commons / Public domain"
+   },
+   "video": "media/s11.mp4"
+  },
+  {
+   "id": "s12",
+   "layout": "keyword",
+   "line": "这就是花石纲，",
+   "search": "Exquisite Jade Rock Yu Garden",
+   "transition": "cut",
+   "image": "media/s12.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:%E7%8E%89%E7%8E%B2%E7%8F%91.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "钉钉 / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "钉钉 / Wikimedia Commons / CC BY-SA 4.0",
+   "title": "花石纲",
+   "label": "纲：成批运货的船队",
+   "pause_after": 0.6
+  },
+  {
+   "id": "s13",
+   "layout": "photo",
+   "line": "最后激起了方腊起义，东南震动。",
+   "search": "武松单膀擒方腊",
+   "image": "media/s13.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E6%9D%BE%E5%8D%95%E8%86%80%E6%93%92%E6%96%B9%E8%85%8A.jpg",
+    "license": "Public domain",
+    "credit": "Qing dynasty Wuqiang New Year print / Wikimedia Commons / Public domain"
+   },
+   "video": "media/s13.mp4"
+  },
+  {
+   "id": "s14",
+   "layout": "keyword",
+   "line": "1127年，金兵攻破汴京，",
+   "search": "Qingming Festival city gate",
+   "transition": "cut",
+   "image": "media/s14.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bianjing_city_gate.JPG",
+    "license": "Public domain",
+    "credit": "Zhang Zeduan / Wikimedia Commons / Public domain"
+   },
+   "video": "media/s14.mp4",
+   "title": "靖康之变",
+   "label": "北宋就此灭亡"
+  },
+  {
+   "id": "s15",
+   "layout": "route",
+   "line": "他被掳到北方，再也没能回来。",
+   "search": "Blue Marble East Asia",
+   "image": "media/s15-map.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg",
+    "license": "Public domain",
+    "credit": "NASA Goddard Space Flight Center (Blue Marble) / Wikimedia Commons / Public domain",
+    "what": "cropped to East Asia, squeezed to true proportions and toned sepia; the route is drawn by the layout"
+   },
+   "title": "被掳北上",
+   "label": "**1135年**，死在五国城",
+   "pause_after": 1.2,
+   "items": [
+    {
+     "label": "汴京",
+     "text": "今开封",
+     "x": 0.3458,
+     "y": 0.8606,
+     "at": 0.1
+    },
+    {
+     "label": "燕京",
+     "text": "今北京",
+     "x": 0.3952,
+     "y": 0.5515,
+     "at": 0.7
+    },
+    {
+     "label": "金上京",
+     "text": "今哈尔滨阿城",
+     "x": 0.6494,
+     "y": 0.2139,
+     "at": 1.3
+    },
+    {
+     "label": "五国城",
+     "text": "今黑龙江依兰",
+     "x": 0.7125,
+     "y": 0.1624,
+     "at": 1.9
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "layout": "cover",
+   "search": "Listening to the Qin Huizong",
+   "image": "media/s16.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Songhuizong_cropped_%E8%B5%B5%E4%BD%B6%E5%90%AC%E7%90%B4%E5%9B%BE%E8%BD%B4.jpg",
+    "license": "Public domain",
+    "credit": "Emperor Huizong of Song / Wikimedia Commons / Public domain"
+   },
+   "video": "media/s16.mp4",
+   "line": "后人评他：诸事皆能，独不能维君。",
+   "show": {
+    "维君": "为君"
+   },
+   "title": "诸事皆能\n独不能为君",
+   "kicker": "后人评宋徽宗",
+   "subtitles": false,
+   "pause_after": 1.8
+  }
+ ],
+ "theme": {},
+ "template": "history-film",
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ }
+}

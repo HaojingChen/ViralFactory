@@ -14,7 +14,8 @@ PROJECT_DIR: one thread per project, resumed for every message. Its command
 comes from PROJECT_DIR/.editor/agent.json when present ("env" adds environment variables for it,
 e.g. VF_TTS_PYTHON for the explainer's voice):
   {"command": ["codex", "exec", ...flags...], "resume": ["codex", "exec", "resume", ...flags...]}
-(the thread id and the message are appended).
+(the thread id and the message are appended). Without that file the editor runs Codex with
+its own defaults; set VF_CODEX_MODEL to choose the model (`codex exec -m`).
 
 The server watches final-shots/ and gen/ (every few seconds) and runs `project.py sync`
 when something there changes, and again after each agent turn: a shot still being made
@@ -237,7 +238,12 @@ class Agent:
         try:
             self.data = json.loads(self.file.read_text(encoding="utf-8"))
         except (OSError, ValueError):
-            self.data = {"thread": None, "messages": []}
+            self.data = {}
+        if not isinstance(self.data, dict):
+            self.data = {}
+        self.data.setdefault("thread", None)
+        if not isinstance(self.data.get("messages"), list):
+            self.data["messages"] = []
         for m in self.data["messages"]:          # a server restart ends any turn that was running
             if m.get("status") == "running":
                 m["status"] = "stopped"
@@ -245,7 +251,10 @@ class Agent:
 
     def config(self) -> dict:
         f = self.root / P.EDITOR_DIR / "agent.json"
-        cfg = {"command": ["codex", "exec", *CODEX_FLAGS], "resume": ["codex", "exec", "resume", *CODEX_FLAGS]}
+        # VF_CODEX_MODEL picks the Codex model when the one in ~/.codex/config.toml is not available
+        # to this account ("model is not supported when using Codex with a ChatGPT account").
+        flags = [*(["-m", os.environ["VF_CODEX_MODEL"]] if os.environ.get("VF_CODEX_MODEL") else []), *CODEX_FLAGS]
+        cfg = {"command": ["codex", "exec", *flags], "resume": ["codex", "exec", "resume", *flags]}
         if f.exists():
             cfg.update(json.loads(f.read_text(encoding="utf-8")))
         return cfg

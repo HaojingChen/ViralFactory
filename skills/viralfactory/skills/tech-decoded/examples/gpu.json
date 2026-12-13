@@ -10,7 +10,10 @@
   "mode": "preset",
   "speaker": "Dylan",
   "language": "Chinese",
-  "instruct": "年轻男声，语速稍快，干脆利落，带一点极客的兴奋"
+  "instruct": "年轻男声，语速稍快，干脆利落，带一点极客的兴奋",
+  "loudness": -14,
+  "rate": 1.01,
+  "trim": true
  },
  "gap": 0.2,
  "subtitles": {
@@ -26,15 +29,16 @@
    "layout": "cover",
    "kicker": "硬核拆解",
    "title": "AI 为什么\n离不开**显卡**",
-   "search": "graphics card GPU",
+   "search": "RTX 5090 B-roll",
    "line": "为什么训练人工智能，离不开显卡？",
    "image": "media/s01.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Graphics_Card_Diamond_Viper_330_with_Nvidia_(RIVA_128)_GPU.jpg",
-    "license": "CC BY-SA 3.0",
-    "credit": "Timothy Borkowski / Wikimedia Commons / CC BY-SA 3.0"
+    "page": "https://commons.wikimedia.org/wiki/File:B-Rolls_NVIDIA_GeForce_RTX_5090_FE_(by_ZMASLO)_5nj1qLazPlk.webm",
+    "license": "CC BY 3.0",
+    "credit": "ZMASLO / Wikimedia Commons / CC BY 3.0"
    },
-   "credit": "Timothy Borkowski / Wikimedia Commons / CC BY-SA 3.0"
+   "credit": "ZMASLO / Wikimedia Commons / CC BY 3.0",
+   "video": "media/s01.mp4"
   },
   {
    "id": "s02",
@@ -44,93 +48,195 @@
     {
      "label": "CPU",
      "text": "几个到几十个强大的核心\n擅长复杂、按顺序的任务",
-     "search": "CPU processor die",
+     "search": "Zen2 Matisse Ryzen 7nm Core Die shot",
      "image": "media/s02.1.jpg",
      "source": {
-      "page": "https://commons.wikimedia.org/wiki/File:HP-HP9000-PARISC-PA7100LC-CPU-Chip.jpg",
-      "license": "CC BY-SA 4.0",
-      "credit": "Thomas Schanz / Wikimedia Commons / CC BY-SA 4.0"
+      "page": "https://commons.wikimedia.org/wiki/File:Zen2_Matisse_Ryzen_7nm_Core_Die_shot.jpg",
+      "license": "CC0",
+      "credit": "Fritzchens Fritz from Berlin / Wikimedia Commons / CC0"
      }
     },
     {
      "label": "GPU",
      "text": "成千上万个小核心\n擅长同时做大量简单计算",
-     "search": "GPU chip die",
+     "search": "NVIDIA@16nm@Pascal@GP104@GeForce GTX 1070",
      "image": "media/s02.2.jpg",
      "source": {
-      "page": "https://commons.wikimedia.org/wiki/File:ATI_RV670_die_shot_-_27808928717.jpg",
-      "license": "Public domain",
-      "credit": "Martijn Boer / Wikimedia Commons / Public domain"
+      "page": "https://commons.wikimedia.org/wiki/File:NVIDIA@16nm@Pascal@GP104@GeForce_GTX_1070@A_TAIWAN_1617A1_PA3R12.00P_GP104-200-A1_Stack-DSC02484-DSC02510_-_ZS-DMap_(29111683364).jpg",
+      "license": "CC0",
+      "credit": "Fritzchens Fritz from Berlin / Wikimedia Commons / CC0"
      }
     }
    ],
-   "line": "CPU 像几个特别聪明的教授，GPU 像几千个只会算术的小学生。",
-   "credit": "Thomas Schanz / Wikimedia Commons / CC BY-SA 4.0"
+   "line": "CPU 像几个特别聪明的教授，GPU 像几千个只会算术的小学生。"
   },
   {
    "id": "s03",
-   "layout": "qa",
-   "title": "AI 到底在算什么？",
-   "label": "几乎全是矩阵乘法：海量的乘法和加法",
-   "line": "而人工智能要算的，几乎全是矩阵乘法，也就是一大堆乘法和加法。"
+   "layout": "photo",
+   "line": "而人工智能要算的，几乎全是矩阵乘法，也就是一大堆乘法和加法。",
+   "video": "media/s03-matmul.mp4",
+   "image": "media/s03-matmul.jpg",
+   "source": {
+    "page": "",
+    "license": "public domain (own work: drawn by code for this film, no outside material)",
+    "credit": "",
+    "note": "a 2x2 matrix multiplication worked out cell by cell (1×5 + 2×7 = 19 …), then the size of a real one: two 4096×4096 matrices = 4096³ ≈ 687 亿 multiply-adds (settles at 4.65 s; clip 6.0 s); the kicker and title (AI 到底在算什么？ / 矩阵乘法) are drawn in the clip"
+   },
+   "pause_after": 0.5,
+   "sfx": [
+    {
+     "at": 0.9,
+     "kind": "tick",
+     "what": "1×5 appears"
+    },
+    {
+     "at": 2.15,
+     "kind": "pop",
+     "what": "19 drops into C"
+    },
+    {
+     "at": 2.75,
+     "kind": "tick",
+     "what": "22"
+    },
+    {
+     "at": 3.55,
+     "kind": "tick",
+     "what": "50"
+    },
+    {
+     "at": 4.65,
+     "kind": "pop",
+     "what": "≈ 687 亿次乘加 stops counting"
+    }
+   ]
   },
   {
    "id": "s04",
    "layout": "number",
    "kicker": "举个例子",
-   "number": "16384",
-   "label": "一张 RTX 4090 的 **CUDA 核心**数",
-   "line": "比如一张 RTX 4090，有一万六千多个核心，可以同时开工。"
+   "label": "一张 **RTX 4090** 里的 CUDA 核心",
+   "line": "比如一张 RTX 4090，有一万六千多个核心，可以同时开工。",
+   "search": "NVIDIA RTX 4090 Founders Edition Nahaufnahme",
+   "image": "media/s04.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_RTX_4090_Founders_Edition_-_Nahaufnahme_(ZMASLO).png",
+    "license": "CC BY 3.0",
+    "credit": "ZMASLO / Wikimedia Commons / CC BY 3.0"
+   },
+   "credit": "ZMASLO / Wikimedia Commons / CC BY 3.0",
+   "number": "**16,384个**",
+   "at": 2.6,
+   "show": {
+    "一万六千多": "1.6万多"
+   }
   },
   {
    "id": "s05",
-   "layout": "keyword",
-   "title": "并行",
-   "label": "互不依赖的计算，全部同时算",
-   "line": "这些乘法彼此不依赖，正好可以全部同时算，这就叫并行。"
+   "layout": "photo",
+   "line": "这些乘法彼此不依赖，正好可以全部同时算，这就叫并行。",
+   "video": "media/s05-parallel.mp4",
+   "image": "media/s05-parallel.jpg",
+   "source": {
+    "page": "",
+    "license": "public domain (own work: drawn by code for this film, no outside material)",
+    "credit": "",
+    "note": "16 independent multiplications: a CPU with 4 cores does them in 4 rounds, a GPU all in 1; then 并行 lands"
+   },
+   "sfx": [
+    {
+     "at": 1.0,
+     "kind": "ding",
+     "what": "GPU: 1 轮全部算完 ✓"
+    },
+    {
+     "at": 1.79,
+     "kind": "tick",
+     "what": "CPU round 3"
+    },
+    {
+     "at": 2.41,
+     "kind": "tick",
+     "what": "CPU round 4"
+    },
+    {
+     "at": 3.03,
+     "kind": "tick",
+     "what": "CPU: 4 轮才算完"
+    },
+    {
+     "at": 3.75,
+     "kind": "pop",
+     "what": "并行 lands"
+    }
+   ]
   },
   {
    "id": "s06",
-   "layout": "timeline",
-   "title": "显卡怎么成了 AI 的引擎",
-   "items": [
-    {
-     "label": "2007",
-     "text": "CUDA 发布，显卡能做通用计算"
-    },
-    {
-     "label": "2012",
-     "text": "AlexNet 用两张 GTX 580 训练，一战成名"
-    },
-    {
-     "label": "2017",
-     "text": "专算矩阵的张量核心出现"
-    }
-   ],
-   "line": "二〇一二年，一个叫 AlexNet 的模型，用两张游戏显卡训练，一战成名。"
+   "layout": "split",
+   "line": "二〇一二年，一个叫 AlexNet 的模型，用两张游戏显卡训练，一战成名。",
+   "search": "GeForce GTX 580",
+   "image": "media/s06.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:NVIDIA@40nm@Fermi@GF110@GeForce_GTX_580@UA10B338_1041A1_N2Y540.000_GF110-375-A1_DSC04152_(27576804994).jpg",
+    "license": "CC0",
+    "credit": "Fritzchens Fritz from Berlin / Wikimedia Commons / CC0",
+    "note": "an EVGA GeForce GTX 580 taken apart, its GF110 chip and bare die on the board. Label facts: AlexNet (Krizhevsky, Sutskever, Hinton, NIPS 2012) was trained on two GTX 580 3GB cards and won ILSVRC-2012 with a top-5 test error of 15.3% against 26.2% for the second-best entry (the paper's abstract)"
+   },
+   "kicker": "2012 · AlexNet",
+   "title": "两张游戏显卡\n**一战成名**",
+   "label": "ImageNet 图像识别赛：\n错误率 **15.3%**，第二名 26.2%",
+   "size": 88
   },
   {
    "id": "s07",
-   "layout": "split",
+   "layout": "photo",
    "title": "成千上万张\n**一起**训练",
-   "label": "今天的大模型训练集群",
-   "search": "data center server racks",
+   "search": "Summit supercomputer",
    "line": "今天的大模型，要成千上万张显卡一起训练好几个月。",
    "image": "media/s07.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Racks_Amravati_Data_Center.jpg",
-    "license": "CC BY-SA 4.0",
-    "credit": "PiDatacenters / Wikimedia Commons / CC BY-SA 4.0"
+    "page": "https://commons.wikimedia.org/wiki/File:Summit_supercomputer_(31430045337).jpg",
+    "license": "CC BY 2.0",
+    "credit": "Oak Ridge National Laboratory / Wikimedia Commons / CC BY 2.0"
    },
-   "credit": "PiDatacenters / Wikimedia Commons / CC BY-SA 4.0"
+   "credit": "Oak Ridge National Laboratory / Wikimedia Commons / CC BY 2.0",
+   "kicker": "Summit 超算 · 27,648 张 GPU",
+   "size": 92
   },
   {
    "id": "s08",
-   "layout": "keyword",
+   "layout": "headline",
    "title": "人多力量大",
-   "label": "关注我，拆解更多硬核科技",
+   "label": "几千个**小学生**，胜过几个教授",
    "line": "所以说，显卡不是更聪明，而是人多力量大。",
-   "pause_after": 0.5
+   "pause_after": 0.5,
+   "search": "leafcutter ants",
+   "video": "media/s08-shade.mp4",
+   "image": "media/s08-shade.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Leafcutter_Ants_video.webm",
+    "license": "CC BY 2.0",
+    "credit": "gails_pictures (Flickr) / Wikimedia Commons / CC BY 2.0",
+    "note": "Bottom 16% darkened with a soft black gradient (up to 72%) so the on-screen credit reads over the sunlit soil; re-encoded to H.264, otherwise unchanged."
+   },
+   "credit": "gails_pictures (Flickr) / Wikimedia Commons / CC BY 2.0",
+   "video_start": 8.0,
+   "size": 120
   }
- ]
+ ],
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/brain-dance.mp3",
+  "under": 18,
+  "fade": 1.2,
+  "credit": "Brain Dance — Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "source": {
+   "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300006",
+   "license": "CC BY 4.0"
+  }
+ }
 }

@@ -9,11 +9,12 @@ that makes that kind of video, to keep or to give to someone else).
                                             ffmpeg, Node, a browser, fonts, the voice environment
   vf.py skills [--json]                     the skills, built-in and yours: id, name, type, ratios, voice
   vf.py voices [--json]                     the preset voices
-  vf.py new DIR --skill ID|DIR (--topic TEXT [--title T] | --script FILE) [--ratio 9:16] [--speaker NAME]
+  vf.py new DIR --skill ID|DIR (--topic TEXT [--title T] | --script FILE | --recording FILE) [--ratio 9:16] [--speaker NAME]
                                             start a video with a skill (explainer skills; a recast
                                             starts from a reference video, see types/recast/README.md)
-  vf.py pictures DIR [--n 6] [--only s03,s05.2] [--provider auto|pexels|wikimedia]
+  vf.py pictures DIR [--n 6] [--only s03,s05.2] [--provider auto|pexels|wikimedia] [--videos]
   vf.py pick DIR s01=3 s05.2=1 ...          search and choose pictures (explainer.py pictures / pick)
+  vf.py music DIR QUERY [--n 6]             music under a free licence; then vf.py music DIR --pick N
   vf.py make DIR [--jobs 3] [--only s02,s05] [--no-export]
                                             check, voice, render, write project.json, export final.mp4
   vf.py status DIR [--json]                 where a project stands and what is missing
@@ -21,7 +22,7 @@ that makes that kind of video, to keep or to give to someone else).
   vf.py studio [STUDIO] [--port 8780]       the gallery: skills with examples, "make one", my works
 
   vf.py skill show REF                      a skill's page (REF: an id or a folder)
-  vf.py skill check DIR                     what is wrong with a skill folder
+  vf.py skill check DIR|ID                  what is wrong with a skill folder
   vf.py skill pack REF [-o FILE.zip] [--studio DIR] [--no-video]
                                             a package to give to someone (one .zip)
   vf.py skill install FILE.zip|DIR [--as ID] [--force] [--agent claude|codex|agents]
@@ -33,12 +34,16 @@ that makes that kind of video, to keep or to give to someone else).
 
 Making a new skill (from a reference video or a description; the steps: skills/MAKING.md):
 
-  vf.py skill study VIDEO -o DIR            measure a reference video: cuts, frames per shot, rhythm,
-                                            sound, colours (DIR/study.md and sheet-NN.jpg)
+  vf.py skill study VIDEO -o DIR            measure a reference video: cuts, frames per shot, how shots
+                                            come in, rhythm, colours; with the study environment also
+                                            speech, subtitles and titles, template frames (DIR/study.md)
+  vf.py skill compare REF TRIAL -o DIR      a trial beside its reference: side by side and the differences
+  vf.py skill look ID --from FILE|DIR       give your skill a look (a look file, or a project's tuned look)
   vf.py skill new ID --name NAME [--base REF] [--style S] [--speaker V] [--instruct T] [--ratio R] [--tagline T]
                                             a draft skill of yours, starting from the closest one
-  vf.py use DIR --skill REF [--speaker V]   give a project that skill's look and voice (shots stay)
-  vf.py skill add-example REF DIR [--slug S] [--no-video] [--replace]
+  vf.py use DIR --skill REF [--speaker V]   give a project that skill's look and voice (shots stay; the
+                                            project's own theme and look stay when the skill has none)
+  vf.py skill add-example REF DIR [--slug S] [--no-video] [--replace] [--showcase]
                                             a finished trial video becomes one of the skill's examples
 
 The commands wrap explainer.py, project.py, editor.py and gallery.py; those stay the reference
@@ -80,6 +85,28 @@ def duration(path: Path) -> float | None:
         return None
 
 
+def use(root: Path, skill: str, speaker: str | None = None) -> int:
+    """explainer.py use (the skill's style, voice, subtitles, look…), except that the project's own theme and look
+    stay when the skill brings none (explainer.py would put the defaults in their place)."""
+    f = root / "explainer.json"
+    try:
+        before = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        before = {}
+    rc = run("explainer.py", "use", str(root), "--skill", skill, *(["--speaker", speaker] if speaker else []))
+    if rc != 0:
+        return rc
+    exp = K.resolve(skill).get("explainer") or {}
+    keep = [k for k in ("theme", "look") if before.get(k) and not exp.get(k)]
+    if keep:
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        for k in keep:
+            doc[k] = before[k]
+        X.save(root, doc)
+        print(f"kept the project's own {' and '.join(keep)} (skill {skill} has none)")
+    return rc
+
+
 def status(root: Path) -> dict:
     st: dict = {"dir": str(root)}
     if (root / "explainer.json").is_file():
@@ -90,6 +117,7 @@ def status(root: Path) -> dict:
                   voice=(doc.get("voice") or {}).get("speaker"))
         st["need_pictures"] = [k for k, _, _ in X.picture_slots(doc)]
         st["problems"] = X.check(root, doc) if shots else []
+        st["credits"] = X.credits(doc)  # for the post's description
         try:
             proj = json.loads((root / "project.json").read_text(encoding="utf-8"))
             st["built_shots"] = len(proj["tracks"]["main"]["elements"])
@@ -130,16 +158,21 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("setup"); a.add_argument("--install", action="store_true"); a.add_argument("--tts", action="store_true")
+    a.add_argument("--study", action="store_true")
     a.add_argument("--agent", action="append", choices=["agents", "claude", "codex"]); a.add_argument("--copy", action="store_true")
     sub.add_parser("skills", aliases=["templates"]).add_argument("--json", action="store_true")
     sub.add_parser("voices").add_argument("--json", action="store_true")
     a = sub.add_parser("new"); a.add_argument("dir")
     a.add_argument("--skill", "--template", dest="skill", required=True, help="a skill id or a skill folder")
     g = a.add_mutually_exclusive_group(required=True); g.add_argument("--topic"); g.add_argument("--script")
+    g.add_argument("--recording", help="your own voice (audio or video) as the narration")
     a.add_argument("--title"); a.add_argument("--ratio"); a.add_argument("--speaker")
     a = sub.add_parser("pictures"); a.add_argument("dir"); a.add_argument("--n", default="6")
     a.add_argument("--only"); a.add_argument("--provider", default="auto")
+    a.add_argument("--videos", action="store_true", help="moving clips for a shot's own picture")
     a = sub.add_parser("pick"); a.add_argument("dir"); a.add_argument("picks", nargs="+")
+    a = sub.add_parser("music"); a.add_argument("dir"); a.add_argument("query", nargs="?")
+    a.add_argument("--n", default="6"); a.add_argument("--pick")
     a = sub.add_parser("make"); a.add_argument("dir"); a.add_argument("--jobs", default="3")
     a.add_argument("--only"); a.add_argument("--no-export", action="store_true")
     a = sub.add_parser("status"); a.add_argument("dir"); a.add_argument("--json", action="store_true")
@@ -157,18 +190,23 @@ def main() -> None:
     a.add_argument("--name", required=True); a.add_argument("--tagline", default=""); a.add_argument("--summary", default="")
     a.add_argument("--no-video", action="store_true")
     a = sk.add_parser("study"); a.add_argument("video"); a.add_argument("-o", "--out", required=True)
-    a.add_argument("--threshold", default="0.3")
+    a.add_argument("--threshold", default="0.3"); a.add_argument("--no-media", action="store_true")
     a = sk.add_parser("new"); a.add_argument("id"); a.add_argument("--name", required=True); a.add_argument("--base")
-    for o in ("--tagline", "--summary", "--style", "--speaker", "--instruct", "--made-from"):
+    for o in ("--tagline", "--summary", "--style", "--speaker", "--instruct", "--made-from", "--look"):
         a.add_argument(o)
     a.add_argument("--ratio", action="append")
+    a = sk.add_parser("look"); a.add_argument("ref"); a.add_argument("--from", dest="src", required=True)
+    a = sk.add_parser("compare"); a.add_argument("reference"); a.add_argument("trial"); a.add_argument("-o", "--out", required=True)
+    a.add_argument("--no-media", action="store_true")
     a = sk.add_parser("add-example"); a.add_argument("ref"); a.add_argument("dir"); a.add_argument("--slug")
     a.add_argument("--no-video", action="store_true"); a.add_argument("--replace", action="store_true")
+    a.add_argument("--showcase", action="store_true")
     a = sub.add_parser("use"); a.add_argument("dir"); a.add_argument("--skill", required=True); a.add_argument("--speaker")
     args = p.parse_args()
 
     if args.cmd == "setup":
         sys.exit(run("setup.py", *(["--install"] if args.install else []), *(["--tts"] if args.tts else []),
+                     *(["--study"] if args.study else []),
                      *[x for g in (args.agent or []) for x in ("--agent", g)], *(["--copy"] if args.copy else [])))
     if args.cmd in ("skills", "templates"):
         ts = skills()
@@ -195,16 +233,22 @@ def main() -> None:
             sys.exit(run("skills.py", "from-work", str(Path(args.dir).resolve()), "--id", args.id, "--name", args.name,
                          "--tagline", args.tagline, "--summary", args.summary, *(["--no-video"] if args.no_video else [])))
         if a == "study":
-            sys.exit(run("skills.py", "study", args.video, "-o", args.out, "--threshold", args.threshold))
+            sys.exit(run("skills.py", "study", args.video, "-o", args.out, "--threshold", args.threshold,
+                         *(["--no-media"] if args.no_media else [])))
+        if a == "look":
+            sys.exit(run("skills.py", "look", args.ref, "--from", args.src))
+        if a == "compare":
+            sys.exit(run("skills.py", "compare", args.reference, args.trial, "-o", args.out,
+                         *(["--no-media"] if args.no_media else [])))
         if a == "new":
-            opt = [x for o in ("tagline", "summary", "style", "speaker", "instruct", "made_from") if getattr(args, o)
+            opt = [x for o in ("tagline", "summary", "style", "speaker", "instruct", "made_from", "look") if getattr(args, o)
                    for x in (f"--{o.replace('_', '-')}", getattr(args, o))]
             sys.exit(run("skills.py", "new", args.id, "--name", args.name, *(["--base", args.base] if args.base else []),
                          *opt, *[x for r in (args.ratio or []) for x in ("--ratio", r)]))
         if a == "add-example":
             sys.exit(run("skills.py", "add-example", args.ref, str(Path(args.dir).resolve()),
                          *(["--slug", args.slug] if args.slug else []), *(["--no-video"] if args.no_video else []),
-                         *(["--replace"] if args.replace else [])))
+                         *(["--replace"] if args.replace else []), *(["--showcase"] if args.showcase else [])))
     if args.cmd == "voices":
         vs = [{"speaker": n, "about": d, "language": lang} for n, d, lang in V.SPEAKERS]
         if args.json:
@@ -218,8 +262,7 @@ def main() -> None:
 
     root = Path(args.dir).resolve()
     if args.cmd == "use":
-        sys.exit(run("explainer.py", "use", str(root), "--skill", args.skill,
-                     *(["--speaker", args.speaker] if args.speaker else [])))
+        sys.exit(use(root, args.skill, args.speaker))
     if args.cmd == "new":
         t = K.resolve(args.skill)
         if t.get("type", "explainer") != "explainer":
@@ -227,6 +270,8 @@ def main() -> None:
         cmd = ["new", str(root), "--skill", t["dir"]]
         if args.topic:
             cmd += ["--topic", args.topic] + (["--title", args.title] if args.title else [])
+        elif args.recording:
+            cmd += ["--recording", str(Path(args.recording).resolve())] + (["--title", args.title] if args.title else [])
         else:
             cmd += ["--script", args.script]
         cmd += (["--ratio", args.ratio] if args.ratio else []) + (["--speaker", args.speaker] if args.speaker else [])
@@ -236,11 +281,16 @@ def main() -> None:
         sys.exit(rc)
     if args.cmd == "pictures":
         sys.exit(run("explainer.py", "pictures", str(root), "--n", args.n, "--provider", args.provider,
-                     *(["--only", args.only] if args.only else [])))
+                     *(["--only", args.only] if args.only else []), *(["--videos"] if args.videos else [])))
     if args.cmd == "pick":
         sys.exit(run("explainer.py", "pick", str(root), *args.picks))
+    if args.cmd == "music":
+        sys.exit(run("explainer.py", "music", str(root), *([args.query] if args.query else []), "--n", args.n,
+                     *(["--pick", args.pick] if args.pick else [])))
     if args.cmd == "make":
-        if not (os.environ.get("VF_TTS_PYTHON") or os.environ.get("VF_TTS_CMD") or V.default_tts_python().is_file()):
+        recorded = (json.loads((root / "explainer.json").read_text(encoding="utf-8")).get("voice") or {}).get("mode") == "recording" \
+            if (root / "explainer.json").exists() else False
+        if not recorded and not (os.environ.get("VF_TTS_PYTHON") or os.environ.get("VF_TTS_CMD") or V.default_tts_python().is_file()):
             print("note: no voice environment yet; run `vf.py setup --install --tts` first", file=sys.stderr)
         rc = run("explainer.py", "build", str(root), "--jobs", args.jobs, *(["--only", args.only] if args.only else []))
         if rc == 0 and not args.no_export:
@@ -260,6 +310,8 @@ def main() -> None:
         if st.get("final"):
             f = st["final"]
             print(f"  final.mp4 {f['seconds']} s{' (project.json changed after it; export again if those edits should be in it)' if f.get('stale') else ''}")
+        if st.get("credits"):
+            print("  credits (put them in the post's description):\n    " + "\n    ".join(st["credits"]))
         print(f"  next: {st['next']}")
         return
     if args.cmd == "open":

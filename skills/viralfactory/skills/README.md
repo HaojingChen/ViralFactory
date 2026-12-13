@@ -69,7 +69,10 @@ and sharpen "How to write it" before you share the skill.
                                                       a draft skill of yours from the closest one
     vf use DIR --skill ID                             a project takes that skill's look and voice
     vf skill add-example ID DIR                       a finished trial video → one of its examples
-    vf skill check DIR                                what is wrong with a skill folder
+    vf skill add-example ID STUDIO/ID--SLUG --showcase
+                                                      a built-in skill's example: a film in the studio
+                                                      folder (marked showcase; no copy in the skill)
+    vf skill check DIR|ID                             what is wrong with a skill folder
     vf skill pack REF [-o x.zip] [--studio STUDIO] [--no-video]
                                                       one .zip to give away (a built-in example's
                                                       film comes from the studio folder)

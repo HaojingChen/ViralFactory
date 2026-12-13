@@ -10,7 +10,10 @@
   "mode": "preset",
   "speaker": "Uncle_Fu",
   "language": "Chinese",
-  "instruct": "低沉醇厚，语速舒缓，像纪录片旁白一样有故事感"
+  "instruct": "低沉醇厚，语速稍快，像纪录片旁白一样有故事感",
+  "loudness": -14,
+  "rate": 1.2,
+  "trim": true
  },
  "gap": 0.35,
  "subtitles": {
@@ -24,82 +27,137 @@
   {
    "id": "s01",
    "layout": "photo",
-   "title": "**六百年前**的远航",
-   "search": "Zheng He treasure ship replica",
-   "motion": "push",
+   "title": "**600多年前**的远航",
+   "search": "Pacific Ocean sunset waves",
    "line": "六百多年前，一支庞大的船队从中国出发，驶向遥远的西洋。",
    "image": "media/s01.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Treasure_boat_shipyard.jpg",
-    "license": "CC BY-SA 3.0",
-    "credit": "Rolfmueller / Wikimedia Commons / CC BY-SA 3.0"
+    "page": "https://commons.wikimedia.org/wiki/File:2022-08-06,_Pacific_Ocean_sunset_(Ocean_Shores,_Washington),_01.webm",
+    "license": "CC BY 3.0",
+    "credit": "Steven Pavlov / Wikimedia Commons / CC BY 3.0"
    },
-   "credit": "Rolfmueller / Wikimedia Commons / CC BY-SA 3.0"
+   "credit": "Steven Pavlov / Wikimedia Commons / CC BY 3.0",
+   "video": "media/s01.webm",
+   "video_start": 6.5
   },
   {
    "id": "s02",
    "layout": "cover",
    "kicker": "人文历史",
    "title": "郑和\n**下西洋**",
-   "search": "Zheng He statue",
+   "search": "The Return of Zheng He painting",
    "line": "这，就是郑和下西洋。",
    "image": "media/s02.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Zheng_He_statue_at_Malaysia_China_Frienship_Park_Kuching.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%E3%80%8A%E9%84%AD%E5%92%8C%E6%AD%B8%E4%BE%86%E3%80%8B%E3%80%82_%E8%97%9D%E8%A1%93%E5%AE%B6%E5%BC%97%E6%8B%89%E5%9F%BA%E7%B1%B3%E7%88%BE%C2%B7%E7%A7%91%E7%B4%A2%E5%A4%AB_2018.jpg",
     "license": "CC BY-SA 4.0",
-    "credit": "Cerevisae / Wikimedia Commons / CC BY-SA 4.0"
+    "credit": "Vladimir Kosov / Wikimedia Commons / CC BY-SA 4.0"
    },
-   "credit": "Cerevisae / Wikimedia Commons / CC BY-SA 4.0"
+   "credit": "Vladimir Kosov / Wikimedia Commons / CC BY-SA 4.0"
   },
   {
    "id": "s03",
-   "layout": "timeline",
-   "title": "二十八年，七下西洋",
+   "layout": "route",
+   "kicker": "1405—1433",
+   "title": "二十八年\n**七下西洋**",
+   "search": "Zheng He 7th expedition map",
+   "line": "从一四零五年到一四三三年，郑和七次远航，最远到达非洲东海岸。",
+   "image": "media/s03-map.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Zheng-He-7th-expedition-map.svg",
+    "license": "CC BY 1.0",
+    "credit": "Vmenkov（底图 Historicair）/ Wikimedia Commons / CC BY 1.0（改色裁切）"
+   },
+   "credit": "Vmenkov（底图 Historicair）/ Wikimedia Commons / CC BY 1.0（改色裁切）",
    "items": [
     {
-     "label": "1405 年",
-     "text": "第一次出发"
+     "label": "刘家港",
+     "text": "今江苏太仓",
+     "x": 0.904,
+     "y": 0.114
     },
     {
-     "label": "1405–1433",
-     "text": "前后七次远航"
+     "label": "长乐",
+     "x": 0.913,
+     "y": 0.238
     },
     {
-     "label": "最远",
-     "text": "抵达非洲东海岸"
+     "label": "占城",
+     "x": 0.817,
+     "y": 0.497
+    },
+    {
+     "label": "满剌加",
+     "x": 0.752,
+     "y": 0.742
+    },
+    {
+     "label": "苏门答剌",
+     "x": 0.688,
+     "y": 0.692
+    },
+    {
+     "label": "锡兰",
+     "x": 0.499,
+     "y": 0.66
+    },
+    {
+     "label": "非洲东海岸",
+     "text": "木骨都束",
+     "x": 0.084,
+     "y": 0.746
     }
    ],
-   "line": "从一四〇五年到一四三三年，郑和七次远航，最远到达非洲东海岸。"
+   "transition": "dissolve"
   },
   {
    "id": "s04",
    "layout": "number",
    "kicker": "据《明史》记载",
-   "number": "27,800人",
+   "number": "27,800多人",
    "label": "第一次出航的**人数**",
-   "search": "Zheng He voyages map",
+   "search": "ocean surface waves",
    "line": "据《明史》记载，第一次出航，就有两万七千八百多人。",
    "image": "media/s04.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Zheng_He.png",
-    "license": "CC BY-SA 3.0",
-    "credit": "Continentalis / Wikimedia Commons / CC BY-SA 3.0"
+    "page": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_04.ogv",
+    "license": "CC0",
+    "credit": "Mostafameraji / Wikimedia Commons / CC0"
    },
-   "credit": "Continentalis / Wikimedia Commons / CC BY-SA 3.0"
+   "video": "media/s04.webm",
+   "show": {
+    "两万七千八百多人": "27,800多人"
+   }
   },
   {
    "id": "s05",
    "layout": "photo",
-   "title": "宝船长四十四丈？\n**学界仍有争议**",
+   "title": "宝船长**44丈**？",
    "search": "Zheng He ship model",
-   "line": "最大的宝船，史书说长四十四丈。不过这个尺寸，学界至今仍有争议。",
+   "line": "最大的宝船，史书说长四十四丈。",
    "image": "media/s05.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Zheng_He%27s_Treasure_Ship_3.jpg",
     "license": "CC BY-SA 4.0",
     "credit": "Photograph by Mike Peel (www.mikepeel.net). / Wikimedia Commons / CC BY-SA 4.0"
    },
-   "credit": "Photograph by Mike Peel (www.mikepeel.net). / Wikimedia Commons / CC BY-SA 4.0"
+   "credit": "Photograph by Mike Peel (www.mikepeel.net). / Wikimedia Commons / CC BY-SA 4.0",
+   "motion": "left",
+   "kicker": "据史书记载"
+  },
+  {
+   "id": "s05b",
+   "layout": "photo",
+   "title": "这个尺寸\n**学界仍有争议**",
+   "motion": "pull",
+   "search": "Zheng He Treasure Ship Model",
+   "line": "不过这个尺寸，学界至今仍有争议。",
+   "image": "media/s05b.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Zheng_He_Treasure_Ship_Model_(15829289311).jpg",
+    "license": "CC0",
+    "credit": "Gary Todd / Wikimedia Commons / CC0"
+   }
   },
   {
    "id": "s06",
@@ -108,14 +166,53 @@
    "items": [
     {
      "label": "郑和 · 1405",
-     "text": "宝船 62 艘（据《明史》）\n两万七千多人"
+     "text": "宝船 62 艘（据《明史》）\n27,800 多人",
+     "image": "media/s06.1.jpg",
+     "focus": [
+      0.5,
+      0.3
+     ],
+     "search": "Cheng Ho Fleet diorama",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Cheng_Ho_Fleet.JPG",
+      "license": "CC0",
+      "credit": "O.Mustafin / Wikimedia Commons / CC0"
+     }
     },
     {
      "label": "哥伦布 · 1492",
-     "text": "3 艘船\n约 90 人"
+     "text": "3 艘船\n约 90 人",
+     "image": "media/s06.2.jpg",
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "search": "Las tres carabelas",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Las_tres_carabelas.jpg",
+      "license": "Public domain",
+      "credit": "M. Díaz (El Centenario, 1892) / Wikimedia Commons / Public domain"
+     }
     }
    ],
-   "line": "将近九十年后，哥伦布横渡大西洋，只有三艘船、九十来个人。"
+   "line": "将近九十年后，哥伦布横渡大西洋，只有三艘船、九十来个人。",
+   "transition": "dissolve"
+  },
+  {
+   "id": "s07a",
+   "layout": "photo",
+   "title": "**珍奇异兽**",
+   "line": "船队带回了珍奇异兽，其中一只长颈鹿，",
+   "search": "giraffe",
+   "video": "media/s07a.webm",
+   "video_start": 2.4,
+   "image": "media/s07a.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Uganda-Giraffe_(Giraffa_camelopardalis_rothschildi),_mit_unterschiedlicher_Fleckenzeichnung_im_Lake_Mburo_Nationalpark_in_Uganda.webm",
+    "license": "CC BY 2.0",
+    "credit": "flowcomm (Flickr) / Wikimedia Commons / CC BY 2.0"
+   },
+   "credit": "flowcomm (Flickr) / Wikimedia Commons / CC BY 2.0"
   },
   {
    "id": "s07",
@@ -123,27 +220,69 @@
    "title": "长颈鹿\n被当成了**麒麟**",
    "label": "明代沈度《瑞应麒麟图》",
    "search": "Tribute Giraffe with Attendant Shen Du",
-   "line": "船队带回了珍奇异兽，其中一只长颈鹿，被当作传说中的麒麟，献给了皇帝。",
+   "line": "被当作传说中的麒麟，献给了皇帝。",
    "image": "media/s07.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Tribute_Giraffe_with_Attendant_cropped.jpg",
     "license": "Public domain",
-    "credit": "Shen Du (沈度, 1357–1434)Note: In contrast to the other references, the Philadelph / Wikimedia Commons / Public domain"
-   }
+    "credit": "Shen Du (沈度) / Wikimedia Commons / Public domain"
+   },
+   "focus": [
+    0.5,
+    0.12
+   ],
+   "transition": "dissolve"
   },
   {
    "id": "s08",
-   "layout": "keyword",
-   "title": "停航",
-   "label": "1433 年后，大规模远航再没有继续",
-   "line": "一四三三年，郑和在第七次远航的归途中去世，大规模的远航从此停止。"
+   "layout": "photo",
+   "kicker": "1433 年",
+   "title": "**停航**",
+   "size": 150,
+   "focus": [
+    0.5,
+    0.36
+   ],
+   "motion": "push",
+   "search": "Zheng He tomb Nanjing",
+   "line": "一四三三年，郑和在第七次远航的归途中去世，大规模的远航从此停止。",
+   "image": "media/s08.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:%E9%83%91%E5%92%8C%E5%A2%93.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Zhou Guanhuai / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Zhou Guanhuai / Wikimedia Commons / CC BY-SA 4.0"
   },
   {
    "id": "s09",
-   "layout": "quote",
+   "layout": "cover",
    "title": "那片海，见证过\n一个时代**最远的眺望**。",
    "line": "那片海，见证过一个时代最远的眺望。",
-   "pause_after": 0.8
+   "pause_after": 1.4,
+   "search": "sunset over the sea timelapse",
+   "video": "media/s09.webm",
+   "video_start": 2.5,
+   "image": "media/s09.jpg",
+   "transition": "dissolve",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Zeitraffer_vom_Sonnenuntergang_%C3%BCber_dem_Meer_(Juli_2024).webm",
+    "license": "CC BY-SA 4.0",
+    "credit": "Cure3013 / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Cure3013 / Wikimedia Commons / CC BY-SA 4.0",
+   "size": 84,
+   "subtitles": false
   }
- ]
+ ],
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/finding-movement.mp3",
+  "under": 20,
+  "fade": 1.2,
+  "credit": "Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
 }

@@ -4,7 +4,7 @@
  "version": "1.0.0",
  "type": "explainer",
  "tagline": "新闻快报的节奏，讲清一件事的来龙去脉",
- "summary": "红色栏目条、日期、进度线，像资讯快报一样干脆。适合讲一个规则、一个制度、一件事的由来。",
+ "summary": "红色栏目条、进度线，真实的老照片、地图和影像，图表跟着解说一项项出来，像资讯快报一样干脆。适合讲一个规则、一个制度、一件事的由来。",
  "tags": [
   "资讯",
   "人文历史",
@@ -24,8 +24,8 @@
  ],
  "minute": {
   "minutes": [
-   3,
-   5
+   4,
+   8
   ],
   "cost": "本地运行，免费"
  },
@@ -36,30 +36,137 @@
    "mode": "preset",
    "speaker": "Serena",
    "instruct": "像新闻主播一样字正腔圆，语速适中偏快，干脆利落",
-   "language": "Chinese"
+   "language": "Chinese",
+   "rate": 1.0,
+   "trim": true,
+   "loudness": -14
   },
   "gap": 0.15,
   "subtitles": {
    "on": true,
    "max_chars": 15
+  },
+  "music": {
+   "src": "media/music/easy-lemon.ogg",
+   "under": 20,
+   "fade": 1.2,
+   "credit": "Easy Lemon — Kevin MacLeod (incompetech.com) / Wikimedia Commons / CC BY 3.0",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Easy_Lemon_(ISRC_USUAN1200076).mp3",
+    "license": "CC BY 3.0"
+   }
   }
  },
  "accent": "#e3262f",
  "examples": [
   {
    "slug": "february",
-   "studio": "one-minute--february",
    "title": "二月为什么只有28天",
-   "shots": 10,
    "script": "examples/february.json",
+   "shots": 9,
+   "studio": "one-minute--february",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "一年12个月，凭什么只有二月这么短？",
+     "layout": "photo"
+    },
+    {
+     "t": 2.9,
+     "text": "最早的罗马历，一年只有10个月，从三月开始，冬天干脆不算。",
+     "layout": "photo"
+    },
+    {
+     "t": 8.13,
+     "text": "传说后来的国王努马补上了一月和二月，二月放在年底。",
+     "layout": "split"
+    },
+    {
+     "t": 12.43,
+     "text": "罗马人忌讳偶数，可天数怎么也凑不齐，总得有一个月是偶数天。",
+     "layout": "chart"
+    },
+    {
+     "t": 17.87,
+     "text": "吃亏的，就是用来祭祀亡灵的二月，只有28天。",
+     "layout": "photo"
+    },
+    {
+     "t": 21.7,
+     "text": "后来凯撒改历，四年一闰；1582年再修订，就是今天的公历。",
+     "layout": "split"
+    },
+    {
+     "t": 26.77,
+     "text": "规则是：四年一闰，整百年不闰，四百年又闰。",
+     "layout": "steps"
+    },
+    {
+     "t": 30.83,
+     "text": "所以2000年是闰年，1900年却不是。",
+     "layout": "split"
+    },
+    {
+     "t": 34.37,
+     "text": "二月的短，是2000多年前罗马人留下的一个小麻烦。",
+     "layout": "photo"
+    }
+   ],
    "poster": "examples/february.jpg"
   },
   {
    "slug": "timezones",
-   "studio": "one-minute--timezones",
    "title": "时区是怎么来的",
-   "shots": 9,
    "script": "examples/timezones.json",
+   "shots": 9,
+   "studio": "one-minute--timezones",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "100多年前，每座城市都有自己的时间。",
+     "layout": "headline"
+    },
+    {
+     "t": 3.6,
+     "text": "那时候大家看太阳定时间，太阳最高的时候，就是中午12点。",
+     "layout": "photo"
+    },
+    {
+     "t": 8.4,
+     "text": "地球24小时转一圈，往东每走15度，正午就早来一个小时。",
+     "layout": "headline"
+    },
+    {
+     "t": 13.33,
+     "text": "火车出现以后就乱套了：每站的钟都不一样，时刻表没法排。",
+     "layout": "split"
+    },
+    {
+     "t": 18.2,
+     "text": "铁路带头统一时间。1884年，国际会议把本初子午线定在格林尼治。",
+     "layout": "timeline"
+    },
+    {
+     "t": 24.2,
+     "text": "从那以后，全世界按经度划成了24个时区。",
+     "layout": "photo"
+    },
+    {
+     "t": 27.9,
+     "text": "那中国这么大，为什么只用一个北京时间？",
+     "layout": "split"
+    },
+    {
+     "t": 30.83,
+     "text": "中国东西跨了大约5个时区，新疆的太阳，要比北京晚2个多小时才到头顶。",
+     "layout": "route"
+    },
+    {
+     "t": 36.9,
+     "text": "从一城一个钟，到全国一个钟，图的都是同步。",
+     "layout": "photo"
+    }
+   ],
    "poster": "examples/timezones.jpg"
   }
  ]

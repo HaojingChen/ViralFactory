@@ -91,7 +91,9 @@ https://github.com/HaojingChen/ViralFactory/tree/main/skills/viralfactory
 | Codex | `~/.codex/skills/viralfactory`, `~/.agents/skills/viralfactory` or `<repo>/.agents/skills/viralfactory` | Ask in plain words, or type `$viralfactory` |
 | Other agents | Any folder | Add to the project's `AGENTS.md` (or `GEMINI.md`, `.cursor/rules`): *"For video requests (explainers, recasting characters, making a skill from a video), read `<path>/viralfactory/SKILL.md` and follow it."* |
 
-Restart the agent after installing so it picks the skill up. `install.sh` (Linux and macOS)
+Restart the agent after installing so it picks the skill up. The editor's chat runs Codex with
+the model from `~/.codex/config.toml`; if Codex answers that the model is not supported for your
+account, start the studio with `VF_CODEX_MODEL=<a model you have>` set. `install.sh` (Linux and macOS)
 still works for linking the skill alone.
 
 **Tested on**: Linux (a clean install, an explainer made from scratch, the web page and the

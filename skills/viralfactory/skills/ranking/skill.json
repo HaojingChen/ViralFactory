@@ -24,8 +24,8 @@
  ],
  "minute": {
   "minutes": [
-   3,
-   5
+   4,
+   8
   ],
   "cost": "本地运行，免费"
  },
@@ -35,30 +35,132 @@
    "mode": "preset",
    "speaker": "Vivian",
    "instruct": "热情有活力，像在主持盘点节目，揭晓时加重语气",
-   "language": "Chinese"
+   "language": "Chinese",
+   "loudness": -14,
+   "rate": 1.24,
+   "trim": true
   },
   "gap": 0.15,
   "subtitles": {
    "on": true,
    "max_chars": 13
+  },
+  "music": {
+   "src": "media/music/voice-over-under.mp3",
+   "under": 22,
+   "fade": 1.2,
+   "credit": "Voice Over Under — Kevin MacLeod (incompetech.com), CC BY 4.0",
+   "source": {
+    "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600001",
+    "license": "CC BY 4.0"
+   }
   }
  },
  "accent": "#ff3d7f",
  "examples": [
   {
    "slug": "planets",
-   "studio": "ranking--planets",
    "title": "太阳系最大的五颗行星",
-   "shots": 8,
    "script": "examples/planets.json",
+   "shots": 8,
+   "studio": "ranking--planets",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "太阳系最大的5颗行星，第一名大到能装下1000多个地球。",
+     "layout": "cover"
+    },
+    {
+     "t": 4.23,
+     "text": "第五名，我们的地球，赤道直径12700多公里。",
+     "layout": "rank"
+    },
+    {
+     "t": 8.87,
+     "text": "第四名，海王星，直径大约49500公里，是地球的近4倍。",
+     "layout": "rank"
+    },
+    {
+     "t": 14.63,
+     "text": "第三名，天王星，51000多公里，只比海王星大一点点。",
+     "layout": "rank"
+    },
+    {
+     "t": 19.23,
+     "text": "第二名，土星，12万多公里，还带着一圈漂亮的光环。",
+     "layout": "rank"
+    },
+    {
+     "t": 23.8,
+     "text": "第一名，木星！直径14.3万公里，能装下1300多个地球！",
+     "layout": "rank"
+    },
+    {
+     "t": 31.43,
+     "text": "放在一起比一比，木星有地球的11倍多宽。",
+     "layout": "chart"
+    },
+    {
+     "t": 35.8,
+     "text": "但一个太阳，就能装下130万个地球！",
+     "layout": "cover"
+    }
+   ],
    "poster": "examples/planets.jpg"
   },
   {
    "slug": "vitamin-c",
-   "studio": "ranking--vitamin-c",
    "title": "水果维C从夯到拉",
-   "shots": 9,
    "script": "examples/vitamin-c.json",
+   "shots": 9,
+   "studio": "ranking--vitamin-c",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "想补维C，只知道吃橙子？常见水果的维C含量，从夯到拉排一排！",
+     "layout": "photo"
+    },
+    {
+     "t": 5.37,
+     "text": "先上橙子，每100克53毫克，人上人，稳。",
+     "layout": "tier"
+    },
+    {
+     "t": 11.1,
+     "text": "苹果呢？只有4.6毫克，拉完了。",
+     "layout": "tier"
+    },
+    {
+     "t": 14.07,
+     "text": "猕猴桃，93毫克，顶级！",
+     "layout": "tier"
+    },
+    {
+     "t": 16.57,
+     "text": "香蕉8.7毫克，和苹果一起，拉完了！",
+     "layout": "tier"
+    },
+    {
+     "t": 19.87,
+     "text": "草莓59毫克，比橙子还多一点，人上人。",
+     "layout": "tier"
+    },
+    {
+     "t": 23.6,
+     "text": "芒果36毫克，NPC，中规中矩。",
+     "layout": "tier"
+    },
+    {
+     "t": 26.57,
+     "text": "最后是番石榴，228毫克，是橙子的四倍多，直接夯爆！",
+     "layout": "tier"
+    },
+    {
+     "t": 31.17,
+     "text": "数据来自美国农业部。想补维C，别只盯着橙子！",
+     "layout": "split"
+    }
+   ],
    "poster": "examples/vitamin-c.jpg"
   }
  ]

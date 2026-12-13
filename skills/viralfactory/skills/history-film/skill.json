@@ -1,0 +1,327 @@
+{
+ "id": "history-film",
+ "name": "胶片冷知识",
+ "version": "1.0.0",
+ "type": "explainer",
+ "tagline": "历史人物的冷知识，装进一格胶片里，像讲故事一样讲给你听",
+ "summary": "把一个历史人物（或一件古物、一座古城）的两三条冷知识，放进木纹胶片相框里讲：开头一个大字问题勾住人，再一句话交代他是谁，每条冷知识配上真的古画、书法或印章做证据，最后用一句后人的评价或他自己的诗句点题收尾，配乐渐弱。低沉男声平稳讲述，底下垫着轻轻的配乐。",
+ "tags": [
+  "人文历史",
+  "知识"
+ ],
+ "author": "ViralFactory",
+ "input": {
+  "hint": "输入一个历史人物、一件古物或一座古城，比如：宋徽宗的冷知识；苏东坡有哪些你不知道的事",
+  "accepts": [
+   "topic",
+   "script"
+  ]
+ },
+ "ratios": [
+  "9:16"
+ ],
+ "minute": {
+  "minutes": [
+   4,
+   8
+  ],
+  "cost": "本地运行，免费"
+ },
+ "explainer": {
+  "style": "cinema",
+  "voice": {
+   "mode": "preset",
+   "speaker": "Uncle_Fu",
+   "instruct": "嗓音低沉浑厚的中年男声，语气平稳，像在给朋友讲历史故事",
+   "language": "Chinese",
+   "loudness": -14,
+   "rate": 1.3,
+   "trim": true
+  },
+  "gap": 0.25,
+  "subtitles": {
+   "on": true,
+   "max_chars": 8
+  },
+  "look": {
+   "name": "胶片木框",
+   "base": "cinema",
+   "colors": {
+    "bg": "#7a4c24",
+    "fg": "#f2efe8",
+    "accent": "#c8102e",
+    "accent2": "#a37445",
+    "muted": "#d9c7a8"
+   },
+   "fonts": {
+    "title": "sans",
+    "body": "sans",
+    "number": "sans"
+   },
+   "title": {
+    "weight": 700,
+    "color": "#f4f4f2",
+    "stroke": "#141414",
+    "strokeWidth": 0.06,
+    "shadow": "soft",
+    "align": "center",
+    "valign": "middle",
+    "bar": false,
+    "scale": 1.42
+   },
+   "picture": {
+    "layout": "full",
+    "radius": 0,
+    "border": 0,
+    "shadow": "none",
+    "dim": 0,
+    "shade": 0.45
+   },
+   "background": {
+    "kind": "image",
+    "image": "look/wood.jpg",
+    "fit": "cover"
+   },
+   "window": {
+    "x": 0,
+    "y": 0.14,
+    "w": 1,
+    "h": 0.535,
+    "subs": "below",
+    "bg": "#000000"
+   },
+   "decor": [
+    {
+     "kind": "film",
+     "top": 0.105,
+     "bottom": 0.735,
+     "h": 0.035,
+     "color": "#141414",
+     "hole": "#f4f1ea",
+     "numbers": true
+    },
+    {
+     "kind": "rect",
+     "x": 0,
+     "y": 0.675,
+     "w": 1,
+     "h": 0.06,
+     "color": "#000000"
+    },
+    {
+     "kind": "image",
+     "src": "look/landscape.png",
+     "x": 0.04,
+     "y": 0.78,
+     "w": 0.92,
+     "h": 0.15,
+     "opacity": 0.95
+    }
+   ],
+   "enter": "none",
+   "transition": "dissolve",
+   "subtitles": {
+    "x": 0.5,
+    "y": 0.705,
+    "size": 0.095,
+    "color": "#ececec",
+    "strokeWidth": 0,
+    "bold": true
+   },
+   "kicker": "box",
+   "mark": "box"
+  },
+  "theme": {},
+  "music": {
+   "src": "media/music/shenyang.mp3",
+   "under": 16,
+   "fade": 1.2,
+   "credit": "Shenyang — Kevin MacLeod (incompetech.com), CC BY 4.0"
+  }
+ },
+ "accent": "#c8102e",
+ "parent": "history-story",
+ "made_from": "一条讲乾隆冷知识的竖屏短视频（木纹胶片相框模板）",
+ "examples": [
+  {
+   "slug": "song-huizong",
+   "title": "宋徽宗的冷知识",
+   "script": "examples/song-huizong.json",
+   "shots": 16,
+   "studio": "history-film--song-huizong",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "宋徽宗有哪些让你意想不到的冷知识？",
+     "layout": "cover"
+    },
+    {
+     "t": 3.8,
+     "text": "宋徽宗赵佶，是北宋的第八位皇帝，",
+     "layout": "photo"
+    },
+    {
+     "t": 6.8,
+     "text": "也是中国历史上艺术造诣最高的皇帝之一。",
+     "layout": "photo"
+    },
+    {
+     "t": 10.13,
+     "text": "他自创了一种书法，笔画瘦硬挺拔，",
+     "layout": "photo"
+    },
+    {
+     "t": 14.63,
+     "text": "后人叫它瘦金体。",
+     "layout": "keyword"
+    },
+    {
+     "t": 17.0,
+     "text": "他画的瑞鹤图，宫门上空飞着20只仙鹤，",
+     "layout": "photo"
+    },
+    {
+     "t": 21.37,
+     "text": "画上的题记说，这是众人亲眼所见的祥瑞。",
+     "layout": "photo"
+    },
+    {
+     "t": 25.03,
+     "text": "18岁的少年王希孟，得到他亲自指点，",
+     "layout": "photo"
+    },
+    {
+     "t": 28.5,
+     "text": "半年就画出了将近12米长的千里江山图。",
+     "layout": "photo"
+    },
+    {
+     "t": 32.7,
+     "text": "可他太爱奇石了，",
+     "layout": "photo"
+    },
+    {
+     "t": 34.43,
+     "text": "派人从江南一船一船往京城运，",
+     "layout": "photo"
+    },
+    {
+     "t": 37.43,
+     "text": "这就是花石纲，",
+     "layout": "keyword"
+    },
+    {
+     "t": 39.03,
+     "text": "最后激起了方腊起义，东南震动。",
+     "layout": "photo"
+    },
+    {
+     "t": 42.47,
+     "text": "1127年，金兵攻破汴京，",
+     "layout": "keyword"
+    },
+    {
+     "t": 46.17,
+     "text": "他被掳到北方，再也没能回来。",
+     "layout": "route"
+    },
+    {
+     "t": 49.6,
+     "text": "后人评他：诸事皆能，独不能为君。",
+     "layout": "cover"
+    }
+   ],
+   "poster": "examples/song-huizong.jpg"
+  },
+  {
+   "slug": "su-dongpo",
+   "title": "苏东坡的冷知识",
+   "script": "examples/su-dongpo.json",
+   "shots": 16,
+   "studio": "history-film--su-dongpo",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "苏东坡有哪些你不知道的冷知识？",
+     "layout": "cover"
+    },
+    {
+     "t": 2.7,
+     "text": "苏轼，字子瞻，北宋的大文学家，",
+     "layout": "photo"
+    },
+    {
+     "t": 5.77,
+     "text": "诗、词、文章、书法、绘画样样精通。",
+     "layout": "photo"
+    },
+    {
+     "t": 10.67,
+     "text": "可你知道，“东坡”这个名字是怎么来的吗？",
+     "layout": "photo"
+    },
+    {
+     "t": 14.03,
+     "text": "乌台诗案之后，他被贬到黄州，",
+     "layout": "route"
+    },
+    {
+     "t": 16.97,
+     "text": "在城东一块坡地上开荒种地，",
+     "layout": "photo"
+    },
+    {
+     "t": 19.97,
+     "text": "从此自号“东坡居士”。",
+     "layout": "keyword"
+    },
+    {
+     "t": 22.33,
+     "text": "在黄州的第三个寒食节，",
+     "layout": "photo"
+    },
+    {
+     "t": 24.63,
+     "text": "他写下两首诗，就是《寒食帖》，",
+     "layout": "photo"
+    },
+    {
+     "t": 27.6,
+     "text": "被后人称为“天下第三行书”，",
+     "layout": "photo"
+    },
+    {
+     "t": 30.57,
+     "text": "排在《兰亭序》和《祭侄文稿》之后。",
+     "layout": "grid"
+    },
+    {
+     "t": 33.83,
+     "text": "后来他到杭州做官，疏浚西湖，",
+     "layout": "photo"
+    },
+    {
+     "t": 37.2,
+     "text": "用挖出的淤泥筑起一道长堤，",
+     "layout": "photo"
+    },
+    {
+     "t": 40.0,
+     "text": "就是今天的苏堤。",
+     "layout": "keyword"
+    },
+    {
+     "t": 41.73,
+     "text": "被贬到惠州，他却写下“日啖荔枝三百颗”。",
+     "layout": "photo"
+    },
+    {
+     "t": 46.63,
+     "text": "晚年他自题画像：问汝平生功业？黄州惠州儋州。",
+     "layout": "cover"
+    }
+   ],
+   "poster": "examples/su-dongpo.jpg"
+  }
+ ]
+}

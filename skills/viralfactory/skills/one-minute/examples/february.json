@@ -10,7 +10,10 @@
   "mode": "preset",
   "speaker": "Serena",
   "language": "Chinese",
-  "instruct": "像新闻主播一样字正腔圆，语速适中偏快，干脆利落"
+  "instruct": "像新闻主播一样字正腔圆，语速适中偏快，干脆利落",
+  "rate": 1.0,
+  "trim": true,
+  "loudness": -14
  },
  "gap": 0.15,
  "subtitles": {
@@ -21,126 +24,244 @@
  "template": "one-minute",
  "schema": "viralfactory/explainer/v1",
  "title": "二月为什么只有28天",
- "date": "12月12日",
  "shots": [
   {
    "id": "s01",
-   "layout": "headline",
-   "kicker": "一分钟看懂",
+   "layout": "photo",
+   "kicker": "日历冷知识",
    "title": "二月为什么\n只有**28天**？",
-   "label": "一年十二个月，偏偏它最短",
-   "search": "Fasti Antiates",
+   "search": "Tres Riches Heures fevrier",
    "line": "一年十二个月，凭什么只有二月这么短？",
    "image": "media/s01.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Fasti_Antiates_Maiores_(14786905184).jpg",
-    "license": "CC BY-SA 2.0",
-    "credit": "Amphipolis / Wikimedia Commons / CC BY-SA 2.0"
+    "page": "https://commons.wikimedia.org/wiki/File:Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_f%C3%A9vrier.jpg",
+    "license": "Public domain",
+    "credit": "Limbourg brothers / Wikimedia Commons / Public domain"
    },
-   "credit": "Amphipolis / Wikimedia Commons / CC BY-SA 2.0"
+   "motion": "push",
+   "size": 108,
+   "show": {
+    "二月": "二月"
+   }
   },
   {
    "id": "s02",
-   "layout": "number",
+   "layout": "photo",
    "kicker": "最早的罗马历",
-   "number": "10个月",
-   "label": "一年只有十个月，冬天**不算**月份",
-   "line": "最早的罗马历，一年只有十个月，从三月开始，冬天干脆不算。"
+   "title": "一年只有\n**10个月**",
+   "size": 112,
+   "line": "最早的罗马历，一年只有十个月，从三月开始，冬天干脆不算。",
+   "search": "snowfall forest 4K",
+   "video": "media/s02-snow.mp4",
+   "image": "media/s02-snow.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Landschaftsschutzgebiet_Volkspark_Rehberge_lub_2026-01-03_snowing.webm",
+    "license": "CC BY 4.0",
+    "credit": "Lukas Beck / Wikimedia Commons / CC BY 4.0",
+    "note": "first 6.6 s of the 3840x2160 original, cropped to its middle (x 1300-2400, y 60-2015, clear of a lamp post and a bin) and scaled to 1080x1920"
+   },
+   "credit": "Lukas Beck / Wikimedia Commons / CC BY 4.0",
+   "show": {
+    "三月": "三月"
+   }
   },
   {
    "id": "s03",
    "layout": "split",
    "title": "补上\n**一月和二月**",
-   "label": "传说由罗马国王努马增设",
+   "label": "努马：传说中罗马的第二位国王",
    "search": "Numa Pompilius",
    "line": "传说后来的国王努马补上了一月和二月，二月放在年底。",
    "image": "media/s03.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Numa_Pompilius_Moitte_Cour_Carr%C3%A9e_Louvre.jpg",
-    "license": "Public domain",
-    "credit": "Marie-Lan Nguyen / Wikimedia Commons / Public domain"
+    "page": "https://commons.wikimedia.org/wiki/File:Numa_Pompilio_(detalle_del_cuadro).jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Poniol / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "credit": "Poniol / Wikimedia Commons / CC BY-SA 3.0",
+   "size": 92,
+   "focus": [
+    0.45,
+    0.2
+   ],
+   "show": {
+    "一月": "一月",
+    "二月": "二月"
    }
   },
   {
    "id": "s04",
-   "layout": "qa",
-   "title": "为什么偏偏是\n**二月**吃亏？",
-   "label": "罗马人忌讳偶数，总得有一个月是偶数天",
-   "line": "罗马人忌讳偶数，可天数怎么也凑不齐，总得有一个月是偶数天。"
+   "layout": "chart",
+   "title": "努马历里，\n只有**二月**是偶数天",
+   "unit": "天",
+   "active": 2,
+   "items": [
+    {
+     "label": "三月、五月、七月、十月",
+     "value": 31,
+     "at": 0.3
+    },
+    {
+     "label": "其余七个月",
+     "value": 29,
+     "at": 1.4
+    },
+    {
+     "label": "二月",
+     "value": 28,
+     "at": 3.8
+    }
+   ],
+   "line": "罗马人忌讳偶数，可天数怎么也凑不齐，总得有一个月是偶数天。",
+   "image": "media/s04.jpg",
+   "search": "Fasti Antiates calendario numano",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Fasti_annales,_calendario_numano,_pannello_maggiore_dei_Fasti_Antiates,_84-55_a.C._Palazzo_Massimo_alle_Terme_-FG2.jpg",
+    "license": "CC0",
+    "credit": "Fabrizio Garrisi / Wikimedia Commons / CC0",
+    "note": "crop of the pre-Julian (Numan) calendar panel, behind the chart"
+   }
   },
   {
    "id": "s05",
-   "layout": "number",
-   "number": "28天",
-   "label": "吃亏的，是用来祭祀亡灵的**二月**",
-   "search": "Roman Forum ruins",
+   "layout": "photo",
    "line": "吃亏的，就是用来祭祀亡灵的二月，只有二十八天。",
+   "kicker": "吃亏的那个月",
+   "title": "祭祀亡灵的二月，\n只有**28天**",
+   "search": "Roman columbarium",
    "image": "media/s05.jpg",
+   "motion": "push",
+   "focus": [
+    0.95,
+    0.55
+   ],
+   "size": 100,
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Claude_Lorrain_-_Capriccio_with_ruins_of_the_Roman_Forum_-_Google_Art_Project.jpg",
-    "license": "Public domain",
-    "credit": "Claude Lorrain / Wikimedia Commons / Public domain"
+    "page": "https://commons.wikimedia.org/wiki/File:Ricostruzione_di_un_colombario_romano_con_pezzi_del_I-II_secolo_dc.jpg",
+    "license": "CC BY 3.0",
+    "credit": "Sailko / Wikimedia Commons / CC BY 3.0"
+   },
+   "credit": "Sailko / Wikimedia Commons / CC BY 3.0",
+   "show": {
+    "二月": "二月"
    }
   },
   {
    "id": "s06",
-   "layout": "timeline",
+   "layout": "split",
+   "kicker": "两次改历",
    "title": "历法怎么改成今天这样",
-   "items": [
-    {
-     "label": "公元前 46 年",
-     "text": "凯撒颁布儒略历，四年一闰"
-    },
-    {
-     "label": "1582 年",
-     "text": "格里高利历修订闰年规则"
-    },
-    {
-     "label": "今天",
-     "text": "全世界通用的公历"
-    }
-   ],
-   "line": "后来凯撒改历，四年一闰；一五八二年再修订，就是今天的公历。"
+   "label": "从儒略历到格里高利历，**今天的公历**",
+   "image": "media/s06-pair.jpg",
+   "motion": "push",
+   "line": "后来凯撒改历，四年一闰；一五八二年再修订，就是今天的公历。",
+   "search": "Julius Caesar bust; Gregory XIII portrait",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Julius_Caesar_MET_DP-12755-001.jpg",
+    "license": "CC0",
+    "credit": "Andrea Ferrucci (The Met) / Wikimedia Commons / CC0",
+    "note": "side by side with the Gregory XIII portrait (see parts); captions drawn on the picture",
+    "parts": [
+     {
+      "page": "https://commons.wikimedia.org/wiki/File:Julius_Caesar_MET_DP-12755-001.jpg",
+      "license": "CC0",
+      "credit": "Andrea Ferrucci (The Met) / Wikimedia Commons / CC0"
+     },
+     {
+      "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Pope_Gregory_XIII,_bust-length_(by_Scipione_Pulzone).jpg",
+      "license": "Public domain",
+      "credit": "Scipione Pulzone / Wikimedia Commons / Public domain"
+     }
+    ]
+   }
   },
   {
    "id": "s07",
-   "layout": "list",
+   "layout": "steps",
    "title": "闰年怎么算",
-   "bullets": [
-    "能被 **4** 整除：闰年",
-    "整百年：不闰",
-    "能被 **400** 整除：又闰"
+   "active": 2,
+   "items": [
+    {
+     "label": "四年一闰",
+     "text": "年份能被 **4** 整除"
+    },
+    {
+     "label": "整百年不闰",
+     "text": "能被 **100** 整除"
+    },
+    {
+     "label": "四百年又闰",
+     "text": "能被 **400** 整除"
+    }
    ],
-   "line": "规则是：四年一闰，整百年不闰，四百年又闰。"
+   "line": "规则是：四年一闰，整百年不闰，四百年又闰。",
+   "image": "media/s07.jpg",
+   "search": "Inter gravissimas 1582",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Inter-grav.jpg",
+    "license": "Public domain",
+    "credit": "Gregory XIII (papal bull Inter gravissimas, 1582) / Wikimedia Commons / Public domain"
+   }
   },
   {
    "id": "s08",
-   "layout": "compare",
-   "title": "**2000** VS **1900**",
-   "items": [
-    {
-     "label": "2000 年",
-     "text": "能被 400 整除\n闰年 · 二月 29 天"
-    },
-    {
-     "label": "1900 年",
-     "text": "整百年\n平年 · 二月 28 天"
-    }
+   "layout": "split",
+   "title": "**2000**年是闰年，\n**1900**年却不是",
+   "line": "所以二〇〇〇年是闰年，一九〇〇年却不是。",
+   "kicker": "1900年2月的月历",
+   "label": "这页1900年的月历，二月只到 **28** 日",
+   "search": "calendar 1900 February",
+   "image": "media/s08.jpg",
+   "focus": [
+    0.5,
+    0.27
    ],
-   "line": "所以二〇〇〇年是闰年，一九〇〇年却不是。"
+   "motion": "push",
+   "size": 84,
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Kalenderblad_februari_1900,_RP-P-1969-259.jpg",
+    "license": "CC0",
+    "credit": "Theo Nieuwenhuis (Rijksmuseum) / Wikimedia Commons / CC0"
+   }
   },
   {
    "id": "s09",
-   "layout": "quote",
-   "title": "二月的短，\n是罗马人留下的**小麻烦**。",
-   "line": "二月的短，是两千多年前罗马人留下的一个小麻烦。"
-  },
-  {
-   "id": "s10",
-   "layout": "cover",
-   "title": "关注\n**一分钟看懂**",
-   "line": "关注一分钟看懂，下期见。",
-   "pause_after": 0.5
+   "layout": "photo",
+   "title": "二月的短，\n是罗马人留下的**小麻烦**",
+   "line": "二月的短，是两千多年前罗马人留下的一个小麻烦。",
+   "search": "Temple of Saturn Roman Forum",
+   "motion": "left",
+   "image": "media/s09.jpg",
+   "focus": [
+    0.62,
+    0.5
+   ],
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Temple_of_Saturn,_Roman_Forum_(31458167257).jpg",
+    "license": "CC BY 2.0",
+    "credit": "Sonse / Wikimedia Commons / CC BY 2.0"
+   },
+   "credit": "Sonse / Wikimedia Commons / CC BY 2.0",
+   "size": 92,
+   "show": {
+    "二月": "二月"
+   },
+   "kicker": "关注一分钟看懂",
+   "pause_after": 0.6
   }
- ]
+ ],
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/easy-lemon.ogg",
+  "under": 20,
+  "fade": 1.2,
+  "credit": "Easy Lemon — Kevin MacLeod (incompetech.com) / Wikimedia Commons / CC BY 3.0",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Easy_Lemon_(ISRC_USUAN1200076).mp3",
+   "license": "CC BY 3.0"
+  }
+ }
 }

@@ -13,4 +13,11 @@ if [ ! -f LXGWWenKai-Medium.ttf ]; then    # 霞鹜文楷 LXGW WenKai, https://g
   curl -fsSL -o LXGWWenKai-Medium.ttf https://github.com/lxgw/LxgwWenKai/releases/download/v1.530/LXGWWenKai-Medium.ttf
   curl -fsSL -o OFL-LXGWWenKai.txt https://raw.githubusercontent.com/lxgw/LxgwWenKai/main/OFL.txt
 fi
+for f in mashanzheng/MaShanZheng-Regular zcoolkuaile/ZCOOLKuaiLe-Regular zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular; do
+  name=$(basename "$f")                    # 马善政毛笔楷书, 站酷快乐体, 站酷庆科黄油体 (Google Fonts' copies)
+  if [ ! -f "$name.ttf" ]; then
+    curl -fsSL -o "$name.ttf" "https://github.com/google/fonts/raw/main/ofl/$f.ttf"
+    curl -fsSL -o "OFL-${name%-Regular}.txt" "https://github.com/google/fonts/raw/main/ofl/$(dirname "$f")/OFL.txt"
+  fi
+done
 ls -la

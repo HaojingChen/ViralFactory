@@ -28,19 +28,30 @@ installed from a package) in $VF_HOME/skills (default ~/.viralfactory/skills).
 
 Making a skill from scratch (the steps are in skills/MAKING.md):
 
-  skills.py study VIDEO -o DIR [--threshold 0.3] [--min-shot 0.5]
-                                            a reference video measured: its cuts, one row of frames
-                                            per shot (DIR/sheet-NN.jpg), full-size frames to read the
-                                            words, rhythm, sound and colours (DIR/study.md, study.json)
+  skills.py study VIDEO -o DIR [--threshold 0.3] [--min-shot 0.5] [--no-media]
+                                            a reference video measured: its cuts, one row of frames per
+                                            shot (sheet-NN.jpg), how each shot comes in (strips-NN.jpg),
+                                            rhythm and colours; with the study environment also what is
+                                            said, the subtitles and titles on screen (place, size,
+                                            colour), per-shot colour and texture, template frames and
+                                            bars (study.md → timeline.md, script.md, look.md,
+                                            look-draft.json)
   skills.py new ID --name NAME [--base REF] [--tagline T] [--summary S] [--style S] [--speaker V]
                 [--instruct "how the voice speaks"] [--ratio R]... [--made-from TEXT]
                                             a draft skill in your skills: the base's look and voice,
                                             no examples yet, "How to write it" left for you to write
+  skills.py look REF --from LOOK.json|WORK_DIR
+                                            give a skill its look: a look file, or the look you tuned in a
+                                            project (its explainer.json); the pictures it names come along
+  skills.py compare REFERENCE TRIAL -o DIR  a trial video (or work folder) beside its reference: matched
+                                            moments side by side (DIR/compare-NN.jpg) and the measured
+                                            differences (DIR/compare.md)
   skills.py add-example REF WORK_DIR [--slug S] [--no-video] [--replace]
                                             a finished video made with the skill becomes one of its
                                             examples (script, poster, film); SKILL.md and DESCRIPTION.md follow
 
-Python standard library and ffmpeg only.
+Python standard library and ffmpeg only; the study's speech and text reading runs study_media.py in
+the study environment (`vf.py setup --install --study`) when it is there.
 """
 from __future__ import annotations
 
@@ -63,8 +74,9 @@ BUILTIN = VF / "skills"
 EXPLAINER_GUIDE = VF / "types" / "explainer" / "README.md"
 RATIOS = ("9:16", "16:9", "1:1", "3:4", "4:3")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,40}$")
-# what a skill package may hold: words, data, pictures, films — nothing that runs
-ALLOWED = {".md", ".json", ".txt", ".jpg", ".jpeg", ".png", ".webp", ".mp4"}
+# what a skill package may hold: words, data, pictures, music, films — nothing that runs
+ALLOWED = {".md", ".json", ".txt", ".jpg", ".jpeg", ".png", ".webp", ".mp4",
+           ".mp3", ".m4a", ".ogg"}   # a skill's music under the voice (explainer.music)
 MAX_PACKAGE = 400 << 20          # bytes, unpacked
 MAX_FILES = 400
 AGENT_DIRS = {"claude": Path.home() / ".claude" / "skills",
@@ -169,6 +181,18 @@ def check(d: Path) -> tuple[list[str], list[str]]:
             errs.append(f"skill.json ratios: some of {', '.join(RATIOS)}")
         if not (s.get("explainer") or {}).get("style"):
             warns.append("skill.json explainer.style missing: the default look (pop) is used")
+        look = (s.get("explainer") or {}).get("look")
+        if look:
+            sys.path.insert(0, str(HERE))
+            import explainer as X   # noqa: E402  (the page's own rules for a look)
+            errs += [f"skill.json explainer.{p}" for p in X.look_problems(look, d)]
+        mus = (s.get("explainer") or {}).get("music")
+        if mus:
+            sys.path.insert(0, str(HERE))
+            import explainer as X   # noqa: E402
+            errs += [f"skill.json explainer.{p}" for p in X.music_problems(d, mus)]
+            if not mus.get("credit") and X.needs_credit({"license": (mus.get("source") or {}).get("license") or "cc by"}):
+                warns.append("skill.json explainer.music has no credit: a CC BY piece must be credited")
     md = d / "SKILL.md"
     if not md.is_file():
         errs.append("no SKILL.md (the agent's instructions)")
@@ -248,6 +272,8 @@ def pack(ref: str, out: Path | None = None, studio: Path | None = None, video: b
                 film = studio_film(studio / e["studio"])
             if film:
                 e["video"] = f"examples/{e['slug']}.mp4"
+                # the master can be large (fine silk, grain): ship a preview, kept in the studio's cache
+                film = preview_film(film, studio / "_gallery" / "previews" / f"{e['studio']}.mp4")
                 z.write(film, f"{s['id']}/{e['video']}", compress_type=zipfile.ZIP_STORED)
             if not video:
                 e.pop("video", None)
@@ -258,6 +284,29 @@ def pack(ref: str, out: Path | None = None, studio: Path | None = None, video: b
     for w in warns:
         print(f"note: {w}", file=sys.stderr)
     return out
+
+
+def preview_cached(src: Path, dst: Path) -> Path | None:
+    """The film preview_film would give, when it is already made (no work): dst or src; None when not made yet."""
+    if dst.is_file() and dst.stat().st_mtime >= src.stat().st_mtime:
+        return dst if dst.stat().st_size < src.stat().st_size else src
+    return None
+
+
+def preview_film(src: Path, dst: Path) -> Path:
+    """A preview of a finished film for sharing (a few MB a minute): dst, or src when that is not smaller."""
+    if (have := preview_cached(src, dst)) is not None:
+        return have
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_name(f".{dst.stem}.part.mp4")
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-threads", "4", "-i", str(src), "-vf", "scale='min(1080,iw)':-2",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "26", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(tmp)], capture_output=True)
+    if r.returncode == 0 and tmp.is_file() and tmp.stat().st_size < src.stat().st_size:
+        os.replace(tmp, dst)
+        return dst
+    tmp.unlink(missing_ok=True)
+    return src
 
 
 def studio_film(d: Path) -> Path | None:
@@ -398,12 +447,7 @@ def skill_md(s: dict, how_to_write: str) -> str:
             f"pictures, code-drawn shots and subtitles. Use it when the user asks for a {s['name']} video, a video like "
             f"its examples, or names this skill. Needs the ViralFactory runtime (vf).").replace('"', "'")
     ex_lines = _example_lines(exs)
-    look = [f"style `{e.get('style', 'pop')}` ({STYLE_NAMES.get(e.get('style', 'pop'), '')})"]
-    if e.get("theme"):
-        look.append("theme " + ", ".join(f"{k} {val}" for k, val in e["theme"].items()))
-    look.append(f"voice {v.get('speaker', 'Serena')}" + (f": {v['instruct']}" if v.get("instruct") else ""))
-    if (e.get("subtitles") or {}).get("max_chars"):
-        look.append(f"subtitles at most {e['subtitles']['max_chars']} characters a line")
+    look = _look_lines(e)
     return f"""---
 name: vf-{s['id']}
 description: "{desc}"
@@ -447,6 +491,43 @@ script shot by shot when done.
 
 {ex_lines}
 """
+
+
+def _look_lines(e: dict) -> list[str]:
+    """The "Look and voice" lines of SKILL.md, from skill.json's explainer part."""
+    v = e.get("voice") or {}
+    lk = e.get("look") or {}
+    if lk:
+        bg = lk.get("background") or {}
+        fonts = lk.get("fonts") or {}
+        parts = [f"its own look (`explainer.look` in skill.json), from style `{lk.get('base', e.get('style', 'pop'))}`"]
+        if bg:
+            parts.append(f"background {bg.get('kind', 'solid')} {bg.get('color') or ', '.join(bg.get('colors') or [])}".rstrip())
+        if fonts:
+            parts.append("fonts " + ", ".join(f"{k} {f}" for k, f in fonts.items()))
+        if (lk.get("colors") or {}).get("accent"):
+            parts.append(f"accent {lk['colors']['accent']}")
+        if lk.get("window"):
+            parts.append("a picture window")
+        out = ["; ".join(parts)]
+    else:
+        out = [f"style `{e.get('style', 'pop')}` ({STYLE_NAMES.get(e.get('style', 'pop'), '')})"]
+        if e.get("theme"):
+            out.append("theme " + ", ".join(f"{k} {val}" for k, val in e["theme"].items()))
+    out.append(f"voice {v.get('speaker', 'Serena')}" + (f": {v['instruct']}" if v.get("instruct") else "")
+               + (f"; played at {v['rate']}× (keep it)" if v.get("rate") and float(v["rate"]) != 1 else "")
+               + ("; silence around lines cut (trim)" if v.get("trim") else "")
+               + (f"; loudness {v['loudness']} LUFS" if v.get("loudness") is not None else ""))
+    m = e.get("music") or {}
+    if m.get("src"):
+        out.append(f"music under the voice: {m.get('credit') or Path(m['src']).name}"
+                   + (f", {m['under']} dB under it" if m.get("under") is not None and m.get("volume") is None else "")
+                   + " (keep it, or `vf music` for another piece of the same kind)")
+    if (e.get("subtitles") or {}).get("max_chars"):
+        out.append(f"subtitles at most {e['subtitles']['max_chars']} characters a line")
+    if e.get("gap") is not None:
+        out.append(f"{e['gap']} s between lines")
+    return out
 
 
 def description_md(s: dict, draft: bool = False) -> str:
@@ -529,7 +610,7 @@ def structure_of(doc: dict) -> str:
             seen.append(" / ".join(_plain(it.get("label") or it.get("title") or it.get("value")) for it in items[:6]))
         elif sh.get("label") and not title:
             seen.append(_plain(sh["label"]))
-        line = _plain(sh.get("line"))
+        line = re.sub(r"[|｜]", "", _plain(sh.get("line")))   # a subtitle break mark is not said
         rows.append(f"{k}. `{lay}`" + (f" — on screen: {'; '.join(x for x in seen if x)}" if any(seen) else "")
                     + (f" — said: {line}" if line else ""))
     return "\n".join(rows)
@@ -673,7 +754,11 @@ def _cuts(video: Path, threshold: float, dur: float, min_shot: float) -> list[tu
     for i, (t, v) in enumerate(sc):
         around = sorted(x for _, x in sc[max(0, i - 8):i] + sc[i + 1:i + 9])
         med = around[len(around) // 2] if around else 0.0
-        if (v >= threshold or (v >= 0.025 and v >= 5 * med + 0.02)) and t - last >= min_shot and dur - t >= min_shot:
+        # repeated frames (a 30 fps film in a 60 fps file) score 0 between the moving ones: a spike must also
+        # stand out from the frames that move
+        moving = sorted(x for _, x in sc[max(0, i - 12):i] + sc[i + 1:i + 13] if x > 0.002)
+        mmed = moving[len(moving) // 2] if moving else 0.0
+        if (v >= threshold or (v >= 0.025 and v >= 5 * med + 0.02 and v >= 2.5 * mmed)) and t - last >= min_shot and dur - t >= min_shot:
             cuts.append((round(t, 3), round(v, 3)))
             last = t
     return cuts
@@ -682,6 +767,27 @@ def _cuts(video: Path, threshold: float, dur: float, min_shot: float) -> list[tu
 def _frame(video: Path, at: float, out: Path, width: int = 720) -> bool:
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-threads", "4", "-ss", f"{max(at, 0):.3f}", "-i", str(video),
                         "-frames:v", "1", "-vf", f"scale={width}:-2", "-q:v", "3", str(out)], capture_output=True)
+    return r.returncode == 0 and out.is_file()
+
+
+def _title_block(m: dict) -> tuple[float, list[float]] | None:
+    """The first title on screen with all its rows: a moment inside it and the box around them (frame shares)."""
+    cues = [c for c in ((m or {}).get("text") or {}).get("cues") or [] if c.get("kind") == "title" and not c.get("vertical")]
+    if not cues:
+        return None
+    first = min(cues, key=lambda c: (c["start"], c["box"][1]))
+    rows = [c for c in cues if c["start"] < first["end"] and c["end"] > first["start"]]
+    box = [min(c["box"][0] for c in rows), min(c["box"][1] for c in rows),
+           max(c["box"][2] for c in rows), max(c["box"][3] for c in rows)]
+    return (max(c["start"] for c in rows) + min(c["end"] for c in rows)) / 2, box
+
+
+def _title_close(video: Path, at: float, box: list[float], out: Path, width: int = 960) -> bool:
+    """The title at full size (a little around it), `width` pixels wide."""
+    x0, y0, x1, y1 = max(0.0, box[0] - 0.04), max(0.0, box[1] - 0.025), min(1.0, box[2] + 0.04), min(1.0, box[3] + 0.025)
+    vf = f"crop=iw*{x1 - x0:.4f}:ih*{y1 - y0:.4f}:iw*{x0:.4f}:ih*{y0:.4f},scale={width}:-2"
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-threads", "4", "-ss", f"{max(at, 0):.3f}", "-i", str(video),
+                        "-frames:v", "1", "-vf", vf, "-q:v", "2", str(out)], capture_output=True)
     return r.returncode == 0 and out.is_file()
 
 
@@ -750,7 +856,241 @@ def _sheet(frames: list[list[Path]], labels: list[str], out: Path, w: int, h: in
     return r.returncode == 0 and out.is_file()
 
 
-def study(video: Path, out: Path, threshold: float = 0.3, min_shot: float = 0.5) -> dict:
+STUDY_RUNNER = HERE / "study_media.py"
+STRIP_OFFSETS = (0.04, 0.12, 0.24, 0.4, 0.6, 0.9)
+
+
+def study_python() -> Path | None:
+    """The study environment's Python (speech and on-screen text): $VF_STUDY_PYTHON, else $VF_HOME/study."""
+    env = os.environ.get("VF_STUDY_PYTHON")
+    if env:
+        return Path(env) if Path(env).is_file() else None
+    base = Path(os.environ.get("VF_HOME") or Path.home() / ".viralfactory") / "study"
+    py = base / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    return py if py.is_file() else None
+
+
+def _strips(video: Path, shots: list[dict], out: Path, portrait: bool) -> list[str]:
+    """How each shot comes in: frames 0.04 … 0.9 s after its cut, one row per shot, six rows a sheet."""
+    from concurrent.futures import ThreadPoolExecutor
+    (out / "strips").mkdir(exist_ok=True)
+
+    def grab(s):
+        ts = [s["start"] + o for o in STRIP_OFFSETS if s["start"] + o < s["end"] - 0.02]
+        fs = []
+        for j, t in enumerate(ts):
+            f = out / "strips" / f"{s['id']}-{j}.jpg"
+            if _frame(video, t, f, width=240 if portrait else 360):
+                fs.append(f)
+        return s, fs
+    if len(shots) > 24:    # entrances repeat: the first eight, then sixteen spread over the rest
+        rest = shots[8:]
+        shots = shots[:8] + [rest[round(i * (len(rest) - 1) / 15)] for i in range(16)]
+    with ThreadPoolExecutor(2) as ex:
+        rows = [r for r in ex.map(grab, shots) if len(r[1]) >= 3]
+    names = []
+    fw = 150 if portrait else 240
+    per = 4 if portrait else 6
+    for p in range(0, len(rows), per):
+        page = rows[p:p + per]
+        width = len(STRIP_OFFSETS)
+        frames = [fs + [fs[-1]] * (width - len(fs)) for _, fs in page]
+        labels = [f"{s['id']}  +0.04 … +{STRIP_OFFSETS[len(fs) - 1]:g}s" for s, fs in page]
+        first = page[0][1][0]
+        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                            "-of", "csv=p=0", str(first)], capture_output=True, text=True)
+        try:
+            w0, h0 = (int(v) for v in r.stdout.strip().split(",")[:2])
+        except ValueError:
+            w0, h0 = (9, 16) if portrait else (16, 9)
+        fh = int(round(fw * h0 / w0 / 2) * 2)
+        f = out / f"strips-{p // per + 1:02d}.jpg"
+        if _sheet(frames, labels, f, fw, fh):
+            names.append(f.name)
+    return names
+
+
+def _media(video: Path, out: Path, shots: list[dict], info: dict) -> dict | None:
+    """Speech and on-screen text from the study environment, or None when it is not installed."""
+    py = study_python()
+    if not py:
+        return None
+    sj = out / "_shots.json"
+    sj.write_text(json.dumps([{k: s[k] for k in ("id", "start", "end")} for s in shots]), encoding="utf-8")
+    env = {**os.environ, "OMP_NUM_THREADS": os.environ.get("OMP_NUM_THREADS", "4")}
+    r = subprocess.run([str(py), "-I", str(STUDY_RUNNER), str(video), "--shots", str(sj), "-o", str(out / "media.json"),
+                        "--size", f"{info['w']}x{info['h']}", "--threads", "4"], env=env)
+    sj.unlink(missing_ok=True)
+    if r.returncode or not (out / "media.json").is_file():
+        return {"failed": f"study_media.py exited with {r.returncode}"}
+    return json.loads((out / "media.json").read_text(encoding="utf-8"))
+
+
+def _lab(hexc: str) -> tuple[float, float, float]:
+    """CIE Lab (D65) of a #rrggbb colour."""
+    rgb = [int(hexc[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+    x = (0.4124 * lin[0] + 0.3576 * lin[1] + 0.1805 * lin[2]) / 0.95047
+    y = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+    z = (0.0193 * lin[0] + 0.1192 * lin[1] + 0.9505 * lin[2]) / 1.08883
+    f = [v ** (1 / 3) if v > 0.008856 else 7.787 * v + 16 / 116 for v in (x, y, z)]
+    return 116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])
+
+
+def delta_e(a: str | None, b: str | None) -> float | None:
+    if not a or not b:
+        return None
+    la, lb = _lab(a), _lab(b)
+    return round(sum((p - q) ** 2 for p, q in zip(la, lb)) ** 0.5, 1)
+
+
+def _weighted_mode(pairs: list[tuple[str, float]], tol: float = 12.0) -> list[tuple[str, float]]:
+    """Colours grouped when closer than `tol` ΔE, heaviest group first: [(colour, weight)]."""
+    groups: list[list] = []
+    for c, w in pairs:
+        if not c:
+            continue
+        for g in groups:
+            if delta_e(g[0], c) < tol:
+                g[1] += w
+                break
+        else:
+            groups.append([c, w])
+    return [(g[0], g[1]) for g in sorted(groups, key=lambda g: -g[1])]
+
+
+def _vivid_mode(rows: list[tuple[dict, float]]) -> list[str]:
+    """The bright colours the drawn shots use most (lines, figures, marked words), most first; distinct hues only."""
+    got = _weighted_mode([(v["hex"], l * v["share"]) for r, l in rows for v in (r.get("vivid") or [])], tol=25)
+    out: list[str] = []
+    for c, _ in got:
+        if all(delta_e(c, o) >= 30 for o in out):
+            out.append(c)
+    return out[:4]
+
+
+def _window_consensus(rows: list[dict], shots: list[dict]) -> dict | None:
+    """A picture window that most shots share (a template's video or photo window)."""
+    wins = [(r["window"], s["length"]) for r, s in zip(rows, shots) if r.get("window")]
+    if not wins:
+        return None
+    total = sum(s["length"] for s in shots) or 1
+
+    def iou(a, b):
+        x0, y0 = max(a["x"], b["x"]), max(a["y"], b["y"])
+        x1, y1 = min(a["x"] + a["w"], b["x"] + b["w"]), min(a["y"] + a["h"], b["y"] + b["h"])
+        inter = max(0, x1 - x0) * max(0, y1 - y0)
+        return inter / (a["w"] * a["h"] + b["w"] * b["h"] - inter + 1e-9)
+    best = max(wins, key=lambda w: sum(l for v, l in wins if iou(w[0], v) > 0.7))
+    share = sum(l for v, l in wins if iou(best[0], v) > 0.7) / total
+    return {**best[0], "shots_share": round(share, 2)} if share >= 0.4 else None
+
+
+def _on_screen(cues: list[dict], a: float, b: float, kinds=("title", "label", "persistent")) -> list[dict]:
+    got = [c for c in cues if c["kind"] in kinds and c["start"] < b and c["end"] > a and c.get("conf", 1) >= 0.75
+           and (len(re.sub(r"\W", "", c["text"])) >= 2 or re.search(r"\d", c["text"]))]
+    return sorted(got, key=lambda c: (c["box"][1], c["box"][0]))
+
+
+def _said(media: dict, a: float, b: float) -> str:
+    cues = ((media.get("text") or {}).get("cues") or [])
+    subs = [c["text"] for c in cues if c["kind"] == "subtitle" and c["start"] < b - 0.15 and c["end"] > a + 0.15]
+    if subs:
+        return " / ".join(subs)
+    lines = ((media.get("speech") or {}).get("lines") or [])
+    return " ".join(ln["text"] for ln in lines if ln["start"] < b and ln["end"] > a)
+
+
+def look_draft(info: dict, media: dict | None, shots: list[dict]) -> dict:
+    """A first `look` for the skill from what was measured; the agent finishes it from the pictures."""
+    look: dict = {}
+    if not media or media.get("failed"):
+        return look
+    rows = {r["id"]: r for r in media.get("shots") or []}
+    graphic = [(rows.get(s["id"]) or {}, s["length"]) for s in shots]
+    calm = [(r, l) for r, l in graphic if r.get("picture") != "photo or footage"] or graphic
+    bg = _weighted_mode([(r.get("bg"), l) for r, l in calm])
+    fg = _weighted_mode([(r.get("fg"), l) for r, l in calm])
+    acc = _vivid_mode(calm) or [c for c, _ in _weighted_mode([(r.get("accent"), l) for r, l in graphic])]
+    colors = {}
+    if bg:
+        colors["bg"] = bg[0][0]
+    if fg:
+        colors["fg"] = fg[0][0]
+    if acc:
+        colors["accent"] = acc[0]
+        if len(acc) > 1:
+            colors["accent2"] = acc[1]
+    fx = media.get("fixed") or {}
+    edges = fx.get("edges") or []
+    if edges and fx.get("window") and not fx.get("bars"):
+        # a template frame around a picture window: the frame is the page
+        colors["bg"] = max(edges, key=lambda e: e["h"])["colour"]
+    if colors:
+        look["colors"] = colors
+    tx = media.get("text") or {}
+    sub = tx.get("subtitle")
+    if sub:
+        st = sub.get("style") or {}
+        ls: dict = {"y": round(sub["y"], 3), "size": round(sub["size"], 4)}
+        if sub.get("align") == "centre":
+            ls["x"] = 0.5
+        else:
+            ls["x"] = round(sub["x"], 3)
+        if st.get("fill"):
+            ls["color"] = st["fill"]
+        if st.get("stroke"):
+            ls["stroke"] = st["stroke"]
+            if st.get("stroke_em"):
+                ls["strokeWidth"] = round(st["stroke_em"] * sub["size"] / 0.005, 2)
+        else:
+            ls["strokeWidth"] = 0
+        if st.get("box"):
+            ls.update(box=True, boxColor=st["box"], boxOpacity=0.85)
+        look["subtitles"] = ls
+    tex = [(rows.get(s["id"]) or {}).get("texture") for s in shots]
+    det = sorted(t["detail"] for t in tex if t)
+    if colors.get("bg"):
+        lum = _lab(colors["bg"])[0]
+        textured = bool(det) and det[len(det) // 2] >= 1.2
+        kind = ("crumple" if lum < 40 else "paper") if textured else "solid"
+        if edges and fx.get("window") and not fx.get("bars"):
+            kind = "solid"     # the frame's own texture (wood, film, a pattern) is a picture to find or make
+        look["background"] = {"kind": kind, "color": colors["bg"]}
+    win = fx.get("window") if fx.get("window") and not fx.get("bars") else None
+    win = win or _window_consensus([rows.get(s["id"]) or {} for s in shots], shots)
+    if win:
+        look["window"] = {k: win[k] for k in ("x", "y", "w", "h")}
+    decor = []
+    if fx.get("bars"):
+        b = fx["bars"]
+        if b["y"] > 0.005:
+            decor.append({"kind": "rect", "x": 0, "y": 0, "w": 1, "h": b["y"], "color": b["colour"], "z": "over"})
+        if b["y"] + b["h"] < 0.995:
+            decor.append({"kind": "rect", "x": 0, "y": round(b["y"] + b["h"], 3), "w": 1, "h": round(1 - b["y"] - b["h"], 3),
+                          "color": b["colour"], "z": "over"})
+    if edges and not win:
+        # a static strip along an edge (a caption band, a template's footer): a flat stand-in; its texture by eye
+        decor += [{"kind": "rect", "x": 0, "y": e["y"], "w": 1, "h": e["h"], "color": e["colour"], "z": "over"} for e in edges]
+    if decor:
+        look["decor"] = decor
+    return look
+
+
+def _fmt_style(st: dict) -> str:
+    if not st:
+        return "colour not read"
+    parts = [f"fill {st.get('fill')}"]
+    if st.get("stroke"):
+        parts.append(f"outline {st['stroke']}" + (f" ({st['stroke_em']:.2f} em)" if st.get("stroke_em") else ""))
+    if st.get("box"):
+        parts.append(f"on a box {st['box']}")
+    elif st.get("behind"):
+        parts.append(f"over {st['behind']}")
+    return ", ".join(parts)
+
+
+def study(video: Path, out: Path, threshold: float = 0.3, min_shot: float = 0.5, media: bool = True) -> dict:
     """Measure a reference video for making a skill like it. The agent reads the pictures; this only measures."""
     video = video.resolve()
     info = _probe(video)
@@ -762,17 +1102,25 @@ def study(video: Path, out: Path, threshold: float = 0.3, min_shot: float = 0.5)
     cuts = _cuts(video, threshold, dur, min_shot)
     edges = [0.0] + [t for t, _ in cuts] + [dur]
     strength = [1.0] + [v for _, v in cuts]
-    shots = []
-    for i, (a, b) in enumerate(zip(edges, edges[1:]), 1):
-        sid = f"s{i:02d}"
+    shots = [{"id": f"s{i:02d}", "start": round(a, 2), "end": round(b, 2), "length": round(b - a, 2), "cut": strength[i - 1]}
+             for i, (a, b) in enumerate(zip(edges, edges[1:]), 1)]
+    md_ = _media(video, out, shots, info) if media else None
+    if md_ and not md_.get("failed") and md_.get("merged_shots") and \
+            [(m["start"], m["end"]) for m in md_["merged_shots"]] != [(s["start"], s["end"]) for s in shots]:
+        # cuts where only the subtitle changed are not cuts (those rows are one shot); a picture fading into the next
+        # is one (a dissolve has no one-frame jump for the cut detector)
+        shots = [{"id": m["id"], "start": round(m["start"], 2), "end": round(m["end"], 2), "length": round(m["end"] - m["start"], 2),
+                  "cut": m.get("cut", 1.0), **({"rows": m["rows"]} if m.get("rows", 1) > 1 else {}),
+                  **({"dissolve": True} if m.get("dissolve") else {})} for m in md_["merged_shots"]]
+    for s in shots:
+        a, b = s["start"], s["end"]
         e = min(0.12, (b - a) * 0.15)
         fs = []
         for j, t in enumerate((a + e, (a + b) / 2, b - e - 0.04), 1):
-            f = out / "frames" / f"{sid}-{j}.jpg"
+            f = out / "frames" / f"{s['id']}-{j}.jpg"
             if _frame(video, t, f):
                 fs.append(f)
-        shots.append({"id": sid, "start": round(a, 2), "end": round(b, 2), "length": round(b - a, 2),
-                      "cut": strength[i - 1], "frames": [str(f.relative_to(out)) for f in fs]})
+        s["frames"] = [str(f.relative_to(out)) for f in fs]
     portrait = info["h"] > info["w"]
     fw = 240 if portrait else 400
     fh = int(round(fw * info["h"] / info["w"] / 2) * 2)
@@ -784,60 +1132,415 @@ def study(video: Path, out: Path, threshold: float = 0.3, min_shot: float = 0.5)
         f = out / f"sheet-{p // per + 1:02d}.jpg"
         width = max(len(s["frames"]) for s in page)
         frames = [[out / x for x in s["frames"]] + [out / s["frames"][-1]] * (width - len(s["frames"])) for s in page]
-        labels = [f"{s['id']}  {s['start']:.1f}-{s['end']:.1f}s" + ("  weak cut" if s["cut"] < 0.1 else "") for s in page]
+        labels = [f"{s['id']}  {s['start']:.1f}-{s['end']:.1f}s" + ("  dissolve" if s.get("dissolve") else "  weak cut" if s["cut"] < 0.1 else "")
+                  for s in page]
         if _sheet(frames, labels, f, fw, fh):
             sheets.append(f.name)
+    strips = _strips(video, shots, out, portrait)
     lengths = sorted(s["length"] for s in shots)
     rhythm = {"shots": len(shots), "average": round(dur / len(shots), 2), "median": lengths[len(lengths) // 2],
-              "shortest": lengths[0], "longest": lengths[-1]}
+              "shortest": lengths[0], "longest": lengths[-1], "cuts_per_minute": round(60 * (len(shots) - 1) / dur, 1)}
     sound = _sound(video, dur) if info["audio"] else None
     colours = _palette(video)
-    doc = {"schema": "viralfactory/study/v1", "source": str(video), "duration": dur, "size": [info["w"], info["h"]],
+    draft = look_draft(info, md_, shots)
+    doc = {"schema": "viralfactory/study/v2", "source": str(video), "duration": dur, "size": [info["w"], info["h"]],
            "ratio": _nearest_ratio(info["w"], info["h"]), "fps": info["fps"], "rhythm": rhythm, "sound": sound,
-           "colours": colours, "sheets": sheets, "shots": shots, "threshold": threshold}
+           "colours": colours, "sheets": sheets, "strips": strips, "shots": shots, "threshold": threshold,
+           "media": "media.json" if md_ and not md_.get("failed") else None, "look_draft": draft,
+           "subtitle_only_cuts": sum(1 for s in shots for _ in range(s.get("rows", 1) - 1)),
+           "dissolves": sum(1 for s in shots if s.get("dissolve"))}
     (out / "study.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    snd = ("no sound track" if not sound else
-           f"sound present {sound['present'] * 100:.0f}% of the time, mean loudness {sound['mean_db']} dB"
-           + (f"; quiet at {', '.join(f'{a:.1f}–{b:.1f}' for a, b in sound['quiet'][:8])}" if sound["quiet"] else ""))
-    rows = "\n".join(f"| {s['id']} | {s['start']:.1f}–{s['end']:.1f} | {s['length']:.1f} | "
-                     + ("weak" if s["cut"] < 0.1 else "") + " | " + " ".join(s["frames"]) + " |" for s in shots)
-    md = f"""# Study of {video.name}
-
-- {dur:.1f} s, {info['w']}×{info['h']} (closest ratio {doc['ratio']}), {info['fps']:g} fps
-- {rhythm['shots']} rows: {rhythm['average']} s each on average (median {rhythm['median']}, shortest
-  {rhythm['shortest']}, longest {rhythm['longest']}). A row starts at a one-frame jump in the picture.
-  A "weak" cut is a small jump: often a real cut between two similar backgrounds, sometimes an
-  animation inside one shot (an item flying in). Look at the sheets and merge rows that are one
-  shot before you count the rhythm; a dissolve can hide a cut, so look for that too.
-- {snd}. Near 100% means talking or music all the way through; you cannot hear it, so take the
-  script from the subtitles on screen and ask the user about the voice if it matters.
-- colours (share of the picture): {', '.join(f"{c['hex']} {c['share'] * 100:.0f}%" for c in colours)}
-
-Sheets (one row per shot: its first, middle and last moment): {', '.join(sheets)}.
-Full-size frames to read the words: `frames/<shot>-1/2/3.jpg`.
-
-| row | time (s) | length | cut | frames |
-| --- | --- | --- | --- | --- |
-{rows}
-
-## Read off the pictures (write it in notes.md beside this file)
-
-1. Every shot: the words on screen (the subtitles are the script; titles and labels are the
-   layout's text), what the picture is (photo, drawn graphic, chart, a face talking, text only),
-   and the closest explainer layout.
-2. The look: background, title colour and weight, boxes, stickers, a header or brand that
-   repeats, how subtitles look.
-3. The shape: the hook in the first 3 s, where numbers, comparisons and lists fall, the ending.
-4. What kind of video it is, and whether ViralFactory can make it (skills/MAKING.md).
-"""
-    (out / "study.md").write_text(md, encoding="utf-8")
+    if draft:
+        (out / "look-draft.json").write_text(json.dumps(draft, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    write_study_md(out, video, info, doc, md_)
     return doc
 
 
+def write_study_md(out: Path, video: Path, info: dict, doc: dict, media: dict | None) -> None:
+    dur, rhythm, shots, sound = doc["duration"], doc["rhythm"], doc["shots"], doc["sound"]
+    ok = bool(media) and not media.get("failed")
+    sp = (media or {}).get("speech") or {}
+    tx = (media or {}).get("text") or {}
+    cues = tx.get("cues") or []
+    rows = {r["id"]: r for r in (media or {}).get("shots") or []}
+    fixed = (media or {}).get("fixed") or {}
+    # ---------------------------------------------------------------- timeline.md: one line per shot
+    lines = []
+    for s in shots:
+        r = rows.get(s["id"]) or {}
+        words = "; ".join(f"「{c['text']}」{c['kind']} {c['em']:.3f}" for c in _on_screen(cues, s["start"], s["end"])[:6])
+        col = " / ".join(x for x in (r.get("bg"), r.get("fg"), r.get("accent")) if x)
+        tex = (r.get("texture") or {}).get("kind", "")
+        lines.append(f"| {s['id']} | {s['start']:.1f}–{s['end']:.1f} | {s['length']:.1f} | "
+                     f"{'dissolve' if s.get('dissolve') else 'weak' if s['cut'] < 0.1 else ''} | "
+                     f"{r.get('picture', '')} | {col} | {tex} | {words} | {_said(media or {}, s['start'], s['end'])[:80]} |")
+    (out / "timeline.md").write_text(
+        f"# Timeline of {video.name}\n\nOne row per shot. picture: drawn graphic or text / graphic with pictures / photo or footage "
+        "(photo or footage also covers a painting or a detailed drawing: the sheet tells them apart); "
+        "colours: background / main / accent; on screen: words that are not subtitles, with their kind and size "
+        "(font size as a share of the frame's short side); said: the subtitles (or speech) during the shot.\n"
+        "A \"weak\" cut may be an animation inside one shot: check the sheet before counting it. A \"dissolve\" is one "
+        "picture fading into the next.\n\n"
+        "| shot | time (s) | length | cut | picture | colours | texture | on screen | said |\n"
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n" + "\n".join(lines) + "\n", encoding="utf-8")
+    # ---------------------------------------------------------------- script.md: what is said and written
+    subs = [c for c in cues if c["kind"] == "subtitle"]
+    head = []
+    if sp.get("ok"):
+        v = sp.get("voice") or {}
+        snd = sp.get("sound") or {}
+        head.append(f"- speech ({sp.get('language') or '?'}): {sp.get('chars')} characters in {sp.get('speech_seconds')} s of speech: "
+                    f"**{sp.get('chars_per_second')} characters a second**; the first word at {sp.get('first_word')} s.")
+        if v:
+            head.append(f"- voice pitch {v['median_hz']} Hz (middle 60%: {v['range_hz'][0]}–{v['range_hz'][1]}): {v['hint']}. A hint only.")
+        if snd.get("bed"):
+            head.append(f"- under the voice: {snd['bed']} (voice {snd.get('speech_db')} dB, gaps {snd.get('gap_db')} dB).")
+        if snd.get("lufs") is not None:
+            head.append(f"- loudness {snd['lufs']} LUFS (ours plays at about -20 unless `voice.loudness` is set).")
+        sug = []
+        if snd.get("lufs") is not None:
+            sug.append(f'"loudness": {max(-16, min(-11, round(snd["lufs"])))}')
+        if (snd.get("gap_seconds") or 0) < 1.5 and (sp.get("speech_seconds") or 0) > 10:
+            sug.append('"trim": true (the voice hardly pauses; with a `gap` of 0.05–0.1)')
+        if sug:
+            head.append("- for the skill's `voice`: " + ", ".join(sug) + "; `rate` comes from the first trial.")
+        if str(snd.get("bed") or "").startswith("music") and snd.get("speech_db") is not None and snd.get("gap_db") is not None:
+            under = max(6, min(30, round(snd["speech_db"] - snd["gap_db"])))
+            head.append(f'- for the film\'s `music`: {{"src": "<a piece you may use>", "under": {under}}} (the music about {under} dB '
+                        "under the voice; never the reference's own music).")
+    elif sp:
+        head.append(f"- speech recognition did not run: {sp.get('reason')}.")
+    else:
+        head.append("- no speech recognition (install the study environment: `vf.py setup --install --study`).")
+    said = "\n".join(f"- [{ln['start']:.1f}–{ln['end']:.1f}] {ln['text']}" for ln in sp.get("lines") or []) or "(none)"
+    shown = "\n".join(f"- [{c['start']:.1f}–{c['end']:.1f}] {c['text']}" for c in subs) or "(no subtitle lane found)"
+    hook_said = _said(media or {}, 0, 3.0)
+    hook_shown = "; ".join(f"「{c['text']}」" for c in _on_screen(cues, 0, 3.0)[:6])
+    end_said = _said(media or {}, max(0, dur - 5), dur)
+    (out / "script.md").write_text(
+        f"# Script of {video.name}\n\nThe words are the reference's own: read them for the shape (the hook, how a point is set up and "
+        "paid off, sentence length, where numbers fall). Never copy them into a skill or a video.\n\n" + "\n".join(head) +
+        f"\n\n## The hook (first 3 s)\n\n- said: {hook_said or '(nothing)'}\n- on screen: {hook_shown or '(no words)'}\n\n"
+        f"## The ending (last 5 s)\n\n- said: {end_said or '(nothing)'}\n\n## What is said (speech recognition; times inside a long "
+        f"stretch are estimated)\n\n{said}\n\n## Subtitles on screen (text recognition)\n\n{shown}\n", encoding="utf-8")
+    # ---------------------------------------------------------------- look.md: measured look and the draft
+    lk = []
+    graphic_share = sum(s["length"] for s in shots if (rows.get(s["id"]) or {}).get("picture") == "drawn graphic or text") / dur
+    photo_share = sum(s["length"] for s in shots if (rows.get(s["id"]) or {}).get("picture") == "photo or footage") / dur
+    if ok:
+        lk.append(f"- pictures: drawn graphics or text {graphic_share * 100:.0f}% of the time, photos or footage {photo_share * 100:.0f}%, "
+                  f"graphics with pictures the rest.")
+        bgs = _weighted_mode([((rows.get(s["id"]) or {}).get("bg"), s["length"]) for s in shots])
+        lk.append("- backgrounds (share of time): " + ", ".join(f"{c} {w / dur * 100:.0f}%" for c, w in bgs[:4]))
+        viv = _vivid_mode([(rows.get(s["id"]) or {}, s["length"]) for s in shots
+                           if (rows.get(s["id"]) or {}).get("picture") != "photo or footage"])
+        if viv:
+            lk.append("- bright colours (lines, figures, marked words; most used first): " + ", ".join(viv)
+                      + ". Which one marks what (the key figure, a highlighted word, an axis), tell from the frames.")
+        accs = _weighted_mode([((rows.get(s["id"]) or {}).get("accent"), s["length"]) for s in shots])
+        if accs:
+            lk.append("- accents of the palette (averaged; thin lines come out duller): " + ", ".join(c for c, _ in accs[:4]))
+        det = sorted(((rows.get(s["id"]) or {}).get("texture") or {}).get("detail", 0) for s in shots if (rows.get(s["id"]) or {}).get("texture"))
+        if det:
+            lk.append(f"- texture on the calm parts: detail {det[len(det) // 2]} (under 1.2 flat; 1.2–6 fine texture such as paper, "
+                      "crumpled paper or grain; over 6 strong). Name it from the frames.")
+        sub = tx.get("subtitle")
+        if sub:
+            lk.append(f"- subtitles ({sub['count']} lines): centre at y {sub['y']}, x {sub['x']} ({sub['align']}), font size "
+                      f"{sub['size']} of the short side, {_fmt_style(sub.get('style') or {})}; {sub['chars'][0]} characters a line "
+                      f"(at most {sub['chars'][1]}), {sub['seconds']} s each.")
+        else:
+            lk.append("- no subtitle lane found (no subtitles, or words that never repeat in one place).")
+        ti = tx.get("title")
+        if ti:
+            lk.append(f"- titles and big words ({ti['count']}): font size {ti['size'][0]} of the short side (largest {ti['size'][1]}), "
+                      f"{ti['align']}, {_fmt_style(ti.get('style') or {})}; tilted {ti['tilted']}, typed on {ti['grows']}.")
+        for p in tx.get("persistent") or []:
+            lk.append(f"- always on screen: 「{p['text']}」 at the {p['corner']} (size {p['size']:.3f}): a brand, series name, handle "
+                      "or watermark. Never copy it; a skill may put its own `{brand}` there, or nothing.")
+        if fixed.get("bars"):
+            b = fixed["bars"]
+            lk.append(f"- bars: the picture sits inside {b['colour']} bars (picture area x {b['x']} y {b['y']} w {b['w']} h {b['h']}).")
+        if fixed.get("window"):
+            w = fixed["window"]
+            lk.append(f"- a template frame around a picture window: the window x {w['x']} y {w['y']} w {w['w']} h {w['h']} changes "
+                      f"(change {w['change']}) while the bands around it stay (at most {w['around']}): a `window` in the look, "
+                      "with `decor` for the frame. Every band: " + "; ".join(
+                          f"y {bd['y']}–{bd['y'] + bd['h']:.3f} {bd['colour']} change {bd['change']}" for bd in fixed.get("bands") or []))
+        if fixed.get("edges"):
+            def _tex(d):
+                return "plain" if d < 4 else "textured (a picture: wood, film, a pattern)" if d >= 8 else "some texture or small text"
+            lk.append("- strips along the edges that never change, each unlike what is next to it: " + "; ".join(
+                f"{e['side']} y {e['y']}–{e['y'] + e['h']:.3f} {e['colour']}, {_tex(e['detail'])}" for e in fixed["edges"])
+                + ". The shots are measured inside them. With a window they are the template's frame (`background`, "
+                  "`decor`); without, a caption band or footer (`decor`), or a platform's strip around a watermark: "
+                  "keep it only if it is part of the design.")
+        if fixed.get("share", 0) > 0.5 and not fixed.get("window"):
+            lk.append(f"- {fixed['share'] * 100:.0f}% of the picture never changes: one background picture for the whole video. "
+                      "Find or make a similar one of your own (never the reference's picture) for `background: image`.")
+        if fixed.get("share", 0) > 0.05 or fixed.get("marks"):
+            fx = [f"{fixed['share'] * 100:.0f}% of the picture never changes"]
+            if fixed.get("top_band"):
+                fx.append(f"a fixed band at the top ({fixed['top_band']:.2f} of the height)")
+            if fixed.get("bottom_band"):
+                fx.append(f"a fixed band at the bottom ({fixed['bottom_band']:.2f})")
+            if fixed.get("marks"):
+                fx.append(f"{len(fixed['marks'])} small fixed mark(s) (a logo or watermark) at " +
+                          ", ".join(f"x {m['x']} y {m['y']}" for m in fixed["marks"]))
+            lk.append("- fixed layers: " + "; ".join(fx) + (f" — see {fixed['picture']} (the average frame)" if fixed.get("picture") else ""))
+        win = (doc.get("look_draft") or {}).get("window")
+        if win:
+            lk.append(f"- a picture window most shots share: x {win['x']} y {win['y']} w {win['w']} h {win['h']}.")
+    else:
+        lk.append("- only colours and cuts were measured: " + ("the study environment failed (" + media["failed"] + ")" if media else
+                  "install the study environment (`vf.py setup --install --study`) to read speech, subtitles and per-shot colour."))
+    lk.append("- whole-video colours (share of the picture): " + ", ".join(f"{c['hex']} {c['share'] * 100:.0f}%" for c in doc["colours"]))
+    draft = doc.get("look_draft") or {}
+    (out / "look.md").write_text(
+        f"# Look of {video.name}\n\n## Measured\n\n" + "\n".join(lk) +
+        "\n\n## A first look (look-draft.json)\n\nThe measured part of a `look` for the skill (types/explainer/README.md, \"A skill's own "
+        "look\"). Background kind is a guess from the texture: check it against the frames.\n\n```json\n" +
+        json.dumps(draft, ensure_ascii=False, indent=1) + "\n```\n\nWhat numbers cannot tell, decide from the sheets and strips: the fonts "
+        "(sans, serif, kai, brush, round, block, smiley, mono), the title's treatment (italic, outline, shadow, alignment), kicker "
+        "and marks, pictures' frames, decor (bands, a logo place, a progress bar, film edges), how things enter (`enter`, from "
+        "strips-NN.jpg) and the transitions.\n", encoding="utf-8")
+    # ---------------------------------------------------------------- study.md: the card and the map
+    snd = ("no sound track" if not sound else f"sound {sound['present'] * 100:.0f}% of the time")
+    summary = [f"{dur:.1f} s, {info['w']}×{info['h']} (closest ratio {doc['ratio']}), {info['fps']:g} fps",
+               f"{rhythm['shots']} shots, {rhythm['average']} s each on average (median {rhythm['median']}, {rhythm['shortest']}–"
+               f"{rhythm['longest']}), {rhythm['cuts_per_minute']} cuts a minute"
+               + (f" ({doc['subtitle_only_cuts']} jumps where only the subtitle or nothing visible changed are not counted)" if doc.get("subtitle_only_cuts") else "")
+               + (f"; {doc['dissolves']} of the cuts are dissolves (one picture fading into the next)" if doc.get("dissolves") else ""),
+               snd]
+    if sp.get("ok"):
+        if sp.get("narration") is False:
+            summary.append("no narration: music or sounds only; the words on screen carry the script")
+        else:
+            summary.append(f"speech {sp.get('chars_per_second')} characters a second; under the voice: "
+                           f"{((sp.get('sound') or {}).get('bed') or 'not measured').split(' (')[0]}")
+    if tx.get("subtitle"):
+        s_ = tx["subtitle"]
+        summary.append(f"subtitles at y {s_['y']}, size {s_['size']}, {_fmt_style(s_.get('style') or {})}")
+    if ok:
+        summary.append(f"pictures: {graphic_share * 100:.0f}% drawn graphic or text, {photo_share * 100:.0f}% photo or footage")
+    files = [f"1. `{', '.join(doc['sheets'])}`: one row per shot, its first, middle and last moment. Look at every one.",
+             "2. `timeline.md`: per shot: time, picture kind, colours, texture, the words on screen, what is said.",
+             "3. `script.md`: what is said and the subtitles, with times; the hook and the ending.",
+             "4. `look.md` and `look-draft.json`: the measured look and a first `look` for the skill.",
+             f"5. `{', '.join(doc['strips']) or '(no strips)'}`: how each shot comes in (frames 0.04 … 0.9 s after the cut): pick `enter`.",
+             "6. `frames/<shot>-1/2/3.jpg`: full-size frames, to read small words." +
+             (f"\n7. `{fixed['picture']}`: the average frame: what never changes (template frame, bands, watermark)." if fixed.get("picture") else "")]
+    (out / "study.md").write_text(
+        f"# Study of {video.name}\n\n" + "\n".join(f"- {x}" for x in summary) +
+        "\n\nRead in this order:\n\n" + "\n".join(files) +
+        "\n\nThen write notes.md beside this file (skills/MAKING.md, step 2).\n", encoding="utf-8")
+
+# ---------------------------------------------------------------- a trial beside its reference
+
+def _studied(src: Path, out: Path, media: bool) -> tuple[dict, dict]:
+    """(study.json, media.json) of a study folder, or of a video / work folder (studied into `out`, reused while fresh)."""
+    src = src.resolve()
+    if src.is_dir() and (src / "study.json").is_file():
+        d = src
+    else:
+        video = src / "final.mp4" if src.is_dir() else src
+        if not video.is_file():
+            raise SystemExit(f"error: {src}: not a video, a work folder with final.mp4, or a study folder")
+        sj = out / "study.json"
+        fresh = sj.is_file() and sj.stat().st_mtime > video.stat().st_mtime and \
+            json.loads(sj.read_text(encoding="utf-8")).get("source") == str(video.resolve())
+        if not fresh:
+            study(video, out, media=media)
+        d = out
+    s = json.loads((d / "study.json").read_text(encoding="utf-8"))
+    m = json.loads((d / "media.json").read_text(encoding="utf-8")) if (d / "media.json").is_file() else {}
+    return s, m
+
+
+def _measures(s: dict, m: dict) -> dict:
+    sp = m.get("speech") or {}
+    tx = m.get("text") or {}
+    sub = tx.get("subtitle") or {}
+    sst = sub.get("style") or {}
+    ti = tx.get("title") or {}
+    rows = {r["id"]: r for r in m.get("shots") or []}
+    look = s.get("look_draft") or {}
+    col = look.get("colors") or {}
+    dur = s["duration"] or 1
+    det = sorted(((rows.get(x["id"]) or {}).get("texture") or {}).get("detail", 0) for x in s["shots"] if (rows.get(x["id"]) or {}).get("texture"))
+    kind = lambda k: round(sum(x["length"] for x in s["shots"] if (rows.get(x["id"]) or {}).get("picture") == k) / dur, 2)  # noqa: E731
+    return {"duration": s["duration"], "ratio": s["ratio"], "shot_seconds": s["rhythm"]["average"],
+            "cuts_per_minute": s["rhythm"].get("cuts_per_minute"),
+            "dissolve_share": round((s.get("dissolves") or 0) / max(1, len(s["shots"]) - 1), 2) if "dissolves" in s else None,
+            "chars_per_second": sp.get("chars_per_second"), "voice_hz": (sp.get("voice") or {}).get("median_hz"),
+            "bed": ((sp.get("sound") or {}).get("bed") or "").split(" (")[0] or None,
+            "bed_db": (round((sp.get("sound") or {})["gap_db"] - (sp.get("sound") or {})["speech_db"], 1)
+                       if (sp.get("sound") or {}).get("gap_db") is not None and (sp.get("sound") or {}).get("speech_db") is not None else None),
+            "lufs": (sp.get("sound") or {}).get("lufs"),
+            "subtitle_y": sub.get("y"), "subtitle_size": sub.get("size"), "subtitle_fill": sst.get("fill"),
+            "subtitle_outline": sst.get("stroke"), "subtitle_box": sst.get("box"),
+            "subtitle_chars": (sub.get("chars") or [None])[0], "subtitle_seconds": sub.get("seconds"),
+            "title_size": (ti.get("size") or [None])[0], "title_fill": (ti.get("style") or {}).get("fill"),
+            "bg": col.get("bg"), "fg": col.get("fg"), "accent": col.get("accent"),
+            "texture": det[len(det) // 2] if det else None,
+            "graphic_share": kind("drawn graphic or text") if rows else None,
+            "photo_share": kind("photo or footage") if rows else None,
+            "fixed_share": (m.get("fixed") or {}).get("share"), "window": bool(look.get("window")) if rows else None,
+            "bright": _vivid_mode([(rows.get(x["id"]) or {}, x["length"]) for x in s["shots"]
+                                   if (rows.get(x["id"]) or {}).get("picture") != "photo or footage"]) if rows else []}
+
+
+COMPARE_ROWS = [  # (key, label, kind, tolerance)
+    ("ratio", "frame ratio", "same", None),
+    ("bg", "background colour", "colour", None),
+    ("texture", "background texture (detail)", "num", 0.5),
+    ("fg", "main colour (text, lines)", "colour", None),
+    ("accent", "bright colours (most used first)", "palette", None),
+    ("graphic_share", "time on drawn graphics or text", "share", 0.2),
+    ("photo_share", "time on photos or footage", "share", 0.2),
+    ("fixed_share", "picture that never changes", "share", 0.12),
+    ("window", "a shared picture window", "same", None),
+    ("subtitle_y", "subtitle place (centre y)", "abs", 0.025),
+    ("subtitle_size", "subtitle font size (share of short side)", "num", 0.15),
+    ("subtitle_fill", "subtitle colour", "colour", None),
+    ("subtitle_outline", "subtitle outline", "presence", None),
+    ("subtitle_box", "subtitle box", "presence", None),
+    ("subtitle_chars", "characters per subtitle line", "num", 0.3),
+    ("title_size", "title font size (median)", "num", 0.25),
+    ("title_fill", "title colour", "colour", None),
+    ("shot_seconds", "seconds per shot", "num", 0.3),
+    ("dissolve_share", "cuts that are dissolves", "share", 0.2),
+    ("chars_per_second", "speech, characters a second", "num", 0.15),
+    ("voice_hz", "voice pitch (Hz)", "num", 0.2),
+    ("bed", "under the voice", "same", None),
+    ("bed_db", "between sentences, against the voice (dB)", "db", 3.0),
+    ("lufs", "loudness (LUFS)", "db", 3.0),
+    ("duration", "length (s)", "info", None),
+]
+
+
+def _palette_verdict(ref: list[str], trial: list[str]) -> str:
+    """The trial's bright colours against the reference's: the same set, or the reference's colours used another way."""
+    if not ref and not trial:
+        return "–"
+    if not ref or not trial:
+        return "missing" if ref else "extra"
+    near = lambda c, cs: min(delta_e(c, o) for o in cs)  # noqa: E731
+    if delta_e(ref[0], trial[0]) < 20:
+        return "same"
+    if near(trial[0], ref) < 25:
+        k = min(range(len(ref)), key=lambda i: delta_e(trial[0], ref[i]))
+        lost = [c for c in ref[:2] if near(c, trial) >= 25]
+        return (f"close: {trial[0]} is the reference's bright colour {k + 1}, used most"
+                + (f"; {', '.join(lost)} not used" if lost else ""))
+    return f"different (ΔE {near(trial[0], ref):.0f} to the nearest)"
+
+
+def _verdict(kind: str, a, b, tol) -> str:
+    if kind == "info":
+        return ""
+    if a is None and b is None:
+        return "–"
+    if kind == "presence":
+        return "same" if bool(a) == bool(b) else ("missing" if a else "extra")
+    if a is None or b is None:
+        return "not measured" if kind != "colour" else ("missing" if a else "extra")
+    if kind == "same":
+        return "same" if a == b else "different"
+    if kind == "colour":
+        d = delta_e(a, b)
+        return "same" if d < 10 else "close" if d < 20 else f"different (ΔE {d:.0f})"
+    if kind == "db":
+        d = b - a
+        return "same" if abs(d) <= tol else ("louder" if d > 0 else "quieter") + f" by {abs(d):.1f} dB"
+    if kind == "abs":
+        d = b - a
+        return "same" if abs(d) <= tol else ("lower" if d > 0 else "higher") + f" by {abs(d):.2f}"
+    if kind == "share":
+        d = b - a
+        return "same" if abs(d) <= tol else ("more" if d > 0 else "less") + f" ({b * 100:.0f}% vs {a * 100:.0f}%)"
+    if a == 0:
+        return "same" if abs(b) <= tol else "different"
+    r = b / a - 1
+    return "same" if abs(r) <= tol else ("bigger" if r > 0 else "smaller") + f" by {abs(r) * 100:.0f}%"
+
+
+def compare(ref: Path, trial: Path, out: Path, media: bool = True) -> dict:
+    """A trial video beside its reference: matched moments side by side and the measured differences."""
+    out.mkdir(parents=True, exist_ok=True)
+    rs, rm = _studied(ref, out / "ref", media)
+    ts, tm = _studied(trial, out / "trial", media)
+    ra, ta = _measures(rs, rm), _measures(ts, tm)
+    rows, todo = [], []
+    for key, label, kind, tol in COMPARE_ROWS:
+        fa = lambda x: "–" if x is None else (f"{x:.3f}" if isinstance(x, float) and x < 1 else str(x))  # noqa: E731
+        if kind == "palette":
+            v = _palette_verdict(ra.get("bright") or ([ra["accent"]] if ra.get("accent") else []),
+                                 ta.get("bright") or ([ta["accent"]] if ta.get("accent") else []))
+            rows.append(f"| {label} | {', '.join(ra.get('bright') or []) or fa(ra.get(key))} | "
+                        f"{', '.join(ta.get('bright') or []) or fa(ta.get(key))} | {v} |")
+        else:
+            v = _verdict(kind, ra.get(key), ta.get(key), tol)
+            rows.append(f"| {label} | {fa(ra.get(key))} | {fa(ta.get(key))} | {v} |")
+        if v and v not in ("same", "close", "–", "not measured") and not v.startswith("close:"):
+            todo.append(f"{label}: {v}")
+        elif v.startswith("close:") and "not used" in v:
+            todo.append(f"{label}: {v} (fine when the reference used them for something this skill does not draw)")
+    scored = [r for r in rows if not r.endswith("|  |")]
+    close = sum(1 for r in scored if r.rsplit("|", 2)[1].strip().split(":")[0] in ("same", "close", "–"))
+    # matched moments: the hook at fixed seconds, then the same share of each video's length
+    rv, tv = Path(rs["source"]), Path(ts["source"])
+    pts = [("hook", 0.4, 0.4), ("hook", 1.5, 1.5), ("hook", 2.8, 2.8)]
+    for p in (0.12, 0.25, 0.38, 0.5, 0.62, 0.75, 0.88, 0.97):
+        pts.append((f"{p * 100:.0f}%", p * rs["duration"], p * ts["duration"]))
+    (out / "pairs").mkdir(exist_ok=True)
+    pairs = []
+    for i, (lab, a, b) in enumerate(pts):
+        fa_, fb_ = out / "pairs" / f"{i:02d}-ref.jpg", out / "pairs" / f"{i:02d}-trial.jpg"
+        if a < rs["duration"] and b < ts["duration"] and _frame(rv, a, fa_, 640) and _frame(tv, b, fb_, 640):
+            pairs.append(([fa_, fb_], f"{lab}  ref {a:.1f}s | trial {b:.1f}s"))
+    portrait = rs["size"][1] > rs["size"][0]
+    fw = 300 if portrait else 480
+    fh = int(round(fw * rs["size"][1] / rs["size"][0] / 2) * 2)
+    per = 3 if portrait else 6
+    sheets = []
+    for p in range(0, len(pairs), per):
+        page = pairs[p:p + per]
+        f = out / f"compare-{p // per + 1:02d}.jpg"
+        if _sheet([fs for fs, _ in page], [l for _, l in page], f, fw, fh):
+            sheets.append(f.name)
+    # the first title of each, at full size, one above the other: small pairs hide the colour of the letters
+    # against their outline or shadow, the weight of the type and the shadow itself
+    title_note = ""
+    rb, tb = _title_block(rm), _title_block(tm)
+    if rb and tb:
+        fa_, fb_ = out / "pairs" / "title-ref.jpg", out / "pairs" / "title-trial.jpg"
+        if _title_close(rv, rb[0], rb[1], fa_) and _title_close(tv, tb[0], tb[1], fb_):
+            r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-threads", "4", "-i", str(fa_), "-i", str(fb_),
+                                "-filter_complex", "[0][1]vstack", "-q:v", "2", str(out / "compare-title.jpg")], capture_output=True)
+            if r.returncode == 0:
+                sheets.append("compare-title.jpg")
+                title_note = ("The first title of each at full size, reference above, trial below: compare-title.jpg. Check what "
+                              "the numbers cannot: which colour the letters are and which is their outline or shadow, how heavy "
+                              "the type is, how soft the shadow.\n\n")
+    md = (f"# {tv.name} beside {rv.name}\n\nSide by side, reference left, trial right: {', '.join(s for s in sheets if s != 'compare-title.jpg')}. "
+          "Look at every pair: do they read as the same series (background, type, colour, framing, how busy)? The numbers "
+          "below only point at what to check.\n\n" + title_note +
+          f"{close} of {len(scored)} measures are the same or close.\n\n| measure | reference | trial | |\n| --- | --- | --- | --- |\n"
+          + "\n".join(rows) + "\n\n## Differences to look at\n\n" + ("\n".join(f"- {t}" for t in todo) or "- none measured") +
+          "\n\nSome differences are intended (a different topic has different words and pictures); fix the ones that are "
+          "the look or the pacing, re-render, compare again.\n")
+    (out / "compare.md").write_text(md, encoding="utf-8")
+    res = {"reference": str(rv), "trial": str(tv), "close": close, "measures": len(scored), "sheets": sheets,
+           "differences": todo, "ref": ra, "trial_measures": ta}
+    (out / "compare.json").write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return res
+
 def new_skill(sid: str, name: str, base: str | None = None, tagline: str = "", summary: str = "", style: str | None = None,
               speaker: str | None = None, ratios: list[str] | None = None, made_from: str = "",
-              instruct: str | None = None) -> dict:
-    """A draft explainer skill in your skills: the base's look and voice, no examples, "How to write it" to write."""
+              instruct: str | None = None, look: Path | None = None) -> dict:
+    """A draft explainer skill in your skills: the base's look and voice, no examples, "How to write it" to write.
+    `look`: a look file (e.g. the study's look-draft.json, finished) or a project folder to take the look from."""
     if not ID_RE.match(sid):
         raise SystemExit("error: id: lowercase letters, digits and -, 2–41 characters")
     if (BUILTIN / sid).exists() or (user_root() / sid).exists():
@@ -891,14 +1594,105 @@ def new_skill(sid: str, name: str, base: str | None = None, tagline: str = "", s
     (d / "skill.json").write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (d / "SKILL.md").write_text(skill_md(s, how), encoding="utf-8")
     (d / "DESCRIPTION.md").write_text(description_md(s, draft=True), encoding="utf-8")
+    if look:
+        try:
+            return set_look(sid, look)
+        except SystemExit:
+            shutil.rmtree(d)
+            raise
     return load(d, "yours")
 
 
-def add_example(ref: str, work: Path, slug: str | None = None, video: bool = True, replace: bool = False) -> dict:
-    """A finished work made with the skill → one of its examples; SKILL.md and DESCRIPTION.md list it."""
+def set_look(ref: str, src: Path) -> dict:
+    """Give a skill its look: from a look file (look-draft.json or your own), or from a project you tuned it in
+    (its explainer.json: `look`, and the subtitle style). The picture files the look names come along."""
+    sys.path.insert(0, str(HERE))
+    import explainer as X   # noqa: E402
     s = resolve(ref)
+    if s["origin"] == "built-in":
+        raise SystemExit(f"error: {s['id']} is built in; make your own skill (vf skill new) and give it the look")
+    d = Path(s["dir"])
+    src = src.resolve()
+    if src.is_dir():
+        f = src / "explainer.json"
+        if not f.is_file():
+            raise SystemExit(f"error: {src}: no explainer.json")
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        look, base = doc.get("look") or {}, src
+        extra = {k: doc[k] for k in ("style", "theme", "gap") if k in doc}
+        v = doc.get("voice") or {}
+        if v.get("mode", "preset") in ("preset", "design"):   # the voice itself (a clone's recording stays with its project)
+            extra["voice_base"] = {k: v[k] for k in ("mode", "speaker", "instruct", "language") if v.get(k)}
+        if (doc.get("voice") or {}).get("rate"):   # the pace tuned against the reference
+            extra["voice_rate"] = doc["voice"]["rate"]
+        if "trim" in (doc.get("voice") or {}):
+            extra["voice_trim"] = doc["voice"]["trim"]
+        if (doc.get("voice") or {}).get("loudness") is not None:
+            extra["voice_loudness"] = doc["voice"]["loudness"]
+        sub = (doc.get("subtitles") or {})
+        extra_sub = {k: sub[k] for k in ("max_chars", "style") if k in sub}
+        if (doc.get("music") or {}).get("src"):   # the music under the voice is part of how it sounds
+            extra["music"] = json.loads(json.dumps(doc["music"]))
+    else:
+        look, base = json.loads(src.read_text(encoding="utf-8")), src.parent
+        extra, extra_sub = {}, {}
+    probs = X.look_problems(look, base)
+    if probs:
+        raise SystemExit("error: the look has problems:\n  " + "\n  ".join(probs))
+    raw = json.loads((d / "skill.json").read_text(encoding="utf-8"))
+    exp = raw.setdefault("explainer", {})
+    if look:
+        exp["look"] = look
+        if look.get("base"):
+            exp["style"] = look["base"]
+    else:
+        exp.pop("look", None)
+    rate, trim, loud = extra.pop("voice_rate", None), extra.pop("voice_trim", None), extra.pop("voice_loudness", None)
+    vbase = extra.pop("voice_base", None)
+    exp.update(extra)
+    if vbase:
+        keep = {k: x for k, x in (exp.get("voice") or {}).items() if k not in ("mode", "speaker", "instruct", "language")}
+        exp["voice"] = {**vbase, **keep}
+    if loud is not None:
+        exp.setdefault("voice", {})["loudness"] = loud
+    if rate:
+        exp.setdefault("voice", {})["rate"] = rate
+    if trim is not None:
+        exp.setdefault("voice", {})["trim"] = trim
+    if extra_sub:
+        exp.setdefault("subtitles", {}).update(extra_sub)
+    acc = (look.get("colors") or {}).get("accent") or (exp.get("theme") or {}).get("accent")
+    if acc and str(acc).startswith("#"):
+        raw["accent"] = acc
+    for rel in X.look_files(look) + ([exp["music"]["src"]] if (exp.get("music") or {}).get("src") and "music" in extra else []):
+        a, b = base / rel, d / rel
+        if a.resolve() != b.resolve():
+            b.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(a, b)
+    (d / "skill.json").write_text(json.dumps(raw, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    md_file = d / "SKILL.md"
+    if md_file.is_file():
+        md = md_file.read_text(encoding="utf-8")
+        md_file.write_text(_set_section(md, "Look and voice (already set by `vf new`)",
+                                        "\n".join("- " + x for x in _look_lines(exp))), encoding="utf-8")
+    return load(d, s["origin"])
+
+
+def add_example(ref: str, work: Path, slug: str | None = None, video: bool = True, replace: bool = False,
+                showcase: bool = False) -> dict:
+    """A finished work made with the skill → one of its examples; SKILL.md and DESCRIPTION.md list it.
+    showcase: a built-in skill's example, a film in the gallery's studio folder (folder name `<skill>--<slug>`);
+    the entry points at that folder ("studio") and no preview is copied into the skill."""
+    s = resolve(ref)
+    if s["origin"] == "built-in" and not showcase:
+        raise SystemExit(f"error: {s['id']} is built in; its examples are films in the studio folder: "
+                         "add one with --showcase (for people who maintain ViralFactory)")
+    if showcase and s["origin"] != "built-in":
+        raise SystemExit(f"error: --showcase is for built-in skills; {s['id']} carries its examples itself")
     d = Path(s["dir"])
     work = work.resolve()
+    if showcase:
+        video = False
     f, fin = work / "explainer.json", work / "final.mp4"
     if not f.is_file():
         raise SystemExit(f"error: {work} is not an explainer work (no explainer.json)")
@@ -908,7 +1702,8 @@ def add_example(ref: str, work: Path, slug: str | None = None, video: bool = Tru
     if not doc.get("shots"):
         raise SystemExit("error: the work has no shots")
     base = re.sub(r"[^a-z0-9-]+", "-", (slug or work.name.split("--")[-1]).lower()).strip("-") or "example"
-    exs = [x for x in s.get("examples") or []]
+    # the examples as written in skill.json (load() adds this machine's *_path keys; they must not go back in)
+    exs = list(json.loads((d / "skill.json").read_text(encoding="utf-8")).get("examples") or [])
     taken = {x.get("slug") for x in exs}
     sl = base
     if base in taken and not replace:
@@ -921,13 +1716,19 @@ def add_example(ref: str, work: Path, slug: str | None = None, video: bool = Tru
     ex_doc["template"] = s["id"]
     (d / "examples" / f"{sl}.json").write_text(json.dumps(ex_doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     ex = {"slug": sl, "title": doc.get("title") or work.name, "script": f"examples/{sl}.json", "shots": len(doc["shots"])}
+    if showcase:
+        ex["studio"] = work.name
     tl = timeline_of(work)
     if tl:
         ex["timeline"] = tl
     if _grab(fin, 2.0, d / "examples" / f"{sl}.jpg"):
         ex["poster"] = f"examples/{sl}.jpg"
     if video:
-        shutil.copy2(fin, d / "examples" / f"{sl}.mp4")
+        # a preview, not the master: a skill is shared as a folder, so keep its examples a few MB a minute
+        dst = d / "examples" / f"{sl}.mp4"
+        dst.unlink(missing_ok=True)
+        if preview_film(fin, dst) != dst:
+            shutil.copy2(fin, dst)
         ex["video"] = f"examples/{sl}.mp4"
     elif (d / "examples" / f"{sl}.mp4").exists():
         (d / "examples" / f"{sl}.mp4").unlink()
@@ -935,8 +1736,13 @@ def add_example(ref: str, work: Path, slug: str | None = None, video: bool = Tru
     meta = json.loads((d / "skill.json").read_text(encoding="utf-8"))
     meta["examples"] = exs
     (d / "skill.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    if doc.get("template") == s["id"] and not doc.get("made_skill"):
+    before = dict(doc)
+    if showcase:
+        doc.pop("made_skill", None)          # the gallery shows it as the skill's example, not as someone's work
+        doc["showcase"], doc["template"] = True, s["id"]
+    elif doc.get("template") == s["id"] and not doc.get("made_skill"):
         doc["made_skill"] = s["id"]          # the trial video of this skill: the gallery links the work to it
+    if doc != before:
         tmp = f.with_suffix(".json.tmp")
         tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         os.replace(tmp, f)
@@ -944,6 +1750,8 @@ def add_example(ref: str, work: Path, slug: str | None = None, video: bool = Tru
     (d / "SKILL.md").write_text(_set_section(md, "Examples", f"{EXAMPLES_INTRO}\n\n{_example_lines(exs)}"), encoding="utf-8")
     if (d / "DESCRIPTION.md").is_file():
         dm = (d / "DESCRIPTION.md").read_text(encoding="utf-8")
+        if dm.startswith("<!-- vf:description-template -->"):   # still the draft: write it again from skill.json as it is now
+            dm = description_md(meta, draft=True)
         (d / "DESCRIPTION.md").write_text(_set_section(dm, "效果展示", _shows(exs)), encoding="utf-8")
     return load(d, s.get("origin", ""))
 
@@ -974,12 +1782,19 @@ def main() -> None:
     a.add_argument("--no-video", action="store_true")
     a = sub.add_parser("study"); a.add_argument("video"); a.add_argument("-o", "--out", required=True)
     a.add_argument("--threshold", type=float, default=0.3); a.add_argument("--min-shot", type=float, default=0.5)
+    a.add_argument("--no-media", action="store_true", help="skip speech and on-screen text (the study environment)")
+    a = sub.add_parser("compare"); a.add_argument("reference"); a.add_argument("trial"); a.add_argument("-o", "--out", required=True)
+    a.add_argument("--no-media", action="store_true")
+    a = sub.add_parser("look"); a.add_argument("ref"); a.add_argument("--from", dest="src", required=True,
+                                                                        help="a look .json file, or a project folder")
     a = sub.add_parser("new"); a.add_argument("id"); a.add_argument("--name", required=True); a.add_argument("--base")
+    a.add_argument("--look", help="a look .json file (the study's look-draft.json, finished) or a project folder")
     a.add_argument("--tagline", default=""); a.add_argument("--summary", default=""); a.add_argument("--style")
     a.add_argument("--speaker"); a.add_argument("--instruct"); a.add_argument("--ratio", action="append")
     a.add_argument("--made-from", default="")
     a = sub.add_parser("add-example"); a.add_argument("ref"); a.add_argument("work"); a.add_argument("--slug")
     a.add_argument("--no-video", action="store_true"); a.add_argument("--replace", action="store_true")
+    a.add_argument("--showcase", action="store_true")
     args = p.parse_args()
     if args.cmd == "list":
         rows = [summary_row(s) for s in all_skills()]
@@ -996,7 +1811,10 @@ def main() -> None:
         print((d / "DESCRIPTION.md").read_text(encoding="utf-8") if (d / "DESCRIPTION.md").is_file() else s.get("tagline", ""))
         return
     if args.cmd == "check":
-        errs, warns = check(Path(args.dir))
+        d = Path(args.dir).expanduser()
+        if not (d / "skill.json").is_file():          # an id works too
+            d = next((Path(x["dir"]) for x in all_skills() if x.get("id") == args.dir), d)
+        errs, warns = check(d)
         for w in warns:
             print(f"warning: {w}")
         for e in errs:
@@ -1021,21 +1839,34 @@ def main() -> None:
         s = from_work(Path(args.work), args.id, args.name, args.tagline, args.summary, not args.no_video)
         print(f"made {s['name']} ({s['id']}) → {s['dir']}\nread and adjust its SKILL.md, then `vf skill pack {s['id']}` to share it")
         return
+    if args.cmd == "compare":
+        out = Path(args.out).resolve()
+        res = compare(Path(args.reference), Path(args.trial), out, media=not args.no_media)
+        print(f"{res['close']} of {res['measures']} measures same or close → {out / 'compare.md'}; side by side: {', '.join(res['sheets'])}")
+        for d in res["differences"]:
+            print(f"  - {d}")
+        return
     if args.cmd == "study":
         out = Path(args.out).resolve()
-        doc = study(Path(args.video), out, args.threshold, args.min_shot)
+        doc = study(Path(args.video), out, args.threshold, args.min_shot, media=not args.no_media)
         r = doc["rhythm"]
         print(f"{doc['duration']:.1f} s {doc['ratio']}, {r['shots']} shots ({r['average']} s each) → {out / 'study.md'}; "
-              f"sheets: {', '.join(doc['sheets'])}")
+              f"sheets: {', '.join(doc['sheets'])}; strips: {', '.join(doc['strips'])}"
+              + ("" if doc.get("media") else "; no speech or on-screen text (no study environment: vf.py setup --install --study)"))
         return
     if args.cmd == "new":
         s = new_skill(args.id, args.name, args.base, args.tagline, args.summary, args.style, args.speaker, args.ratio,
-                      args.made_from, args.instruct)
+                      args.made_from, args.instruct, Path(args.look) if args.look else None)
         print(f"draft {s['name']} ({s['id']}) → {s['dir']}\nwrite \"How to write it\" in its SKILL.md; make a trial video "
               f"with `vf new DIR --skill {s['id']}`, then `skills.py add-example {s['id']} DIR`")
         return
+    if args.cmd == "look":
+        s = set_look(args.ref, Path(args.src))
+        lk = (s.get("explainer") or {}).get("look") or {}
+        print(f"{s['name']} ({s['id']}): look with {', '.join(sorted(lk)) or 'nothing'} → {s['dir']}/skill.json")
+        return
     if args.cmd == "add-example":
-        s = add_example(args.ref, Path(args.work), args.slug, not args.no_video, args.replace)
+        s = add_example(args.ref, Path(args.work), args.slug, not args.no_video, args.replace, args.showcase)
         ex = s["examples"][-1] if s.get("examples") else {}
         print(f"{s['name']} ({s['id']}): example {ex.get('slug')} added ({len(s.get('examples') or [])} in all)")
         errs, warns = check(Path(s["dir"]))

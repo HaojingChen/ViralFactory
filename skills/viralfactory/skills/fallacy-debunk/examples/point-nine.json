@@ -1,0 +1,446 @@
+{
+ "canvas": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30
+ },
+ "style": "pop",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Vivian",
+  "language": "Chinese",
+  "instruct": "语速偏快，俏皮又自信，像在当众揭穿一个数学魔术",
+  "loudness": -13,
+  "rate": 1.14,
+  "trim": true
+ },
+ "gap": 0.1,
+ "subtitles": {
+  "on": true,
+  "max_chars": 12
+ },
+ "template": "fallacy-debunk",
+ "schema": "viralfactory/explainer/v1",
+ "title": "0.999… 为什么等于 1",
+ "request": "0.999… 为什么等于 1",
+ "shots": [
+  {
+   "id": "s01",
+   "line": "零点九循环，等于一？",
+   "layout": "cover",
+   "title": "0.999…=1？",
+   "search": "Mandelbrot set zoom",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Mandelbrot_set_zoom_4K.webm",
+    "license": "CC BY 4.0",
+    "credit": "Monaneko / Wikimedia Commons / CC BY 4.0"
+   },
+   "size": 230,
+   "video": "media/s01.mp4",
+   "credit": "Monaneko / Wikimedia Commons / CC BY 4.0"
+  },
+  {
+   "id": "s02",
+   "line": "很多人第一反应：这不可能！",
+   "layout": "photo",
+   "title": "不可能！",
+   "size": 150,
+   "search": "Munch Scream",
+   "image": "media/s02.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_Google_Art_Project.jpg",
+    "license": "Public domain",
+    "credit": "Edvard Munch, The Scream, 1893 / Wikimedia Commons / Public domain"
+   },
+   "focus": [
+    0.47,
+    0.5
+   ]
+  },
+  {
+   "id": "s03",
+   "line": "给我十秒钟，一步一步推给你看。",
+   "layout": "photo",
+   "title": "给我10秒",
+   "size": 130,
+   "search": "domino",
+   "image": "media/s03.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Animation_Domino-Effekt_4500p60_20220914.webm",
+    "license": "CC0",
+    "credit": "PantheraLeo1359531 / Wikimedia Commons / CC0"
+   },
+   "video": "media/s03.mp4"
+  },
+  {
+   "id": "s04",
+   "line": "三分之一，写成小数是零点三三三循环。",
+   "layout": "number",
+   "kicker": "1/3 写成小数：",
+   "number": "0.333…",
+   "video": "media/s04-divide.mp4",
+   "image": "media/s04-divide.jpg"
+  },
+  {
+   "id": "s05",
+   "line": "两边都乘三，左边是一，右边是零点九循环。",
+   "layout": "steps",
+   "title": "两边都乘 3",
+   "items": [
+    {
+     "label": "1/3 = 0.333…"
+    },
+    {
+     "label": "左边 = 1",
+     "text": "3 × 1/3"
+    },
+    {
+     "label": "右边 = 0.999…",
+     "text": "3 × 0.333…"
+    }
+   ],
+   "active": 2
+  },
+  {
+   "id": "s06",
+   "line": "所以零点九循环，就等于一。",
+   "layout": "keyword",
+   "title": "0.999… = **1**",
+   "image": "media/s06-balance.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Balance_scale_MET_DP318014.jpg",
+    "license": "CC0",
+    "credit": "Henry N. Hooper and Company, O.P. Drake (The Met) / Wikimedia Commons / CC0"
+   },
+   "search": "balance scale MET"
+  },
+  {
+   "id": "s07",
+   "line": "等等，是不是哪里偷换了概念？",
+   "layout": "photo",
+   "title": "哪里不对？",
+   "size": 120,
+   "search": "Bosch The Conjurer",
+   "image": "media/s07.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:The_Conjurer,_ca._1502.jpg",
+    "license": "Public domain",
+    "credit": "Hieronymus Bosch (workshop), The Conjurer, c. 1502 / Wikimedia Commons / Public domain"
+   },
+   "focus": [
+    0.5,
+    0.02
+   ]
+  },
+  {
+   "id": "s08",
+   "line": "很多人觉得，它永远差那么一点点。",
+   "layout": "photo",
+   "title": "永远差一点？",
+   "search": "Creation of Adam",
+   "image": "media/s08.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:%27Adam%27s_Creation_Sistine_Chapel_ceiling%27_by_Michelangelo_JBU33cut.jpg",
+    "license": "Public domain",
+    "credit": "Michelangelo, The Creation of Adam / Wikimedia Commons / Public domain"
+   },
+   "focus": [
+    0.383,
+    0.27
+   ],
+   "zoom": 1.8,
+   "motion": "push",
+   "size": 110
+  },
+  {
+   "id": "s09",
+   "line": "那差的这一点，是零点零零零……最后一个一？",
+   "layout": "number",
+   "kicker": "差的这一点：",
+   "number": "0.000… 1",
+   "video": "media/s09-zeros.mp4",
+   "image": "media/s09-zeros.jpg"
+  },
+  {
+   "id": "s10",
+   "line": "可零有无限多个，根本没有最后一位。",
+   "layout": "cover",
+   "title": "没有**最后**",
+   "size": 230,
+   "video": "media/s01.mp4",
+   "video_start": 7.2,
+   "image": "media/s10.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Mandelbrot_set_zoom_4K.webm",
+    "license": "CC BY 4.0",
+    "credit": "Monaneko / Wikimedia Commons / CC BY 4.0"
+   },
+   "credit": "Monaneko / Wikimedia Commons / CC BY 4.0"
+  },
+  {
+   "id": "s11",
+   "line": "比任何正数都小的差距，只能是零。",
+   "layout": "line",
+   "title": "差距 = **0**",
+   "kicker": "和 1 差多少：",
+   "items": [
+    {
+     "label": "0.9",
+     "value": 0.1
+    },
+    {
+     "label": "0.99",
+     "value": 0.01
+    },
+    {
+     "label": "0.999",
+     "value": 0.001
+    },
+    {
+     "label": "0.9999",
+     "value": 0.0001
+    },
+    {
+     "label": "0.999…",
+     "value": 0
+    }
+   ],
+   "active": 4,
+   "label": "比任何正数都小，只能是 0"
+  },
+  {
+   "id": "s12",
+   "line": "再换个算法：设 x 等于零点九循环。",
+   "layout": "cover",
+   "kicker": "换个算法，设",
+   "title": "x = 0.999…",
+   "size": 190,
+   "image": "media/s12.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Formulas_on_an_old_blackboard_(Unsplash).jpg",
+    "license": "CC0",
+    "credit": "Roman Mager roman_lazygeek / Wikimedia Commons / CC0"
+   }
+  },
+  {
+   "id": "s13",
+   "line": "十倍的 x，就是九点九循环。",
+   "layout": "number",
+   "kicker": "乘以 10：",
+   "number": "10x = 9.999…",
+   "image": "media/s13-brunsviga.jpg",
+   "zoom": 1.4,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Brunsviga_calculator,_Grimme,_Natalis_-_Ridai_Museum_of_Modern_Science,_Tokyo_-_DSC07600.JPG",
+    "license": "CC0",
+    "credit": "Daderot / Wikimedia Commons / CC0"
+   },
+   "search": "Brunsviga calculator"
+  },
+  {
+   "id": "s14",
+   "line": "两式一减，九 x 等于九。",
+   "layout": "steps",
+   "title": "两式一减",
+   "items": [
+    {
+     "label": "10x = 9.999…",
+     "text": "十倍的 x"
+    },
+    {
+     "label": "x = 0.999…",
+     "text": "减去它"
+    },
+    {
+     "label": "9x = 9",
+     "text": "小数部分正好抵消"
+    }
+   ],
+   "active": 2
+  },
+  {
+   "id": "s15",
+   "line": "x 还是等于一。",
+   "layout": "keyword",
+   "title": "x = **1**"
+  },
+  {
+   "id": "s16",
+   "line": "两个不一样的数，中间总能再塞进一个数。",
+   "layout": "split",
+   "title": "中间总有\n别的数",
+   "label": "比如 0.9 和 1 之间，\n还有 0.95",
+   "size": 110,
+   "image": "media/s16-narrow.jpg",
+   "focus": [
+    0.47,
+    0.42
+   ],
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Old_San_Juan_-_Narrow_House.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "P. Hughes / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "P. Hughes / Wikimedia Commons / CC BY-SA 4.0",
+   "search": "narrow house between buildings"
+  },
+  {
+   "id": "s17",
+   "line": "零点九循环和一之间，一个也塞不进，它们就是同一个数。",
+   "layout": "cover",
+   "title": "同一个数",
+   "size": 230,
+   "search": "piedra de los doce ángulos Hatun Rumiyoc",
+   "image": "media/s17.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:La_piedra_de_los_doce_%C3%A1ngulos,_en_calle_Hatun_Rumiyoc,_Cuzco_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Rodolfo pimentel / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Rodolfo pimentel / Wikimedia Commons / CC BY-SA 4.0",
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "id": "s18",
+   "line": "同样的坑，还有芝诺悖论：",
+   "layout": "photo",
+   "title": "芝诺悖论",
+   "size": 130,
+   "search": "Zeno of Elea",
+   "image": "media/s18.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Portretbuste_van_Zeno_van_Elea_Paradigmata_graphices_variorum_artificum_(serietitel),_RP-P-1907-4495.jpg",
+    "license": "CC0",
+    "credit": "Jan de Bisschop, portrait bust of Zeno of Elea (Rijksmuseum) / Wikimedia Commons / CC0"
+   },
+   "focus": [
+    0.5,
+    0.33
+   ]
+  },
+  {
+   "id": "s19",
+   "line": "一半，加一半的一半……一直加下去，也正好是一。",
+   "layout": "line",
+   "title": "1/2+1/4+… = **1**",
+   "search": "African spurred tortoise",
+   "video": "media/s19.webm",
+   "image": "media/s19.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:African_spurred_tortoise_in_the_Hong_Kong_Zoological_and_Botanical_Gardens_01.webm",
+    "license": "CC BY-SA 4.0",
+    "credit": "RG72 / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "RG72 / Wikimedia Commons / CC BY-SA 4.0",
+   "items": [
+    {
+     "label": "1/2",
+     "value": 0.5
+    },
+    {
+     "label": "+1/4",
+     "value": 0.75
+    },
+    {
+     "label": "+1/8",
+     "value": 0.875
+    },
+    {
+     "label": "+1/16",
+     "value": 0.9375
+    },
+    {
+     "label": "+1/32",
+     "value": 0.96875
+    },
+    {
+     "label": "一直加",
+     "value": 1
+    }
+   ],
+   "active": 5,
+   "label": "和 0.999… 一个道理：正好是 **1**"
+  }
+ ],
+ "look": {
+  "name": "黑底皱纸",
+  "base": "pop",
+  "colors": {
+   "bg": "#0b0c0e",
+   "fg": "#f5f5f5",
+   "accent": "#e3242b",
+   "accent2": "#f4d71a",
+   "muted": "#a3a7ad"
+  },
+  "fonts": {
+   "title": "block",
+   "number": "block"
+  },
+  "title": {
+   "weight": 900,
+   "shadow": "soft",
+   "shadowColor": "rgba(0,0,0,0.9)",
+   "align": "center",
+   "valign": "middle",
+   "bar": false,
+   "italic": true
+  },
+  "mark": "color",
+  "kicker": "label",
+  "picture": {
+   "layout": "full",
+   "radius": 0,
+   "border": 0,
+   "shadow": "none",
+   "dim": 0.12,
+   "shade": 0.4
+  },
+  "background": {
+   "kind": "crumple",
+   "color": "#0b0c0e",
+   "vignette": 0.3,
+   "amount": 0.5
+  },
+  "enter": "pop",
+  "speed": 1.4,
+  "transition": "cut",
+  "subtitles": {
+   "x": 0.5,
+   "y": 0.921,
+   "size": 0.056,
+   "color": "#f7f8fa",
+   "strokeWidth": 0,
+   "bold": true
+  },
+  "number": {
+   "color": "#f5f5f5",
+   "scale": 0.6
+  },
+  "keyword": {
+   "scale": 0.55
+  }
+ },
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/half-mystery.mp3",
+  "under": 19,
+  "fade": 1.2,
+  "credit": "Half Mystery — Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "source": {
+   "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900009",
+   "license": "CC BY 4.0"
+  }
+ }
+}

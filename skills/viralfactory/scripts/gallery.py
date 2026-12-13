@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The gallery: browse skills and their example videos, make a video with one, share one.
 
-  gallery.py prepare STUDIO_DIR [--voices]       posters, durations (and voice samples) → STUDIO_DIR/_gallery/
+  gallery.py prepare STUDIO_DIR [--voices]       posters, durations, the films' previews for skill packages
+                                                 (and voice samples) → STUDIO_DIR/_gallery/
   gallery.py serve STUDIO_DIR [--port 8780] [--editor-port 8770] [--host 127.0.0.1]
 
 STUDIO_DIR holds the example projects, one folder each, and the person's own videos in works/.
@@ -95,6 +96,24 @@ def before_after(before: Path, after: Path, at: float, out: Path) -> bool:
     return r.returncode == 0 and out.exists()
 
 
+def storyboard(video: Path, duration: float, first: float, out: Path) -> bool:
+    """A 9:16 card for a landscape film: three of its moments stacked, like a strip of storyboard."""
+    times = [first, duration * 0.4, duration * 0.72]
+    ins, fc = [], []
+    for k, t in enumerate(times):
+        ins += ["-ss", f"{max(0.0, min(t, duration - 0.2)):.2f}", "-i", str(video)]
+        fc.append(f"[{k}:v]scale=720:405,setsar=1,pad=720:411:0:0:color=0x111318[f{k}]")
+    fc.append("[f0][f1][f2]vstack=inputs=3,crop=720:1227:0:0")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_suffix(".part.jpg")
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-frames:v", "1", "-q:v", "3", str(tmp)],
+                       capture_output=True)
+    if r.returncode == 0 and tmp.exists():
+        os.replace(tmp, out)
+        return True
+    return False
+
+
 # ------------------------------------------------------------------ catalog
 
 class Studio:
@@ -171,15 +190,20 @@ class Studio:
         m = meta.get(ex["id"]) or {}
         poster = self.g / "posters" / f"{ex['id']}.jpg"
         pair = self.g / "posters" / f"{ex['id']}-pair.jpg"
+        stack = self.g / "posters" / f"{ex['id']}-stack.jpg"
         before = ex.get("before")
-        if m.get("stamp") != stamp or not poster.exists() or (before and before.is_file() and not pair.exists()):
+        has_before = bool(before and before.is_file())
+        wide = m.get("w", 0) > m.get("h", 0) and not has_before
+        if m.get("stamp") != stamp or not poster.exists() or (has_before and not pair.exists()) or (wide and not stack.exists()):
             info = ffprobe(v)
             if not info:
                 return {}
             grab(v, ex["poster_at"], poster, 720)
             m = {"stamp": stamp, **info}
-            if before and before.is_file() and before_after(before, v, ex["poster_at"], pair):
+            if has_before and before_after(before, v, ex["poster_at"], pair):
                 m["pair"] = True
+            elif not has_before and info["w"] > info["h"] and storyboard(v, info["duration"], ex["poster_at"], stack):
+                m["stack"] = True
             meta[ex["id"]] = m
         return m
 
@@ -252,6 +276,7 @@ class Studio:
                     "video": f"/v/{ex['id']}", "poster": f"/g/posters/{ex['id']}.jpg",
                     "duration": m["duration"], "w": m["w"], "h": m["h"],
                     "pair": f"/g/posters/{ex['id']}-pair.jpg" if m.get("pair") else None,
+                    "stack": f"/g/posters/{ex['id']}-stack.jpg" if m.get("stack") else None,
                     "before": f"/v/{ex['id']}/before" if ex.get("before") and ex["before"].is_file() else None,
                     "editable": (ex["dir"] / "project.json").exists() and (ex["dir"] / "explainer.json").exists(),
                     "script": ex.get("timeline") or script_of(ex)})
@@ -259,7 +284,9 @@ class Studio:
                 self._save_meta(meta)
         tpls = []
         for t in self.skills():
-            ex = by_t.get(t["id"], [])
+            # in the skill's own order (skill.json "examples"); studio films it does not list come last
+            order = {e["studio"]: i for i, e in enumerate(t.get("examples") or []) if e.get("studio")}
+            ex = sorted(by_t.get(t["id"], []), key=lambda e: order.get(e["id"], len(order)))
             # the cover: the first portrait example's first shot (a real frame, in the template's look)
             cover = next((e for e in ex if e["h"] > e["w"]), None)
             pair = next((e for e in ex if e.get("pair")), None)
@@ -267,6 +294,8 @@ class Studio:
                 art, film = cover["poster"], cover["video"]
             elif pair:   # a landscape recast: original above, result below
                 art, film = pair["pair"], None
+            elif (sb := next((e for e in ex if e.get("stack")), None)):   # a landscape film: three moments stacked
+                art, film = sb["stack"], None
             else:
                 art, film = (ex[0]["poster"], None) if ex else (None, None)
             if not art:      # a skill shared without films: its first poster
@@ -276,7 +305,7 @@ class Studio:
                         | {"examples": ex, "cover": art, "cover_video": film, "mine": t["origin"] != "built-in",
                            "pack_mb": round(self.pack_size(t) / 1e6, 1)})
         return {"skills": tpls, "voices": self.voices(), "works": self.work_list(editor.root),
-                "editor": editor.status()}
+                "editor": editor.status(), "recording": bool(K.study_python())}
 
     def pack_size(self, t: dict) -> int:
         """About how big its package is: the skill's files and the examples' films."""
@@ -285,6 +314,8 @@ class Studio:
         for e in t["examples"]:
             if not e.get("video_path") and e.get("studio"):
                 f = K.studio_film(self.root / e["studio"])
+                if f:    # the package ships the preview (made by `prepare` or the first download), else the film
+                    f = K.preview_cached(f, self.g / "previews" / f"{e['studio']}.mp4") or f
                 n += f.stat().st_size if f else 0
         return n
 
@@ -391,12 +422,23 @@ class Editor:
 
 # ------------------------------------------------------------------ create
 
-def first_message(t: dict, topic: str, ratio: str, speaker: str, root: Path, script: bool) -> str:
-    what = ("用户给了现成的稿子（script.txt，已按句分进 explainer.json）：一字不改，只分镜、选版式、找图。"
-            if script else f"题目：{topic}\n先按技能的写法写稿。")
-    return (f"用「{t['name']}」技能做一条视频。\n{what}\n比例 {ratio}，音色 {speaker}。\n\n"
+def first_message(t: dict, topic: str, ratio: str, speaker: str, root: Path, kind: str, rec: dict | None = None) -> str:
+    if kind == "recording":
+        what = (f"用户上传了自己的录音「{rec['name']}」（{rec['duration']:.0f} 秒），旁白就用这段录音，不配音。"
+                f"录音已听写成 {rec['lines']} 句、一句一个镜头，写在 explainer.json 里（每镜的 span 是这句在录音里的起止秒数）。\n"
+                "先对照听写改正听错的字（同音字最多），span 不要动；句子太碎就把相邻两镜合成一镜"
+                "（文字接起来，span 取前一句的开始到后一句的结束）。")
+        doing = "改字、分镜、找图、出片"
+    elif kind == "script":
+        what = "用户给了现成的稿子（script.txt，已按句分进 explainer.json）：一字不改，只分镜、选版式、找图。"
+        doing = "分镜、配音、找图、出片"
+    else:
+        what = f"题目：{topic}\n先按技能的写法写稿。"
+        doing = "写稿、配音、找图、出片"
+    voice = "旁白是用户的录音" if kind == "recording" else f"音色 {speaker}"
+    return (f"用「{t['name']}」技能做一条视频。\n{what}\n比例 {ratio}，{voice}。\n\n"
             f"先读 {Path(t['dir']) / 'SKILL.md'}（这个技能的写法）和 {SKILL / 'types' / 'explainer' / 'README.md'}，"
-            f"然后在 {root} 里{'分镜' if script else '写稿'}、配音、找图、出片（explainer.json 已建好）。"
+            f"然后在 {root} 里{doing}（explainer.json 已建好）。"
             "事实要准确，图片用真实来源并按许可署名。做完告诉我片长和每镜内容。")
 
 
@@ -429,10 +471,20 @@ def create(studio: Studio, editor: Editor, body: dict, agent_cmd: list | None) -
         raise ValueError("没有这个技能")
     if t.get("type", "explainer") != "explainer":
         raise ValueError("这个技能要上传原视频和照片，还不能在这里直接开始")
-    script = body.get("kind") == "script"
+    kind = body.get("kind") if body.get("kind") in ("script", "recording") else "topic"
+    script = kind == "script"
     raw = str(body.get("topic", "")).strip()
     topic = re.sub(r"\s+", " ", raw)
-    if len(topic) < 2:
+    rec = up = None
+    if kind == "recording":
+        tok = str(body.get("upload") or "")
+        up = studio.g / "uploads" / tok
+        if not re.fullmatch(r"[\w.-]+", tok) or not up.is_file() or up.suffix.lower() not in AUDIO_EXT | VIDEO_EXT:
+            raise ValueError("先上传录音")
+        if not K.study_python():
+            raise ValueError("用录音要先装听写环境：python3 scripts/vf.py setup --install --study")
+        rec = json.loads(up.with_suffix(".json").read_text(encoding="utf-8"))
+    elif len(topic) < 2:
         raise ValueError("先贴上稿子" if script else "先写一个题目")
     if len(raw) > (8000 if script else 500):
         raise ValueError("稿子太长了（8000 字以内）" if script else "题目太长了（500 字以内）；有现成的稿子就选「贴稿子」")
@@ -448,19 +500,32 @@ def create(studio: Studio, editor: Editor, body: dict, agent_cmd: list | None) -
         root.mkdir(parents=True)
         (root / "script.txt").write_text(raw + "\n", encoding="utf-8")
         cmd += ["--script", str(root / "script.txt")]
+    elif rec:
+        cmd += ["--recording", str(up)]
     else:
         cmd += ["--topic", topic, "--title", topic[:20]]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         shutil.rmtree(root, ignore_errors=True)
-        raise RuntimeError((r.stderr or r.stdout).strip()[-400:])
+        msg = (r.stderr or r.stdout).strip()
+        if rec and "no speech heard" in msg:
+            raise ValueError("这段录音里没听到说话")
+        raise RuntimeError(msg[-400:])
+    if rec:
+        rec["lines"] = len(json.loads((root / "explainer.json").read_text(encoding="utf-8")).get("shots") or [])
+        for f in (up, up.with_suffix(".json")):        # the project keeps its own copy
+            f.unlink(missing_ok=True)
     write_agent_cfg(root, agent_cmd)
     editor.open(root)
     sent = True
+    if script:
+        shown = f"用「{t['name']}」技能，把我的稿子做成视频（{len(raw)} 字，{ratio}，音色 {speaker}）"
+    elif rec:
+        shown = f"用「{t['name']}」技能，把我的录音「{rec['name']}」做成视频（{rec['duration']:.0f} 秒，{rec['lines']} 句，{ratio}）"
+    else:
+        shown = f"用「{t['name']}」技能做一条视频：{topic}（{ratio}，音色 {speaker}）"
     try:
-        editor.chat(first_message(t, topic, ratio, speaker, root, script), "从技能页新建",
-                    display=(f"用「{t['name']}」技能，把我的稿子做成视频（{len(raw)} 字，{ratio}，音色 {speaker}）" if script
-                             else f"用「{t['name']}」技能做一条视频：{topic}（{ratio}，音色 {speaker}）"))
+        editor.chat(first_message(t, topic, ratio, speaker, root, kind, rec), "从技能页新建", display=shown)
     except (urllib.error.URLError, OSError):
         sent = False
     return {"work": root.name, "editor": editor.status(), "sent": sent}
@@ -535,22 +600,55 @@ MAX_REFERENCE = 800 << 20          # bytes
 MAX_REF_SECONDS = 600
 
 
-def save_reference(studio: Studio, read, n: int, name: str) -> dict:
-    """An uploaded reference video, kept in _gallery/uploads until a session takes it."""
+AUDIO_EXT = {".mp3", ".m4a", ".wav", ".aac", ".flac", ".ogg", ".opus"}
+MAX_RECORDING = 400 << 20
+
+
+def _audio_seconds(f: Path) -> float | None:
+    """How long the file's sound is, or None if it has none."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", str(f)],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        return None
+    j = json.loads(r.stdout or "{}")
+    if not any(x.get("codec_type") == "audio" for x in j.get("streams", [])):
+        return None
+    try:
+        return float((j.get("format") or {}).get("duration") or 0)
+    except ValueError:
+        return None
+
+
+def save_recording(studio: Studio, read, n: int, name: str) -> dict:
+    """The user's own narration (audio, or a video with sound), kept in _gallery/uploads until create() takes it."""
     ext = Path(name).suffix.lower()
-    if ext not in VIDEO_EXT:
-        raise ValueError("参考视频要是 mp4、mov、webm 或 mkv 文件")
+    if ext not in AUDIO_EXT | VIDEO_EXT:
+        raise ValueError("录音要是 mp3、m4a、wav、aac、flac、ogg，或者带声音的 mp4、mov 视频")
+    if n > MAX_RECORDING:
+        raise ValueError(f"文件太大了（最多 {MAX_RECORDING >> 20} MB）")
+    dest = _receive(studio, read, n, ext)
+    dur = _audio_seconds(dest)
+    if dur is None:
+        dest.unlink(missing_ok=True)
+        raise ValueError("这个文件里没有声音")
+    if dur < 3 or dur > MAX_REF_SECONDS:
+        dest.unlink(missing_ok=True)
+        raise ValueError("录音要在 3 秒到 10 分钟之间")
+    meta = {"name": Path(name).name[:80], "duration": round(dur, 2)}
+    dest.with_suffix(".json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+    return {"upload": dest.name, **meta}
+
+
+def _receive(studio: Studio, read, n: int, ext: str) -> Path:
+    """The request body into _gallery/uploads/<token><ext> (uploads nobody used within a day are dropped)."""
     if n <= 0:
         raise ValueError("没有收到文件")
-    if n > MAX_REFERENCE:
-        raise ValueError(f"视频太大了（最多 {MAX_REFERENCE >> 20} MB）")
     up = studio.g / "uploads"
     up.mkdir(parents=True, exist_ok=True)
-    for old in up.iterdir():                     # uploads nobody used within a day
+    for old in up.iterdir():
         if old.is_file() and time.time() - old.stat().st_mtime > 86400:
             old.unlink(missing_ok=True)
-    token = time.strftime("%Y%m%d-%H%M%S") + "-" + os.urandom(3).hex()
-    dest = up / f"{token}{ext}"
+    dest = up / (time.strftime("%Y%m%d-%H%M%S") + "-" + os.urandom(3).hex() + ext)
     left = n
     with open(dest, "wb") as f:
         while left > 0:
@@ -562,6 +660,18 @@ def save_reference(studio: Studio, read, n: int, name: str) -> dict:
     if left:
         dest.unlink(missing_ok=True)
         raise ValueError("文件没传完整")
+    return dest
+
+
+def save_reference(studio: Studio, read, n: int, name: str) -> dict:
+    """An uploaded reference video, kept in _gallery/uploads until a session takes it."""
+    ext = Path(name).suffix.lower()
+    if ext not in VIDEO_EXT:
+        raise ValueError("参考视频要是 mp4、mov、webm 或 mkv 文件")
+    if n > MAX_REFERENCE:
+        raise ValueError(f"视频太大了（最多 {MAX_REFERENCE >> 20} MB）")
+    dest = _receive(studio, read, n, ext)
+    up, token = dest.parent, dest.stem
     try:
         info = K._probe(dest)
     except SystemExit:
@@ -820,11 +930,12 @@ def make_handler(studio: Studio, editor: Editor, agent_cmd: list | None):
             path = urllib.parse.urlparse(self.path).path
             if path == "/api/skill/install":
                 return self.post_install()
-            if path == "/api/make/upload":
+            if path in ("/api/make/upload", "/api/create/upload"):
                 q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+                save = save_reference if path == "/api/make/upload" else save_recording
                 try:
-                    return self.send_json(save_reference(studio, self.rfile.read, int(self.headers.get("Content-Length") or 0),
-                                                         (q.get("name") or ["video.mp4"])[0]))
+                    return self.send_json(save(studio, self.rfile.read, int(self.headers.get("Content-Length") or 0),
+                                               (q.get("name") or ["video.mp4"])[0]))
                 except ValueError as e:
                     self.close_connection = True       # the rest of the body was not read
                     return self.fail(400, str(e))
@@ -906,6 +1017,13 @@ def prepare(studio: Studio, voices: bool) -> None:
         m = studio.ensure(ex, meta)
         print(f"{ex['id']}: " + (f"{m['duration']} s, {m['w']}x{m['h']}" if m else f"no film yet ({ex['video']})"))
     studio._save_meta(meta)
+    # the previews a skill package ships (so the first download does not wait, and the page shows its real size)
+    listed = {e["studio"] for t in studio.skills() for e in t.get("examples") or [] if e.get("studio")}
+    for sid in sorted(listed):
+        f = K.studio_film(studio.root / sid)
+        if f:
+            pv = K.preview_film(f, studio.g / "previews" / f"{sid}.mp4")
+            print(f"preview {sid}: {pv.stat().st_size / 1e6:.1f} MB" + (" (the film itself)" if pv == f else ""))
     if voices:
         make_voice_samples(studio)
     have = sum(1 for v in studio.voices() if v["sample"])

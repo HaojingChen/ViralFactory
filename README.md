@@ -24,7 +24,7 @@ Like a video you saw? Turn its form into a skill of your own and share it.
 
 ## 🧩 Skills
 
-A skill is one kind of video: its look, voice, pacing, structure and example films, in a folder of its own. ViralFactory comes with seven. Six are explainers that need nothing but a CPU; one recasts the people in a clip and needs a video model. The examples are in Chinese.
+A skill is one kind of video: its look, voice, pacing, structure and example films, in a folder of its own. ViralFactory comes with nine. Eight are explainers that need nothing but a CPU; one recasts the people in a clip and needs a video model. The examples are in Chinese.
 
 <table>
 <tr>
@@ -34,8 +34,12 @@ A skill is one kind of video: its look, voice, pacing, structure and example fil
 <td align="center" valign="top" width="25%"><img src="docs/assets/skills/tech-decoded.gif" width="180"><br><b>Tech Decoded</b><br><sub>One technology, taken apart</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top"><img src="docs/assets/skills/history-story.gif" width="180"><br><b>History Stories</b><br><sub>A cinematic narration of a place or an era</sub></td>
-<td align="center" valign="top"><img src="docs/assets/skills/one-minute.gif" width="180"><br><b>One-Minute Brief</b><br><sub>The background of one story, at a news pace</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/assets/skills/history-story.gif" width="180"><br><b>History Stories</b><br><sub>A cinematic narration of a place or an era</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/assets/skills/one-minute.gif" width="180"><br><b>One-Minute Brief</b><br><sub>The background of one story, at a news pace</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/assets/skills/fallacy-debunk.gif" width="180"><br><b>Fallacy Debunk</b><br><sub>A belief that feels right, tested with numbers and a twist</sub></td>
+<td align="center" valign="top" width="25%"><img src="docs/assets/skills/history-film.gif" width="180"><br><b>History Film</b><br><sub>A figure's life told over classical paintings in a carved-wood film frame</sub></td>
+</tr>
+<tr>
 <td align="center" valign="top"><a href="#-the-recast-skill"><img src="docs/assets/skills/recast-en.svg" width="180"></a><br><b>Recast</b><br><sub>Your clip, with your own characters in it</sub></td>
 <td align="center" valign="top"><a href="#-make-your-own-skill"><img src="docs/assets/skills/yours-en.svg" width="180"></a><br><b>Your own</b><br><sub>Made from any video you like</sub></td>
 </tr>
@@ -47,7 +51,7 @@ Every job has two possible outputs: a **video**, and a **skill** that makes more
 
 <p align="center"><img src="docs/assets/skills/flow-en.svg" alt="A topic, script or clip goes through a skill to a video; a video you like goes through Make a skill to a new skill" width="720"></p>
 
-**Explainer skills.** The agent writes the script line by line. A local voice reads it (Qwen3-TTS, on the CPU). Pictures come from Wikimedia Commons or Pexels, with their credits. Each line becomes one shot drawn by code, in one of 15 layouts and 7 styles, with subtitles that follow the voice. A one-minute video takes a few minutes and costs nothing.
+**Explainer skills.** The agent writes the script line by line. A local voice reads it (Qwen3-TTS, on the CPU). Pictures and moving clips come from Wikimedia Commons, NASA or Pexels, with their credits, and drift slowly. Each line becomes one shot drawn by code, in one of 18 layouts and 7 styles, with subtitles that follow the voice (numbers shown as digits). Charts, line charts, steps, routes on a map, timelines and tier boards are drawn while the voice names each item. Each skill has its own free, credited background music, and sound effects land on what appears. The sound is levelled to -14 LUFS, the level of short-video platforms, with the true peak under -1 dBTP, and a small "AI生成" mark and an AIGC note go into the file (you can turn them off). You can also record your own voice as the narration: it is transcribed into shots. A one-minute video takes a few minutes and costs nothing.
 
 **Recast.** The agent cuts the clip into shots, draws character sheets and reference frames, generates each stretch with the video model you choose (local or hosted), reviews every shot and redoes what fails. Background, camera, cuts and sound stay as filmed. You confirm the plan and the cost once, before anything is generated. [More below](#-the-recast-skill).
 
@@ -112,12 +116,15 @@ The full procedure: [types/recast](skills/viralfactory/types/recast/README.md).
 
 - [x] Recast: shots, sheets, reference frames, generation, self-review, redo
 - [x] Wan 3.0 through DashScope and OpenAI-compatible relays; MiniMax H3 run locally
-- [x] Six explainer skills: local voice, picture search, code-drawn shots, subtitles
+- [x] Eight explainer skills: local voice, picture and clip search, code-drawn shots, subtitles
+- [x] Drawn charts, routes, timelines and tier boards that appear as the voice names them
+- [x] Background music per skill and sound effects, with credits
+- [x] Sound levelled to -14 LUFS, a small "AI生成" mark and an AIGC note
+- [x] Recording mode: your own voice as the narration
 - [x] Web gallery and editor with the agent in a chat beside the video
 - [x] Skills as a second output: make one from a video, pack it, share it
 - [x] One-computer setup for Linux, macOS and Windows
 - [ ] Tested on macOS and Windows
-- [ ] Music and sound-effect tracks
 - [ ] Skills for English videos
 - [ ] More video models and providers
 

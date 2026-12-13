@@ -440,3 +440,11 @@ dialog.play video { max-height: 86vh; }
   .loop .edge::after { display: none; }
   .loop .edge::before { left: -4px; right: auto; bottom: 1px; transform: rotate(135deg); }
 }
+
+/* a recording as the narration */
+.rec-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 10px; background: rgba(255, 255, 255, .1); }
+.rec-ico .ico { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.make .drop { padding: 24px 16px 20px; }
+.drop .ico { stroke-linecap: round; }
+.rec-missing { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--paper); color: var(--ink-2); font-size: 14px; line-height: 1.6; }
+.rec-missing code { font-size: 13px; word-break: break-all; }

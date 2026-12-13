@@ -1,10 +1,11 @@
 # Type: explainer (口播讲解)
 
 A voice reads a script; every line is one shot; each shot is a code-drawn layout (a big
-title, a figure, a quote, a list, a chart, a tier board, a picture…) in one of seven looks (styles), and
-subtitles run along the bottom. Pictures
-come from a stock search, from the user, or from an image model. No video model is
-needed, so a minute of video takes minutes, not hours, and every word stays editable.
+title, a figure, a quote, a list, a chart, a curve, steps, a route on a map, a tier board, a picture…)
+in one of seven looks (styles), over the shot's picture or clip, with subtitles along the bottom, sound
+effects where things land and the sound levelled to -14 LUFS. Pictures and clips come from a stock
+search, from the user, or from an image model. No video model is needed, so a minute of video takes
+minutes, not hours, and every word stays editable.
 
 Use it for: knowledge and news explainers, "冷知识", lists and rankings, product
 explainers, a reading of the user's own text.
@@ -23,7 +24,7 @@ Starting points:
 |---|---|
 | a script | keep their words; only split it into lines |
 | a topic or a question | write the script (below), show it, and wait for a yes before the voice |
-| a recording of their own voice | (not yet: transcription and timing from a recording are still to come) |
+| a recording of their own voice (audio, or a video whose sound is it) | `vf.py new PROJECT --skill … --recording FILE`: their voice becomes the narration, heard into one shot per sentence (each with its `span`, seconds in the recording). Fix what was misheard in each `line` (homophones: 乌台失案 → 乌台诗案; it is the subtitle), keep the spans, then choose layouts and pictures as usual. To join two shots, join their lines and give the first the range of both spans. Needs the study environment |
 | a reference video of this kind | watch it; pick the closest `style`, set its colours in `theme`, copy its rhythm (seconds per shot) and layouts, not its words |
 
 ## 1. The script
@@ -32,7 +33,8 @@ Starting points:
 - The first line is the hook (a question, a surprising number, a claim); the last line a
   call to action or a one-line takeaway. About 3.5–4.5 characters a second when read: a
   60-second video is about 220–260 characters.
-- Numbers in the line as they are said (五百克); in the layout as figures (500克).
+- Numbers in the line as they are said (五百克, 一九〇〇年, 百分之五十点七): the voice reads the line and
+  its subtitle shows digits (500克, 1900年, 50.7%; see "Numbers in subtitles" below). In the layout, figures (500克).
 
 ## 2. explainer.json
 
@@ -45,29 +47,90 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
 | `photo` | showing the thing being said | `image` | `kicker`, `title`, `motion` |
 | `split` | a picture with its explanation | `image`, `title` | `kicker`, `label` |
 | `headline` | a news item: picture on top, headline under it | `title` | `image`, `kicker` (快讯), `label` (one line of detail) |
-| `number` | one figure that matters | `number` ("500克", "2,250,000,000杯", "37%") | `kicker`, `label`, `image` (blurred) |
-| `keyword` | one word or term that lands with a punch | `title` (1–4 characters is best) | `kicker`, `label` (what it means) |
-| `quote` | a saying, a punchline, a definition | `title` (the quote) | `label` (who said it), `image` |
-| `qa` | a question, then its answer | `title` (the question), `label` (the answer) | |
-| `list` | two to four points | `title`, `bullets` | |
-| `timeline` | dated steps, a history, a process | `items` [{`label` (when), `text`}], 2–6 | `title`, `active` (index to keep bright) |
-| `chart` | a few quantities side by side | `items` [{`label`, `value` (a number), `unit`}], 2–6 | `title`, `unit` (for all), `active` (index of the bar in colour; default the largest) |
-| `compare` | A vs B | `items`, exactly 2 [{`label`, `text`, `image`, `focus`}] | `title` |
+| `number` | one figure that matters | `number` ("500克", "2,250,000,000杯", "37%"; a formula or "0.333…" is shown whole, without counting up; `**50.7%**` counts up in the mark's colour, `**1** − 0.493` marks a part; it counts up as the voice says it, its value heard in the line as digits, else from the start; the shot's `"at": 3.1` sets when; a figure said later than 0.6 s in stays hidden until then, so no "0" waits on screen) | `kicker`, `label`, `image` or `video` (behind the figure), `at` |
+| `keyword` | one word or term that lands with a punch | `title` (1–4 characters is best) | `kicker`, `label` (what it means), `image` or `video` (behind) |
+| `quote` | a saying, a punchline, a definition | `title` (the quote) | `label` (who said it), `image` or `video` (behind) |
+| `qa` | a question, then its answer | `title` (the question), `label` (the answer) | `image` or `video` (behind) |
+| `list` | two to four points | `title`, `bullets` | `image` or `video` (behind) |
+| `timeline` | dated steps, a history | `items` [{`label` (when), `text`}], 2–6 | `title`, `active` (index to keep bright), `image` or `video` (behind); in a wide frame the line runs across |
+| `chart` | a few quantities side by side: the bars grow and their values count up | `items` [{`label`, `value` (a number), `unit`}], 2–6 | `title`, `unit` (for all), `active` (index of the bar in colour; default the largest), `image` or `video` (behind); columns in a wide frame |
+| `line` | a quantity that changes along something: a forgetting curve, a chance that grows with a group, a price over the years | `items` [{`label` (under the axis), `value` (a number)}], 2–8, in order | `title`, `kicker`, `label` (the takeaway, under the chart), `unit` (for all, or on one item), `x` on every item (places the points by that number, e.g. people or years; else evenly), `active` (index of the point that gets the big callout), `image` or `video` (behind) |
+| `steps` | how something works, a procedure, a recipe | `items` [{`label` (the step, a few words), `text` (one short line under it)}] or `bullets`, 2–6 | `title`, `kicker`, `active` (index lit at the end), `image` or `video` (behind) |
+| `route` | a journey: a voyage, a trade route, a march, a migration | `items` [{`label` (the place), `x`, `y` (where it is: shares of the map, 0 0 its top left)}], 2–10, in travel order | `title`, `kicker`, `label` (one line under the map), `text` on an item (a second line under its name), `side` on an item (`left`, `right`, `above`, `below`: where its name goes), `active` (the stop in colour; default the last), `image` (the map to draw on, filling a look's `window`; without one, a chart grid with a compass) |
+| `compare` | A vs B | `items`, exactly 2 [{`label`, `text`, `image`, `focus`}] | `title`, `image` or `video` (behind both cards, when the items have no pictures) |
 | `rank` | one entry of a top-N | `rank` (3), `title` (the entry) | `image`, `label` |
 | `grid` | two to four pictures at once | `items` [{`image`, `label`, `focus`}] | `title` |
-| `tier` | a tier board (夯 / 顶级 / 人上人 / NPC / 拉完了): one entry lands per shot | `items` [{`label`, `tier` (0 = top row), `image`}]: every entry placed so far, the new one last | `title`, `tiers` (row names), `active` (index of the entry that lands; default the last) |
+| `tier` | a tier board (夯 / 顶级 / 人上人 / NPC / 拉完了): one entry lands per shot (shown big in a free part of the board, its name on a pill under it, then dropped into its row) | `items` [{`label`, `tier` (0 = top row), `image`}]: every entry placed so far, the new one last | `title`, `tiers` (row names), `active` (index of the entry that lands; default the last) |
 
+- **Words over a picture.** A word layout (`number`, `keyword`, `quote`, `qa`, `list`, `timeline`, `chart`,
+  `compare`, `line`, `steps`) with an `image` or `video` shows it full-frame behind the words, drifting slowly
+  (a clip plays): darkened with a vignette in `pop`, `neon` and `cinema`, frosted in `news`, `paper` and
+  `minimal`, blurred under the colour in `bold`. Without one the page itself moves a little in the style's
+  colours (a skill's `look.background` replaces that). A plain page is the weakest shot: give most word shots
+  a picture or clip of what the line is about (`search`, section 3).
+- **Drawn explanations.** `chart`, `line`, `steps`, `route` and `timeline` are drawn while the voice speaks,
+  each item (and each point of a `list`) coming up as the voice names it: its `label`, `text` or `value`
+  heard in the line (numbers as digits: 二十分钟 meets 20分钟); the items it does not name are spread between
+  the ones it does (a route's stops by the length of their legs), and an item's `"at": 2.4` (seconds into the
+  shot) puts it there. So name the items in the line, in their order, the first one early: a first item
+  named late leaves the panel bare until then (or give it an `at`). The drawing comes slowly closer the
+  whole shot (a route's map drifts), and the item in focus breathes, so a long shot never stands still. Prefer
+  them to a `list` when the point is a change, a process or a journey:
+
+  ```json
+  {"id": "s04", "layout": "line", "line": "二十分钟后就忘了四成…", "title": "遗忘曲线", "unit": "%", "active": 1,
+   "label": "**一天**就忘掉大半", "items": [{"label": "刚学完", "value": 100}, {"label": "20分钟", "value": 58},
+   {"label": "1天", "value": 34}, {"label": "6天", "value": 25}]}
+  {"id": "s05", "layout": "steps", "line": "…", "title": "一个番茄钟", "items": [{"label": "定25分钟", "text": "只做一件事"},
+   {"label": "专心做", "text": "不看手机"}, {"label": "休息5分钟"}]}
+  {"id": "s06", "layout": "route", "line": "…", "title": "郑和下西洋", "image": "media/s06-map.jpg", "items": [
+   {"label": "南京", "x": 0.82, "y": 0.28}, {"label": "占城", "x": 0.66, "y": 0.55}, {"label": "古里", "x": 0.22, "y": 0.6, "text": "印度西南岸"}]}
+  ```
+
+  A `line` with `x` on every item spaces its points by that number (people in a room: 10, 23, 50, 70). A
+  `route`'s `x`, `y` are measured on its map picture (the map keeps its shape), so look at the map and read
+  them off; without a map the stops sit on a chart grid.
 - `title` is the few words on screen, not the line: 2–12 characters a row, `\n` between
   rows, `**…**` for the one or two words in the accent colour. On screen a title or label
-  breaks only after punctuation or at a `**…**` edge, unless one phrase is too wide for a
-  line; inside a phrase the page cannot see words (it will happily split 罗马 / 人). So put
+  breaks only after punctuation, unless a clause is too wide for a line (then at a `**…**`
+  edge, then anywhere); a line a little too wide gets up to 14% smaller rather than break.
+  Inside a phrase the page cannot see words (it will happily split 罗马 / 人), so put
   a comma, or the `\n` yourself, at the word boundary where a long phrase should break.
   Subtitles are cut at punctuation first too, so a long `line` reads better with a comma
-  where a viewer would pause.
+  where a viewer would pause. Where no comma belongs, a `|` in the line marks where its
+  subtitle may break; it is not read aloud and not shown ("派人从江南|一船一船往京城运"). With short
+  subtitle lines (`subtitles.max_chars` 8–10) check the breaks in the editor. A subtitle line
+  is never wider than 90% of the frame: with big subtitles (`look.subtitles.size`) the build
+  cuts lines shorter than `max_chars`, so an idiom may land across a break — put a `|` before it.
+  The build keeps quotes and book-title marks with their words (称为 / “天下第三行书”) and joins a
+  stray word or two to its neighbour (诗、词、文章、书法 / 绘画样样精通). Each piece comes up as its
+  first word is heard: with the study environment the build listens to every line (cached next to
+  its audio); without it a piece gets its share of the line by character count.
+- **Numbers in subtitles.** Write `line` the way the voice should say it (一九〇〇年, 百分之五十点七,
+  一万两千七百多公里); its subtitle shows the digits a reader expects (1900年, 50.7%, 12700多公里), the way
+  Chinese text is usually printed: years digit by digit; a quantity with a unit or measure word (三百六十五天 →
+  365天; a big round number keeps 万/亿: 三亿 → 3亿, 十四万三千 → 14.3万); decimals and percentages; ordinals
+  from ten (第二十三 → 第23); months and dates (二月 → 2月); a unit of measurement from two (五分钟 → 5分钟);
+  both ends of a range (十五到三十分钟 → 15到30分钟); the numbers of a sum (一加一等于二 → 1加1等于2). Words stay
+  words: a count or ordinal under ten with a measure word (一个, 两种, 第五名), 一 as a word (一生, 一直),
+  idioms (十分, 万一, 四年一闰), fractions (三分之一), vague numbers (几十, 三五天), lunar dates (正月十五) and
+  anything in quotes or 《》 (a quoted poem keeps its 三百颗). In one line a measure word keeps one form
+  (十个人里有九个 → 10个人里有9个). The pieces are still cut and timed by the line as said.
+  `python3 scripts/cn_digits.py PROJECT` lists every line whose subtitle changes (before → after) and the
+  numerals each keeps as words, in [brackets]: read it before a build. `"show": {"三分之一": "1/3"}` on a shot
+  shows that piece of its line exactly as written (`{"一千六百年": "一千六百年"}` keeps one in words; a piece
+  across a subtitle break is not used); the voice still reads the line. `"subtitles": {"digits": false}` shows
+  every number as said.
 - Vary the layouts; do not put two `quote` or two `list` shots next to each other. Most
   shots are `photo` or `split`: people want to see the thing.
-- `motion` for pictures: `push` (default), `pull`, `left`, `right`, `up`, `down`, `none`.
-  `focus` [x, y] (0–1) keeps a face or the subject in frame on a portrait crop.
+- `motion` for pictures: `push` (default), `pull`, `left`, `right`, `up`, `down`, `none`. Every picture
+  drifts so, eased and at the look's `speed`: full-frame, in a `split`, `grid`, `compare`, `rank`, `headline`, behind words.
+  `focus` [x, y] (0–1) keeps a face or the subject in frame on a portrait crop. `zoom` (1–4)
+  shows a detail: the picture that many times larger around `focus` (a seal, a few characters of
+  a calligraphy, a face in a crowd), so one picture can give a wide shot and then a close one.
+- `transition` on a shot: how it comes in (overrides the look's; see `look.transition`), e.g.
+  `dissolve` inside a topic and `cut` where a new point starts. `subtitles: false` on a shot
+  leaves its line without subtitles (a hook whose title already shows the same words).
 - `style`, for the whole video (one look; do not mix):
 
   | style | look | fits |
@@ -80,19 +143,91 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
   | `minimal` | white page, serif titles, hairline frame, page numbers | brands, culture, calm long reads |
   | `cinema` | near-black, letterbox bars, still film grain, vignette, serif type, gold accent, soft focus-pull entrances | history, places, biographies, narrated stories |
 
-  `brand` and `date` (top level) fill the `news` header. `theme` overrides the style's
+  `brand` and `date` (top level, e.g. "3月8日"; no date unless set) fill the `news` header. `theme` overrides the style's
   colours: `bg`, `fg`, `accent`, `accent2`, `muted` (e.g. the user's brand colour as
   `accent`). The style also sets the subtitles' look; `subtitles.style` overrides it.
   `paper` and `bold` need the fonts: `vf.py setup --install` once (or `types/explainer/fonts/get-fonts.sh`).
+- `look` (top level, optional): a skill's own look, as data. It starts from a style (`base`)
+  and changes only what you give; a skill made from a reference video carries one in
+  `skill.json` (`explainer.look`), and `vf use` / `explainer.py new --skill` copy it in.
+  Picture files it names live in the skill (or project) folder, e.g. `look/paper.jpg`.
+  Without `look` nothing changes. Every key is optional:
+
+  | key | what | values |
+  |---|---|---|
+  | `name` | what the look is called where people choose skills (the gallery's 画面风格) | a few characters, e.g. `黑底皱纸`; without it the gallery says 自定（以 base 为底） |
+  | `base` | the style it starts from | a style above |
+  | `colors` | the palette | `bg`, `fg`, `accent`, `accent2`, `muted`, `card`, `line` (#hex or rgba) |
+  | `fonts` | `title`, `body`, `number` | `sans`, `serif`, `kai` (霞鹜文楷), `smiley` (得意黑), `mono`, `brush` (马善政毛笔), `round` (站酷快乐体), `block` (站酷庆科黄油体) |
+  | `title` | how titles and big numbers are set | `weight` (100–900), `italic`, `stroke` (colour) + `strokeWidth` (em, 0.06), `shadow` (`soft`, `hard`, `glow`, `none`) + `shadowColor`, `spacing` (em), `color`, `align: "center"`, `valign: "middle"` (a cover's title in the middle of the frame), `bar: false` (no line under a cover's title), `scale` (size × this) |
+  | `number` | big figures | `scale`, `color` (default: the accent) |
+  | `keyword` | the keyword layout's word | `scale` (default: `title.scale`) |
+  | `mark` | the `**…**` words | `color`, `marker` (highlighter), `underline`, `box` |
+  | `kicker` | the small tag over a title | `pill`, `box`, `outline`, `tag`, `plain`, `label` (a bold line in the text colour, like "总长度：" over a figure) |
+  | `picture` | photos | `radius`, `border` (shares of the short side), `borderColor`, `shadow` (`soft`/`hard`/`glow`/`none`), `layout` (`framed`, `full`), `dim` (0–0.95 darker), `saturate` (0 grey … 1 as is … 2), `blur` (share of the short side), `shade` (0–1: how dark the cover's shade behind its title is; 1 the usual; a low one still keeps a soft dark pool behind the title) |
+  | `background` | behind everything | `kind`: `solid`, `gradient`, `radial`, `dots`, `grid`, `lines`, `stripes`, `crumple` (crumpled paper: a new sheet each shot, drifting; `vary: false` keeps one sheet, `drift: 0` stills it), `paper`, `noise`, `image`; `color` (or `colors`, a list: base first, then the pattern's colour), `angle`, `size`, `amount`, `seed`; `image` + `fit` (`cover`/`contain`/`tile`) + `position`; extras on any kind: `dim`, `tint`, `vignette`, `grain` (0–1) |
+  | `window` | the layouts draw inside this rectangle (a template's picture window) | `x`, `y`, `w`, `h` (shares of the frame), `radius`, `border`, `borderColor`, `shadow`, `bg`, `subs` (`below` default, or `inside`) |
+  | `decor` | things drawn on every shot (list) | `kind`: `rect`, `image` (`src`), `bar`, `text`, `frame`, `letterbox`, `progress`, `page`, `film` (sprocket bands around the window, or at `top` and `bottom`: the y of each band's top edge; `numbers: true` prints film edge numbers under the bottom band's holes; `hole` the holes' colour); `x`, `y`, `w`, `h` (shares), `color`, `opacity`, `z` (`under`/`over` the layout), `on` (only these layouts); `text` may hold `{brand}`, `{date}`, `{title}`, `{n}`, `{count}`, with `size` (share of the short side), `font`, `color`, `stroke`, `weight`, `align` |
+  | `enter` | how words and pictures come in | `rise`, `slide`, `soft`, `wipe`, `pop`, `fade`, `cine`, `zoom`, `type` (typed on), `none` |
+  | `speed` | entrances faster (>1) or slower | 0.25–4 |
+  | `transition` | between shots | `cut`, `flash`, `dip`, `zoom`, `slide`, `push`, `blur`, `dissolve` (the last frame of the shot before fades into this one, 0.5 s) |
+  | `subtitles` | the burned-in lines | `x`, `y` (centre, shares), `size` (font size as a share of the short side), `color`, `stroke`, `strokeWidth` (× the usual), `box` + `boxColor` + `boxOpacity`, `bold`, `font` |
+  | `keep_decor` | keep the base style's own header, grid or bars as well | `true` |
+
+  `vf skill study` measures a reference and writes the measurable part (`look-draft.json`:
+  colours, subtitle place and size, background kind, a window, bars); `explainer.py check`
+  validates a look; `vf skill compare` puts a trial beside its reference.
 - `voice`: `voice.py speakers` lists the preset voices; `mode design` describes a new
   voice in words; `mode clone` copies a recording the user owns or has the right to use.
-  Never clone a real person's voice without their consent.
+  Never clone a real person's voice without their consent. `voice.rate` (0.7–1.5) plays every
+  line faster or slower with the pitch kept, for when `instruct` ("语速偏快") is not enough to
+  match a pace; changing it re-times every shot but synthesizes nothing again. `voice.trim: true`
+  cuts the silence the voice leaves around each line and shortens its pauses at commas to 0.15 s
+  as heard, so `gap` alone is the pause between lines (for a voice that never stops).
+  `voice.loudness` (LUFS) levels the whole voice-over to that loudness with its peaks held under
+  -1 dB; without it the voice is levelled to -14 LUFS, where short videos play (a voice as
+  synthesized is -20 to -26). Changing it synthesizes and draws nothing again: each shot only
+  gets its sound anew.
+- `music` (top level, optional): music under the voice, on its own track in the editor:
+  `{"src": "media/music/x.mp3", "under": 19, "fade": 1.5, "credit": "…"}`. `under` puts the
+  music's quieter moments that many dB under the voice while it speaks, both measured at build
+  the way `vf skill study` measures a reference (so the number its script.md suggests lands);
+  or give `volume` (0–2) instead. A music-only ending wants a short `fade` (1–1.5 s). `start` skips into the piece, `fade` / `fade_in` are
+  seconds. Only music the user owns or may use: their own, or a free licence (CC0, public domain,
+  CC BY with `credit`); never the reference video's music. `vf music DIR "guzheng"` searches
+  Wikimedia Commons for free pieces (length, loudness, a rough tempo, a waveform sheet) and
+  `vf music DIR --pick N` sets `src`, `credit` and `source`; with neither `volume` nor `under` the
+  music plays 18 dB under the voice. `vf status DIR` lists the credits the film owes.
+- `sfx` (top level, on by default): sound effects on their own editor track, 音效, placed at every build
+  where layout.html reveals something: a soft whoosh into every cut (loudest just before it, silent 0.03 s
+  after it, so the next line's first word is heard clean); a hit when a `cover` or `headline`
+  title comes in; a pop when a `keyword` lands, a `number` stops counting, a `chart`'s highlighted bar is
+  full, a `compare`'s VS appears or a `line` reaches its `active` point; a ding when a `rank` entry is named,
+  a `tier` tile lands, a `qa` answer comes or a `route` reaches its `active` stop (by default the last); a
+  tick for each point of a `list`, `timeline` or `grid`, each card of `steps` and each value or stop of a
+  `line` or `route`, on the moments those come up. At most one sound in 0.6 s, but a tick may come 0.25 s
+  after another (of two closer than that, the first in hit, ding, pop, whoosh, tick stays), each about 16 dB
+  under the voice (ticks 19). A shot's own `"sfx": [{"at": 1.2, "kind": "pop"}]` (seconds into the shot;
+  `tick`, `pop`, `ding`, `whoosh`, `hit`) adds sounds the page cannot know of, such as the moments of a
+  clip drawn by code; those always stay. `{"volume": 0.5}` makes them all 6 dB
+  quieter (0–4); `"sfx": false` leaves them out (a skill can say either in its `explainer` block). A
+  rebuild keeps what the user did to them in the editor: a volume, a move, a deletion, the track muted.
+  The sounds are `types/explainer/sfx/<kind>.ogg` (CC0, see CREDITS.md there).
+- `export` (top level, optional; copied into project.json): every export carries a small 「AI生成」 on a
+  see-through dark plate in the top-right corner (it reads on white and cream pages too) and an AIGC note in
+  the file's comment, as platforms ask of AI-made videos; leave it on (`"ai_mark": false` takes the mark off
+  the picture, the note stays). The picture is H.264 in TV range, tagged BT.709, as phones and platforms
+  expect. The finished mix is brought to -14 LUFS unless it is within 0.5 LU already with its peaks at or
+  under -1 dBTP (`"loudness": -16` another level, `false` the sound as mixed). A subtitle over a light or
+  busy picture gets a see-through rounded plate behind it (all of a shot's subtitles alike; calm dark
+  pictures stay bare): `"subtitles": {"box": "auto"}` is the default, `true` puts one behind every
+  subtitle, `false` none (a subtitle style's own `box` is drawn either way).
 - `pause_after` lengthens the silence after a line (a beat before a reveal).
 
 ## 3. Pictures
 
-Give each shot (or `items` entry) that needs a picture a `search` (English finds more),
-then:
+Give each shot (or `items` entry) that needs a picture a `search` (English finds more; a word
+layout's picture goes behind its words, a `route`'s is its map), then:
 
 1. `explainer.py pictures PROJECT` searches every slot that has a `search` and no `image`
    (Pexels when PEXELS_API_KEY_FILE is set, else Wikimedia Commons: free, no key, each file
@@ -104,10 +239,25 @@ then:
    about, anything that misleads.
 3. `explainer.py pick PROJECT s01=2 s03.1=4 …` copies the picks to `media/`, sets `image`
    and `source`, and rebuilds each shot's `credit` line from the licenses that ask for one
-   (CC BY, CC BY-SA…; public domain and CC0 need none). Set `focus` if the subject is
-   off-centre. A pick that does not exist changes nothing and says which ones do.
+   (CC BY, CC BY-SA…; public domain and CC0 need none; it shows small at the bottom right, over a
+   look's bars). Set `focus` if the subject is off-centre. A pick that does not exist changes nothing
+   and says which ones do.
 
 Single searches by hand: `search_media.py images "<query>" --out media/search/<shot>`.
+
+**Moving clips.** A shot's own picture can be a clip instead (an animal moving, a machine
+working, waves, a street, a rocket leaving): a few per video lift it a lot, where the line is
+about something that moves. `explainer.py pictures PROJECT --videos --only s04,s07` searches
+clips with each shot's `search` (Pexels with its key, else Wikimedia Commons: free licences
+only, 90 s at most); the sheet shows each clip's poster and length. Look at it the same way,
+then `pick` as usual: a clip sets `video` (the clip) and `image` (its poster, for previews),
+with the credit. The clip plays from its start, or from `video_start` (seconds) if the good
+part comes later; one shorter than the shot plays a little slower, then holds its last frame.
+Items cannot hold clips. The footage moves by itself, so the shot's `motion` defaults to
+`none` (a framed clip, in a `split` or `headline`, still drifts a little). Upright and square clips fill a portrait frame; a wide clip fills it only by cropping to
+its middle third (set `focus`), so give a wide clip a layout with a framed picture (`split`,
+`headline`, `number`) or a landscape video. Picking a picture for the shot again drops the
+clip. Clips are big (5–50 MB each): search only the shots that need one.
 
 If nothing fits after two or three queries, make one with the image model (say so in the
 credit: "AI 生成") or ask the user for theirs. A picture of a real event or person must be
@@ -117,6 +267,7 @@ real, not generated.
 
 ```
 explainer.py check PROJECT                    what is missing
+cn_digits.py PROJECT                          the subtitles whose numbers show as digits
 explainer.py still PROJECT s03                one frame to look at (render/still-s03.jpg)
 explainer.py build PROJECT [--via PREFIX]     voice + render + project.json
 editor.py PROJECT                             the editable result
@@ -146,6 +297,7 @@ made again, and the editor reloads by itself.
 | bigger title, other colours | `title`, `size`, `theme` |
 | another look for the whole video | `style` (every shot again; the voice is kept) |
 | a subtitle's wording only | nothing: the user edits it in the editor; a rebuild keeps it |
+| a number shown wrong in a subtitle | that shot's `show` ({"<as said>": "<as shown>"}) |
 
 A rebuild replaces the main track (trims and version picks made in the editor on the
 shots); texts and music the user added are kept, and so are subtitles they rewrote.

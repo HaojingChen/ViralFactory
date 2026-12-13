@@ -73,6 +73,14 @@
         <b><span lang="en">One-Minute Brief</span><span lang="zh">一分钟看懂</span></b>
         <span class="tl"><span lang="en">The background of one story, at a news pace</span><span lang="zh">新闻快报的节奏，讲清一件事的来龙去脉</span></span>
       </button></li>
+      <li><button role="tab" type="button" class="skill" data-skill="fallacy-debunk" data-video="media/skills/fallacy-debunk.mp4" data-poster="media/skills/fallacy-debunk.jpg" style="--acc:#ef4444">
+        <b><span lang="en">Fallacy Debunk</span><span lang="zh">谬误拆解</span></b>
+        <span class="tl"><span lang="en">A belief that feels right, tested with numbers and a twist</span><span lang="zh">一个看似成立的结论，用数字和图一步步推翻</span></span>
+      </button></li>
+      <li><button role="tab" type="button" class="skill" data-skill="history-film" data-video="media/skills/history-film.mp4" data-poster="media/skills/history-film.jpg" style="--acc:#b9722f">
+        <b><span lang="en">History Film</span><span lang="zh">胶片冷知识</span></b>
+        <span class="tl"><span lang="en">A figure's lesser-known facts, in a carved-wood film frame</span><span lang="zh">历史人物的冷知识，装进一格木纹胶片里</span></span>
+      </button></li>
       <li><button role="tab" type="button" class="skill" data-skill="recast" style="--acc:#8b5cf6">
         <b><span lang="en">Recast</span><span lang="zh">真人换角</span></b>
         <span class="tl"><span lang="en">Your clip, with your own characters in it</span><span lang="zh">保留原片的动作和镜头，把角色换成你的人</span></span>
@@ -97,20 +105,22 @@
       <button class="sound" id="sound" type="button"><span class="off"><span lang="en">Sound on</span><span lang="zh">打开声音</span></span><span class="onx"><span lang="en">Sound off</span><span lang="zh">关闭声音</span></span></button>
     </div>
     <div class="caption" aria-live="polite">
-      <p data-for="quick-science"><span lang="en">Example: why an octopus has three hearts. 57 seconds, narrated in Chinese.</span><span lang="zh">示例：章鱼为什么有三颗心，57 秒。</span></p>
-      <p data-for="ranking" hidden><span lang="en">Example: the five largest planets. 49 seconds, narrated in Chinese.</span><span lang="zh">示例：太阳系最大的五颗行星，49 秒。</span></p>
-      <p data-for="study-notes" hidden><span lang="en">Example: the forgetting curve. 44 seconds, narrated in Chinese.</span><span lang="zh">示例：艾宾浩斯遗忘曲线，44 秒。</span></p>
+      <p data-for="quick-science"><span lang="en">Example: why an octopus has three hearts. 52 seconds, narrated in Chinese.</span><span lang="zh">示例：章鱼为什么有三颗心，52 秒。</span></p>
+      <p data-for="ranking" hidden><span lang="en">Example: the five largest planets. 39 seconds, narrated in Chinese.</span><span lang="zh">示例：太阳系最大的五颗行星，39 秒。</span></p>
+      <p data-for="study-notes" hidden><span lang="en">Example: the forgetting curve. 42 seconds, narrated in Chinese.</span><span lang="zh">示例：艾宾浩斯遗忘曲线，42 秒。</span></p>
       <p data-for="tech-decoded" hidden><span lang="en">Example: how a QR code is read. 47 seconds, narrated in Chinese.</span><span lang="zh">示例：二维码是怎么工作的，47 秒。</span></p>
-      <p data-for="history-story" hidden><span lang="en">Example: the Mogao Caves of Dunhuang. 86 seconds, narrated in Chinese.</span><span lang="zh">示例：敦煌莫高窟，86 秒。</span></p>
-      <p data-for="one-minute" hidden><span lang="en">Example: where time zones came from. 39 seconds, narrated in Chinese.</span><span lang="zh">示例：时区是怎么来的，39 秒。</span></p>
+      <p data-for="history-story" hidden><span lang="en">Example: the Mogao Caves of Dunhuang. 61 seconds, narrated in Chinese.</span><span lang="zh">示例：敦煌莫高窟，61 秒。</span></p>
+      <p data-for="one-minute" hidden><span lang="en">Example: where time zones came from. 41 seconds, narrated in Chinese.</span><span lang="zh">示例：时区是怎么来的，41 秒。</span></p>
+      <p data-for="fallacy-debunk" hidden><span lang="en">Example: the birthday paradox. 49 seconds, narrated in Chinese.</span><span lang="zh">示例：生日悖论，49 秒。</span></p>
+      <p data-for="history-film" hidden><span lang="en">Example: Emperor Huizong of Song. 55 seconds, narrated in Chinese.</span><span lang="zh">示例：宋徽宗的冷知识，55 秒。</span></p>
       <p data-for="recast" hidden><span lang="en">The same clip, with the same shots, timing and camera, and your own characters in it. Needs a video model, on your GPU or hosted.</span><span lang="zh">同一段视频，镜头、节奏和运镜都不变，人换成你自己的角色。需要视频模型，用自己的显卡或云端都可以。</span></p>
     </div>
   </div>
 </section>
 
 <p class="runs">
-  <span lang="en">Runs on Linux, macOS and Windows, with Codex or Claude Code. Explainers need no GPU and cost nothing beyond your agent. Open source under the MIT license.</span>
-  <span lang="zh">支持 Linux、macOS 和 Windows，配合 Codex 或 Claude Code 使用。讲解类视频不需要显卡，除了 Agent 本身的用量不花别的钱。MIT 协议开源。</span>
+  <span lang="en">Runs on Linux, macOS and Windows, with Codex or Claude Code. Explainers need no GPU and cost nothing beyond your agent; music and sound effects are included. Open source under the MIT license.</span>
+  <span lang="zh">支持 Linux、macOS 和 Windows，配合 Codex 或 Claude Code 使用。讲解类视频不需要显卡，除了 Agent 本身的用量不花别的钱，配乐和音效都自带。MIT 协议开源。</span>
 </p>
 
 <!-- ============================================================ two outputs -->
@@ -273,48 +283,103 @@ py scripts/vf.py studio $HOME\my-videos</code></pre>
     <summary><span lang="en">Picture credits for the example videos</span><span lang="zh">示例视频的图片出处</span></summary>
     <div class="cols">
     <div><h4><span lang="en">Quick Science: why an octopus has three hearts</span><span lang="zh">冷知识科普：章鱼为什么有三颗心</span></h4><ul>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_03.jpg">H. Zell</a>, CC BY-SA 3.0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Red_Blood_Cell.jpg">Arek Socha</a>, CC0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Octopus_in_aquarium.jpg">Vincent Niochet</a>, CC BY-SA 4.0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_-_5918.jpg">Amada44</a>, CC BY-SA 3.0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Three_Times_the_Love_%E2%99%A5%E2%99%A5%E2%99%A5_(48955284726).jpg">LASZLO ILYES from Cleveland, Ohio, USA</a>, CC BY 2.0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Enteroctopus_dolfeini.jpg">NOAA/R. N. Lea</a>, Public domain</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Img_octopus_arm_and_suckers_057513.jpg">Henryhartley</a>, CC BY 3.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Pulpo_com%C3%BAn_(Octopus_vulgaris),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_33.jpg">Diego Delso, CC BY-SA 4.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Octopus_Vulgaris_-_Poulpe_commun.webm">Ericsfr, CC BY-SA 4.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Red_Blood_Cell.jpg">Arek Socha, CC0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Octopus_in_aquarium.jpg">Vincent Niochet, CC BY-SA 4.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Sealife-Munich-Octopus.ogv">MartinThoma, CC0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Anatomie_Oktopus.webm">ZDF/Terra X/N. Bergenthal/O. Roetz/WENDEVARGA/Michel Cren Pietsch, CC BY 4.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_Merculiano.jpg">Comingio Merculiano (1845-1915) in Jatta Giuseppe (1860-1903), Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Krake_(Octopus_vulgaris)_im_Roten_Meer._%C3%84gypten._%D0%9E%D1%81%D1%8C%D0%BC%D0%B8%D0%BD%D0%BE%D0%B3_%D0%B2_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%BC_%D0%BC%D0%BE%D1%80%D0%B5_DSCF1712.webm">Kora27, CC BY-SA 4.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_-_5919.ogg">Amada44, CC BY-SA 3.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Octopus_aquarius_Milano.jpg">Bramfab, CC BY-SA 4.0</a></li>
+    <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Doobly Doo — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
     </ul></div>
     <div><h4><span lang="en">Rankings: the five largest planets</span><span lang="zh">排行盘点：太阳系最大的五颗行星</span></h4><ul>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Solar_System_PIA00545.jpg">NASA/JPL</a>, Public domain</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg">NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans</a>, Public domain</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Neptune_Full.jpg">NASA</a>, Public domain</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Uranus2.jpg">NASA/JPL-Caltech</a>, Public domain</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Saturn_global_view_from_Cassini,_rings_open_Better_Colour.png">NASA / JPL-Caltech / SSI / color composite by Gordan Ugarkovic</a>, Public domain</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Jupiter_in_true_color.jpg">NASA</a>, Public domain</li>
+    <li><a href="https://images.nasa.gov/details/GSFC_20180313_Jupiter_m12878_GreatRedSpot">NASA&#x27;s Goddard Space Flight Center (David Ladd), Public domain</a></li>
+    <li><a href="https://images.nasa.gov/details/GSFC_20180927_EPIC_m13056_Products">NASA&#x27;s Goddard Space Flight Center, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Neptune_Full.jpg">NASA, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Exploring_Planet_Uranus_Resource_Page_(SVS20390_-_Shot4_4k_mp4).webm">NASA&#x27;s Scientific Visualization Studio (Walt Feimer, Jenny McElligott, Kim Dongjae, Aaron E. Lepsch), Public domain</a></li>
+    <li><a href="https://images.nasa.gov/details/PIA06193">NASA/JPL/Space Science Institute (Cassini, PIA06193), Public domain</a></li>
+    <li><a href="https://images.nasa.gov/details/GSFC_20190808_HST_m13279_Jupiter">NASA&#x27;s Goddard Space Flight Center (Hubble: NASA, ESA, A. Simon, M.H. Wong), Public domain</a></li>
+    <li><a href="https://images.nasa.gov/details/GSFC_20160212_SDO_m12144_Year6">NASA&#x27;s Goddard Space Flight Center, Public domain</a></li>
+    <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Voice Over Under — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
     </ul></div>
     <div><h4><span lang="en">Study Notes: the forgetting curve</span><span lang="zh">手账知识笔记：艾宾浩斯遗忘曲线</span></h4><ul>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Sias_Library_-_Students_Studying_2017.jpg">Gary Todd</a>, CC0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Ebbinghaus2.jpg">Unknown author</a>, Public domain</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:New_Desk_in_use_(15550685686).jpg">brewbooks from near Seattle, USA</a>, CC BY-SA 2.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Ebbinghaus2.jpg">Unknown author, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Waltham_pocket_watch.webm">JayCubby, CC BY-SA 4.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Studying_for_a_Biochemistry_exam_-_Flickr_-_brewbooks.jpg">brewbooks from near Seattle, USA, CC BY-SA 2.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Aerra%27s_Films_of_the_Ordinary_IX_--_Dixon_Ticonderoga_Eraser.webm">Aerra Carnicom, CC BY-SA 4.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Tarjetas_para_aprender_vocabulario.jpg">Amoline2000, CC BY-SA 4.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Person_writing_in_a_notebook_while_sitting_at_a_desk.jpg">Shixart1985, CC BY 2.0</a></li>
+    <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Study And Relax — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
     </ul></div>
     <div><h4><span lang="en">Tech Decoded: how a QR code is read</span><span lang="zh">硬核科技拆解：二维码是怎么工作的</span></h4><ul>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Geely_assembly_line_in_Beilun,_Ningbo.JPG">Siyuwj</a>, CC BY-SA 3.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:HK_%E9%87%91%E9%90%98%E6%B8%AF%E9%90%B5%E7%AB%99_Admiralty_MTR_Station_big_QR_Code_wall_April_2021_SS2_01.jpg">CWMBOA WLAIMEU 336, CC BY-SA 4.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Denso_903.jpg">Ocdp, CC0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Passengers_exit_or_enter_Wuhan_Metro_system_by_QR_code_(3).jpg">Painjet, CC BY-SA 4.0</a></li>
+    <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Brain Dance — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
     </ul></div>
     <div><h4><span lang="en">History Stories: the Mogao Caves</span><span lang="zh">人文历史解说：敦煌莫高窟</span></h4><ul>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Caves_Exterior_And_Chambers.jpeg">Flickr user: eviltomthai</a>, CC BY 2.0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Reproduced_Mural_of_220_cave,_Mogao_caves,_Dunhuang.jpg">Hiroooooo</a>, CC BY-SA 3.0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Dunhuang_0507_324.jpg">G41rn8</a>, CC BY-SA 4.0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Cave_254_panel.jpg">Ismoon</a>, CC BY-SA 4.0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Dunhuang_mural_flying_apsarasa.jpg">Unknown author</a>, Public domain</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Wang_Yuanlu.jpg">Aurel Stein</a>, Public domain</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Jingangjing.jpg">Unknown author</a>, Public domain</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:HKU_%E9%A6%99%E6%B8%AF%E5%A4%A7%E5%AD%B8_Pokfulam_compus_%E5%9C%96%E6%9B%B8%E9%A4%A8_Main_Library_Building_exhibition_Cave_045_Mogao_Caves_in_art_exhibition_visitors_August_2025_N13P_01.jpg">Haihongu KWAM LaunEC 800</a>, CC0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Caves_(23603212609).jpg">Laika ac from UK, CC BY-SA 2.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Caves_(23675391910).jpg">Laika ac from UK, CC BY-SA 2.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Caves_(23888547351).jpg">Laika ac from UK, CC BY-SA 2.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Bodhisattva._Northern_Wei._Mogao_cave_435.jpg">Ismoon, CC BY-SA 4.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Cave_220_Tang_Dynasty_emperor_and_officials_%E8%8E%AB%E9%AB%98%E7%AA%9F220%E7%AA%9F%E4%B8%9C%E5%A3%81%E9%97%A8%E5%8C%97_%E5%88%9D%E5%94%90%E5%90%9B%E8%87%A3%E5%B8%9D%E7%8E%8B.jpg">Unknown author, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Cave_465,_bow_harp.jpg">unknown Yuan Dynasty artist, 1271–1368, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Grotta_nr_275.JPG">Bairuilong, CC BY-SA 4.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Western_Wei_Dynasty_in_Feitian,_Cave_285,_konghou_player.jpg">unknown artist, circa 535-557 A.D, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Wang_Yuanlu.jpg">Aurel Stein[1], Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Paul_Pelliot_examining_manuscripts_in_Cave_17_at_Mogao_Caves_in_1908.jpg">Charles Nouette (1869-1910), Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Jingangjing.jpg">Diamond Sutra (868), British Library, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Caves_(23344276603).jpg">Laika ac from UK, CC BY-SA 2.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Caves,_cave_159_musicians.jpg">Unknown painter, Mid-Tang Dynasty, Public domain</a></li>
+    <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
     </ul></div>
     <div><h4><span lang="en">One-Minute Brief: where time zones came from</span><span lang="zh">一分钟看懂：时区是怎么来的</span></h4><ul>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Grand_Trunk_Railway_clock_in_Kingston_train_station.jpg">Mr Serjeant Buzfuz</a>, CC0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Sundial,_Meissen_(P1100892).jpg">Matti Blume</a>, CC BY-SA 4.0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Wakataka_steam_locomotive_at_The_19th_Century_Hall_002.jpg">Brakeet</a>, CC0</li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Tourists_taking_pictures_at_Prime_Meridian_monument,_Greenwich_Observatory,_London.jpg">Daniel Case</a>, CC BY-SA 3.0</li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:A_Trip_Down_Market_Street_(1906).webm">Miles Brothers, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Lama_Temple,_Peking,_by_Harold_Stephen_Bucklin,_c._1923-1924,_from_the_Digital_Commonwealth_-_commonwealth_8w32tx991.jpg">Harold Stephen Bucklin, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Spinning_Earth_with_clouds,_atmosphere,_and_night_lights_(SVS5570).webm">NASA Scientific Visualization Studio, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:L%27Arriv%C3%A9e_d%27un_train_en_gare_de_La_Ciotat_(1897)_par_les_fr%C3%A8res_Lumi%C3%A8re.webm">Lumière Brothers, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Shepherd_Gate_clock_2011_2.jpg">Perituss, CC0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:World_Time_Zones_Map(1).png">UnaitxuGV, Heitordp and others, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:%E5%8C%97%E4%BA%AC%E7%94%B5%E6%8A%A5%E5%A4%A7%E6%A5%BC,_2020.jpg">維基小霸王, CC BY-SA 4.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:World.topo.2004-09.png">NASA Goddard Space Flight Center (Reto Stöckli), Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Earth%E2%80%99s_Terminator_Swaying_Throughout_the_Year_(CIRA_2025-03-20_-_terminator_portrait).webm">GOES imagery: CSU/CIRA &amp; NOAA, Public domain</a></li>
+    <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Easy Lemon — Kevin MacLeod (incompetech.com) / Wikimedia Commons / CC BY 3.0</li>
+    </ul></div>
+    <div><h4><span lang="en">Fallacy Debunk: the birthday paradox</span><span lang="zh">谬误拆解：生日悖论</span></h4><ul>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Italy_-_birthday_cake_with_candles_4.jpg">Francesca Cesa Bianchi, Milano, CC BY-SA 3.0 it</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:WallCalendar.jpg">Claudio Elias, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Mathematics_(cryptography)_on_a_blackboard.jpg">David Malone, CC BY 4.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Coin_Toss_(3635981474).jpg">ICMA Photos, CC BY-SA 2.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Sparklers_-_tokyo_-_2020_8_11.webm">Nesnad, CC BY-SA 4.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Optical_illusion_on_the_floor_of_the_Duomo_Firenze_(61458).jpg">Rhododendrites, CC BY-SA 4.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Class_of_South_School,_ca._1900_-_DPLA_-_68e5c7e580743ef0e1a7ba6a11dbe4ac.jpg">unknown author, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Enigma-IMG_0487-black.jpg">Rama, CC BY-SA 2.0 fr</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:TooManyPigeons.jpg">BenFrantzDale, McKay, CC BY-SA 3.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Italy_-_birthday_cake_with_candles_5.jpg">Francesca Cesa Bianchi, Milano, CC BY-SA 3.0 it</a></li>
+    <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Half Mystery — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
+    </ul></div>
+    <div><h4><span lang="en">History Film: Emperor Huizong of Song</span><span lang="zh">胶片冷知识：宋徽宗</span></h4><ul>
+    <li><a href="https://commons.wikimedia.org/wiki/File:%E7%91%9E%E9%B9%A4%E5%9B%BE%EF%BC%88%E4%BA%AE%E7%89%88%EF%BC%89.jpg">Emperor Huizong of Song, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:HuizongHui.jpg">Unknown court painter, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Songhuizong4.jpg">Emperor Huizong of Song, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Songhuizong.jpg">Zhao Ji, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:%E8%B5%B5%E4%BD%B6%E8%8A%99%E8%93%89%E9%94%A6%E9%B8%A1%E5%9B%BE%E8%BD%B4.png">Emperor Huizong of Song, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Songhuizong5.jpg">Emperor Huizong of Song, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Wang_Ximeng._A_Thousand_Li_of_Rivers_and_Mountains._(Complete,_51,3x1191,5_cm)._1113._Palace_museum,_Beijing.jpg">Cai Jing (蔡京) colophon, Wang Ximeng scroll, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Songhuizong6.jpg">Emperor Huizong of Song, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Along_the_River_During_the_Qingming_Festival_(detail_of_original).jpg">Zhang Zeduan, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:%E7%8E%89%E7%8E%B2%E7%8F%91.jpg">钉钉, CC BY-SA 4.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E6%9D%BE%E5%8D%95%E8%86%80%E6%93%92%E6%96%B9%E8%85%8A.jpg">Qing dynasty Wuqiang New Year print, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Bianjing_city_gate.JPG">Zhang Zeduan, Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg">NASA Goddard Space Flight Center (Blue Marble), Public domain</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Songhuizong_cropped_%E8%B5%B5%E4%BD%B6%E5%90%AC%E7%90%B4%E5%9B%BE%E8%BD%B4.jpg">Emperor Huizong of Song, Public domain</a></li>
+    <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Shenyang — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
     </ul></div>
     </div>
-    <p><span lang="en">All pictures are from Wikimedia Commons and are used under the licence shown; each is also credited inside its video.</span><span lang="zh">所有图片均来自 Wikimedia Commons，按所示许可使用，并在视频里标注了出处。</span></p>
+    <p><span lang="en">All pictures and clips are from Wikimedia Commons or NASA and are used under the licence shown; the music is free to use with credit. Each is also credited inside its video.</span><span lang="zh">所有图片和视频片段均来自 Wikimedia Commons 或 NASA，按所示许可使用，配乐可免费使用并署名；出处也都标注在视频里。</span></p>
   </details>
   <p><span lang="en">Recast only footage you own or have permission to use. ViralFactory does not remove watermarks, logos or platform marks from footage.</span><span lang="zh">请只对你拥有或已获授权的视频换角。ViralFactory 不去除视频里的水印、台标或平台标识。</span></p>
   <p><a href="https://github.com/HaojingChen/ViralFactory">GitHub</a> <span class="sep" aria-hidden="true"></span> <a href="https://github.com/HaojingChen/ViralFactory/blob/main/LICENSE"><span lang="en">MIT License</span><span lang="zh">MIT 协议</span></a> <span class="sep" aria-hidden="true"></span> © 2026 ViralFactory</p>

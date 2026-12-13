@@ -1,6 +1,6 @@
 ---
 name: vf-ranking
-description: "排行盘点（ViralFactory 技能）：TOP 榜和从夯到拉，一个一个砸进去。撞色大字、贴纸和排名动画，倒数揭晓或按档位一个个砸进榜单。适合盘点、对比、谁最强。 Makes a voice-over explainer video (9:16/16:9, MP4, about a minute) from a topic or the user's own script: a local TTS voice, real pictures, code-drawn shots and subtitles. Use it when the user asks for a 排行盘点 video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf)."
+description: "排行盘点（ViralFactory 技能）：TOP 榜和从夯到拉，一个一个砸进去。撞色大字、贴纸和排名动画，倒数揭晓或按档位一个个砸进榜单。适合盘点、对比、谁最强。 Makes a voice-over explainer video (9:16/16:9, MP4, under a minute) from a topic or the user's own script: a local TTS voice, real pictures, code-drawn shots and subtitles. Use it when the user asks for a 排行盘点 video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf)."
 ---
 
 # 排行盘点 (ranking) — a ViralFactory skill
@@ -29,30 +29,77 @@ script shot by shot when done.
 
 ## How to write it
 
-A ranking by one measurable standard, revealed one entry at a time. Two shapes:
+A ranking by one measurable standard, revealed one entry at a time: 8–10 lines (one line a
+shot), 35–45 seconds. Fast and punchy, like a countdown show: the voice is played at 1.24× with
+its pauses cut, so keep lines to 10–30 characters and say each entry's figure in its own line.
 
-- **TOP N** (3–7 entries): count down from the last place to No. 1. Each entry is a `rank`
-  shot (`rank`, `title` = the name, `label` = its figure, `image`); the figure may also get
-  a `number` shot. End with a `chart` of all entries.
-- **Tier board (从夯到拉)**: every entry is a `tier` shot. `tiers` are the tier names (default
-  夯 / 顶级 / 人上人 / NPC / 拉完了; S/A/B/C/D also fine). Each shot lists *all* entries placed so
-  far in `items` [{label, image, tier}], the new one last: it lands this shot. Say the
-  entry's figure in the line ("番石榴，每一百克 228 毫克，直接夯！").
+Use only these layouts: `cover`, `photo`, `rank`, `tier`, `chart`, `split`. Leave `theme` empty:
+in `bold` every shot takes the next bright page colour, and a fixed `bg` or `accent` turns every
+page one colour or hides the `**…**` mark on a page of its own colour.
 
-Structure: hook with the standard and a teaser (`cover` / `keyword`) → the entries → a
-summary (`chart` or the full board) → call to action.
+Two shapes:
+
+**TOP N** (3–7 entries; `examples/planets.json`, 8 shots, 39 s): a `cover` hook → one `rank`
+shot per entry, from the last place up to No. 1 → a `chart` of all of them → a payoff `cover`.
+1. Hook: the `cover` names the list (`kicker` "TOP 5", `title` "太阳系\n最大的**5**颗行星") and the
+   line teases No. 1 with a figure ("第一名大到能装下一千多个地球"). Give it a moving clip of No. 1.
+2. Each entry: `rank` (5 … 1), `title` the name, `label` its figure as printed, the number
+   marked ("约 **4.95 万** 公里，地球的近 4 倍"). The line says rank, name, figure:
+   "第四名，海王星，直径大约四万九千五百公里，是地球的近四倍。" The picture sits in a frame, so a
+   wide clip fits (a planet turning beats a still).
+3. No. 1: `pause_after` 0.45 on the shot before it (a beat) and `transition: "flash"` on it.
+4. `chart`: the entries in the same countdown order, `active` = No. 1 (its bar fills last and
+   glows), one `unit` for all, `pause_after` 0.5. Bars come up as the line names them; a line
+   that names only one or two ("放在一起比一比，木星有地球的十一倍多宽") fills the others in order
+   before them. No picture behind it: in `bold` it is blurred under the page colour and only
+   muddies it.
+5. Payoff: one more surprise that calls back to the hook ("但一个太阳，就能装下一百三十万个地球！"),
+   a `cover` (`kicker` 彩蛋) over a full-frame moving clip (cut upright for 9:16),
+   `transition: "zoom"`, `pause_after` 0.8 so the music closes it.
+
+**Tier board (从夯到拉)** (5–8 entries; `examples/vitamin-c.json`, 9 shots, 35 s): a `photo`
+hook → one `tier` shot per entry → a `split` payoff.
+1. Hook: a question the ending answers ("想补维C，只知道吃橙子？常见水果的维C含量，从夯到拉排一排！")
+   over a `photo` of the whole subject, the standard as `kicker` ("每 100 克").
+2. Each `tier` shot lists *all* entries placed so far in `items` [{`label`, `tier`, `image`}],
+   the new one last: it lands this shot (shown big in a free part of the board, its name on a
+   pill, then dropped into its row with a ding). `label` is name and figure ("番石榴 228mg"); `tier`
+   0 (夯) … 4 (拉完了); `tiers` only for other row names (S/A/B/C/D). The same `title` on every
+   tier shot. The tile drops at about half the shot (2.2 s in at most) whatever the line says,
+   so keep the line short and in this order, name, figure, verdict: "猕猴桃，九十三毫克，顶级！".
+   A line under 3 s gets `pause_after` 0.3 so the tile settles before the cut.
+3. Keep the best for last: the top entry lands in the last tier shot, with `pause_after` 0.45
+   on the shot before it and `transition: "flash"`; its full board is the summary. Its verdict
+   word may get a shot's own sound: `"sfx": [{"at": 3.9, "kind": "hit"}]` on "直接夯爆！"
+   (seconds into the shot).
+4. Payoff: a `split` with a clip, the title answering the hook ("补维C\n别只盯着**橙子**"), the
+   data source as `kicker` ("数据：美国农业部"), `pause_after` 0.8.
 
 Rules:
-- One clear, measurable standard, and say where the numbers come from (in the line or the
-  `credit`): e.g. "按平均直径", "每百克含量（美国农业部数据）".
-- Every number must be right and comparable (same unit, same source).
-- A picture for every entry (Wikimedia Commons for planets, mountains, animals, food).
+- One clear, measurable standard, with its source on screen or in the line ("按赤道直径",
+  "数据：美国农业部"). Every number right and comparable (same unit, same source); check the
+  ratios the lines claim ("四倍多", "十一倍多").
+- Write numbers in the line as they are said (一万两千七百多公里); the subtitle shows digits
+  (12700多公里). Where a subtitle and the words on screen would show one figure two ways, add
+  `show` ({"近四倍": "近4倍"}, {"五颗": "5颗"}).
+- End on the payoff, never on "评论区告诉我" or "关注我".
+- Pictures are real: NASA (images.nasa.gov, public domain) for space, Wikimedia Commons for food,
+  animals and places. Give the hook, No. 1 and the payoff a clip where the thing moves (a planet
+  turning, the Sun). Tier tiles: the thing alone, cut out on a transparent square PNG, with
+  "（抠图）" in its credit. Credit every CC BY / BY-SA picture or clip in the shot's `credit` (a
+  tier shot lists the credits of all its tiles); public domain needs none on screen but keeps its
+  `source`. No living people.
+- Sound comes by itself: a ding as a rank is shown or a tile lands, a whoosh into each cut, a hit
+  on a cover title, music 22 dB under the voice. The export is levelled to about -14 LUFS
+  with 「AI生成」 in the corner; `vf status DIR` lists the credits (the music's CC BY too) for the post.
 
 ## Look and voice (already set by `vf new`)
 
 - style `bold` (撞色)
-- voice Vivian: 热情有活力，像在主持盘点节目，揭晓时加重语气
+- voice Vivian: 热情有活力，像在主持盘点节目，揭晓时加重语气; played at 1.24× (keep it); silence around lines cut (trim); loudness -14 LUFS
+- music under the voice: Voice Over Under — Kevin MacLeod (incompetech.com), CC BY 4.0, 22 dB under it (keep it, or `vf music` for another piece of the same kind)
 - subtitles at most 13 characters a line
+- 0.15 s between lines
 
 ## Examples
 

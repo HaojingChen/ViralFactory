@@ -4,8 +4,9 @@
  "version": "1.0.0",
  "type": "explainer",
  "tagline": "把一个技术拆开，看清里面的原理",
- "summary": "黑底网格、霓虹光和数据图表，讲清一项技术是怎么工作的。适合芯片、AI、互联网、日常科技。",
+ "summary": "黑底网格、霓虹光，真实硬件画面配代码画的原理动画，讲清一项技术是怎么工作的。适合芯片、AI、互联网、日常科技。",
  "tags": [
+  "科学科普",
   "科技数码",
   "知识"
  ],
@@ -23,8 +24,8 @@
  ],
  "minute": {
   "minutes": [
-   3,
-   5
+   4,
+   8
   ],
   "cost": "本地运行，免费"
  },
@@ -34,31 +35,133 @@
    "mode": "preset",
    "speaker": "Dylan",
    "instruct": "年轻男声，语速稍快，干脆利落，带一点极客的兴奋",
-   "language": "Chinese"
+   "language": "Chinese",
+   "loudness": -14,
+   "rate": 1.01,
+   "trim": true
   },
   "gap": 0.2,
   "subtitles": {
    "on": true,
    "max_chars": 15
+  },
+  "music": {
+   "src": "media/music/brain-dance.mp3",
+   "under": 18,
+   "fade": 1.2,
+   "credit": "Brain Dance — Kevin MacLeod (incompetech.com), CC BY 4.0",
+   "source": {
+    "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300006",
+    "license": "CC BY 4.0"
+   }
   }
  },
  "accent": "#3cf0ff",
  "examples": [
   {
-   "slug": "gpu",
-   "studio": "tech-decoded--gpu",
-   "title": "AI 为什么离不开显卡",
-   "shots": 8,
-   "script": "examples/gpu.json",
-   "poster": "examples/gpu.jpg"
+   "slug": "qrcode",
+   "title": "二维码是怎么工作的",
+   "script": "examples/qrcode.json",
+   "shots": 9,
+   "studio": "tech-decoded--qrcode",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "你每天扫的二维码，到底是怎么被手机读懂的？",
+     "layout": "cover"
+    },
+    {
+     "t": 3.47,
+     "text": "1994年，日本电装公司的工程师原昌宏发明了它，最早用来追踪汽车零件。",
+     "layout": "headline"
+    },
+    {
+     "t": 9.9,
+     "text": "三个角上的大方框叫定位图案，不管你从哪个角度扫，手机都能马上找到它。",
+     "layout": "photo"
+    },
+    {
+     "t": 15.9,
+     "text": "中间的黑白小方块叫模块，黑是1，白是0，信息就写在这里。",
+     "layout": "photo"
+    },
+    {
+     "t": 21.83,
+     "text": "最大的版本有177×177个格子，能装7000多个数字。",
+     "layout": "photo"
+    },
+    {
+     "t": 26.9,
+     "text": "就算被挡住、弄脏了三成，它照样能扫出来。",
+     "layout": "split"
+    },
+    {
+     "t": 30.6,
+     "text": "秘密是里德-所罗门纠错码：多存一份校验数据，丢了一部分也能算回来。",
+     "layout": "split"
+    },
+    {
+     "t": 36.97,
+     "text": "所以扫码就是四步：找定位框，校正角度，读黑白格，纠错解码。",
+     "layout": "photo"
+    },
+    {
+     "t": 43.23,
+     "text": "下次扫码的时候记住，它比你想的聪明得多。",
+     "layout": "photo"
+    }
+   ],
+   "poster": "examples/qrcode.jpg"
   },
   {
-   "slug": "qrcode",
-   "studio": "tech-decoded--qrcode",
-   "title": "二维码是怎么工作的",
-   "shots": 9,
-   "script": "examples/qrcode.json",
-   "poster": "examples/qrcode.jpg"
+   "slug": "gpu",
+   "title": "AI 为什么离不开显卡",
+   "script": "examples/gpu.json",
+   "shots": 8,
+   "studio": "tech-decoded--gpu",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "为什么训练人工智能，离不开显卡？",
+     "layout": "cover"
+    },
+    {
+     "t": 2.97,
+     "text": "CPU 像几个特别聪明的教授，GPU 像几千个只会算术的小学生。",
+     "layout": "compare"
+    },
+    {
+     "t": 8.47,
+     "text": "而人工智能要算的，几乎全是矩阵乘法，也就是一大堆乘法和加法。",
+     "layout": "photo"
+    },
+    {
+     "t": 14.0,
+     "text": "比如一张 RTX 4090，有1.6万多个核心，可以同时开工。",
+     "layout": "number"
+    },
+    {
+     "t": 19.4,
+     "text": "这些乘法彼此不依赖，正好可以全部同时算，这就叫并行。",
+     "layout": "photo"
+    },
+    {
+     "t": 24.6,
+     "text": "2012年，一个叫 AlexNet 的模型，用两张游戏显卡训练，一战成名。",
+     "layout": "split"
+    },
+    {
+     "t": 30.07,
+     "text": "今天的大模型，要成千上万张显卡一起训练好几个月。",
+     "layout": "photo"
+    },
+    {
+     "t": 34.43,
+     "text": "所以说，显卡不是更聪明，而是人多力量大。",
+     "layout": "headline"
+    }
+   ],
+   "poster": "examples/gpu.jpg"
   }
  ]
 }

@@ -10,7 +10,10 @@
   "mode": "preset",
   "speaker": "Uncle_Fu",
   "language": "Chinese",
-  "instruct": "低沉醇厚，语速舒缓，像纪录片旁白一样有故事感"
+  "instruct": "低沉醇厚，语速稍快，像纪录片旁白一样有故事感",
+  "loudness": -14,
+  "rate": 1.2,
+  "trim": true
  },
  "gap": 0.35,
  "subtitles": {
@@ -25,109 +28,155 @@
    "id": "s01",
    "layout": "photo",
    "kicker": "敦煌 · 莫高窟",
-   "title": "沙漠里的\n**七百多个**洞窟",
-   "search": "Mogao Caves exterior",
-   "motion": "right",
+   "title": "沙漠里的\n**700多个**洞窟",
+   "search": "Mogao Caves",
    "line": "沙漠的尽头，一面一千六百多米长的崖壁上，凿着七百多个洞窟。",
    "image": "media/s01.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Mogao_Caves_Exterior_And_Chambers.jpeg",
-    "license": "CC BY 2.0",
-    "credit": "Flickr user: eviltomthai / Wikimedia Commons / CC BY 2.0"
+    "page": "https://commons.wikimedia.org/wiki/File:Mogao_Caves_(23603212609).jpg",
+    "license": "CC BY-SA 2.0",
+    "credit": "Laika ac from UK / Wikimedia Commons / CC BY-SA 2.0"
    },
-   "credit": "Flickr user: eviltomthai / Wikimedia Commons / CC BY 2.0"
+   "credit": "Laika ac from UK / Wikimedia Commons / CC BY-SA 2.0",
+   "video": "media/s01.mp4"
   },
   {
    "id": "s02",
    "layout": "cover",
    "kicker": "人文历史",
    "title": "莫高窟\n**一千六百年**",
-   "search": "Mogao Caves mural",
+   "search": "Mogao Caves nine-storey building",
    "line": "这里，是敦煌莫高窟。",
    "image": "media/s02.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Reproduced_Mural_of_220_cave,_Mogao_caves,_Dunhuang.jpg",
-    "license": "CC BY-SA 3.0",
-    "credit": "Hiroooooo / Wikimedia Commons / CC BY-SA 3.0"
+    "page": "https://commons.wikimedia.org/wiki/File:Mogao_Caves_(23675391910).jpg",
+    "license": "CC BY-SA 2.0",
+    "credit": "Laika ac from UK / Wikimedia Commons / CC BY-SA 2.0"
    },
-   "credit": "Hiroooooo / Wikimedia Commons / CC BY-SA 3.0"
+   "credit": "Laika ac from UK / Wikimedia Commons / CC BY-SA 2.0",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "transition": "dissolve"
   },
   {
    "id": "s03",
    "layout": "photo",
    "title": "公元 **366** 年",
-   "search": "Mogao caves cliff Dunhuang",
+   "search": "Mogao Caves cave cliff",
    "motion": "push",
-   "line": "据碑文记载，公元三六六年，僧人乐僔在这里凿下了第一个洞窟。",
+   "line": "据碑文记载，公元三六六年，僧人乐尊在这里凿下了第一个洞窟。",
    "image": "media/s03.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Dunhuang_0507_324.jpg",
-    "license": "CC BY-SA 4.0",
-    "credit": "G41rn8 / Wikimedia Commons / CC BY-SA 4.0"
+    "page": "https://commons.wikimedia.org/wiki/File:Mogao_Caves_(23888547351).jpg",
+    "license": "CC BY-SA 2.0",
+    "credit": "Laika ac from UK / Wikimedia Commons / CC BY-SA 2.0"
    },
-   "credit": "G41rn8 / Wikimedia Commons / CC BY-SA 4.0"
+   "credit": "Laika ac from UK / Wikimedia Commons / CC BY-SA 2.0",
+   "show": {
+    "乐尊": "乐僔"
+   }
   },
   {
    "id": "s04",
-   "layout": "timeline",
+   "layout": "grid",
    "title": "一千年的接力",
    "items": [
     {
-     "label": "366 年",
-     "text": "乐僔开凿第一窟"
+     "image": "media/s04.1.jpg",
+     "label": "北魏 · 第 435 窟",
+     "focus": [
+      0.5,
+      0.25
+     ],
+     "search": "Mogao cave 435 bodhisattva Northern Wei",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Bodhisattva._Northern_Wei._Mogao_cave_435.jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Ismoon / Wikimedia Commons / CC BY-SA 4.0"
+     }
     },
     {
-     "label": "北魏至隋",
-     "text": "洞窟越凿越多"
+     "image": "media/s04.2.jpg",
+     "search": "Mogao Cave 220 Tang emperor and officials",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Mogao_Cave_220_Tang_Dynasty_emperor_and_officials_%E8%8E%AB%E9%AB%98%E7%AA%9F220%E7%AA%9F%E4%B8%9C%E5%A3%81%E9%97%A8%E5%8C%97_%E5%88%9D%E5%94%90%E5%90%9B%E8%87%A3%E5%B8%9D%E7%8E%8B.jpg",
+      "license": "Public domain",
+      "credit": "Unknown author / Wikimedia Commons / Public domain"
+     },
+     "label": "初唐 · 第 220 窟"
     },
     {
-     "label": "唐代",
-     "text": "开凿达到鼎盛"
-    },
-    {
-     "label": "元代",
-     "text": "最后一批洞窟"
+     "image": "media/s04.3.jpg",
+     "search": "Mogao Cave 465 bow harp Yuan",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Mogao_Cave_465,_bow_harp.jpg",
+      "license": "Public domain",
+      "credit": "unknown Yuan Dynasty artist, 1271–1368 / Wikimedia Commons / Public domain"
+     },
+     "label": "元代 · 第 465 窟"
     }
    ],
-   "line": "此后一千年，从北魏、隋唐到元代，人们不停地在这里开凿、绘画。"
+   "line": "此后一千年，从北魏、隋唐到元代，人们不停地在这里开凿、绘画。",
+   "credit": "Ismoon / Wikimedia Commons / CC BY-SA 4.0",
+   "show": {
+    "一千年": "一千年"
+   },
+   "transition": "dissolve"
   },
   {
    "id": "s05",
    "layout": "number",
-   "number": "45,000㎡",
-   "label": "壁画面积；彩塑另有 **2400** 多身",
-   "search": "Mogao Cave 254 mural",
+   "search": "Mogao cave 275",
    "line": "今天保存下来的壁画有四万五千多平方米，彩塑两千四百多身。",
    "image": "media/s05.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Mogao_Cave_254_panel.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Grotta_nr_275.JPG",
     "license": "CC BY-SA 4.0",
-    "credit": "Ismoon / Wikimedia Commons / CC BY-SA 4.0"
+    "credit": "Bairuilong / Wikimedia Commons / CC BY-SA 4.0"
    },
-   "credit": "Ismoon / Wikimedia Commons / CC BY-SA 4.0"
+   "credit": "Bairuilong / Wikimedia Commons / CC BY-SA 4.0",
+   "kicker": "今天保存下来的壁画",
+   "number": "45,000多㎡",
+   "label": "彩塑 **2400** 多身",
+   "show": {
+    "四万五千多平方米": "45,000多平方米"
+   }
   },
   {
    "id": "s06",
-   "layout": "split",
+   "layout": "photo",
    "title": "**飞天**",
-   "label": "莫高窟第 285 窟，西魏",
-   "search": "Mogao flying apsaras mural",
+   "search": "Mogao apsara",
    "line": "其中最动人的，是在空中飘舞的飞天。",
-   "image": "media/s06.jpg",
+   "image": "media/s06-stack.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Dunhuang_mural_flying_apsarasa.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Western_Wei_Dynasty_in_Feitian,_Cave_285,_konghou_player.jpg",
     "license": "Public domain",
-    "credit": "Unknown author Unknown author / Wikimedia Commons / Public domain"
-   }
+    "credit": "unknown artist, circa 535-557 A.D / Wikimedia Commons / Public domain",
+    "also": [
+     {
+      "page": "https://commons.wikimedia.org/wiki/File:Mogao_Cave_322_Apsara_playing_lute-family_instrument.jpg",
+      "license": "Public domain",
+      "credit": "unknown artist, Early Tang Dynasty (618–704) / Wikimedia Commons / Public domain",
+      "file": "media/s06.2.jpg"
+     }
+    ],
+    "note": "media/s06-stack.mp4 (poster media/s06-stack.jpg): Cave 285 (media/s06.jpg, top) and Cave 322 (media/s06.2.jpg, bottom), each panning slowly in its own frame, over a blurred, darkened copy"
+   },
+   "kicker": "西魏 285 窟 · 初唐 322 窟",
+   "size": 110,
+   "video": "media/s06-stack.mp4"
   },
   {
    "id": "s07",
    "layout": "photo",
    "kicker": "1900 年，道士王圆箓",
-   "title": "藏经洞\n**五万**多件文书",
+   "title": "藏经洞\n**5万**多件文书",
    "search": "Wang Yuanlu",
    "motion": "pull",
-   "line": "一九〇〇年，道士王圆箓偶然发现了藏经洞，里面封存着五万多件古代文书。",
+   "line": "一九零零年，道士王圆箓偶然发现了藏经洞，里面封存着五万多件古代文书。",
    "image": "media/s07.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Wang_Yuanlu.jpg",
@@ -139,44 +188,81 @@
    "id": "s08",
    "layout": "photo",
    "title": "流散\n**世界各地**",
-   "search": "Diamond Sutra Dunhuang 868",
-   "motion": "left",
+   "search": "Paul Pelliot Cave 17 1908",
+   "motion": "push",
    "line": "没过几年，大批文书被外国探险家带走，至今散落在世界各地。",
    "image": "media/s08.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Jingangjing.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Paul_Pelliot_examining_manuscripts_in_Cave_17_at_Mogao_Caves_in_1908.jpg",
     "license": "Public domain",
-    "credit": "The colophon, at the inner end, reads: Reverently [caused to be] made for univer / Wikimedia Commons / Public domain"
-   }
+    "credit": "Charles Nouette (1869-1910) / Wikimedia Commons / Public domain",
+    "note": "media/s08.jpg: the 520x720 Commons file framed as a print with a cream border on a blurred, darkened copy; the print sits high so the push keeps it clear of the subtitles"
+   },
+   "kicker": "1908 年，伯希和在藏经洞"
   },
   {
    "id": "s09",
-   "layout": "number",
-   "kicker": "其中一件",
-   "number": "868年",
-   "label": "《金刚经》：现存最早有明确日期的**印刷书**",
-   "line": "其中一卷《金刚经》，印于公元八六八年，是现存最早有明确日期的印刷书。"
+   "layout": "photo",
+   "kicker": "现存最早有明确日期的印刷书",
+   "line": "其中一卷《金刚经》，印于公元八六八年，是现存最早有明确日期的印刷书。",
+   "title": "《金刚经》\n公元 **868** 年",
+   "search": "Diamond Sutra Dunhuang 868",
+   "image": "media/s09.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Jingangjing.jpg",
+    "license": "Public domain",
+    "credit": "Diamond Sutra (868), British Library / Wikimedia Commons / Public domain"
+   },
+   "video": "media/s09.mp4"
   },
   {
    "id": "s10",
-   "layout": "split",
+   "layout": "photo",
    "title": "1987 年\n**世界文化遗产**",
-   "label": "今天，人们用数字化把它永远留住",
-   "search": "Mogao Caves visitors",
+   "search": "Mogao Caves",
    "line": "一九八七年，莫高窟成为世界文化遗产。今天，人们正用数字化，把它永远留住。",
-   "image": "media/s10.jpg",
+   "image": "media/s10-site.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:HKU_%E9%A6%99%E6%B8%AF%E5%A4%A7%E5%AD%B8_Pokfulam_compus_%E5%9C%96%E6%9B%B8%E9%A4%A8_Main_Library_Building_exhibition_Cave_045_Mogao_Caves_in_art_exhibition_visitors_August_2025_N13P_01.jpg",
-    "license": "CC0",
-    "credit": "Haihongu KWAM LaunEC 800 / Wikimedia Commons / CC0"
-   }
+    "page": "https://commons.wikimedia.org/wiki/File:Mogao_Caves_(23344276603).jpg",
+    "license": "CC BY-SA 2.0",
+    "credit": "Laika ac from UK / Wikimedia Commons / CC BY-SA 2.0"
+   },
+   "credit": "Laika ac from UK / Wikimedia Commons / CC BY-SA 2.0",
+   "motion": "push"
   },
   {
    "id": "s11",
-   "layout": "quote",
+   "layout": "cover",
    "title": "一千六百年的风沙，\n没能抹去**这些颜色**。",
    "line": "一千六百年的风沙，没能抹去这些颜色。",
-   "pause_after": 0.8
+   "pause_after": 1.4,
+   "size": 80,
+   "search": "Mogao cave 159 musicians",
+   "image": "media/s11.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "transition": "dissolve",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Mogao_Caves,_cave_159_musicians.jpg",
+    "license": "Public domain",
+    "credit": "Unknown painter, Mid-Tang Dynasty / Wikimedia Commons / Public domain"
+   },
+   "show": {
+    "一千六百年": "一千六百年"
+   },
+   "subtitles": false
   }
- ]
+ ],
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/finding-movement.mp3",
+  "under": 20,
+  "fade": 1.2,
+  "credit": "Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
 }

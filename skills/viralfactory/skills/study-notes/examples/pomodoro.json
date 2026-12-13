@@ -10,7 +10,10 @@
   "mode": "preset",
   "speaker": "Serena",
   "language": "Chinese",
-  "instruct": "温柔亲切，像学姐在分享自己的笔记，语速适中"
+  "instruct": "温柔亲切，像学姐在分享自己的笔记，语速适中",
+  "loudness": -14,
+  "rate": 1.07,
+  "trim": true
  },
  "gap": 0.25,
  "subtitles": {
@@ -26,89 +29,273 @@
    "layout": "cover",
    "kicker": "效率笔记",
    "title": "专注不了？\n试试**番茄钟**",
-   "search": "kitchen timer",
+   "search": "smartphone in hand",
    "line": "总是坐下没多久就想刷手机？试试番茄工作法。",
-   "image": "media/s01.jpg",
+   "image": "media/s01-phone.jpg",
+   "video": "media/s01-phone.mp4",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Grey_egg_timer.jpg",
-    "license": "CC BY-SA 4.0",
-    "credit": "Balise42 / Wikimedia Commons / CC BY-SA 4.0"
+    "page": "https://commons.wikimedia.org/wiki/File:Hands-coffee-smartphone-technology_(23698591814).jpg",
+    "license": "CC0",
+    "credit": "www.Pixel.la Free Stock Photos / Wikimedia Commons / CC0"
    },
-   "credit": "Balise42 / Wikimedia Commons / CC BY-SA 4.0"
+   "drawn": "media/s01-phone.html: notification notes drawn over the CC0 photo media/s01-photo.jpg for this film",
+   "sfx": [
+    {
+     "at": 0.8,
+     "kind": "pop"
+    },
+    {
+     "at": 1.3,
+     "kind": "pop"
+    },
+    {
+     "at": 1.8,
+     "kind": "pop"
+    },
+    {
+     "at": 2.4,
+     "kind": "pop"
+    }
+   ]
   },
   {
    "id": "s02",
    "layout": "split",
    "title": "一个\n**番茄定时器**",
    "label": "弗朗切斯科·西里洛，上世纪八十年代末",
-   "image": "media/tomato.png",
-   "line": "上世纪八十年代末，一位意大利大学生，用番茄形状的厨房定时器逼自己学习。"
+   "line": "上世纪八十年代末，一位意大利大学生，用番茄形状的|厨房定时器逼自己学习。",
+   "image": "media/s02-timer.jpg",
+   "video": "media/s02-timer.mp4",
+   "drawn": "media/timer.html: tomato timer drawn for this film (wound to 25, ticking); no outside material",
+   "sfx": [
+    {
+     "at": 1.3,
+     "kind": "tick"
+    },
+    {
+     "at": 1.8,
+     "kind": "tick"
+    },
+    {
+     "at": 2.3,
+     "kind": "tick"
+    },
+    {
+     "at": 2.8,
+     "kind": "tick"
+    },
+    {
+     "at": 3.3,
+     "kind": "tick"
+    },
+    {
+     "at": 3.8,
+     "kind": "tick"
+    },
+    {
+     "at": 4.3,
+     "kind": "tick"
+    },
+    {
+     "at": 4.8,
+     "kind": "tick"
+    },
+    {
+     "at": 5.3,
+     "kind": "tick"
+    },
+    {
+     "at": 5.8,
+     "kind": "tick"
+    }
+   ]
   },
   {
    "id": "s03",
-   "layout": "number",
-   "number": "25分钟",
-   "label": "一个番茄钟，只做**一件事**",
-   "line": "规则很简单：专注二十五分钟，中间不做任何别的事。"
+   "layout": "cover",
+   "kicker": "规则很简单",
+   "title": "专注 **25 分钟**\n不做别的事",
+   "line": "规则很简单：专注二十五分钟，中间不做任何别的事。",
+   "image": "media/s03-countdown.jpg",
+   "video": "media/s03-countdown.mp4",
+   "drawn": "media/countdown.html: a visual timer set to 25 minutes, ticking, then fast-forwarded to 00:00 while the distractions that pop up are crossed out; drawn for this film, no outside material",
+   "sfx": [
+    {
+     "at": 1.25,
+     "kind": "tick"
+    },
+    {
+     "at": 1.75,
+     "kind": "tick"
+    },
+    {
+     "at": 2.45,
+     "kind": "tick"
+    },
+    {
+     "at": 2.77,
+     "kind": "tick"
+    },
+    {
+     "at": 3.09,
+     "kind": "tick"
+    },
+    {
+     "at": 3.41,
+     "kind": "tick"
+    },
+    {
+     "at": 3.9,
+     "kind": "ding"
+    }
+   ]
   },
   {
    "id": "s04",
-   "layout": "timeline",
+   "layout": "steps",
    "title": "一轮怎么安排",
    "items": [
     {
-     "label": "25 分钟",
-     "text": "专注做一件事"
+     "label": "专注 25 分钟",
+     "text": "只做一件事"
     },
     {
-     "label": "5 分钟",
+     "label": "休息 5 分钟",
      "text": "起来走走，看看远处"
     },
     {
-     "label": "每 4 轮",
-     "text": "长休息 15–30 分钟"
+     "label": "长休息 15–30 分钟",
+     "text": "每做完四个番茄钟",
+     "at": 3.75
     }
    ],
-   "line": "然后休息五分钟；每做完四个番茄钟，就长休息十五到三十分钟。"
+   "line": "然后休息五分钟；每做完四个番茄钟，就常休息十五到三十分钟。",
+   "image": "media/s04-clock.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm",
+    "license": "CC BY-SA 4.0",
+    "credit": "Furkan Akkurt / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "show": {
+    "常休息": "长休息"
+   },
+   "search": "clock ticking",
+   "video": "media/s04-clock.webm",
+   "credit": "Furkan Akkurt / Wikimedia Commons / CC BY-SA 4.0"
   },
   {
    "id": "s05",
-   "layout": "list",
-   "title": "开始之前",
-   "bullets": [
-    "手机**静音**，放远一点",
-    "写下这一轮要做的**一件事**",
-    "被打断了，就重新计时"
+   "layout": "split",
+   "title": "手机**静音**放远\n只写**一件事**",
+   "label": "被打断了，就重新计时",
+   "search": "to-do list notebook pen",
+   "line": "开始前，先把手机静音放远，写下这一轮只做的那一件事。",
+   "image": "media/s05.jpg",
+   "focus": [
+    0.55,
+    0.5
    ],
-   "line": "开始前，先把手机静音放远，写下这一轮只做的那一件事。"
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Paperlist.jpg",
+    "license": "CC0",
+    "credit": "Glenn Carstens-Peters / Wikimedia Commons / CC0"
+   }
   },
   {
    "id": "s06",
-   "layout": "qa",
-   "title": "为什么**有用**？",
-   "label": "二十五分钟很短，开始就没那么难了",
-   "line": "它为什么有用？因为二十五分钟很短，开始一件事就没那么难了。"
+   "layout": "cover",
+   "kicker": "为什么有用？",
+   "title": "25 分钟\n**很短**",
+   "search": "big task split into small steps",
+   "line": "它为什么有用？因为二十五分钟很短，开始一件事就没那么难了。",
+   "image": "media/s06-chunks.jpg",
+   "video": "media/s06-chunks.mp4",
+   "drawn": "media/chunks.html: a big task cut into 25-minute tomatoes, the first one circled; drawn for this film, no outside material",
+   "sfx": [
+    {
+     "at": 1.1,
+     "kind": "pop"
+    },
+    {
+     "at": 2.05,
+     "kind": "pop"
+    }
+   ]
   },
   {
    "id": "s07",
    "layout": "photo",
    "title": "画一个**番茄**\n奖励自己",
-   "search": "desk study notebook pen",
+   "search": "tomatoes drawn in a notebook",
    "line": "做完一个，就在纸上画一个番茄，看着它们变多，很有成就感。",
-   "image": "media/s07.jpg",
-   "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Desk_with_notebook_pens_and_glasses.jpg",
-    "license": "CC BY 2.0",
-    "credit": "Shixart1985 / Wikimedia Commons / CC BY 2.0"
-   },
-   "credit": "Shixart1985 / Wikimedia Commons / CC BY 2.0"
+   "image": "media/s07-tally.jpg",
+   "video": "media/s07-tally.mp4",
+   "drawn": "media/tally.html: notebook page with a tomato drawn for each finished 25 minutes, made for this film; no outside material",
+   "sfx": [
+    {
+     "at": 2.0,
+     "kind": "pop"
+    },
+    {
+     "at": 3.25,
+     "kind": "pop"
+    },
+    {
+     "at": 4.1,
+     "kind": "ding"
+    }
+   ]
   },
   {
    "id": "s08",
    "layout": "cover",
-   "title": "今天就从\n**一个番茄钟**开始",
-   "line": "今天，就从一个番茄钟开始吧。",
-   "pause_after": 0.6
+   "kicker": "下次想刷手机",
+   "title": "先定一个**番茄钟**\n25 分钟后再看",
+   "line": "下次再想刷手机，就先定一个番茄钟，二十五分钟后再看吧。",
+   "image": "media/s08-ending.jpg",
+   "video": "media/s08-ending.mp4",
+   "drawn": "media/ending.html: the buzzing phone of the opening is turned face down, a tomato timer is wound to 25 and a note says 25分钟后再看; drawn for this film, no outside material",
+   "pause_after": 0.6,
+   "sfx": [
+    {
+     "at": 1.5,
+     "kind": "whoosh"
+    },
+    {
+     "at": 2.87,
+     "kind": "tick"
+    },
+    {
+     "at": 3.37,
+     "kind": "pop"
+    },
+    {
+     "at": 3.87,
+     "kind": "tick"
+    },
+    {
+     "at": 4.37,
+     "kind": "tick"
+    },
+    {
+     "at": 4.87,
+     "kind": "tick"
+    }
+   ]
   }
- ]
+ ],
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/study-and-relax.mp3",
+  "under": 18,
+  "fade": 1.2,
+  "credit": "Study And Relax — Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "source": {
+   "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900030",
+   "license": "CC BY 4.0"
+  }
+ }
 }

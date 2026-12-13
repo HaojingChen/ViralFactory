@@ -1,0 +1,448 @@
+{
+ "canvas": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30
+ },
+ "style": "pop",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Vivian",
+  "language": "Chinese",
+  "instruct": "语速偏快，俏皮又自信，像在当众揭穿一个数学魔术",
+  "loudness": -13,
+  "rate": 1.14,
+  "trim": true
+ },
+ "gap": 0.1,
+ "subtitles": {
+  "on": true,
+  "max_chars": 12
+ },
+ "look": {
+  "name": "黑底皱纸",
+  "base": "pop",
+  "colors": {
+   "bg": "#0b0c0e",
+   "fg": "#f5f5f5",
+   "accent": "#e3242b",
+   "accent2": "#f4d71a",
+   "muted": "#a3a7ad"
+  },
+  "fonts": {
+   "title": "block",
+   "number": "block"
+  },
+  "title": {
+   "weight": 900,
+   "shadow": "soft",
+   "shadowColor": "rgba(0,0,0,0.9)",
+   "align": "center",
+   "valign": "middle",
+   "bar": false,
+   "italic": true
+  },
+  "mark": "color",
+  "kicker": "label",
+  "picture": {
+   "layout": "full",
+   "radius": 0,
+   "border": 0,
+   "shadow": "none",
+   "dim": 0.12,
+   "shade": 0.4
+  },
+  "background": {
+   "kind": "crumple",
+   "color": "#0b0c0e",
+   "vignette": 0.3,
+   "amount": 0.5
+  },
+  "enter": "pop",
+  "speed": 1.4,
+  "transition": "cut",
+  "subtitles": {
+   "x": 0.5,
+   "y": 0.921,
+   "size": 0.056,
+   "color": "#f7f8fa",
+   "strokeWidth": 0,
+   "bold": true
+  },
+  "number": {
+   "color": "#f5f5f5",
+   "scale": 0.6
+  },
+  "keyword": {
+   "scale": 0.55
+  }
+ },
+ "template": "fallacy-debunk",
+ "schema": "viralfactory/explainer/v1",
+ "title": "23 个人里，有人同一天生日？",
+ "request": "生日悖论：23 个人里有两人同一天生日的概率超过一半",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "cover",
+   "line": "只要二十三个人，就有两人同一天生日？",
+   "title": "23人撞生日？",
+   "size": 230,
+   "search": "birthday cake candles",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Italy_-_birthday_cake_with_candles_4.jpg",
+    "license": "CC BY-SA 3.0 it",
+    "credit": "Francesca Cesa Bianchi, Milano / Wikimedia Commons / CC BY-SA 3.0 it"
+   },
+   "credit": "Francesca Cesa Bianchi, Milano / Wikimedia Commons / CC BY-SA 3.0 it",
+   "focus": [
+    0.5,
+    0.2
+   ]
+  },
+  {
+   "id": "s02",
+   "layout": "split",
+   "line": "一年三百六十五天，才二十三个人？",
+   "title": "才23人？",
+   "size": 150,
+   "search": "wall calendar",
+   "image": "media/s02.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:WallCalendar.jpg",
+    "license": "Public domain",
+    "credit": "Claudio Elias / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s03",
+   "layout": "cover",
+   "line": "别急，一步一步算给你看。",
+   "title": "算给你看",
+   "size": 230,
+   "search": "mathematics blackboard",
+   "image": "media/s03.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Mathematics_(cryptography)_on_a_blackboard.jpg",
+    "license": "CC BY 4.0",
+    "credit": "David Malone / Wikimedia Commons / CC BY 4.0"
+   },
+   "credit": "David Malone / Wikimedia Commons / CC BY 4.0"
+  },
+  {
+   "id": "s04",
+   "layout": "split",
+   "line": "先算反面：所有人生日都不一样。",
+   "title": "先算反面",
+   "focus": [
+    0.5,
+    0.15
+   ],
+   "image": "media/s04.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Coin_Toss_(3635981474).jpg",
+    "license": "CC BY-SA 2.0",
+    "credit": "ICMA Photos / Wikimedia Commons / CC BY-SA 2.0"
+   },
+   "credit": "ICMA Photos / Wikimedia Commons / CC BY-SA 2.0",
+   "search": "coin toss",
+   "size": 140
+  },
+  {
+   "id": "s05",
+   "layout": "number",
+   "line": "第二个人，要躲开一天。",
+   "kicker": "第二个人：",
+   "number": "364/365",
+   "video": "media/s05-grid.mp4",
+   "image": "media/s05-grid.jpg"
+  },
+  {
+   "id": "s06",
+   "layout": "number",
+   "line": "第三个人，要躲开两天。",
+   "kicker": "第三个人：",
+   "number": "363/365",
+   "video": "media/s06-grid.mp4",
+   "image": "media/s06-grid.jpg"
+  },
+  {
+   "id": "s07",
+   "layout": "line",
+   "line": "一直乘到第二十三个人，",
+   "kicker": "一直乘到第 23 人：",
+   "label": "降到 **0.493**，不到一半",
+   "title": "全都不同的概率",
+   "items": [
+    {
+     "label": "1人",
+     "value": 1.0,
+     "x": 1
+    },
+    {
+     "label": "5人",
+     "value": 0.973,
+     "x": 5
+    },
+    {
+     "label": "10人",
+     "value": 0.883,
+     "x": 10
+    },
+    {
+     "label": "15人",
+     "value": 0.747,
+     "x": 15
+    },
+    {
+     "label": "20人",
+     "value": 0.589,
+     "x": 20
+    },
+    {
+     "label": "23人",
+     "value": 0.493,
+     "x": 23
+    }
+   ],
+   "active": 5
+  },
+  {
+   "id": "s08",
+   "layout": "keyword",
+   "line": "那有人撞生日的概率就是……",
+   "title": "1 − 0.493",
+   "video": "media/s08-grid.mp4",
+   "image": "media/s08-grid.jpg",
+   "sfx": [
+    {
+     "at": 1.23,
+     "kind": "ding"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "layout": "number",
+   "line": "百分之五十点七！超过一半。",
+   "kicker": "有人撞生日：",
+   "number": "**50.7%**",
+   "label": "按一年 365 天、每天一样可能来算",
+   "video": "media/s09-sparklers.mp4",
+   "image": "media/s09-sparklers.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Sparklers_-_tokyo_-_2020_8_11.webm",
+    "license": "CC BY-SA 4.0",
+    "credit": "Nesnad / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Nesnad / Wikimedia Commons / CC BY-SA 4.0",
+   "search": "sparklers night"
+  },
+  {
+   "id": "s10",
+   "layout": "cover",
+   "line": "为什么直觉错得这么离谱？",
+   "title": "直觉错了？",
+   "size": 230,
+   "image": "media/s10.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Optical_illusion_on_the_floor_of_the_Duomo_Firenze_(61458).jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Rhododendrites / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Rhododendrites / Wikimedia Commons / CC BY-SA 4.0",
+   "search": "optical illusion"
+  },
+  {
+   "id": "s11",
+   "layout": "photo",
+   "line": "很多人想的是：有人和我同一天。",
+   "title": "和我同一天？",
+   "search": "school class 1900",
+   "image": "media/s11.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Class_of_South_School,_ca._1900_-_DPLA_-_68e5c7e580743ef0e1a7ba6a11dbe4ac.jpg",
+    "license": "Public domain",
+    "credit": "unknown author / Wikimedia Commons / Public domain"
+   },
+   "focus": [
+    0.68,
+    0.43
+   ],
+   "zoom": 2.2,
+   "motion": "push",
+   "size": 100
+  },
+  {
+   "id": "s12",
+   "layout": "chart",
+   "line": "想有人和你同一天，得找二百五十三人。",
+   "title": "概率过半，要几个人？",
+   "items": [
+    {
+     "label": "有人和你同一天",
+     "value": 253,
+     "unit": "人"
+    },
+    {
+     "label": "任意两人同一天",
+     "value": 23,
+     "unit": "人",
+     "at": 1.5
+    }
+   ],
+   "active": 0
+  },
+  {
+   "id": "s13",
+   "layout": "photo",
+   "line": "可题目问的是：任意两个人。",
+   "title": "**任意**两人",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "motion": "pull",
+   "image": "media/s13.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Class_of_South_School,_ca._1900_-_DPLA_-_68e5c7e580743ef0e1a7ba6a11dbe4ac.jpg",
+    "license": "Public domain",
+    "credit": "unknown author / Wikimedia Commons / Public domain"
+   },
+   "search": "school class 1900",
+   "size": 120
+  },
+  {
+   "id": "s14",
+   "layout": "number",
+   "line": "二十三个人，能凑出二百五十三对。",
+   "kicker": "23 个人能凑出：",
+   "number": "253 对",
+   "video": "media/s14-pairs.mp4",
+   "image": "media/s14-pairs.jpg"
+  },
+  {
+   "id": "s15",
+   "layout": "keyword",
+   "line": "看的是配对，不是人数。",
+   "title": "看**配对**",
+   "label": "n 个人能凑出 n(n−1)/2 对，比人数涨得快得多",
+   "video": "media/s15-table-v2.mp4",
+   "image": "media/s15-table-v2.jpg"
+  },
+  {
+   "id": "s16",
+   "layout": "line",
+   "line": "到了五十个人，已经是百分之九十七。",
+   "title": "有人撞生日的概率",
+   "unit": "%",
+   "items": [
+    {
+     "label": "5人",
+     "value": 2.7,
+     "x": 5
+    },
+    {
+     "label": "10人",
+     "value": 11.7,
+     "x": 10
+    },
+    {
+     "label": "15人",
+     "value": 25.3,
+     "x": 15
+    },
+    {
+     "label": "23人",
+     "value": 50.7,
+     "x": 23
+    },
+    {
+     "label": "30人",
+     "value": 70.6,
+     "x": 30
+    },
+    {
+     "label": "40人",
+     "value": 89.1,
+     "x": 40
+    },
+    {
+     "label": "50人",
+     "value": 97,
+     "x": 50
+    }
+   ],
+   "active": 6,
+   "label": "23 人过半，50 人已是 **97%**"
+  },
+  {
+   "id": "s17",
+   "layout": "split",
+   "line": "密码学里的“生日攻击”，用的就是它。",
+   "title": "生日攻击",
+   "label": "用同样的道理，找两个哈希值相同的文件",
+   "image": "media/s17.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Enigma-IMG_0487-black.jpg",
+    "license": "CC BY-SA 2.0 fr",
+    "credit": "Rama / Wikimedia Commons / CC BY-SA 2.0 fr"
+   },
+   "credit": "Rama / Wikimedia Commons / CC BY-SA 2.0 fr",
+   "search": "Enigma machine",
+   "size": 110
+  },
+  {
+   "id": "s18",
+   "layout": "split",
+   "line": "还有抽屉原理：三百六十六人，一定会撞生日。",
+   "title": "抽屉原理",
+   "label": "366 个人里，\n一定有两人同一天生日\n（不算 2 月 29 日）",
+   "image": "media/s18.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:TooManyPigeons.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "BenFrantzDale, McKay / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "credit": "BenFrantzDale, McKay / Wikimedia Commons / CC BY-SA 3.0",
+   "search": "pigeonhole principle",
+   "size": 110
+  },
+  {
+   "id": "s19",
+   "layout": "cover",
+   "line": "下次凑齐二十三人，打赌有人撞生日，赢面过半！",
+   "kicker": "下次凑齐 23 人：",
+   "title": "赌**有人撞**！",
+   "size": 200,
+   "search": "birthday cake candles",
+   "image": "media/s19.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Italy_-_birthday_cake_with_candles_5.jpg",
+    "license": "CC BY-SA 3.0 it",
+    "credit": "Francesca Cesa Bianchi, Milano / Wikimedia Commons / CC BY-SA 3.0 it"
+   },
+   "credit": "Francesca Cesa Bianchi, Milano / Wikimedia Commons / CC BY-SA 3.0 it",
+   "focus": [
+    0.5,
+    0.35
+   ]
+  }
+ ],
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/half-mystery.mp3",
+  "under": 19,
+  "fade": 1.2,
+  "credit": "Half Mystery — Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "source": {
+   "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900009",
+   "license": "CC BY 4.0"
+  }
+ }
+}

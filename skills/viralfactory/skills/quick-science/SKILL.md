@@ -1,11 +1,11 @@
 ---
 name: vf-quick-science
-description: "冷知识科普（ViralFactory 技能）：一个问题，一分钟讲明白。抛出一个反常识的问题，用真实图片、关键数字和一句话结论讲透。适合动物、人体、生活里的为什么。 Makes a voice-over explainer video (9:16/16:9, MP4, about a minute) from a topic or the user's own script: a local TTS voice, real pictures, code-drawn shots and subtitles. Use it when the user asks for a 冷知识科普 video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf)."
+description: "冷知识科普（ViralFactory 技能）：一个问题，一分钟讲明白。抛出一个反常识的问题，用真实图片和视频片段、关键数字和一句话结论讲透。适合动物、人体、生活里的为什么。 Makes a voice-over explainer video (9:16/16:9, MP4, about a minute) from a topic or the user's own script: a local TTS voice, real pictures, code-drawn shots and subtitles. Use it when the user asks for a 冷知识科普 video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf)."
 ---
 
 # 冷知识科普 (quick-science) — a ViralFactory skill
 
-一个问题，一分钟讲明白。抛出一个反常识的问题，用真实图片、关键数字和一句话结论讲透。适合动物、人体、生活里的为什么。
+一个问题，一分钟讲明白。抛出一个反常识的问题，用真实图片和视频片段、关键数字和一句话结论讲透。适合动物、人体、生活里的为什么。
 
 ## Make a video with it
 
@@ -21,6 +21,7 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
    words on screen and a picture search. Facts must be right.
 3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
+   Clips the same way: `vf pictures DIR --videos --only s04,s07`, look at the sheet, pick.
 4. Make it: `vf make DIR` → `DIR/final.mp4` (voice, render, subtitles, export; a few minutes).
    `vf open DIR` is the editor: preview, change any shot, chat, export again.
 
@@ -29,32 +30,73 @@ script shot by shot when done.
 
 ## How to write it
 
-One surprising question, answered in 40–70 seconds with real pictures and one or two
-numbers. Tone: curious, a little playful, never sloppy with facts.
+One surprising question, answered in 45–55 seconds with real pictures, moving clips and one or
+two numbers. Tone: curious, a little playful, never sloppy with facts.
 
-Structure (8–14 lines):
-1. Hook (1 line): the question or the surprising claim. `cover` with a real picture of the
-   subject, or `keyword` / `number` when the surprise is a word or a figure.
-2. The answer in short (1 line): say the answer early; people stay for the why.
-3. The why (4–8 lines): one idea per line. Show the thing (`photo`, `split`), put any
-   figure on `number`, two things side by side on `compare`, steps on `list`.
-4. A twist or a "by the way" (1–2 lines): a second surprising fact (`qa`, `number`).
-5. Takeaway + call to action (1–2 lines): `cover` or `keyword`.
+Structure (9–11 lines, one line a shot):
+
+1. Hook (1 line): the surprising claim as a `cover` (`kicker` 冷知识) over a real picture or
+   clip of the subject: "几千年的蜂蜜\n居然**没坏**", "章鱼有\n**三颗心**".
+2. The question and the short answer (1 line): `steps` when the answer has parts ("三道防线",
+   one card a part), `qa` when it is one sentence. Say the answer early; people stay for the why.
+3. The why (5–7 lines), one idea a line:
+   - a quantity: `chart` (2–4 bars; `active` lights the one the line is about) or `number`;
+   - a chain or a mechanism: `steps` (2–4 cards);
+   - the thing itself: `split` with a clip, `photo` with a sharp still, `headline` for a wide clip;
+   - two things side by side: `compare`, a picture on each card;
+   - two things to remember: `grid` with two pictures;
+   - the one word the line turns on: `keyword` over a clip.
+4. A twist or a "by the way" (1–2 lines): `number`, `split` or `headline`.
+5. Payoff (1 line): answer the hook in one sentence ("水少、够酸、还会自己杀菌，难怪几千年都放不坏",
+   "三颗心是被蓝血逼出来的"), as a `cover` or `headline` over a picture, with `"pause_after": 0.6`
+   so the music closes the film. No "关注我" or "每天一个冷知识" card: the payoff is the ending.
+
+Layouts: only `cover`, `photo`, `split`, `headline`, `number`, `keyword`, `qa`, `chart`,
+`steps`, `compare` and `grid`; never the same one twice in a row. (`list`, `quote`, `timeline`,
+`line`, `route`, `rank` and `tier` belong to other skills.)
 
 Rules:
-- Facts must be right. Prefer well-established numbers; round them ("约 3 万", "17% 左右")
-  and say "大约", "通常" where sources vary. No invented studies or quotes.
-- Real subjects get real photos (`search_media.py`, Wikimedia Commons for animals,
-  plants, places; credit CC pictures in the shot's `credit`). Never a generated picture of
-  a real animal or object presented as a photo.
-- At least half of the shots show a picture; no more than two text-only shots in a row.
-- Titles on screen are 2–10 characters a row; highlight the one surprising word with **…**.
+
+- Facts must be right. Prefer well-established numbers; round them ("约 5 亿", "不到 18%")
+  and say "大约", "通常" where sources vary. No invented studies or quotes. A figure on screen
+  that the voice does not say (a chart's second bar) is a fact too: check it the same way.
+- Every shot shows something real; no bare text page. Word layouts (`number`, `keyword`, `qa`,
+  `chart`, `steps`) get a picture or clip of the line's subject behind the words (`image` or
+  `video`); `compare` and `grid` carry a picture on each item.
+- Moving clips on 4–6 shots (Wikimedia Commons, NASA): an animal moving, bees fanning, an
+  anatomy animation. Wide clips go in framed layouts (`split`, `headline`) or behind a `number`
+  or `keyword` (darkened there, so the words stay readable); start at the seconds that show the line
+  (`video_start`). Reject footage that is soft where people look at it (a framed or full-frame
+  clip enlarged more than about 1.3×), colour casts, burned-in text and channel logos (crop them
+  out), and the faces of real living people. A moment inside a clip that the line points at
+  (the gill hearts lighting up) can get its own sound: `"sfx": [{"at": 1.85, "kind": "pop"}]`.
+- A `headline` picture or clip: give the shot `"focus": [x, 1.0]` and `"zoom": 1.01`, so it grows
+  upward as it drifts; otherwise a thin strip of it shows under its shade.
+- Licences: only CC0, public domain, CC BY and CC BY-SA. Every picture and clip keeps its
+  `source` (page, license, credit); CC BY and CC BY-SA ones also go in the shot's `credit`
+  ("author / Wikimedia Commons / licence"), shown small at the bottom right. Never a generated
+  picture of a real animal or object presented as a photo.
+- Drawn layouts (`chart`, `steps`) bring up each item as the voice names it: name the items in
+  the line, in order, the first one early, or give each an `"at"` (seconds into the shot). An
+  overview the line does not name item by item ("三道防线") needs `at`s in the first half, or
+  its last card shows for a moment only.
+- Words on screen: titles 2–10 characters a row, `\n` between rows, the one surprising word in
+  `**…**`. A `label` adds a fact the title does not hold, in one short row; never repeat the line.
+- Numbers in the line as said (百分之十八, 三点九, 五亿); the subtitles show digits (18%, 3.9, 5亿).
+- Words the voice may blur: prefer common words to rare ones (供血, not 泵血) and give a short
+  word room (三颗心脏, not 三颗心 at the end of a question). With the study environment the build
+  writes what its recogniser heard next to each line (`voice/cache/*.times.json`, "text"); a
+  wrong word there (三颗心 → 三颗星) means: say it another way.
 
 ## Look and voice (already set by `vf new`)
 
 - style `pop` (波普)
-- voice Vivian: 语速稍快，带着好奇和惊喜，像在给朋友讲一个有趣的发现
+- voice Vivian: 语速稍快，带着好奇和惊喜，像在给朋友讲一个有趣的发现; played at 1.12× (keep it); silence around lines cut (trim); loudness -14 LUFS
+- music under the voice: Doobly Doo — Kevin MacLeod (incompetech.com), CC BY 4.0, 19 dB under it (keep it, or `vf music` for another piece of the same kind)
 - subtitles at most 14 characters a line
+- 0.2 s between lines
+- sound effects on (a whoosh into each cut, ticks and pops where things land); the export brings
+  the mix to -14 LUFS with peaks at or under -1 dBTP and marks it 「AI生成」
 
 ## Examples
 

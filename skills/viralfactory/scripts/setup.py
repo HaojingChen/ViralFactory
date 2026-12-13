@@ -8,6 +8,11 @@
   setup.py --install --tts       also make the voice environment: a Python venv with torch (CPU) and
                                    qwen-tts in $VF_HOME/tts (default ~/.viralfactory/tts), about 2 GB;
                                    the voice models (about 4 GB each) download on first use
+  setup.py --install --study     also make the study environment, for making skills from a reference video
+                                   and for subtitles that follow the voice word by word:
+                                   a Python venv with OpenCV, onnxruntime, sherpa-onnx and RapidOCR in
+                                   $VF_HOME/study, about 500 MB; the speech models (about 230 MB) download
+                                   on the first study
   setup.py --install --agent claude|codex|agents [--copy]
                                  also put this skill where that agent looks
                                  (a link on Linux/macOS; a copy on Windows or with --copy)
@@ -40,6 +45,13 @@ FONT_FILES = {
                                "OFL-SmileySans.txt", "https://raw.githubusercontent.com/atelier-anchor/smiley-sans/main/LICENSE"),
     "LXGWWenKai-Medium.ttf": ("https://github.com/lxgw/LxgwWenKai/releases/download/v1.530/LXGWWenKai-Medium.ttf",
                               "OFL-LXGWWenKai.txt", "https://raw.githubusercontent.com/lxgw/LxgwWenKai/main/OFL.txt"),
+    # display faces a skill's look can ask for (brush, round, block); Google Fonts' copies, SIL OFL
+    "MaShanZheng-Regular.ttf": ("https://github.com/google/fonts/raw/main/ofl/mashanzheng/MaShanZheng-Regular.ttf",
+                                "OFL-MaShanZheng.txt", "https://github.com/google/fonts/raw/main/ofl/mashanzheng/OFL.txt"),
+    "ZCOOLKuaiLe-Regular.ttf": ("https://github.com/google/fonts/raw/main/ofl/zcoolkuaile/ZCOOLKuaiLe-Regular.ttf",
+                                "OFL-ZCOOLKuaiLe.txt", "https://github.com/google/fonts/raw/main/ofl/zcoolkuaile/OFL.txt"),
+    "ZCOOLQingKeHuangYou-Regular.ttf": ("https://github.com/google/fonts/raw/main/ofl/zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular.ttf",
+                                        "OFL-ZCOOLQingKeHuangYou.txt", "https://github.com/google/fonts/raw/main/ofl/zcoolqingkehuangyou/OFL.txt"),
 }
 AGENT_DIRS = {"claude": Path.home() / ".claude" / "skills",
               "codex": Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "skills",
@@ -185,6 +197,40 @@ def check_tts(r: Report, install: bool, want: bool):
                "plus about 4 GB per voice model on first use)")
 
 
+def study_dir() -> Path:
+    return Path(os.environ.get("VF_HOME") or Path.home() / ".viralfactory") / "study"
+
+
+STUDY_CHECK = "import cv2, numpy, sherpa_onnx; from rapidocr_onnxruntime import RapidOCR; print('ok')"
+
+
+def make_study(base: Path):
+    py = tts_python(base)
+    if not py.is_file():
+        print(f"  ...      making the study environment in {base}")
+        subprocess.run([sys.executable, "-m", "venv", str(base)], check=True)
+    pip = [str(py), "-m", "pip", "install", "--upgrade"]
+    subprocess.run(pip + ["pip"], check=True)
+    subprocess.run(pip + ["numpy", "onnxruntime", "opencv-python-headless", "sherpa-onnx", "rapidocr-onnxruntime"], check=True)
+    # RapidOCR asks for the desktop OpenCV, which needs a display library on servers: keep only the headless one
+    subprocess.run([str(py), "-m", "pip", "uninstall", "-y", "opencv-python"], check=False)
+    subprocess.run(pip + ["--force-reinstall", "--no-deps", "opencv-python-headless"], check=True)
+
+
+def check_study(r: Report, install: bool, want: bool):
+    env = os.environ.get("VF_STUDY_PYTHON")
+    py = Path(env) if env else tts_python(study_dir())
+    if install and want and not env:
+        make_study(study_dir())
+    if py.is_file() and version([str(py), "-I", "-c", STUDY_CHECK]):
+        r.ok("study environment (speech and on-screen text: making skills, subtitles timed to the voice)", str(py) + ("" if env else "  (found without VF_STUDY_PYTHON)"))
+    else:
+        r.miss("study environment (reads speech and on-screen text when you make a skill from a video; "
+               "without it subtitles are timed by their share of each line)",
+               "run: python scripts/vf.py setup --install --study   (about 500 MB, plus 230 MB of speech models on first use)",
+               required=False)
+
+
 def install_agent(agent: str, copy: bool):
     base = AGENT_DIRS[agent]
     base.mkdir(parents=True, exist_ok=True)
@@ -228,6 +274,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--install", action="store_true", help="also install what can be installed without admin rights")
     p.add_argument("--tts", action="store_true", help="with --install: make the voice environment")
+    p.add_argument("--study", action="store_true", help="with --install: make the study environment (making skills from videos)")
     p.add_argument("--agent", choices=sorted(AGENT_DIRS), action="append", default=[], help="with --install: put the skill here")
     p.add_argument("--copy", action="store_true", help="copy the skill instead of linking it")
     a = p.parse_args()
@@ -241,6 +288,8 @@ def main() -> None:
     check_chrome(r)
     get_fonts(r, a.install)
     check_tts(r, a.install, a.tts)
+    print("\nMaking skills from a reference video:")
+    check_study(r, a.install, a.study)
     print("\nAgent and extras:")
     if a.install:
         for ag in a.agent:

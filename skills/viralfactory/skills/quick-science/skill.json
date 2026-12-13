@@ -4,7 +4,7 @@
  "version": "1.0.0",
  "type": "explainer",
  "tagline": "一个问题，一分钟讲明白",
- "summary": "抛出一个反常识的问题，用真实图片、关键数字和一句话结论讲透。适合动物、人体、生活里的为什么。",
+ "summary": "抛出一个反常识的问题，用真实图片和视频片段、关键数字和一句话结论讲透。适合动物、人体、生活里的为什么。",
  "tags": [
   "知识",
   "科学科普"
@@ -23,8 +23,8 @@
  ],
  "minute": {
   "minutes": [
-   3,
-   5
+   4,
+   8
   ],
   "cost": "本地运行，免费"
  },
@@ -34,30 +34,142 @@
    "mode": "preset",
    "speaker": "Vivian",
    "instruct": "语速稍快，带着好奇和惊喜，像在给朋友讲一个有趣的发现",
-   "language": "Chinese"
+   "language": "Chinese",
+   "loudness": -14,
+   "rate": 1.12,
+   "trim": true
   },
   "gap": 0.2,
   "subtitles": {
    "on": true,
    "max_chars": 14
+  },
+  "music": {
+   "src": "media/music/doobly-doo.mp3",
+   "under": 19,
+   "fade": 1.2,
+   "credit": "Doobly Doo — Kevin MacLeod (incompetech.com), CC BY 4.0",
+   "source": {
+    "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700013",
+    "license": "CC BY 4.0"
+   }
   }
  },
  "accent": "#ffc83d",
  "examples": [
   {
    "slug": "honey",
-   "studio": "quick-science--honey",
    "title": "蜂蜜为什么放不坏",
-   "shots": 9,
    "script": "examples/honey.json",
+   "shots": 9,
+   "studio": "quick-science--honey",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "据报道，考古学家在古埃及墓里发现过几千年前的蜂蜜，居然没坏。",
+     "layout": "cover"
+    },
+    {
+     "t": 5.7,
+     "text": "蜂蜜凭什么放不坏？因为它给细菌设了三道防线。",
+     "layout": "steps"
+    },
+    {
+     "t": 9.87,
+     "text": "第一道：水少。成熟蜂蜜的含水量，通常不到18%。",
+     "layout": "chart"
+    },
+    {
+     "t": 15.13,
+     "text": "蜜蜂会不停扇动翅膀，把花蜜里的水分一点点扇干。",
+     "layout": "split"
+    },
+    {
+     "t": 19.5,
+     "text": "糖这么浓，细菌一掉进去，身体里的水反而被吸走，直接脱水。",
+     "layout": "photo"
+    },
+    {
+     "t": 26.43,
+     "text": "第二道：酸。蜂蜜的平均酸碱度大约是3.9，和橙汁差不多。",
+     "layout": "compare"
+    },
+    {
+     "t": 32.03,
+     "text": "第三道：蜜蜂加进去的一种酶，会慢慢放出过氧化氢，能杀菌。",
+     "layout": "split"
+    },
+    {
+     "t": 36.57,
+     "text": "不过要记住两点：一定要密封；一岁以下的宝宝，不能吃蜂蜜。",
+     "layout": "grid"
+    },
+    {
+     "t": 41.23,
+     "text": "水少、够酸、还会自己杀菌，难怪几千年都放不坏。",
+     "layout": "headline"
+    }
+   ],
    "poster": "examples/honey.jpg"
   },
   {
    "slug": "octopus",
-   "studio": "quick-science--octopus",
    "title": "章鱼为什么有三颗心",
-   "shots": 10,
    "script": "examples/octopus.json",
+   "shots": 10,
+   "studio": "quick-science--octopus",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "章鱼，有三颗心脏，流的还是蓝色的血。",
+     "layout": "cover"
+    },
+    {
+     "t": 4.23,
+     "text": "它为什么需要三颗心脏？答案，就藏在这蓝色的血里。",
+     "layout": "qa"
+    },
+    {
+     "t": 8.6,
+     "text": "人靠含铁的血红蛋白运氧，血是红的；章鱼靠含铜的血蓝蛋白，血是蓝的。",
+     "layout": "compare"
+    },
+    {
+     "t": 16.5,
+     "text": "可血蓝蛋白运氧气的本事比较弱，只靠一颗心脏供血，根本不够用。",
+     "layout": "keyword"
+    },
+    {
+     "t": 21.57,
+     "text": "所以章鱼长出了两颗鳃心，专门把血压过两片鳃，去吸收氧气。",
+     "layout": "split"
+    },
+    {
+     "t": 27.43,
+     "text": "第三颗叫体心，负责把吸饱了氧气的血，送到全身。",
+     "layout": "steps"
+    },
+    {
+     "t": 31.43,
+     "text": "更离谱的是，章鱼一游起泳来，体心就会停止跳动。",
+     "layout": "split"
+    },
+    {
+     "t": 36.93,
+     "text": "所以它游一会儿就累，平时更喜欢贴着海底爬。",
+     "layout": "headline"
+    },
+    {
+     "t": 40.4,
+     "text": "顺便一提，章鱼大约有5亿个神经元，三分之二都长在腕足上。",
+     "layout": "number"
+    },
+    {
+     "t": 45.5,
+     "text": "说到底，三颗心脏可不是多余，是被这蓝色的血逼出来的。",
+     "layout": "cover"
+    }
+   ],
    "poster": "examples/octopus.jpg"
   }
  ]

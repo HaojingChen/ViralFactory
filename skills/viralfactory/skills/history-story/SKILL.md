@@ -29,34 +29,89 @@ script shot by shot when done.
 
 ## How to write it
 
-A documentary-style story: a place, a person or an event, told with old pictures and a
-slow narrator. Tone: calm, vivid, respectful; history over legend.
+A documentary-style story: a place, a person or an event, told with real old pictures, period
+art, maps and a few moving clips under a deep narrator. About a minute: 10–12 lines, 50–65
+seconds. Tone: calm, vivid, respectful; history over legend.
 
-Structure (10–16 lines):
-1. Cold open (1–2 lines): a scene or a striking number (`photo` full screen, `number`).
-2. Title card (1 line): `cover` with the subject's name.
-3. The story in order (5–9 lines): mostly full-screen `photo` with slow `motion`; dates
-   on `timeline`; a saying from the period on `quote` (only real, sourced quotes).
-4. What remains today (1–2 lines): a present-day picture (`split`, `photo`).
-5. Closing thought (1 line): `quote` or `cover`.
+Every shot shows a picture or a clip; no shot is words on the bare dark page. The layouts:
+- `photo` (most shots): a full-screen picture with a short `title` (2–8 characters a row, one
+  `**…**` word in gold) and often a `kicker` that dates or places it ("1908 年，伯希和在藏经洞").
+  `motion` push, pull, left or right; a clip (`video`) where something moves.
+- `cover`: the title card (`kicker` 人文历史, the subject's name as `title`) and the ending.
+- `number`: one figure that matters ("27,800多人", "45,000多㎡"), counting up over a clip or
+  picture of the subject, with a `kicker` that says what it counts and `show` mapping the
+  spoken figure to the digits (`"show": {"两万七千八百多人": "27,800多人"}`).
+- `grid`: two or three period pictures at once, each `label` naming its period and place
+  ("北魏 · 第 435 窟").
+- `route`: a voyage or a march on a real map (`image`: a free map, recoloured to the dark
+  palette and cropped to the voyage), stops in travel order. A stop comes up as the line names
+  it; the stops it does not name are spread between the named ones.
+- `compare`: two things side by side, each card with its own picture.
+- `split`: an artwork or object with its caption in `label` ("明代沈度《瑞应麒麟图》").
+- Not `list`, `steps`, `qa`, `chart`, `line`, `keyword`, `quote` or `timeline`: cards without
+  a picture read as slides in this look. Put a date in a `kicker` or a title instead.
 
-Rules:
-- Historical facts as the sources state them; where historians disagree (sizes of fleets,
-  dates of legends), say "据史书记载" or "学界仍有争议". No invented dialogue.
-- Pictures: museum objects, period art, archive photos and present-day photos from
-  Wikimedia Commons, credited. Never a generated picture of a historical person or event
-  presented as real; generated scenes, if any, are marked "AI 示意".
-- Slow pacing: `gap` 0.35 s, `pause_after` 0.6–1.0 before a reveal.
+Structure (one line a shot):
+1. Cold open (1 line): a scene or a striking number on a full-screen moving `photo`.
+2. Title card (1 line): "这里，是敦煌莫高窟。" / "这，就是郑和下西洋。" on `cover`.
+3. The story in order (6–8 lines): mostly `photo`, with one `number` and one or two of `grid`,
+   `route`, `compare` or `split` where they fit.
+4. What remains today (1 line): a present-day photo.
+5. Ending (1 line): a callback to the hook ("一千六百年的风沙，没能抹去这些颜色。") as a `cover`
+   over a picture or clip, `subtitles: false` (its title shows the words), `pause_after` 1.4.
+   No channel name, no "关注".
+
+Lines and pace:
+- The voice plays at 1.2× with the pauses inside a line cut to 0.15 s: about 4.1–4.6 spoken
+  characters a second, and 0.35 s between lines. Lines are 10–36 characters; 11 lines of 200–260
+  characters make 55–61 seconds.
+- Numbers as they are said (一千六百多米, 两万七千八百多人, 公元三六六年); the subtitle shows
+  digits. Write years with 零, not 〇 (一四零五年, 一九零零年): this voice misreads 〇.
+- A rare character the voice misreads: write a common one that sounds the same and keep the
+  right one in the subtitle with `show` (乐僔 is said from 乐尊: `"show": {"乐尊": "乐僔"}`).
+  The subtitles come from the script, so they hide a misread: listen to names and years after
+  the build.
+- Facts as the sources state them; where historians disagree (sizes of fleets, dates of
+  legends), say "据史书记载" or "学界仍有争议". No invented dialogue or quotes.
+- `transition: "dissolve"` into every `grid`, `compare`, `split` and `route` (their cards and
+  pictures fade in on the dark page, so a plain cut lands on a near-black frame) and into the
+  ending `cover`.
+
+Pictures and clips:
+- Museum objects, period art, archive photos, old maps and present-day photos from Wikimedia
+  Commons (NASA and other public-domain sources are fine). Look at the sheet before picking: no
+  text or watermarks, no modern copy passed off as the original (a replica cave is not the cave),
+  no identifiable living people.
+- Two to four moving clips a film: `vf pictures DIR --videos --only sNN` (waves, an animal, a
+  timelapse), with `video_start` at the good part; a clip at least as long as its shot. Every
+  still drifts by itself.
+- A small picture (under about 900 px on its long side) goes on `split`, or is framed as a
+  print over a blurred copy of itself (dunhuang s08), never stretched to fill the frame.
+- Never a generated picture of a historical person or event presented as real; a generated
+  scene, if any, is marked "AI 示意".
+- Licences: CC0 and public-domain pictures need no credit but keep their `source`; CC BY and
+  CC BY-SA pictures, clips, maps and music need their credit in `source.credit` and in the
+  shot's `credit` (`vf pick` writes both; it shows small at the bottom right). Say when you
+  changed a picture ("（改色裁切）"). Never anything without a free licence.
 
 ## Look and voice (already set by `vf new`)
 
-- style `cinema` (电影感)
-- voice Uncle_Fu: 低沉醇厚，语速舒缓，像纪录片旁白一样有故事感
+- style `cinema` (电影感): near-black, letterbox bars, film grain, serif type, gold accent
+- voice Uncle_Fu: 低沉醇厚，语速稍快，像纪录片旁白一样有故事感; played at 1.2× (keep it); the
+  silence around lines cut and pauses inside a line shortened (trim); the voice levelled to
+  -14 LUFS
+- music: Finding Movement by Kevin MacLeod (incompetech.com, CC BY 4.0, credited), 20 dB under
+  the voice, fading out over the last 1.2 s
+- sound effects on: a whoosh into cuts, a hit when a cover title lands, a pop when a number
+  stops, a tick as each grid picture or route stop comes up and a ding at the last stop
+- the export brings the finished mix to -14 LUFS with peaks at or under -1 dBTP, puts 「AI生成」
+  at the top right, and a see-through plate under the subtitles over light or busy pictures
 - subtitles at most 14 characters a line
+- 0.35 s between lines
 
 ## Examples
 
 Finished scripts made with this skill: follow their rhythm and layouts, not their words.
 
 - `examples/dunhuang.json` — 敦煌莫高窟 (11 shots)
-- `examples/zhenghe.json` — 郑和下西洋 (9 shots)
+- `examples/zhenghe.json` — 郑和下西洋 (11 shots)

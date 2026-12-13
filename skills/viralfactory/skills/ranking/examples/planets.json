@@ -10,7 +10,10 @@
   "mode": "preset",
   "speaker": "Vivian",
   "language": "Chinese",
-  "instruct": "热情有活力，像在主持盘点节目，揭晓时加重语气"
+  "instruct": "热情有活力，像在主持盘点节目，揭晓时加重语气",
+  "loudness": -14,
+  "rate": 1.24,
+  "trim": true
  },
  "gap": 0.15,
  "subtitles": {
@@ -26,13 +29,17 @@
    "layout": "cover",
    "kicker": "TOP 5",
    "title": "太阳系\n最大的**5**颗行星",
-   "search": "solar system planets montage",
+   "search": "rotating Jupiter globe NASA Goddard",
    "line": "太阳系最大的五颗行星，第一名大到能装下一千多个地球。",
    "image": "media/s01.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Solar_System_PIA00545.jpg",
+    "page": "https://images.nasa.gov/details/GSFC_20180313_Jupiter_m12878_GreatRedSpot",
     "license": "Public domain",
-    "credit": "NASA/JPL / Wikimedia Commons / Public domain"
+    "credit": "NASA's Goddard Space Flight Center (David Ladd) / images.nasa.gov / Public domain"
+   },
+   "video": "media/s01.mp4",
+   "show": {
+    "五颗": "5颗"
    }
   },
   {
@@ -41,14 +48,15 @@
    "rank": 5,
    "title": "地球",
    "label": "赤道直径约 **1.28 万** 公里",
-   "search": "The Blue Marble Earth",
+   "search": "DSCOVR EPIC rotating Earth",
    "line": "第五名，我们的地球，赤道直径一万两千七百多公里。",
    "image": "media/s02.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+    "page": "https://images.nasa.gov/details/GSFC_20180927_EPIC_m13056_Products",
     "license": "Public domain",
-    "credit": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans / Wikimedia Commons / Public domain"
-   }
+    "credit": "NASA's Goddard Space Flight Center / DSCOVR EPIC camera / images.nasa.gov / Public domain"
+   },
+   "video": "media/s02.mp4"
   },
   {
    "id": "s03",
@@ -63,6 +71,9 @@
     "page": "https://commons.wikimedia.org/wiki/File:Neptune_Full.jpg",
     "license": "Public domain",
     "credit": "NASA / Wikimedia Commons / Public domain"
+   },
+   "show": {
+    "近四倍": "近4倍"
    }
   },
   {
@@ -71,14 +82,15 @@
    "rank": 3,
    "title": "天王星",
    "label": "约 **5.11 万** 公里",
-   "search": "Uranus Voyager 2",
+   "search": "Uranus rings NASA SVS visualization",
    "line": "第三名，天王星，五万一千多公里，只比海王星大一点点。",
    "image": "media/s04.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Uranus2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Exploring_Planet_Uranus_Resource_Page_(SVS20390_-_Shot4_4k_mp4).webm",
     "license": "Public domain",
-    "credit": "NASA/JPL-Caltech / Wikimedia Commons / Public domain"
-   }
+    "credit": "NASA's Scientific Visualization Studio (Walt Feimer, Jenny McElligott, Kim Dongjae, Aaron E. Lepsch) / Wikimedia Commons / Public domain"
+   },
+   "video": "media/s04.mp4"
   },
   {
    "id": "s05",
@@ -86,14 +98,15 @@
    "rank": 2,
    "title": "土星",
    "label": "约 **12.05 万** 公里，带着光环",
-   "search": "Saturn Cassini",
+   "search": "Cassini Saturn natural color portrait",
    "line": "第二名，土星，十二万多公里，还带着一圈漂亮的光环。",
    "image": "media/s05.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Saturn_global_view_from_Cassini,_rings_open_Better_Colour.png",
+    "page": "https://images.nasa.gov/details/PIA06193",
     "license": "Public domain",
-    "credit": "NASA / JPL-Caltech / SSI / color composite by Gordan Ugarkovic / Wikimedia Commons / Public domain"
-   }
+    "credit": "NASA/JPL/Space Science Institute (Cassini, PIA06193) / images.nasa.gov / Public domain"
+   },
+   "pause_after": 0.45
   },
   {
    "id": "s06",
@@ -101,51 +114,78 @@
    "rank": 1,
    "title": "木星",
    "label": "约 **14.3 万** 公里，能装下 1300 多个地球",
-   "search": "Jupiter Cassini true color",
-   "line": "第一名，木星！直径十四万三千公里，能装下一千三百多个地球。",
+   "search": "Hubble Jupiter Earth size comparison",
+   "line": "第一名，木星！直径十四万三千公里，能装下一千三百多个地球！",
    "image": "media/s06.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Jupiter_in_true_color.jpg",
+    "page": "https://images.nasa.gov/details/GSFC_20190808_HST_m13279_Jupiter",
     "license": "Public domain",
-    "credit": "NASA / Wikimedia Commons / Public domain"
-   }
+    "credit": "NASA's Goddard Space Flight Center (Hubble: NASA, ESA, A. Simon, M.H. Wong) / images.nasa.gov / Public domain"
+   },
+   "video": "media/s06.mp4",
+   "transition": "flash"
   },
   {
    "id": "s07",
    "layout": "chart",
    "title": "赤道直径（万公里）",
    "unit": " 万",
-   "active": 0,
+   "active": 4,
    "items": [
     {
-     "label": "木星",
-     "value": 14.3
-    },
-    {
-     "label": "土星",
-     "value": 12.05
-    },
-    {
-     "label": "天王星",
-     "value": 5.11
+     "label": "地球",
+     "value": 1.28
     },
     {
      "label": "海王星",
      "value": 4.95
     },
     {
-     "label": "地球",
-     "value": 1.28
+     "label": "天王星",
+     "value": 5.11
+    },
+    {
+     "label": "土星",
+     "value": 12.05
+    },
+    {
+     "label": "木星",
+     "value": 14.3
     }
    ],
-   "line": "放在一起比一比，木星有地球的十一倍多宽。"
+   "line": "放在一起比一比，木星有地球的十一倍多宽。",
+   "pause_after": 0.5
   },
   {
    "id": "s08",
    "layout": "cover",
-   "title": "你想看\n**什么排行**？",
-   "line": "你还想看什么排行？评论区告诉我。",
-   "pause_after": 0.5
+   "title": "一个太阳\n能装下**130万**个地球",
+   "line": "但一个太阳，就能装下一百三十万个地球！",
+   "pause_after": 0.8,
+   "search": "SDO year 6 time-lapse sun 171 angstrom",
+   "image": "media/s08-sun.jpg",
+   "source": {
+    "page": "https://images.nasa.gov/details/GSFC_20160212_SDO_m12144_Year6",
+    "license": "Public domain",
+    "credit": "NASA's Goddard Space Flight Center / SDO (Scott Wiessinger, Tom Bridgman) / images.nasa.gov / Public domain"
+   },
+   "kicker": "彩蛋",
+   "transition": "zoom",
+   "video": "media/s08-sun.mp4"
   }
- ]
+ ],
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/voice-over-under.mp3",
+  "under": 22,
+  "fade": 1.2,
+  "credit": "Voice Over Under — Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "source": {
+   "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600001",
+   "license": "CC BY 4.0"
+  }
+ }
 }

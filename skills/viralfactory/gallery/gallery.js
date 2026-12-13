@@ -2,8 +2,17 @@
 'use strict';
 
 const STYLE = { pop: '波普', news: '新闻', paper: '手账', neon: '霓虹', bold: '撞色', minimal: '极简', cinema: '电影感' };
+// what a skill's pictures look like: its own look's name, or the style it uses ('' for a recast)
+const styleName = (t, card) => {
+  const ex = t.explainer || {}, look = ex.look || null, base = (look && look.base) || ex.style;
+  if (look && look.name) return look.name;
+  if (look) return card ? '自定' : `自定${base ? `（以${STYLE[base] || base}为底）` : ''}`;
+  return ex.style ? STYLE[ex.style] || ex.style : '';
+};
+// every layout types/explainer/layout.html draws (its L.* functions), by its Chinese name
 const LAYOUT = { cover: '封面', photo: '全屏图', number: '数字', quote: '金句', list: '要点', split: '上图下文', headline: '头条',
-  compare: '对比', rank: '排行', timeline: '时间线', chart: '柱状图', keyword: '关键词', grid: '拼图', qa: '问答', tier: '分档' };
+  compare: '对比', rank: '排行', timeline: '时间线', chart: '柱状图', keyword: '关键词', grid: '拼图', qa: '问答', tier: '分档',
+  line: '折线图', steps: '步骤', route: '路线图' };
 const RATIO = { '9:16': '9:16 竖屏', '16:9': '16:9 横屏', '3:4': '3:4 竖屏', '1:1': '1:1 方形', '4:3': '4:3 横屏' };
 const STEPS = {
   explainer: [
@@ -137,9 +146,12 @@ function renderWall(wall) {
 }
 
 function tagsCount() {
-  const c = new Map([['全部', CAT.skills.length]]);
+  // only tags that narrow the list: on two skills or more, and not on (nearly) all of them
+  const n = CAT.skills.length, c = new Map();
   for (const t of CAT.skills) for (const g of t.tags || []) c.set(g, (c.get(g) || 0) + 1);
-  return c;
+  const keep = [...c].filter(([, k]) => k >= 2 && k < n - 1).sort((a, b) => b[1] - a[1]);
+  if (filter !== '全部' && !keep.some(([g]) => g === filter)) filter = '全部';
+  return new Map([['全部', n], ...keep]);
 }
 
 function renderFilters(el) {
@@ -178,7 +190,7 @@ function card(t) {
     t.mine ? h('span', { class: 'mine' }, '我的') : null);
   const a = h('a', { class: 'card', href: `#/t/${t.id}` }, frame,
     h('h3', {}, t.name), h('p', { class: 'line' }, t.tagline),
-    h('p', { class: 'meta' }, h('span', {}, minutesText(t)), h('span', {}, t.type === 'recast' ? '要上传原视频' : (STYLE[(t.explainer || {}).style] || '') + '风格')));
+    h('p', { class: 'meta' }, h('span', {}, minutesText(t)), h('span', {}, t.type === 'recast' ? '要上传原视频' : `${styleName(t, true)}风格`)));
   if (t.cover_video && !reduced) {
     let v = null;
     a.addEventListener('mouseenter', () => {
@@ -271,7 +283,7 @@ function renderDetail(view, t) {
     ['画面比例', (t.ratios || []).map((r) => RATIO[r] || r).join('、')],
     ['清晰度', '1080P'],
   ];
-  if (ex.style) facts.push(['画面风格', `${STYLE[ex.style] || ex.style}`]);
+  if (styleName(t)) facts.push(['画面风格', styleName(t)]);
   if (ex.voice?.speaker) facts.push(['默认音色', ex.voice.speaker.replace('_', ' ')]);
   if (t.examples.length) facts.push(['示例片', h('span', {}, h('b', {}, t.examples.length), ' 条，点下面的缩略图切换')]);
   if (t.mine) facts.push(['来源', t.made_from ? `从你的作品「${t.made_from}」做成` : `导入的技能包${t.author && t.author !== '我' ? `，作者 ${t.author}` : ''}`]);
@@ -296,19 +308,75 @@ function renderDetail(view, t) {
   for (const [b, s] of STEPS[t.type === 'recast' ? 'recast' : 'explainer']) ol.append(h('li', {}, h('b', {}, b), h('span', {}, s)));
 }
 
+const MIC = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
+const REC_EXT = /\.(mp3|m4a|wav|aac|flac|ogg|opus|mp4|mov|m4v|webm|mkv)$/i;
+
 function renderMake(form, t) {
   const ex = t.explainer || {};
   let ratio = (t.ratios || ['9:16'])[0];
   let voice = ex.voice?.speaker || 'Serena';
   let kind = 'topic';
   const HINT = { topic: (t.input || {}).hint || '写一个题目', script: '把稿子贴在这里。每句话会成为一个镜头，字一个不改。' };
+  const NOTE = {
+    topic: `会新建一个作品，在编辑器（端口 ${CAT.editor.port}）里打开，并让 agent 开始写稿、配音、找图、出片。agent 用的是 Codex 额度；配音和渲染在本机运行，不花钱。`,
+    script: `会新建一个作品，在编辑器（端口 ${CAT.editor.port}）里打开，并让 agent 按你的稿子分镜、配音、找图、出片。稿子一个字不改。`,
+    recording: `会先把录音听写成一句一句，一句一个镜头，再在编辑器（端口 ${CAT.editor.port}）里让 agent 改正听错的字、找图、出片。旁白就是你的录音，不配音。`,
+  };
   const ta = h('textarea', { id: 'topic', name: 'topic', placeholder: HINT.topic, maxlength: 8000, required: true });
   const label = h('span', {}, '题目');
+  const textField = h('label', { class: 'field' }, label, ta);
+
+  // a recording: the user's own voice is the narration
+  let rec = null, recBusy = false;
+  const recInput = h('input', { type: 'file', name: 'recording', accept: 'audio/*,.mp3,.m4a,.wav,.aac,.flac,.ogg,.opus,video/mp4,video/quicktime,.mp4,.mov,.m4v,.webm,.mkv' });
+  const recSay = h('span', { class: 'drop-say', html: '<b>把录音拖到这里</b>，或者点一下选文件' });
+  const recDrop = h('label', { class: 'drop' }, recInput, h('span', { html: MIC }), recSay, h('small', {}, 'mp3、m4a、wav，或带声音的视频，3\u00a0秒到 10\u00a0分钟'));
+  const recName = h('b', { class: 'ref-name' }), recInfo = h('small', { class: 'ref-info' });
+  const recShow = h('div', { class: 'ref rec-got', hidden: true }, h('span', { class: 'rec-ico', html: MIC }),
+    h('div', { class: 'ref-meta' }, recName, recInfo),
+    h('button', { class: 'btn', type: 'button', onclick: () => { rec = null; recShow.hidden = true; recDrop.hidden = false; recInput.click(); } }, '换一个'));
+  const recMissing = h('p', { class: 'rec-missing' }, '这台电脑还没装听写环境（约 700 MB，装一次就行）。在 ViralFactory 文件夹里运行 ',
+    h('code', {}, 'python3 scripts/vf.py setup --install --study'), '，再刷新这一页。');
+  const recField = h('div', { class: 'field', hidden: true }, h('span', {}, '录音'), ...(CAT.recording ? [recDrop, recShow] : [recMissing]));
+  async function takeRec(file) {
+    if (!file || recBusy) return;
+    err.textContent = '';
+    if (!REC_EXT.test(file.name)) { err.textContent = '录音要是 mp3、m4a、wav、aac、flac、ogg，或者带声音的 mp4、mov 视频。'; return; }
+    recBusy = true; rec = null;
+    recDrop.classList.add('loading');
+    recSay.textContent = `正在上传 ${file.name}…`;
+    try {
+      const r = await fetch(`/api/create/upload?name=${encodeURIComponent(file.name)}`, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: file });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || `上传失败（${r.status}）`);
+      rec = d;
+      recName.textContent = d.name;
+      recInfo.textContent = d.duration >= 60 ? `${Math.floor(d.duration / 60)} 分 ${Math.round(d.duration % 60)} 秒` : `${Math.round(d.duration)} 秒`;
+      recShow.hidden = false; recDrop.hidden = true;
+    } catch (e) {
+      err.textContent = e.message;
+    } finally {
+      recBusy = false;
+      recDrop.classList.remove('loading');
+      recSay.innerHTML = '<b>把录音拖到这里</b>，或者点一下选文件';
+    }
+  }
+  recInput.addEventListener('change', () => { const f = recInput.files[0]; recInput.value = ''; takeRec(f); });
+  for (const ev of ['dragenter', 'dragover']) recDrop.addEventListener(ev, (e) => { e.preventDefault(); recDrop.classList.add('over'); });
+  for (const ev of ['dragleave', 'drop']) recDrop.addEventListener(ev, () => recDrop.classList.remove('over'));
+  recDrop.addEventListener('drop', (e) => { e.preventDefault(); takeRec(e.dataTransfer.files[0]); });
+
   const kinds = h('div', { class: 'seg kinds', role: 'group', 'aria-label': '从哪里开始' });
-  for (const [k, name] of [['topic', '给题目，agent 写稿'], ['script', '贴我的稿子']]) {
+  for (const [k, name] of [['topic', '给题目'], ['script', '贴稿子'], ['recording', '用我的录音']]) {
     kinds.append(h('button', { type: 'button', 'aria-pressed': String(k === kind), onclick: (ev) => {
-      kind = k; ta.placeholder = HINT[k]; label.textContent = k === 'script' ? '稿子' : '题目';
+      kind = k;
+      if (k !== 'recording') { ta.placeholder = HINT[k]; label.textContent = k === 'script' ? '稿子' : '题目'; }
       ta.style.minHeight = k === 'script' ? '200px' : '';
+      textField.hidden = k === 'recording';
+      recField.hidden = k !== 'recording';
+      voiceField.hidden = k === 'recording';
+      note.textContent = NOTE[k];
+      err.textContent = '';
       kinds.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === ev.currentTarget)));
     } }, name));
   }
@@ -329,25 +397,38 @@ function renderMake(form, t) {
       h('b', {}, v.id.replace('_', ' ')), h('small', {}, v.desc), pb);
     vlist.append(item);
   }
+  const voiceField = h('div', { class: 'field' }, h('span', {}, '音色'), vlist);
   function pick(id) { voice = id; vlist.querySelectorAll('.voice').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.id === id))); }
   const err = h('p', { class: 'err', role: 'alert' });
-  const go = h('button', { type: 'submit', class: 'go' }, '用这个技能做视频');
-  form.append(
+  const GO = '用这个技能做视频';
+  const go = h('button', { type: 'submit', class: 'go' }, GO);
+  const note = h('p', { class: 'note' }, NOTE.topic);
+  form.append(...[
     kinds,
-    h('label', { class: 'field' }, label, ta),
+    textField,
+    recField,
     (t.ratios || []).length > 1 ? h('div', { class: 'field' }, h('span', {}, '画面比例'), segs) : null,
-    h('div', { class: 'field' }, h('span', {}, '音色'), vlist),
+    voiceField,
     go, err,
-    h('p', { class: 'note' }, `会新建一个作品，在编辑器（端口 ${CAT.editor.port}）里打开，并让 agent 开始写稿、配音、找图、出片。agent 用的是 Codex 额度；配音和渲染在本机运行，不花钱。`));
+    note,
+  ].filter(Boolean));
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     err.textContent = '';
     const topic = ta.value.trim();
-    if (topic.length < 2) { err.textContent = kind === 'script' ? '先把稿子贴进来。' : '先写一个题目，比如框里灰字的例子。'; ta.focus(); return; }
-    go.disabled = true; go.textContent = '正在新建作品';
+    let body;
+    if (kind === 'recording') {
+      if (!CAT.recording) { err.textContent = '先装听写环境（方法写在上面）。'; return; }
+      if (recBusy) { err.textContent = '录音还在上传。'; return; }
+      if (!rec) { err.textContent = '先放一段录音进来。'; recDrop.focus(); return; }
+      body = { skill: t.id, kind, upload: rec.upload, ratio };
+    } else {
+      if (topic.length < 2) { err.textContent = kind === 'script' ? '先把稿子贴进来。' : '先写一个题目，比如框里灰字的例子。'; ta.focus(); return; }
+      body = { skill: t.id, topic, ratio, voice, kind };
+    }
+    go.disabled = true; go.textContent = kind === 'recording' ? '正在听写录音' : '正在新建作品';
     try {
-      const r = await fetch('/api/create', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ skill: t.id, topic, ratio, voice, kind }) });
+      const r = await fetch('/api/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || `新建失败（${r.status}）`);
       await load();
@@ -360,7 +441,8 @@ function renderMake(form, t) {
         h('p', { class: 'note', style: 'margin-top:12px' }, `作品文件夹：works/${d.work}，之后在「我的作品」里也能打开。`)));
     } catch (e) {
       err.textContent = e.message;
-      go.disabled = false; go.textContent = '用这个技能做视频';
+      go.disabled = false; go.textContent = GO;
+      if (kind === 'recording' && /先上传录音/.test(e.message)) { rec = null; recShow.hidden = true; recDrop.hidden = false; }
     }
   });
 }

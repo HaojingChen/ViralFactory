@@ -10,7 +10,10 @@
   "mode": "preset",
   "speaker": "Vivian",
   "language": "Chinese",
-  "instruct": "语速稍快，带着好奇和惊喜，像在给朋友讲一个有趣的发现"
+  "instruct": "语速稍快，带着好奇和惊喜，像在给朋友讲一个有趣的发现",
+  "loudness": -14,
+  "rate": 1.12,
+  "trim": true
  },
  "gap": 0.2,
  "subtitles": {
@@ -27,21 +30,35 @@
    "kicker": "冷知识",
    "title": "章鱼有\n**三颗心**",
    "search": "octopus vulgaris",
-   "line": "章鱼有三颗心脏，流的还是蓝色的血。",
+   "line": "章鱼，有三颗心脏，流的还是蓝色的血。",
    "image": "media/s01.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_03.jpg",
-    "license": "CC BY-SA 3.0",
-    "credit": "H. Zell / Wikimedia Commons / CC BY-SA 3.0"
+    "page": "https://commons.wikimedia.org/wiki/File:Pulpo_com%C3%BAn_(Octopus_vulgaris),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_33.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Diego Delso / Wikimedia Commons / CC BY-SA 4.0"
    },
-   "credit": "H. Zell / Wikimedia Commons / CC BY-SA 3.0"
+   "credit": "Diego Delso / Wikimedia Commons / CC BY-SA 4.0"
   },
   {
    "id": "s02",
    "layout": "qa",
    "title": "为什么要长\n**三颗心**？",
    "label": "答案藏在它蓝色的血里",
-   "line": "它为什么需要三颗心？答案，就藏在这蓝色的血里。"
+   "line": "它为什么需要三颗心脏？答案，就藏在这蓝色的血里。",
+   "search": "octopus vulgaris close up",
+   "image": "media/s02.jpg",
+   "video": "media/s02.mp4",
+   "video_start": 0,
+   "focus": [
+    0.3,
+    0.5
+   ],
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Octopus_Vulgaris_-_Poulpe_commun.webm",
+    "license": "CC BY-SA 4.0",
+    "credit": "Ericsfr / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Ericsfr / Wikimedia Commons / CC BY-SA 4.0"
   },
   {
    "id": "s03",
@@ -80,59 +97,111 @@
    "kicker": "问题来了",
    "title": "不够用",
    "label": "血蓝蛋白运氧的本事，比血红蛋白差一截",
-   "line": "可血蓝蛋白运氧气的本事比较弱，只靠一颗心泵血，根本不够用。"
+   "line": "可血蓝蛋白运氧气的本事比较弱，只靠一颗心脏供血，根本不够用。",
+   "image": "media/s04.jpg",
+   "video": "media/s04.mp4",
+   "video_start": 0,
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Sealife-Munich-Octopus.ogv",
+    "license": "CC0",
+    "credit": "MartinThoma / Wikimedia Commons / CC0"
+   },
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "search": "octopus resting aquarium"
   },
   {
    "id": "s05",
-   "layout": "photo",
+   "layout": "split",
    "title": "两颗**鳃心**\n专门吸氧",
-   "search": "Octopus vulgaris aquarium",
-   "motion": "push",
+   "search": "octopus anatomy hearts animation",
    "line": "所以章鱼长出了两颗鳃心，专门把血压过两片鳃，去吸收氧气。",
    "image": "media/s05.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_-_5918.jpg",
-    "license": "CC BY-SA 3.0",
-    "credit": "Amada44 / Wikimedia Commons / CC BY-SA 3.0"
+    "page": "https://commons.wikimedia.org/wiki/File:Anatomie_Oktopus.webm",
+    "license": "CC BY 4.0",
+    "credit": "ZDF/Terra X/N. Bergenthal/O. Roetz/WENDEVARGA/Michel Cren Pietsch / Wikimedia Commons / CC BY 4.0"
    },
-   "credit": "Amada44 / Wikimedia Commons / CC BY-SA 3.0"
+   "credit": "ZDF/Terra X/N. Bergenthal/O. Roetz/WENDEVARGA/Michel Cren Pietsch / Wikimedia Commons / CC BY 4.0",
+   "label": "一边一颗，长在鳃的根部",
+   "video": "media/s05.mp4",
+   "video_start": 0,
+   "sfx": [
+    {
+     "at": 1.85,
+     "kind": "pop"
+    }
+   ]
   },
   {
    "id": "s06",
-   "layout": "split",
-   "title": "一颗**体心**\n送血到全身",
-   "label": "把吸饱氧气的血，泵往全身",
-   "search": "octopus swimming",
+   "layout": "steps",
+   "search": "Octopus vulgaris Merculiano",
    "line": "第三颗叫体心，负责把吸饱了氧气的血，送到全身。",
    "image": "media/s06.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Three_Times_the_Love_%E2%99%A5%E2%99%A5%E2%99%A5_(48955284726).jpg",
-    "license": "CC BY 2.0",
-    "credit": "LASZLO ILYES from Cleveland, Ohio, USA / Wikimedia Commons / CC BY 2.0"
+    "page": "https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_Merculiano.jpg",
+    "license": "Public domain",
+    "credit": "Comingio Merculiano (1845-1915) in Jatta Giuseppe (1860-1903) / Wikimedia Commons / Public domain"
    },
-   "credit": "LASZLO ILYES from Cleveland, Ohio, USA / Wikimedia Commons / CC BY 2.0"
+   "motion": "push",
+   "kicker": "三颗心接力",
+   "title": "第三颗：**体心**",
+   "items": [
+    {
+     "label": "两颗鳃心",
+     "text": "把血压过鳃"
+    },
+    {
+     "label": "鳃",
+     "text": "血吸饱氧气"
+    },
+    {
+     "label": "体心",
+     "text": "送到全身"
+    }
+   ]
   },
   {
    "id": "s07",
-   "layout": "keyword",
+   "layout": "split",
    "kicker": "更离谱的是",
-   "title": "停跳",
-   "label": "章鱼游泳的时候，体心会暂停跳动",
-   "line": "更离谱的是，章鱼一游起泳来，体心就会停止跳动。"
+   "title": "一游泳\n体心就**停跳**",
+   "line": "更离谱的是，章鱼一游起泳来，体心就会停止跳动。",
+   "search": "Octopus vulgaris swimming reef",
+   "image": "media/s07.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Krake_(Octopus_vulgaris)_im_Roten_Meer._%C3%84gypten._%D0%9E%D1%81%D1%8C%D0%BC%D0%B8%D0%BD%D0%BE%D0%B3_%D0%B2_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%BC_%D0%BC%D0%BE%D1%80%D0%B5_DSCF1712.webm",
+    "license": "CC BY-SA 4.0",
+    "credit": "Kora27 / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Kora27 / Wikimedia Commons / CC BY-SA 4.0",
+   "video": "media/s07.mp4",
+   "video_start": 0
   },
   {
    "id": "s08",
-   "layout": "photo",
+   "layout": "headline",
    "title": "能爬\n就**不游**",
-   "search": "octopus sea floor",
-   "motion": "left",
+   "search": "Octopus vulgaris walking",
    "line": "所以它游一会儿就累，平时更喜欢贴着海底爬。",
    "image": "media/s08.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Enteroctopus_dolfeini.jpg",
-    "license": "Public domain",
-    "credit": "NOAA/R. N. Lea [1] / Wikimedia Commons / Public domain"
-   }
+    "page": "https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_-_5919.ogg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Amada44 / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "credit": "Amada44 / Wikimedia Commons / CC BY-SA 3.0",
+   "video": "media/s08.mp4",
+   "video_start": 0,
+   "focus": [
+    0.52,
+    1.0
+   ],
+   "label": "八条腕足当腿用",
+   "zoom": 1.01
   },
   {
    "id": "s09",
@@ -140,22 +209,51 @@
    "kicker": "顺便一提",
    "number": "5亿",
    "label": "个神经元，约 **2/3** 长在腕足里",
-   "search": "octopus arm suckers",
+   "search": "octopus nervous system animation",
    "line": "顺便一提，章鱼大约有五亿个神经元，三分之二都长在腕足上。",
    "image": "media/s09.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Img_octopus_arm_and_suckers_057513.jpg",
-    "license": "CC BY 3.0",
-    "credit": "Henryhartley / Wikimedia Commons / CC BY 3.0"
+    "page": "https://commons.wikimedia.org/wiki/File:Anatomie_Oktopus.webm",
+    "license": "CC BY 4.0",
+    "credit": "ZDF/Terra X/N. Bergenthal/O. Roetz/WENDEVARGA/Michel Cren Pietsch / Wikimedia Commons / CC BY 4.0"
    },
-   "credit": "Henryhartley / Wikimedia Commons / CC BY 3.0"
+   "credit": "ZDF/Terra X/N. Bergenthal/O. Roetz/WENDEVARGA/Michel Cren Pietsch / Wikimedia Commons / CC BY 4.0",
+   "video": "media/s09.mp4",
+   "video_start": 0,
+   "focus": [
+    0.24,
+    0.5
+   ]
   },
   {
    "id": "s10",
    "layout": "cover",
-   "title": "关注我\n每天一个**冷知识**",
-   "line": "关注我，每天一个反常识的冷知识。",
-   "pause_after": 0.6
+   "title": "三颗心\n是被**蓝血**逼出来的",
+   "line": "说到底，三颗心脏可不是多余，是被这蓝色的血逼出来的。",
+   "pause_after": 0.6,
+   "search": "octopus close up",
+   "image": "media/s10.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Octopus_aquarius_Milano.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Bramfab / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Bramfab / Wikimedia Commons / CC BY-SA 4.0",
+   "kicker": "说到底"
   }
- ]
+ ],
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/doobly-doo.mp3",
+  "under": 19,
+  "fade": 1.2,
+  "credit": "Doobly Doo — Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "source": {
+   "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700013",
+   "license": "CC BY 4.0"
+  }
+ }
 }

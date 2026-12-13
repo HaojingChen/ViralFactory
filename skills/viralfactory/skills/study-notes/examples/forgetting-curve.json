@@ -10,7 +10,10 @@
   "mode": "preset",
   "speaker": "Serena",
   "language": "Chinese",
-  "instruct": "温柔亲切，像学姐在分享自己的笔记，语速适中"
+  "instruct": "温柔亲切，像学姐在分享自己的笔记，语速适中",
+  "loudness": -14,
+  "rate": 1.07,
+  "trim": true
  },
  "gap": 0.25,
  "subtitles": {
@@ -26,14 +29,36 @@
    "layout": "cover",
    "kicker": "学习笔记",
    "title": "背了就忘\n**不是你笨**",
-   "search": "student studying library",
    "line": "为什么昨天背的单词，今天就忘了一大半？",
-   "image": "media/s01.jpg",
-   "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:Sias_Library_-_Students_Studying_2017.jpg",
-    "license": "CC0",
-    "credit": "Gary Todd / Wikimedia Commons / CC0"
-   }
+   "image": "media/s01-vocab.jpg",
+   "video": "media/s01-vocab.mp4",
+   "drawn": "media/vocab.html: yesterday's word list written in row by row (记得 climbs to 8/8), then most meanings fade to question marks (3 of 8 left, about Ebbinghaus's one-day figure); drawn for this film, no outside material",
+   "sfx": [
+    {
+     "at": 1.78,
+     "kind": "tick"
+    },
+    {
+     "at": 1.98,
+     "kind": "tick"
+    },
+    {
+     "at": 2.18,
+     "kind": "tick"
+    },
+    {
+     "at": 2.38,
+     "kind": "tick"
+    },
+    {
+     "at": 2.58,
+     "kind": "tick"
+    },
+    {
+     "at": 2.95,
+     "kind": "pop"
+    }
+   ]
   },
   {
    "id": "s02",
@@ -46,99 +71,193 @@
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Ebbinghaus2.jpg",
     "license": "Public domain",
-    "credit": "Unknown authorUnknown author / Wikimedia Commons / Public domain"
+    "credit": "Unknown author / Wikimedia Commons / Public domain"
    }
   },
   {
    "id": "s03",
-   "layout": "keyword",
+   "layout": "split",
    "kicker": "他背的是",
    "title": "WID ZOF",
    "label": "一串串**没有意义**的音节，排除联想的干扰",
-   "line": "他背的是一串串没有意义的音节，再隔一段时间，测自己还记得多少。"
+   "line": "他背的是一串串没有意义的音节，再隔一段时间，测自己还记得多少。",
+   "search": "Waltham pocket watch",
+   "video": "media/s03.webm",
+   "image": "media/s03.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Waltham_pocket_watch.webm",
+    "license": "CC BY-SA 4.0",
+    "credit": "JayCubby / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "JayCubby / Wikimedia Commons / CC BY-SA 4.0",
+   "motion": "push",
+   "focus": [
+    0.6,
+    0.5
+   ],
+   "size": 120
   },
   {
    "id": "s04",
-   "layout": "chart",
+   "layout": "line",
    "title": "还能记住多少",
    "unit": "%",
-   "active": 2,
+   "active": 3,
    "items": [
     {
-     "label": "20 分钟后",
+     "label": "刚学完",
+     "value": 100
+    },
+    {
+     "label": "20分钟",
      "value": 58
     },
     {
-     "label": "1 小时后",
+     "label": "1小时",
      "value": 44
     },
     {
-     "label": "1 天后",
+     "label": "1天",
      "value": 34
     },
     {
-     "label": "6 天后",
+     "label": "6天",
      "value": 25
     },
     {
-     "label": "1 个月后",
+     "label": "1个月",
      "value": 21
     }
    ],
-   "line": "结果是：二十分钟后只剩一半多，一天后，只剩三分之一左右。"
-  },
-  {
-   "id": "s05",
-   "layout": "keyword",
-   "title": "先快后慢",
-   "label": "忘得最快的，是刚学完的**头一天**",
-   "line": "遗忘先快后慢，忘得最狠的，就是刚学完的头一天。"
-  },
-  {
-   "id": "s06",
-   "layout": "timeline",
-   "title": "复习时间表",
-   "items": [
-    {
-     "label": "当天",
-     "text": "睡前过一遍"
-    },
-    {
-     "label": "第 2 天",
-     "text": "再看一次"
-    },
-    {
-     "label": "第 4 天",
-     "text": "合上书默写"
-    },
-    {
-     "label": "第 7 天",
-     "text": "整体回顾"
-    }
-   ],
-   "line": "所以复习要趁早，比如学完当天、第二天、第四天、一周后，各复习一次。"
-  },
-  {
-   "id": "s07",
-   "layout": "split",
-   "title": "在**快忘时**\n复习",
-   "label": "间隔重复：每复习一次，就忘得更慢",
-   "search": "flash cards study",
-   "line": "每次都在快忘的时候复习，记忆就会一次比一次牢。",
-   "image": "media/s07.jpg",
+   "line": "结果是：二十分钟后只剩一半多，一天后，只剩三分之一左右。",
+   "kicker": "实验结果",
+   "label": "**一天**，就忘掉大半",
+   "image": "media/s04-desk.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:New_Desk_in_use_(15550685686).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Studying_for_a_Biochemistry_exam_-_Flickr_-_brewbooks.jpg",
     "license": "CC BY-SA 2.0",
     "credit": "brewbooks from near Seattle, USA / Wikimedia Commons / CC BY-SA 2.0"
    },
+   "search": "flash cards study",
    "credit": "brewbooks from near Seattle, USA / Wikimedia Commons / CC BY-SA 2.0"
   },
   {
-   "id": "s08",
+   "id": "s05",
+   "layout": "split",
+   "kicker": "遗忘规律",
+   "title": "**先快**后慢",
+   "size": 110,
+   "label": "忘得最狠的，是刚学完的**头一天**",
+   "line": "遗忘先快后慢，忘得最狠的，就是刚学完的头一天。",
+   "search": "eraser erasing pencil",
+   "image": "media/s05-eraser.jpg",
+   "video": "media/s05-eraser.webm",
+   "video_start": 6.0,
+   "focus": [
+    0.5,
+    0.42
+   ],
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Aerra%27s_Films_of_the_Ordinary_IX_--_Dixon_Ticonderoga_Eraser.webm",
+    "license": "CC BY-SA 4.0",
+    "credit": "Aerra Carnicom / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Aerra Carnicom / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s06",
+   "layout": "steps",
+   "title": "复习时间表",
+   "items": [
+    {
+     "label": "学完当天",
+     "text": "睡前过一遍",
+     "at": 0.8
+    },
+    {
+     "label": "第二天",
+     "text": "再看一次"
+    },
+    {
+     "label": "第四天",
+     "text": "合上书默写"
+    },
+    {
+     "label": "一周后",
+     "text": "整体回顾"
+    }
+   ],
+   "line": "所以复习要趁早，比如学完当天、第二天、第四天、一周后，各复习一次。",
+   "image": "media/s07.jpg",
+   "search": "vocabulary flash cards",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Tarjetas_para_aprender_vocabulario.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Amoline2000 / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Amoline2000 / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s07",
    "layout": "cover",
-   "title": "收藏这条笔记\n今天就**试一试**",
-   "line": "收藏这条笔记，今天就试一试吧。",
-   "pause_after": 0.6
+   "kicker": "间隔重复",
+   "title": "在**快忘时**\n复习",
+   "line": "每次都在快忘的时候复习，记忆就会一次比一次牢。",
+   "image": "media/s07-spaced.jpg",
+   "video": "media/s07-spaced.mp4",
+   "drawn": "media/spaced.html: a sketch (示意) of memory with and without the four reviews of s06, the no-review curve from Ebbinghaus's figures as in s04; drawn for this film, no outside material",
+   "sfx": [
+    {
+     "at": 1.0,
+     "kind": "pop"
+    },
+    {
+     "at": 1.37,
+     "kind": "pop"
+    },
+    {
+     "at": 1.88,
+     "kind": "pop"
+    },
+    {
+     "at": 2.56,
+     "kind": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "layout": "photo",
+   "title": "不是你笨\n是**复习没跟上**",
+   "line": "背了就忘，不是你笨，只是复习没跟上。今天就试试吧。",
+   "pause_after": 0.6,
+   "search": "Person writing in a notebook while sitting at a desk",
+   "image": "media/s08.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Person_writing_in_a_notebook_while_sitting_at_a_desk.jpg",
+    "license": "CC BY 2.0",
+    "credit": "Shixart1985 / Wikimedia Commons / CC BY 2.0"
+   },
+   "credit": "Shixart1985 / Wikimedia Commons / CC BY 2.0",
+   "focus": [
+    0.42,
+    0.6
+   ],
+   "kicker": "背了就忘？"
   }
- ]
+ ],
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/study-and-relax.mp3",
+  "under": 18,
+  "fade": 1.2,
+  "credit": "Study And Relax — Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "source": {
+   "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900030",
+   "license": "CC BY 4.0"
+  }
+ }
 }
