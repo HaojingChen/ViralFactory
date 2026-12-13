@@ -18,28 +18,28 @@ ViralFactory gives your coding agent a set of **video skills**. Pick one, hand i
 
 ## Skills
 
-A skill is one kind of video: its look, voice, pace and structure, with example films, in a folder of its own. ViralFactory comes with nine. The eight explainers need nothing but an ordinary computer.
+A skill is one kind of video: its look, voice, pace and structure, with example films, in a folder of its own. ViralFactory comes with nine. The eight explainers need nothing but an ordinary computer. Click a skill's name or picture to open its page and example films.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/assets/readme/skills/quick-science.webp" alt="Quick Science examples" width="100%"><br><b>Quick Science</b><br>One curious question, answered in under a minute.<br><sub>Portrait or landscape</sub></td>
-<td width="50%" valign="top"><img src="docs/assets/readme/skills/ranking.webp" alt="Rankings examples" width="100%"><br><b>Rankings</b><br>Top lists and tier boards, revealed one entry at a time.<br><sub>Portrait or landscape</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/quick-science/DESCRIPTION.md"><img src="docs/assets/readme/skills/quick-science.webp" alt="Quick Science examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/quick-science/DESCRIPTION.md">Quick Science</a></b><br>One curious question, answered in under a minute.<br><sub>Portrait or landscape</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/ranking/DESCRIPTION.md"><img src="docs/assets/readme/skills/ranking.webp" alt="Rankings examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/ranking/DESCRIPTION.md">Rankings</a></b><br>Top lists and tier boards, revealed one entry at a time.<br><sub>Portrait or landscape</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/assets/readme/skills/one-minute.webp" alt="One-Minute Brief examples" width="100%"><br><b>One-Minute Brief</b><br>The background of one story, at a news pace.<br><sub>Portrait or landscape</sub></td>
-<td width="50%" valign="top"><img src="docs/assets/readme/skills/tech-decoded.webp" alt="Tech Decoded examples" width="100%"><br><b>Tech Decoded</b><br>One technology, taken apart and explained.<br><sub>Portrait or landscape</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/one-minute/DESCRIPTION.md"><img src="docs/assets/readme/skills/one-minute.webp" alt="One-Minute Brief examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/one-minute/DESCRIPTION.md">One-Minute Brief</a></b><br>The background of one story, at a news pace.<br><sub>Portrait or landscape</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/tech-decoded/DESCRIPTION.md"><img src="docs/assets/readme/skills/tech-decoded.webp" alt="Tech Decoded examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/tech-decoded/DESCRIPTION.md">Tech Decoded</a></b><br>One technology, taken apart and explained.<br><sub>Portrait or landscape</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/assets/readme/skills/history-story.webp" alt="History Stories examples" width="100%"><br><b>History Stories</b><br>A cinematic narration of a place, a voyage or an era.<br><sub>Portrait or landscape</sub></td>
-<td width="50%" valign="top"><img src="docs/assets/readme/skills/fallacy-debunk.webp" alt="Fallacy Debunk examples" width="100%"><br><b>Fallacy Debunk</b><br>A belief that feels right, taken apart with numbers.<br><sub>Landscape</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/history-story/DESCRIPTION.md"><img src="docs/assets/readme/skills/history-story.webp" alt="History Stories examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/history-story/DESCRIPTION.md">History Stories</a></b><br>A cinematic narration of a place, a voyage or an era.<br><sub>Portrait or landscape</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/fallacy-debunk/DESCRIPTION.md"><img src="docs/assets/readme/skills/fallacy-debunk.webp" alt="Fallacy Debunk examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/fallacy-debunk/DESCRIPTION.md">Fallacy Debunk</a></b><br>A belief that feels right, taken apart with numbers.<br><sub>Landscape</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/assets/readme/skills/history-film.webp" alt="History Film examples" width="100%"><br><b>History Film</b><br>Little-known facts about a historical figure, over classical paintings in a carved-wood film frame.<br><sub>Portrait</sub></td>
-<td width="50%" valign="top"><img src="docs/assets/readme/skills/study-notes.webp" alt="Study Notes examples" width="100%"><br><b>Study Notes</b><br>A method, explained like a page from a notebook.<br><sub>Portrait or 3:4</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/history-film/DESCRIPTION.md"><img src="docs/assets/readme/skills/history-film.webp" alt="History Film examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/history-film/DESCRIPTION.md">History Film</a></b><br>Little-known facts about a historical figure, over classical paintings in a carved-wood film frame.<br><sub>Portrait</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/study-notes/DESCRIPTION.md"><img src="docs/assets/readme/skills/study-notes.webp" alt="Study Notes examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/study-notes/DESCRIPTION.md">Study Notes</a></b><br>A method, explained like a page from a notebook.<br><sub>Portrait or 3:4</sub></td>
 </tr>
 </table>
 
-**Recast**, the ninth, keeps a clip's shots, timing, camera and sound and puts your own characters in it. It needs a video model, on your own GPU or hosted, and shows you the plan and the price before anything is spent. Use it only on footage you own or may use. [How a recast is made](skills/viralfactory/types/recast/README.md).
+[**Recast**](skills/viralfactory/skills/recast/DESCRIPTION.md), the ninth, keeps a clip's shots, timing, camera and sound and puts your own characters in it. It needs a video model, on your own GPU or hosted, and shows you the plan and the price before anything is spent. Use it only on footage you own or may use. [How a recast is made](skills/viralfactory/types/recast/README.md).
 
 **Your own.** Any skill you make sits in the list beside these. See [Make your own skill](#make-your-own-skill).
 

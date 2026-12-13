@@ -83,7 +83,7 @@
   if (!still) glow.start();
 
   // ---------------------------------------------------------------- the example films
-  const lazy = $$('video[data-src]');
+  const lazy = $$('video[data-src]:not(.peek)');
   const load = (v) => { if (!v.src && v.dataset.src) { v.src = v.dataset.src; v.preload = 'metadata'; } };
   const near = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { load(e.target); near.unobserve(e.target); }
@@ -105,6 +105,59 @@
     v.addEventListener('click', toggle);
     v.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   });
+
+  // ---------------------------------------------------------------- the skill shelf: subject chips, search, a moving cover
+  const grid = $('#grid');
+  if (grid) {
+    const cards = $$('.card', grid), chips = $$('.chip'), find = $('#find'), none = $('#none'), found = $('#found');
+    const play = (c) => {
+      const v = $('video', c); if (!v || still || c.hidden) return;
+      if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', () => { if (c.dataset.want) c.classList.add('on'); }); }
+      c.dataset.want = '1'; v.play().catch(() => {});
+    };
+    const stop = (c) => {
+      const v = $('video', c); delete c.dataset.want; c.classList.remove('on');
+      if (v && !v.paused) v.pause();
+    };
+    let tag = '';
+    const say = (n) => { found.textContent = root.dataset.lang === 'zh' ? `显示 ${n} 个技能` : `${n} skill${n === 1 ? '' : 's'} shown`; };
+    const apply = () => {
+      const q = find.value.trim().toLowerCase();
+      let n = 0;
+      cards.forEach((c) => {
+        const ok = (!tag || c.dataset.tags.split(' ').includes(tag)) && (!q || c.dataset.q.includes(q));
+        c.hidden = !ok;
+        if (ok) n++; else stop(c);
+      });
+      none.hidden = n > 0;
+      say(n);
+    };
+    chips.forEach((b) => b.addEventListener('click', () => {
+      tag = b.dataset.tag;
+      chips.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      apply();
+    }));
+    find.addEventListener('input', apply);
+    const ph = () => { find.placeholder = root.dataset.lang === 'zh' ? find.dataset.phZh : find.dataset.phEn; };
+    ph(); $('#lang').addEventListener('click', ph);
+
+    // with a mouse, a card plays its film while the pointer rests on it or it has focus;
+    // on a touch screen, only the card crossing the middle of the view plays
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      cards.forEach((c) => {
+        c.addEventListener('mouseenter', () => play(c)); c.addEventListener('mouseleave', () => stop(c));
+        c.addEventListener('focusin', () => play(c)); c.addEventListener('focusout', () => stop(c));
+      });
+    } else if (!still) {
+      const crossing = new Set();
+      const middle = new IntersectionObserver((es) => {
+        es.forEach((e) => (e.isIntersecting ? crossing.add(e.target) : crossing.delete(e.target)));
+        const first = cards.find((c) => crossing.has(c) && !c.hidden);
+        cards.forEach((c) => (c === first ? play(c) : stop(c)));
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      cards.forEach((c) => middle.observe(c));
+    }
+  }
 
   // the same film in two shapes, playing side by side
   const pair = $$('#pair video');

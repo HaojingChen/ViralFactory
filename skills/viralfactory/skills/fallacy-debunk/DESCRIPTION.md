@@ -2,6 +2,8 @@
 
 > 一个看似成立的错误结论，一步步推给你看，再揭穿漏洞
 
+![谬误拆解](cover.jpg)
+
 ## 能做什么
 
 - 输入：一个看似成立的错误结论，或一个反直觉的数学事实，比如：0.999… 为什么等于 1？1=2 的"证明"错在哪？三门问题为什么换门更好？
@@ -10,8 +12,14 @@
 
 ## 效果展示
 
-![0.999… 为什么等于 1](examples/point-nine.jpg)
-![23 个人里，有人同一天生日？](examples/birthday.jpg)
+点海报可以有声播放示例片。
+
+<table>
+<tr>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/point-nine.mp4"><img src="examples/point-nine.jpg" height="200" alt="0.999… 为什么等于 1"></a><br><sub>0.999… 为什么等于 1</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/birthday.mp4"><img src="examples/birthday.jpg" height="200" alt="23 个人里，有人同一天生日？"></a><br><sub>23 个人里，有人同一天生日？</sub></td>
+</tr>
+</table>
 
 ## 如何使用
 

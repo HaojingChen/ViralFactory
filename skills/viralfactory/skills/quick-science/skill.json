@@ -110,7 +110,8 @@
      "layout": "headline"
     }
    ],
-   "poster": "examples/honey.jpg"
+   "poster": "examples/honey.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/honey.mp4"
   },
   {
    "slug": "octopus",
@@ -170,7 +171,8 @@
      "layout": "cover"
     }
    ],
-   "poster": "examples/octopus.jpg"
+   "poster": "examples/octopus.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/octopus.mp4"
   },
   {
    "slug": "octopus-wide",
@@ -230,7 +232,8 @@
      "layout": "cover"
     }
    ],
-   "poster": "examples/octopus-wide.jpg"
+   "poster": "examples/octopus-wide.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/octopus-wide.mp4"
   }
  ]
 }

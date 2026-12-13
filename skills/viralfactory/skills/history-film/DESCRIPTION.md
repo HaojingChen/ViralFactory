@@ -2,6 +2,8 @@
 
 > 历史人物的冷知识，装进一格胶片里，像讲故事一样讲给你听
 
+![胶片冷知识](cover.jpg)
+
 ## 能做什么
 
 - 输入：一个历史人物、一件古物或一座古城，比如：宋徽宗的冷知识；苏东坡有哪些你不知道的事；故宫里的冷知识。
@@ -10,8 +12,14 @@
 
 ## 效果展示
 
-![宋徽宗的冷知识](examples/song-huizong.jpg)
-![苏东坡的冷知识](examples/su-dongpo.jpg)
+点海报可以有声播放示例片。
+
+<table>
+<tr>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/song-huizong.mp4"><img src="examples/song-huizong.jpg" height="200" alt="宋徽宗的冷知识"></a><br><sub>宋徽宗的冷知识</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/su-dongpo.mp4"><img src="examples/su-dongpo.jpg" height="200" alt="苏东坡的冷知识"></a><br><sub>苏东坡的冷知识</sub></td>
+</tr>
+</table>
 
 ## 如何使用
 

@@ -2,6 +2,8 @@
 
 > 把一个技术拆开，看清里面的原理
 
+![硬核科技拆解](cover.jpg)
+
 ## 能做什么
 
 - 输入：输入一个技术问题，比如：二维码是怎么工作的？GPU 为什么适合跑 AI？
@@ -10,8 +12,14 @@
 
 ## 效果展示
 
-![二维码是怎么工作的](examples/qrcode.jpg)
-![AI 为什么离不开显卡](examples/gpu.jpg)
+点海报可以有声播放示例片。
+
+<table>
+<tr>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/qrcode.mp4"><img src="examples/qrcode.jpg" height="200" alt="二维码是怎么工作的"></a><br><sub>二维码是怎么工作的</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/gpu.mp4"><img src="examples/gpu.jpg" height="200" alt="AI 为什么离不开显卡"></a><br><sub>AI 为什么离不开显卡</sub></td>
+</tr>
+</table>
 
 ## 如何使用
 

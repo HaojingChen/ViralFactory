@@ -1,253 +1,256 @@
 {
-  "id": "history-story",
-  "name": "人文历史解说",
-  "version": "1.0.0",
-  "type": "explainer",
-  "tagline": "电影感的旁白，讲一段历史或一个地方的故事",
-  "summary": "黑边银幕、胶片颗粒、衬线字和低沉旁白，用老照片和文物讲一个人、一处古迹、一段往事。",
-  "tags": [
-    "人文历史",
-    "影视",
-    "知识"
-  ],
-  "author": "ViralFactory",
-  "input": {
-    "hint": "输入一段历史、一个人物或一处古迹，比如：敦煌莫高窟的一千六百年；郑和下西洋",
-    "accepts": [
-      "topic",
-      "script"
-    ]
-  },
-  "ratios": [
-    "9:16",
-    "16:9"
-  ],
-  "minute": {
-    "minutes": [
-      4,
-      8
-    ],
-    "cost": "本地运行，免费"
-  },
-  "explainer": {
-    "style": "cinema",
-    "voice": {
-      "mode": "preset",
-      "speaker": "Uncle_Fu",
-      "instruct": "低沉醇厚，语速稍快，像纪录片旁白一样有故事感",
-      "language": "Chinese",
-      "loudness": -14,
-      "rate": 1.2,
-      "trim": true
-    },
-    "gap": 0.35,
-    "subtitles": {
-      "on": true,
-      "max_chars": 14
-    },
-    "music": {
-      "src": "media/music/finding-movement.mp3",
-      "under": 20,
-      "fade": 1.2,
-      "credit": "Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0"
-    }
-  },
-  "accent": "#d9a74a",
-  "examples": [
-    {
-      "slug": "dunhuang",
-      "title": "敦煌莫高窟",
-      "script": "examples/dunhuang.json",
-      "shots": 11,
-      "studio": "history-story--dunhuang",
-      "timeline": [
-        {
-          "t": 0.0,
-          "text": "沙漠的尽头，一面1600多米长的崖壁上，凿着700多个洞窟。",
-          "layout": "photo"
-        },
-        {
-          "t": 5.37,
-          "text": "这里，是敦煌莫高窟。",
-          "layout": "cover"
-        },
-        {
-          "t": 7.77,
-          "text": "据碑文记载，公元366年，僧人乐僔在这里凿下了第一个洞窟。",
-          "layout": "photo"
-        },
-        {
-          "t": 13.83,
-          "text": "此后一千年，从北魏、隋唐到元代，人们不停地在这里开凿、绘画。",
-          "layout": "grid"
-        },
-        {
-          "t": 20.33,
-          "text": "今天保存下来的壁画有45,000多平方米，彩塑2400多身。",
-          "layout": "number"
-        },
-        {
-          "t": 26.7,
-          "text": "其中最动人的，是在空中飘舞的飞天。",
-          "layout": "photo"
-        },
-        {
-          "t": 30.23,
-          "text": "1900年，道士王圆箓偶然发现了藏经洞，里面封存着5万多件古代文书。",
-          "layout": "photo"
-        },
-        {
-          "t": 36.83,
-          "text": "没过几年，大批文书被外国探险家带走，至今散落在世界各地。",
-          "layout": "photo"
-        },
-        {
-          "t": 43.33,
-          "text": "其中一卷《金刚经》，印于公元868年，是现存最早有明确日期的印刷书。",
-          "layout": "photo"
-        },
-        {
-          "t": 49.7,
-          "text": "1987年，莫高窟成为世界文化遗产。今天，人们正用数字化，把它永远留住。",
-          "layout": "photo"
-        },
-        {
-          "t": 56.4,
-          "text": "一千六百年的风沙，没能抹去这些颜色。",
-          "layout": "cover"
-        }
-      ],
-      "poster": "examples/dunhuang.jpg"
-    },
-    {
-      "slug": "zhenghe",
-      "title": "郑和下西洋",
-      "script": "examples/zhenghe.json",
-      "shots": 11,
-      "studio": "history-story--zhenghe",
-      "timeline": [
-        {
-          "t": 0.0,
-          "text": "600多年前，一支庞大的船队从中国出发，驶向遥远的西洋。",
-          "layout": "photo"
-        },
-        {
-          "t": 6.47,
-          "text": "这，就是郑和下西洋。",
-          "layout": "cover"
-        },
-        {
-          "t": 8.83,
-          "text": "从1405年到1433年，郑和七次远航，最远到达非洲东海岸。",
-          "layout": "route"
-        },
-        {
-          "t": 15.63,
-          "text": "据《明史》记载，第一次出航，就有27,800多人。",
-          "layout": "number"
-        },
-        {
-          "t": 20.87,
-          "text": "最大的宝船，史书说长44丈。",
-          "layout": "photo"
-        },
-        {
-          "t": 24.47,
-          "text": "不过这个尺寸，学界至今仍有争议。",
-          "layout": "photo"
-        },
-        {
-          "t": 27.97,
-          "text": "将近90年后，哥伦布横渡大西洋，只有3艘船、90来个人。",
-          "layout": "compare"
-        },
-        {
-          "t": 34.07,
-          "text": "船队带回了珍奇异兽，其中一只长颈鹿，",
-          "layout": "photo"
-        },
-        {
-          "t": 38.1,
-          "text": "被当作传说中的麒麟，献给了皇帝。",
-          "layout": "split"
-        },
-        {
-          "t": 41.93,
-          "text": "1433年，郑和在第七次远航的归途中去世，大规模的远航从此停止。",
-          "layout": "photo"
-        },
-        {
-          "t": 49.13,
-          "text": "那片海，见证过一个时代最远的眺望。",
-          "layout": "cover"
-        }
-      ],
-      "poster": "examples/zhenghe.jpg"
-    },
-    {
-      "slug": "apollo11",
-      "title": "阿波罗11号（横屏，用自己的素材）",
-      "script": "examples/apollo11.json",
-      "shots": 11,
-      "studio": "history-story--apollo11",
-      "timeline": [
-        {
-          "t": 0.0,
-          "text": "1969年7月，三个人坐上人类造过的最大火箭，飞向月球。",
-          "layout": "photo"
-        },
-        {
-          "t": 6.23,
-          "text": "这，就是阿波罗11号。",
-          "layout": "cover"
-        },
-        {
-          "t": 8.83,
-          "text": "土星五号火箭高110多米，加满燃料重近3000吨。",
-          "layout": "number"
-        },
-        {
-          "t": 13.6,
-          "text": "7月16日上午9点32分，五台发动机同时点火。",
-          "layout": "photo"
-        },
-        {
-          "t": 18.37,
-          "text": "船上是阿姆斯特朗、奥尔德林，和留守轨道的柯林斯。",
-          "layout": "photo"
-        },
-        {
-          "t": 23.2,
-          "text": "四天后，登月舱“鹰”号载着两个人，降落在月球的静海。",
-          "layout": "photo"
-        },
-        {
-          "t": 28.53,
-          "text": "据估计，全世界约有6亿人守在电视机前，看着这模糊的黑白画面。",
-          "layout": "photo"
-        },
-        {
-          "t": 34.83,
-          "text": "阿姆斯特朗踏上月面：这是个人的一小步，却是人类的一大步。",
-          "layout": "photo"
-        },
-        {
-          "t": 40.23,
-          "text": "奥尔德林随后出舱，两人插上国旗、采集岩石，在月面待了两个半小时。",
-          "layout": "grid"
-        },
-        {
-          "t": 46.1,
-          "text": "柯林斯在月球轨道上拍下这张照片，除了他自己，全人类都在画面里。",
-          "layout": "photo"
-        },
-        {
-          "t": 51.93,
-          "text": "7月24日，他们平安归来。月球上，从此有了人类的脚印。",
-          "layout": "cover"
-        }
-      ],
-      "poster": "examples/apollo11.jpg"
-    }
+ "id": "history-story",
+ "name": "人文历史解说",
+ "version": "1.0.0",
+ "type": "explainer",
+ "tagline": "电影感的旁白，讲一段历史或一个地方的故事",
+ "summary": "黑边银幕、胶片颗粒、衬线字和低沉旁白，用老照片和文物讲一个人、一处古迹、一段往事。",
+ "tags": [
+  "人文历史",
+  "影视",
+  "知识"
+ ],
+ "author": "ViralFactory",
+ "input": {
+  "hint": "输入一段历史、一个人物或一处古迹，比如：敦煌莫高窟的一千六百年；郑和下西洋",
+  "accepts": [
+   "topic",
+   "script"
   ]
+ },
+ "ratios": [
+  "9:16",
+  "16:9"
+ ],
+ "minute": {
+  "minutes": [
+   4,
+   8
+  ],
+  "cost": "本地运行，免费"
+ },
+ "explainer": {
+  "style": "cinema",
+  "voice": {
+   "mode": "preset",
+   "speaker": "Uncle_Fu",
+   "instruct": "低沉醇厚，语速稍快，像纪录片旁白一样有故事感",
+   "language": "Chinese",
+   "loudness": -14,
+   "rate": 1.2,
+   "trim": true
+  },
+  "gap": 0.35,
+  "subtitles": {
+   "on": true,
+   "max_chars": 14
+  },
+  "music": {
+   "src": "media/music/finding-movement.mp3",
+   "under": 20,
+   "fade": 1.2,
+   "credit": "Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0"
+  }
+ },
+ "accent": "#d9a74a",
+ "examples": [
+  {
+   "slug": "dunhuang",
+   "title": "敦煌莫高窟",
+   "script": "examples/dunhuang.json",
+   "shots": 11,
+   "studio": "history-story--dunhuang",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "沙漠的尽头，一面1600多米长的崖壁上，凿着700多个洞窟。",
+     "layout": "photo"
+    },
+    {
+     "t": 5.37,
+     "text": "这里，是敦煌莫高窟。",
+     "layout": "cover"
+    },
+    {
+     "t": 7.77,
+     "text": "据碑文记载，公元366年，僧人乐僔在这里凿下了第一个洞窟。",
+     "layout": "photo"
+    },
+    {
+     "t": 13.83,
+     "text": "此后一千年，从北魏、隋唐到元代，人们不停地在这里开凿、绘画。",
+     "layout": "grid"
+    },
+    {
+     "t": 20.33,
+     "text": "今天保存下来的壁画有45,000多平方米，彩塑2400多身。",
+     "layout": "number"
+    },
+    {
+     "t": 26.7,
+     "text": "其中最动人的，是在空中飘舞的飞天。",
+     "layout": "photo"
+    },
+    {
+     "t": 30.23,
+     "text": "1900年，道士王圆箓偶然发现了藏经洞，里面封存着5万多件古代文书。",
+     "layout": "photo"
+    },
+    {
+     "t": 36.83,
+     "text": "没过几年，大批文书被外国探险家带走，至今散落在世界各地。",
+     "layout": "photo"
+    },
+    {
+     "t": 43.33,
+     "text": "其中一卷《金刚经》，印于公元868年，是现存最早有明确日期的印刷书。",
+     "layout": "photo"
+    },
+    {
+     "t": 49.7,
+     "text": "1987年，莫高窟成为世界文化遗产。今天，人们正用数字化，把它永远留住。",
+     "layout": "photo"
+    },
+    {
+     "t": 56.4,
+     "text": "一千六百年的风沙，没能抹去这些颜色。",
+     "layout": "cover"
+    }
+   ],
+   "poster": "examples/dunhuang.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/dunhuang.mp4"
+  },
+  {
+   "slug": "zhenghe",
+   "title": "郑和下西洋",
+   "script": "examples/zhenghe.json",
+   "shots": 11,
+   "studio": "history-story--zhenghe",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "600多年前，一支庞大的船队从中国出发，驶向遥远的西洋。",
+     "layout": "photo"
+    },
+    {
+     "t": 6.47,
+     "text": "这，就是郑和下西洋。",
+     "layout": "cover"
+    },
+    {
+     "t": 8.83,
+     "text": "从1405年到1433年，郑和七次远航，最远到达非洲东海岸。",
+     "layout": "route"
+    },
+    {
+     "t": 15.63,
+     "text": "据《明史》记载，第一次出航，就有27,800多人。",
+     "layout": "number"
+    },
+    {
+     "t": 20.87,
+     "text": "最大的宝船，史书说长44丈。",
+     "layout": "photo"
+    },
+    {
+     "t": 24.47,
+     "text": "不过这个尺寸，学界至今仍有争议。",
+     "layout": "photo"
+    },
+    {
+     "t": 27.97,
+     "text": "将近90年后，哥伦布横渡大西洋，只有3艘船、90来个人。",
+     "layout": "compare"
+    },
+    {
+     "t": 34.07,
+     "text": "船队带回了珍奇异兽，其中一只长颈鹿，",
+     "layout": "photo"
+    },
+    {
+     "t": 38.1,
+     "text": "被当作传说中的麒麟，献给了皇帝。",
+     "layout": "split"
+    },
+    {
+     "t": 41.93,
+     "text": "1433年，郑和在第七次远航的归途中去世，大规模的远航从此停止。",
+     "layout": "photo"
+    },
+    {
+     "t": 49.13,
+     "text": "那片海，见证过一个时代最远的眺望。",
+     "layout": "cover"
+    }
+   ],
+   "poster": "examples/zhenghe.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/zhenghe.mp4"
+  },
+  {
+   "slug": "apollo11",
+   "title": "阿波罗11号（横屏，用自己的素材）",
+   "script": "examples/apollo11.json",
+   "shots": 11,
+   "studio": "history-story--apollo11",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "1969年7月，三个人坐上人类造过的最大火箭，飞向月球。",
+     "layout": "photo"
+    },
+    {
+     "t": 6.23,
+     "text": "这，就是阿波罗11号。",
+     "layout": "cover"
+    },
+    {
+     "t": 8.83,
+     "text": "土星五号火箭高110多米，加满燃料重近3000吨。",
+     "layout": "number"
+    },
+    {
+     "t": 13.6,
+     "text": "7月16日上午9点32分，五台发动机同时点火。",
+     "layout": "photo"
+    },
+    {
+     "t": 18.37,
+     "text": "船上是阿姆斯特朗、奥尔德林，和留守轨道的柯林斯。",
+     "layout": "photo"
+    },
+    {
+     "t": 23.2,
+     "text": "四天后，登月舱“鹰”号载着两个人，降落在月球的静海。",
+     "layout": "photo"
+    },
+    {
+     "t": 28.53,
+     "text": "据估计，全世界约有6亿人守在电视机前，看着这模糊的黑白画面。",
+     "layout": "photo"
+    },
+    {
+     "t": 34.83,
+     "text": "阿姆斯特朗踏上月面：这是个人的一小步，却是人类的一大步。",
+     "layout": "photo"
+    },
+    {
+     "t": 40.23,
+     "text": "奥尔德林随后出舱，两人插上国旗、采集岩石，在月面待了两个半小时。",
+     "layout": "grid"
+    },
+    {
+     "t": 46.1,
+     "text": "柯林斯在月球轨道上拍下这张照片，除了他自己，全人类都在画面里。",
+     "layout": "photo"
+    },
+    {
+     "t": 51.93,
+     "text": "7月24日，他们平安归来。月球上，从此有了人类的脚印。",
+     "layout": "cover"
+    }
+   ],
+   "poster": "examples/apollo11.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/apollo11.mp4"
+  }
+ ]
 }

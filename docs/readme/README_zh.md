@@ -18,28 +18,28 @@ ViralFactory（爆款工厂）给你的编程 Agent 一套**做视频的技能**
 
 ## 技能
 
-一个技能就是一类视频：画面、声音、节奏、结构，再加几条示例片，都装在一个文件夹里。内置九个，其中八个讲解类技能在普通电脑上就能跑。
+一个技能就是一类视频：画面、声音、节奏、结构，再加几条示例片，都装在一个文件夹里。内置九个，其中八个讲解类技能在普通电脑上就能跑。点技能名或图，可以打开它的介绍页和示例片。
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="../assets/readme/skills/quick-science.webp" alt="冷知识科普示例" width="100%"><br><b>冷知识科普</b><br>一个好奇的问题，一分钟内讲明白。<br><sub>竖屏或横屏</sub></td>
-<td width="50%" valign="top"><img src="../assets/readme/skills/ranking.webp" alt="排行盘点示例" width="100%"><br><b>排行盘点</b><br>TOP 榜和从夯到拉，一个一个揭晓。<br><sub>竖屏或横屏</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/quick-science/DESCRIPTION.md"><img src="../assets/readme/skills/quick-science.webp" alt="冷知识科普示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/quick-science/DESCRIPTION.md">冷知识科普</a></b><br>一个好奇的问题，一分钟内讲明白。<br><sub>竖屏或横屏</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/ranking/DESCRIPTION.md"><img src="../assets/readme/skills/ranking.webp" alt="排行盘点示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/ranking/DESCRIPTION.md">排行盘点</a></b><br>TOP 榜和从夯到拉，一个一个揭晓。<br><sub>竖屏或横屏</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="../assets/readme/skills/one-minute.webp" alt="一分钟看懂示例" width="100%"><br><b>一分钟看懂</b><br>新闻快报的节奏，讲清一件事的来龙去脉。<br><sub>竖屏或横屏</sub></td>
-<td width="50%" valign="top"><img src="../assets/readme/skills/tech-decoded.webp" alt="硬核科技拆解示例" width="100%"><br><b>硬核科技拆解</b><br>把一个技术拆开，讲清里面的原理。<br><sub>竖屏或横屏</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/one-minute/DESCRIPTION.md"><img src="../assets/readme/skills/one-minute.webp" alt="一分钟看懂示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/one-minute/DESCRIPTION.md">一分钟看懂</a></b><br>新闻快报的节奏，讲清一件事的来龙去脉。<br><sub>竖屏或横屏</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/tech-decoded/DESCRIPTION.md"><img src="../assets/readme/skills/tech-decoded.webp" alt="硬核科技拆解示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/tech-decoded/DESCRIPTION.md">硬核科技拆解</a></b><br>把一个技术拆开，讲清里面的原理。<br><sub>竖屏或横屏</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="../assets/readme/skills/history-story.webp" alt="人文历史解说示例" width="100%"><br><b>人文历史解说</b><br>电影感的旁白，讲一个地方、一段航程或一个时代。<br><sub>竖屏或横屏</sub></td>
-<td width="50%" valign="top"><img src="../assets/readme/skills/fallacy-debunk.webp" alt="谬误拆解示例" width="100%"><br><b>谬误拆解</b><br>一个看似成立的结论，用数字一步步推翻。<br><sub>横屏</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/history-story/DESCRIPTION.md"><img src="../assets/readme/skills/history-story.webp" alt="人文历史解说示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/history-story/DESCRIPTION.md">人文历史解说</a></b><br>电影感的旁白，讲一个地方、一段航程或一个时代。<br><sub>竖屏或横屏</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/fallacy-debunk/DESCRIPTION.md"><img src="../assets/readme/skills/fallacy-debunk.webp" alt="谬误拆解示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/fallacy-debunk/DESCRIPTION.md">谬误拆解</a></b><br>一个看似成立的结论，用数字一步步推翻。<br><sub>横屏</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="../assets/readme/skills/history-film.webp" alt="胶片冷知识示例" width="100%"><br><b>胶片冷知识</b><br>历史人物的冷知识，配上古画，装进一格木纹胶片。<br><sub>竖屏</sub></td>
-<td width="50%" valign="top"><img src="../assets/readme/skills/study-notes.webp" alt="手账知识笔记示例" width="100%"><br><b>手账知识笔记</b><br>像翻一页手账，把方法讲得好懂又好记。<br><sub>竖屏或 3:4</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/history-film/DESCRIPTION.md"><img src="../assets/readme/skills/history-film.webp" alt="胶片冷知识示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/history-film/DESCRIPTION.md">胶片冷知识</a></b><br>历史人物的冷知识，配上古画，装进一格木纹胶片。<br><sub>竖屏</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/study-notes/DESCRIPTION.md"><img src="../assets/readme/skills/study-notes.webp" alt="手账知识笔记示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/study-notes/DESCRIPTION.md">手账知识笔记</a></b><br>像翻一页手账，把方法讲得好懂又好记。<br><sub>竖屏或 3:4</sub></td>
 </tr>
 </table>
 
-**真人换角**是第九个技能：保留原片的镜头、节奏、运镜和声音，把里面的人换成你的角色。它需要视频模型，用自己的显卡或云端都可以；花钱之前，会先给你看一次方案和报价。请只用你拥有或已获授权的视频。[换角是怎么做的](../../skills/viralfactory/types/recast/README.md)。
+[**真人换角**](../../skills/viralfactory/skills/recast/DESCRIPTION.md)是第九个技能：保留原片的镜头、节奏、运镜和声音，把里面的人换成你的角色。它需要视频模型，用自己的显卡或云端都可以；花钱之前，会先给你看一次方案和报价。请只用你拥有或已获授权的视频。[换角是怎么做的](../../skills/viralfactory/types/recast/README.md)。
 
 **你自己的技能**做好后，和这些内置技能放在一起用。见[做自己的技能](#做自己的技能)。
 

@@ -231,7 +231,8 @@
      "layout": "cover"
     }
    ],
-   "poster": "examples/song-huizong.jpg"
+   "poster": "examples/song-huizong.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/song-huizong.mp4"
   },
   {
    "slug": "su-dongpo",
@@ -321,7 +322,8 @@
      "layout": "cover"
     }
    ],
-   "poster": "examples/su-dongpo.jpg"
+   "poster": "examples/su-dongpo.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/su-dongpo.mp4"
   }
  ]
 }

@@ -111,7 +111,8 @@
      "layout": "photo"
     }
    ],
-   "poster": "examples/qrcode.jpg"
+   "poster": "examples/qrcode.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/qrcode.mp4"
   },
   {
    "slug": "gpu",
@@ -161,7 +162,8 @@
      "layout": "headline"
     }
    ],
-   "poster": "examples/gpu.jpg"
+   "poster": "examples/gpu.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/gpu.mp4"
   }
  ]
 }

@@ -106,7 +106,8 @@
      "layout": "photo"
     }
    ],
-   "poster": "examples/forgetting-curve.jpg"
+   "poster": "examples/forgetting-curve.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/forgetting-curve.mp4"
   },
   {
    "slug": "pomodoro",
@@ -156,7 +157,8 @@
      "layout": "cover"
     }
    ],
-   "poster": "examples/pomodoro.jpg"
+   "poster": "examples/pomodoro.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/pomodoro.mp4"
   }
  ]
 }

@@ -221,7 +221,8 @@
      "layout": "line"
     }
    ],
-   "poster": "examples/point-nine.jpg"
+   "poster": "examples/point-nine.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/point-nine.mp4"
   },
   {
    "slug": "birthday",
@@ -326,7 +327,8 @@
      "layout": "cover"
     }
    ],
-   "poster": "examples/birthday.jpg"
+   "poster": "examples/birthday.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/birthday.mp4"
   }
  ]
 }

@@ -2,6 +2,8 @@
 
 > 电影感的旁白，讲一段历史或一个地方的故事
 
+![人文历史解说](cover.jpg)
+
 ## 能做什么
 
 - 输入：输入一段历史、一个人物或一处古迹，比如：敦煌莫高窟的一千六百年；郑和下西洋
@@ -10,9 +12,15 @@
 
 ## 效果展示
 
-![敦煌莫高窟](examples/dunhuang.jpg)
-![郑和下西洋](examples/zhenghe.jpg)
-![阿波罗11号（横屏，用自己的素材）](examples/apollo11.jpg)
+点海报可以有声播放示例片。
+
+<table>
+<tr>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/dunhuang.mp4"><img src="examples/dunhuang.jpg" height="200" alt="敦煌莫高窟"></a><br><sub>敦煌莫高窟</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/zhenghe.mp4"><img src="examples/zhenghe.jpg" height="200" alt="郑和下西洋"></a><br><sub>郑和下西洋</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/apollo11.mp4"><img src="examples/apollo11.jpg" height="200" alt="阿波罗11号（横屏，用自己的素材）"></a><br><sub>阿波罗11号（横屏，用自己的素材）</sub></td>
+</tr>
+</table>
 
 ## 如何使用
 

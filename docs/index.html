@@ -23,7 +23,7 @@
   <div class="nav-in">
     <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="26" height="26"><span>ViralFactory</span></a>
     <nav aria-label="Sections">
-      <a href="#films"><span lang="en">Films</span><span lang="zh">作品</span></a>
+      <a href="#skills"><span lang="en">Skills</span><span lang="zh">技能</span></a>
       <a href="#inputs"><span lang="en">How it works</span><span lang="zh">怎么用</span></a>
       <a href="#make"><span lang="en">Make a skill</span><span lang="zh">做技能</span></a>
       <a href="#start"><span lang="en">Get started</span><span lang="zh">开始使用</span></a>
@@ -61,7 +61,7 @@
              aria-label="A 31-second cut from the example films"></video>
     </div>
     <figcaption class="screen-foot">
-      <span><span lang="en">A 31-second cut from the example films below, every one made by a built-in skill. The films are narrated in Chinese.</span><span lang="zh">剪自下面的示例片，每一条都由内置技能做成。</span></span>
+      <span><span lang="en">A 31-second cut from the skills’ example films, every one made by a built-in skill. The films are narrated in Chinese.</span><span lang="zh">剪自各个技能的示例片，每一条都由内置技能做成。</span></span>
       <button class="sound" id="reelSound" type="button" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <span class="off"><span lang="en">Sound on</span><span lang="zh">打开声音</span></span><span class="onx"><span lang="en">Sound off</span><span lang="zh">关闭声音</span></span>
@@ -76,155 +76,158 @@
 </section>
 
 <!-- ============================================================ the skills -->
-<section class="programme" id="films">
-  <div class="wrap head">
-    <h2><span lang="en">Nine skills, and the ones you make yourself.</span><span lang="zh">九个技能，还有你自己做的。</span></h2>
-    <p><span lang="en">A skill is one kind of video: its look, voice, pace and structure, with example films. The eight explainers run on any computer. Recast needs a video model.</span><span lang="zh">一个技能就是一类视频：画面、声音、节奏、结构，再加几条示例片。八个讲解类技能在普通电脑上就能跑；真人换角需要视频模型。</span></p>
+<!--SHELF-->
+<section class="shelf" id="skills">
+  <div class="wrap shelf-head">
+    <div class="head">
+      <h2><span lang="en">Nine skills, and the ones you make yourself.</span><span lang="zh">九个技能，还有你自己做的。</span></h2>
+      <p><span lang="en">A skill is one kind of video: its look, voice, pace and structure, with example films. The eight explainers run on any computer; Recast needs a video model. Each card opens the skill’s page on GitHub.</span><span lang="zh">一个技能就是一类视频：画面、声音、节奏、结构，再加几条示例片。八个讲解类技能在普通电脑上就能跑；真人换角需要视频模型。点开卡片，会在 GitHub 上打开这个技能的介绍。</span></p>
+    </div>
+    <a class="btn quiet make-own" href="#make"><span aria-hidden="true">＋</span><span lang="en">Make your own skill</span><span lang="zh">做你自己的技能</span></a>
   </div>
 
-  <article class="row wrap" style="--acc:#f5b41a">
-    <div class="about">
-      <h3><span lang="en">Quick Science</span><span lang="zh">冷知识科普</span></h3>
-      <p class="zh-name" lang="en">冷知识科普</p>
-      <p><span lang="en">One curious question, answered in under a minute.</span><span lang="zh">一个好奇的问题，一分钟内讲明白。</span></p>
-      <p class="shape"><span lang="en">Portrait or landscape</span><span lang="zh">竖屏或横屏</span></p>
+  <div class="wrap tools">
+    <span class="vh" id="chips-label"><span lang="en">Filter by subject</span><span lang="zh">按题材筛选</span></span>
+    <div class="chips" role="group" aria-labelledby="chips-label">
+      <button type="button" class="chip" data-tag="" aria-pressed="true"><span lang="en">All</span><span lang="zh">全部</span><span class="n">9</span></button>
+      <button type="button" class="chip" data-tag="科学科普" aria-pressed="false"><span lang="en">Science</span><span lang="zh">科学科普</span><span class="n">3</span></button>
+      <button type="button" class="chip" data-tag="人文历史" aria-pressed="false"><span lang="en">History</span><span lang="zh">人文历史</span><span class="n">3</span></button>
+      <button type="button" class="chip" data-tag="影视" aria-pressed="false"><span lang="en">Film</span><span lang="zh">影视</span><span class="n">2</span></button>
+      <button type="button" class="chip" data-tag="科技数码" aria-pressed="false"><span lang="en">Tech</span><span lang="zh">科技数码</span><span class="n">1</span></button>
+      <button type="button" class="chip" data-tag="资讯" aria-pressed="false"><span lang="en">News</span><span lang="zh">资讯</span><span class="n">1</span></button>
+      <button type="button" class="chip" data-tag="盘点" aria-pressed="false"><span lang="en">Rankings</span><span lang="zh">盘点</span><span class="n">1</span></button>
+      <button type="button" class="chip" data-tag="教育" aria-pressed="false"><span lang="en">Learning</span><span lang="zh">教育</span><span class="n">1</span></button>
     </div>
-    <div class="films">
-      <figure class="film l"><video data-src="media/films/octopus-wide.mp4" poster="media/films/octopus-wide.jpg" muted loop playsinline preload="none"></video>
-        <figcaption><span lang="en">Why an octopus has three hearts</span><span lang="zh">章鱼为什么有三颗心</span><span class="len">52 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
-      <figure class="film p"><video data-src="media/films/honey.mp4" poster="media/films/honey.jpg" muted loop playsinline preload="none"></video>
-        <figcaption><span lang="en">Why honey never spoils</span><span lang="zh">蜂蜜为什么放不坏</span><span class="len">46 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
-    </div>
-  </article>
+    <label class="find">
+      <span class="vh"><span lang="en">Search skills</span><span lang="zh">搜索技能</span></span>
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input type="search" id="find" autocomplete="off" spellcheck="false" placeholder="Search skills" data-ph-en="Search skills" data-ph-zh="搜索技能">
+    </label>
+  </div>
 
-  <article class="row wrap" style="--acc:#ff3d7f">
-    <div class="about">
-      <h3><span lang="en">Rankings</span><span lang="zh">排行盘点</span></h3>
-      <p class="zh-name" lang="en">排行盘点</p>
-      <p><span lang="en">Top lists and tier boards, revealed one entry at a time.</span><span lang="zh">TOP 榜和从夯到拉，一个一个揭晓。</span></p>
-      <p class="shape"><span lang="en">Portrait or landscape</span><span lang="zh">竖屏或横屏</span></p>
-    </div>
-    <div class="films">
-      <figure class="film l"><video data-src="media/films/planets-wide.mp4" poster="media/films/planets-wide.jpg" muted loop playsinline preload="none"></video>
-        <figcaption><span lang="en">The five largest planets</span><span lang="zh">太阳系最大的五颗行星</span><span class="len">39 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
-      <figure class="film p"><video data-src="media/films/vitamin-c.mp4" poster="media/films/vitamin-c.jpg" muted loop playsinline preload="none"></video>
-        <figcaption><span lang="en">Fruits ranked by vitamin C</span><span lang="zh">水果维C从夯到拉</span><span class="len">35 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
-    </div>
-  </article>
-
-  <article class="row wrap" style="--acc:#e3262f">
-    <div class="about">
-      <h3><span lang="en">One-Minute Brief</span><span lang="zh">一分钟看懂</span></h3>
-      <p class="zh-name" lang="en">一分钟看懂</p>
-      <p><span lang="en">The background of one story, at a news pace.</span><span lang="zh">新闻快报的节奏，讲清一件事的来龙去脉。</span></p>
-      <p class="shape"><span lang="en">Portrait or landscape</span><span lang="zh">竖屏或横屏</span></p>
-    </div>
-    <div class="films">
-      <figure class="film l"><video data-src="media/films/timezones-wide.mp4" poster="media/films/timezones-wide.jpg" muted loop playsinline preload="none"></video>
-        <figcaption><span lang="en">Where time zones came from</span><span lang="zh">时区是怎么来的</span><span class="len">41 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
-      <figure class="film p"><video data-src="media/films/february.mp4" poster="media/films/february.jpg" muted loop playsinline preload="none"></video>
-        <figcaption><span lang="en">Why February has 28 days</span><span lang="zh">二月为什么只有28天</span><span class="len">38 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
-    </div>
-  </article>
-
-  <article class="row wrap" style="--acc:#14b8c8">
-    <div class="about">
-      <h3><span lang="en">Tech Decoded</span><span lang="zh">硬核科技拆解</span></h3>
-      <p class="zh-name" lang="en">硬核科技拆解</p>
-      <p><span lang="en">One technology, taken apart and explained.</span><span lang="zh">把一个技术拆开，讲清里面的原理。</span></p>
-      <p class="shape"><span lang="en">Portrait or landscape</span><span lang="zh">竖屏或横屏</span></p>
-    </div>
-    <div class="films">
-      <figure class="film l"><video data-src="media/films/gpu.mp4" poster="media/films/gpu.jpg" muted loop playsinline preload="none"></video>
-        <figcaption><span lang="en">Why AI runs on graphics cards</span><span lang="zh">AI 为什么离不开显卡</span><span class="len">38 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
-      <figure class="film p"><video data-src="media/films/qrcode.mp4" poster="media/films/qrcode.jpg" muted loop playsinline preload="none"></video>
-        <figcaption><span lang="en">How a QR code works</span><span lang="zh">二维码是怎么工作的</span><span class="len">46 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
-    </div>
-  </article>
-
-  <article class="row wrap" style="--acc:#c8963a">
-    <div class="about">
-      <h3><span lang="en">History Stories</span><span lang="zh">人文历史解说</span></h3>
-      <p class="zh-name" lang="en">人文历史解说</p>
-      <p><span lang="en">A cinematic narration of a place, a voyage or an era.</span><span lang="zh">电影感的旁白，讲一个地方、一段航程或一个时代。</span></p>
-      <p class="shape"><span lang="en">Portrait or landscape</span><span lang="zh">竖屏或横屏</span></p>
-    </div>
-    <div class="films">
-      <figure class="film l"><video data-src="media/films/zhenghe.mp4" poster="media/films/zhenghe.jpg" muted loop playsinline preload="none"></video>
-        <figcaption><span lang="en">Zheng He’s voyages</span><span lang="zh">郑和下西洋</span><span class="len">54 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
-      <figure class="film p"><video data-src="media/films/dunhuang.mp4" poster="media/films/dunhuang.jpg" muted loop playsinline preload="none"></video>
-        <figcaption><span lang="en">The Mogao Caves of Dunhuang</span><span lang="zh">敦煌莫高窟</span><span class="len">60 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
-    </div>
-  </article>
-
-  <article class="row wrap" style="--acc:#ef4444">
-    <div class="about">
-      <h3><span lang="en">Fallacy Debunk</span><span lang="zh">谬误拆解</span></h3>
-      <p class="zh-name" lang="en">谬误拆解</p>
-      <p><span lang="en">A belief that feels right, taken apart with numbers.</span><span lang="zh">一个看似成立的结论，用数字一步步推翻。</span></p>
-      <p class="shape"><span lang="en">Landscape</span><span lang="zh">横屏</span></p>
-    </div>
-    <div class="films duo">
-      <figure class="film l"><video data-src="media/films/birthday.mp4" poster="media/films/birthday.jpg" muted loop playsinline preload="none"></video>
-        <figcaption><span lang="en">23 people, a shared birthday?</span><span lang="zh">23 个人里，有人同一天生日？</span><span class="len">49 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
-      <figure class="film l"><video data-src="media/films/point-nine.mp4" poster="media/films/point-nine.jpg" muted loop playsinline preload="none"></video>
-        <figcaption><span lang="en">Why 0.999… equals 1</span><span lang="zh">0.999… 为什么等于 1</span><span class="len">53 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
-    </div>
-  </article>
-
-  <article class="row wrap" style="--acc:#b9722f">
-    <div class="about">
-      <h3><span lang="en">History Film</span><span lang="zh">胶片冷知识</span></h3>
-      <p class="zh-name" lang="en">胶片冷知识</p>
-      <p><span lang="en">Little-known facts about a historical figure, over classical paintings in a carved-wood film frame.</span><span lang="zh">历史人物的冷知识，配上古画，装进一格木纹胶片。</span></p>
-      <p class="shape"><span lang="en">Portrait</span><span lang="zh">竖屏</span></p>
-    </div>
-    <div class="films">
-      <figure class="film p"><video data-src="media/films/song-huizong.mp4" poster="media/films/song-huizong.jpg" muted loop playsinline preload="none"></video>
-        <figcaption><span lang="en">Emperor Huizong of Song</span><span lang="zh">宋徽宗的冷知识</span><span class="len">54 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
-      <figure class="film p"><video data-src="media/films/su-dongpo.mp4" poster="media/films/su-dongpo.jpg" muted loop playsinline preload="none"></video>
-        <figcaption><span lang="en">Su Dongpo</span><span lang="zh">苏东坡的冷知识</span><span class="len">54 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
-    </div>
-  </article>
-
-  <article class="row wrap" style="--acc:#d9480f">
-    <div class="about">
-      <h3><span lang="en">Study Notes</span><span lang="zh">手账知识笔记</span></h3>
-      <p class="zh-name" lang="en">手账知识笔记</p>
-      <p><span lang="en">A method, explained like a page from a notebook.</span><span lang="zh">像翻一页手账，把方法讲得好懂又好记。</span></p>
-      <p class="shape"><span lang="en">Portrait or 3:4</span><span lang="zh">竖屏或 3:4</span></p>
-    </div>
-    <div class="films">
-      <figure class="film p"><video data-src="media/films/forgetting-curve.mp4" poster="media/films/forgetting-curve.jpg" muted loop playsinline preload="none"></video>
-        <figcaption><span lang="en">The forgetting curve</span><span lang="zh">艾宾浩斯遗忘曲线</span><span class="len">42 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
-      <figure class="film p"><video data-src="media/films/pomodoro.mp4" poster="media/films/pomodoro.jpg" muted loop playsinline preload="none"></video>
-        <figcaption><span lang="en">The Pomodoro technique</span><span lang="zh">番茄工作法</span><span class="len">42 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
-    </div>
-  </article>
-
-  <article class="row wrap recast" style="--acc:#a78bfa" id="recast">
-    <div class="about">
-      <h3><span lang="en">Recast</span><span lang="zh">真人换角</span></h3>
-      <p class="zh-name" lang="en">真人换角</p>
-      <p><span lang="en">Your clip, with your own characters in it. The shots, timing, camera and sound stay as filmed.</span><span lang="zh">保留原片的镜头、节奏、运镜和声音，把里面的人换成你的角色。</span></p>
-      <p class="shape"><span lang="en">Same shape as the clip</span><span lang="zh">跟随原片</span></p>
-    </div>
-    <ol class="recast-how">
-      <li><b><span lang="en">Your clip</span><span lang="zh">你的视频</span></b><span><span lang="en">Footage you own or may use.</span><span lang="zh">你拥有或已获授权的视频。</span></span></li>
-      <li><b><span lang="en">One picture per character</span><span lang="zh">每个角色一张照片</span></b><span><span lang="en">The agent draws character sheets and reference frames from it.</span><span lang="zh">Agent 据此画出角色设定图和参考帧。</span></span></li>
-      <li><b><span lang="en">The video model you choose</span><span lang="zh">你选的视频模型</span></b><span><span lang="en">On your own GPU or hosted. You see the plan and the price once, before anything is spent.</span><span lang="zh">自己的显卡或云端都行。花钱之前，先给你看一次方案和报价。</span></span></li>
-      <li><b><span lang="en">The same clip back</span><span lang="zh">拿回同一段视频</span></b><span><span lang="en">Every shot is reviewed, and the ones that fail are made again.</span><span lang="zh">每一镜都检查，不合格的重做。</span></span></li>
-    </ol>
-  </article>
-
-  <article class="row wrap yours">
-    <div class="about">
-      <h3><span lang="en">Your own skill</span><span lang="zh">你自己的技能</span></h3>
-      <p><span lang="en">Made from a video you like, a description, or a video you already made. It sits in the list beside the built-in ones.</span><span lang="zh">从一条喜欢的视频、一段描述，或者你做好的视频做出来，和内置技能放在一起用。</span></p>
-    </div>
-    <p class="yours-link"><a class="btn quiet" href="#make"><span lang="en">How a skill is made</span><span lang="zh">看看技能怎么做</span></a></p>
-  </article>
+  <ul class="wrap grid" id="grid">
+    <li class="card" data-tags="科学科普" data-q="quick-science quick science 冷知识科普 one curious question, answered in under a minute. 一个好奇的问题，一分钟内讲明白。 科学科普 science">
+      <a href="https://github.com/HaojingChen/ViralFactory/blob/main/skills/viralfactory/skills/quick-science/DESCRIPTION.md" target="_blank" rel="noopener" style="--acc:#ffc83d">
+        <span class="cover"><img src="media/covers/quick-science.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><video class="peek" data-src="media/films/octopus-wide.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+        <span class="body">
+          <h3><span lang="en">Quick Science</span><span lang="zh">冷知识科普</span></h3>
+          <span class="zh-name" lang="en">冷知识科普</span>
+          <span class="desc"><span lang="en">One curious question, answered in under a minute.</span><span lang="zh">一个好奇的问题，一分钟内讲明白。</span></span>
+          <ul class="tags"><li><span lang="en">Science</span><span lang="zh">科学科普</span></li></ul>
+          <span class="meta"><span class="shape"><span class="ic" aria-hidden="true"><svg viewBox="0 0 12 18" width="10" height="15"><rect x="1" y="1" width="10" height="16" rx="1.6"/></svg><svg viewBox="0 0 20 12" width="18" height="11"><rect x="1" y="1" width="18" height="10" rx="1.6"/></svg></span><span lang="en">Portrait or landscape</span><span lang="zh">竖屏或横屏</span></span><span><span lang="en">3 examples</span><span lang="zh">3 条示例片</span></span><span><span lang="en">Free, on your computer</span><span lang="zh">本机运行，免费</span></span></span>
+        </span>
+        <span class="vh"><span lang="en">(opens the skill page on GitHub in a new tab)</span><span lang="zh">（在新标签页打开 GitHub 上的技能介绍）</span></span>
+      </a>
+    </li>
+    <li class="card" data-tags="盘点 娱乐" data-q="ranking rankings 排行盘点 top lists and tier boards, revealed one entry at a time. top 榜和从夯到拉，一个一个揭晓。 盘点 娱乐 rankings fun">
+      <a href="https://github.com/HaojingChen/ViralFactory/blob/main/skills/viralfactory/skills/ranking/DESCRIPTION.md" target="_blank" rel="noopener" style="--acc:#ff3d7f">
+        <span class="cover"><img src="media/covers/ranking.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><video class="peek" data-src="media/films/planets-wide.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+        <span class="body">
+          <h3><span lang="en">Rankings</span><span lang="zh">排行盘点</span></h3>
+          <span class="zh-name" lang="en">排行盘点</span>
+          <span class="desc"><span lang="en">Top lists and tier boards, revealed one entry at a time.</span><span lang="zh">TOP 榜和从夯到拉，一个一个揭晓。</span></span>
+          <ul class="tags"><li><span lang="en">Rankings</span><span lang="zh">盘点</span></li><li><span lang="en">Fun</span><span lang="zh">娱乐</span></li></ul>
+          <span class="meta"><span class="shape"><span class="ic" aria-hidden="true"><svg viewBox="0 0 12 18" width="10" height="15"><rect x="1" y="1" width="10" height="16" rx="1.6"/></svg><svg viewBox="0 0 20 12" width="18" height="11"><rect x="1" y="1" width="18" height="10" rx="1.6"/></svg></span><span lang="en">Portrait or landscape</span><span lang="zh">竖屏或横屏</span></span><span><span lang="en">3 examples</span><span lang="zh">3 条示例片</span></span><span><span lang="en">Free, on your computer</span><span lang="zh">本机运行，免费</span></span></span>
+        </span>
+        <span class="vh"><span lang="en">(opens the skill page on GitHub in a new tab)</span><span lang="zh">（在新标签页打开 GitHub 上的技能介绍）</span></span>
+      </a>
+    </li>
+    <li class="card" data-tags="资讯 人文历史" data-q="one-minute one-minute brief 一分钟看懂 the background of one story, at a news pace. 新闻快报的节奏，讲清一件事的来龙去脉。 资讯 人文历史 news history">
+      <a href="https://github.com/HaojingChen/ViralFactory/blob/main/skills/viralfactory/skills/one-minute/DESCRIPTION.md" target="_blank" rel="noopener" style="--acc:#e3262f">
+        <span class="cover"><img src="media/covers/one-minute.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><video class="peek" data-src="media/films/timezones-wide.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+        <span class="body">
+          <h3><span lang="en">One-Minute Brief</span><span lang="zh">一分钟看懂</span></h3>
+          <span class="zh-name" lang="en">一分钟看懂</span>
+          <span class="desc"><span lang="en">The background of one story, at a news pace.</span><span lang="zh">新闻快报的节奏，讲清一件事的来龙去脉。</span></span>
+          <ul class="tags"><li><span lang="en">News</span><span lang="zh">资讯</span></li><li><span lang="en">History</span><span lang="zh">人文历史</span></li></ul>
+          <span class="meta"><span class="shape"><span class="ic" aria-hidden="true"><svg viewBox="0 0 12 18" width="10" height="15"><rect x="1" y="1" width="10" height="16" rx="1.6"/></svg><svg viewBox="0 0 20 12" width="18" height="11"><rect x="1" y="1" width="18" height="10" rx="1.6"/></svg></span><span lang="en">Portrait or landscape</span><span lang="zh">竖屏或横屏</span></span><span><span lang="en">3 examples</span><span lang="zh">3 条示例片</span></span><span><span lang="en">Free, on your computer</span><span lang="zh">本机运行，免费</span></span></span>
+        </span>
+        <span class="vh"><span lang="en">(opens the skill page on GitHub in a new tab)</span><span lang="zh">（在新标签页打开 GitHub 上的技能介绍）</span></span>
+      </a>
+    </li>
+    <li class="card" data-tags="科学科普 科技数码" data-q="tech-decoded tech decoded 硬核科技拆解 one technology, taken apart and explained. 把一个技术拆开，讲清里面的原理。 科学科普 科技数码 science tech">
+      <a href="https://github.com/HaojingChen/ViralFactory/blob/main/skills/viralfactory/skills/tech-decoded/DESCRIPTION.md" target="_blank" rel="noopener" style="--acc:#3cf0ff">
+        <span class="cover"><img src="media/covers/tech-decoded.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><video class="peek" data-src="media/films/gpu.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+        <span class="body">
+          <h3><span lang="en">Tech Decoded</span><span lang="zh">硬核科技拆解</span></h3>
+          <span class="zh-name" lang="en">硬核科技拆解</span>
+          <span class="desc"><span lang="en">One technology, taken apart and explained.</span><span lang="zh">把一个技术拆开，讲清里面的原理。</span></span>
+          <ul class="tags"><li><span lang="en">Science</span><span lang="zh">科学科普</span></li><li><span lang="en">Tech</span><span lang="zh">科技数码</span></li></ul>
+          <span class="meta"><span class="shape"><span class="ic" aria-hidden="true"><svg viewBox="0 0 12 18" width="10" height="15"><rect x="1" y="1" width="10" height="16" rx="1.6"/></svg><svg viewBox="0 0 20 12" width="18" height="11"><rect x="1" y="1" width="18" height="10" rx="1.6"/></svg></span><span lang="en">Portrait or landscape</span><span lang="zh">竖屏或横屏</span></span><span><span lang="en">2 examples</span><span lang="zh">2 条示例片</span></span><span><span lang="en">Free, on your computer</span><span lang="zh">本机运行，免费</span></span></span>
+        </span>
+        <span class="vh"><span lang="en">(opens the skill page on GitHub in a new tab)</span><span lang="zh">（在新标签页打开 GitHub 上的技能介绍）</span></span>
+      </a>
+    </li>
+    <li class="card" data-tags="人文历史 影视" data-q="history-story history stories 人文历史解说 a cinematic narration of a place, a voyage or an era. 电影感的旁白，讲一个地方、一段航程或一个时代。 人文历史 影视 history film">
+      <a href="https://github.com/HaojingChen/ViralFactory/blob/main/skills/viralfactory/skills/history-story/DESCRIPTION.md" target="_blank" rel="noopener" style="--acc:#d9a74a">
+        <span class="cover"><img src="media/covers/history-story.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><video class="peek" data-src="media/films/zhenghe.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+        <span class="body">
+          <h3><span lang="en">History Stories</span><span lang="zh">人文历史解说</span></h3>
+          <span class="zh-name" lang="en">人文历史解说</span>
+          <span class="desc"><span lang="en">A cinematic narration of a place, a voyage or an era.</span><span lang="zh">电影感的旁白，讲一个地方、一段航程或一个时代。</span></span>
+          <ul class="tags"><li><span lang="en">History</span><span lang="zh">人文历史</span></li><li><span lang="en">Film</span><span lang="zh">影视</span></li></ul>
+          <span class="meta"><span class="shape"><span class="ic" aria-hidden="true"><svg viewBox="0 0 12 18" width="10" height="15"><rect x="1" y="1" width="10" height="16" rx="1.6"/></svg><svg viewBox="0 0 20 12" width="18" height="11"><rect x="1" y="1" width="18" height="10" rx="1.6"/></svg></span><span lang="en">Portrait or landscape</span><span lang="zh">竖屏或横屏</span></span><span><span lang="en">3 examples</span><span lang="zh">3 条示例片</span></span><span><span lang="en">Free, on your computer</span><span lang="zh">本机运行，免费</span></span></span>
+        </span>
+        <span class="vh"><span lang="en">(opens the skill page on GitHub in a new tab)</span><span lang="zh">（在新标签页打开 GitHub 上的技能介绍）</span></span>
+      </a>
+    </li>
+    <li class="card" data-tags="科学科普 数学" data-q="fallacy-debunk fallacy debunk 谬误拆解 a belief that feels right, taken apart with numbers. 一个看似成立的结论，用数字一步步推翻。 科学科普 数学 science maths">
+      <a href="https://github.com/HaojingChen/ViralFactory/blob/main/skills/viralfactory/skills/fallacy-debunk/DESCRIPTION.md" target="_blank" rel="noopener" style="--acc:#e3242b">
+        <span class="cover"><img src="media/covers/fallacy-debunk.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><video class="peek" data-src="media/films/birthday.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+        <span class="body">
+          <h3><span lang="en">Fallacy Debunk</span><span lang="zh">谬误拆解</span></h3>
+          <span class="zh-name" lang="en">谬误拆解</span>
+          <span class="desc"><span lang="en">A belief that feels right, taken apart with numbers.</span><span lang="zh">一个看似成立的结论，用数字一步步推翻。</span></span>
+          <ul class="tags"><li><span lang="en">Science</span><span lang="zh">科学科普</span></li><li><span lang="en">Maths</span><span lang="zh">数学</span></li></ul>
+          <span class="meta"><span class="shape"><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 12" width="18" height="11"><rect x="1" y="1" width="18" height="10" rx="1.6"/></svg></span><span lang="en">Landscape</span><span lang="zh">横屏</span></span><span><span lang="en">2 examples</span><span lang="zh">2 条示例片</span></span><span><span lang="en">Free, on your computer</span><span lang="zh">本机运行，免费</span></span></span>
+        </span>
+        <span class="vh"><span lang="en">(opens the skill page on GitHub in a new tab)</span><span lang="zh">（在新标签页打开 GitHub 上的技能介绍）</span></span>
+      </a>
+    </li>
+    <li class="card" data-tags="人文历史" data-q="history-film history film 胶片冷知识 little-known facts about a historical figure, over classical paintings in a carved-wood film frame. 历史人物的冷知识，配上古画，装进一格木纹胶片。 人文历史 history">
+      <a href="https://github.com/HaojingChen/ViralFactory/blob/main/skills/viralfactory/skills/history-film/DESCRIPTION.md" target="_blank" rel="noopener" style="--acc:#c8102e">
+        <span class="cover tall"><img src="media/covers/history-film.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><video class="peek" data-src="media/films/song-huizong.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+        <span class="body">
+          <h3><span lang="en">History Film</span><span lang="zh">胶片冷知识</span></h3>
+          <span class="zh-name" lang="en">胶片冷知识</span>
+          <span class="desc"><span lang="en">Little-known facts about a historical figure, over classical paintings in a carved-wood film frame.</span><span lang="zh">历史人物的冷知识，配上古画，装进一格木纹胶片。</span></span>
+          <ul class="tags"><li><span lang="en">History</span><span lang="zh">人文历史</span></li></ul>
+          <span class="meta"><span class="shape"><span class="ic" aria-hidden="true"><svg viewBox="0 0 12 18" width="10" height="15"><rect x="1" y="1" width="10" height="16" rx="1.6"/></svg></span><span lang="en">Portrait</span><span lang="zh">竖屏</span></span><span><span lang="en">2 examples</span><span lang="zh">2 条示例片</span></span><span><span lang="en">Free, on your computer</span><span lang="zh">本机运行，免费</span></span></span>
+        </span>
+        <span class="vh"><span lang="en">(opens the skill page on GitHub in a new tab)</span><span lang="zh">（在新标签页打开 GitHub 上的技能介绍）</span></span>
+      </a>
+    </li>
+    <li class="card" data-tags="教育 生活" data-q="study-notes study notes 手账知识笔记 a method, explained like a page from a notebook. 像翻一页手账，把方法讲得好懂又好记。 教育 生活 learning everyday life">
+      <a href="https://github.com/HaojingChen/ViralFactory/blob/main/skills/viralfactory/skills/study-notes/DESCRIPTION.md" target="_blank" rel="noopener" style="--acc:#d9480f">
+        <span class="cover tall"><img src="media/covers/study-notes.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><video class="peek" data-src="media/films/forgetting-curve.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+        <span class="body">
+          <h3><span lang="en">Study Notes</span><span lang="zh">手账知识笔记</span></h3>
+          <span class="zh-name" lang="en">手账知识笔记</span>
+          <span class="desc"><span lang="en">A method, explained like a page from a notebook.</span><span lang="zh">像翻一页手账，把方法讲得好懂又好记。</span></span>
+          <ul class="tags"><li><span lang="en">Learning</span><span lang="zh">教育</span></li><li><span lang="en">Everyday life</span><span lang="zh">生活</span></li></ul>
+          <span class="meta"><span class="shape"><span class="ic" aria-hidden="true"><svg viewBox="0 0 12 18" width="10" height="15"><rect x="1" y="1" width="10" height="16" rx="1.6"/></svg><svg viewBox="0 0 14 18" width="12" height="15"><rect x="1" y="1" width="12" height="16" rx="1.6"/></svg></span><span lang="en">Portrait or 3:4</span><span lang="zh">竖屏或 3:4</span></span><span><span lang="en">2 examples</span><span lang="zh">2 条示例片</span></span><span><span lang="en">Free, on your computer</span><span lang="zh">本机运行，免费</span></span></span>
+        </span>
+        <span class="vh"><span lang="en">(opens the skill page on GitHub in a new tab)</span><span lang="zh">（在新标签页打开 GitHub 上的技能介绍）</span></span>
+      </a>
+    </li>
+    <li class="card" data-tags="影视 AI换角" data-q="recast recast 真人换角 your clip, with your own characters in it. the shots, timing, camera and sound stay as filmed. 保留原片的镜头、节奏、运镜和声音，把里面的人换成你的角色。 影视 ai换角 film ai recast">
+      <a href="https://github.com/HaojingChen/ViralFactory/blob/main/skills/viralfactory/skills/recast/DESCRIPTION.md" target="_blank" rel="noopener" style="--acc:#8b5cf6">
+        <span class="cover"><img src="media/covers/recast.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></span>
+        <span class="body">
+          <h3><span lang="en">Recast</span><span lang="zh">真人换角</span></h3>
+          <span class="zh-name" lang="en">真人换角</span>
+          <span class="desc"><span lang="en">Your clip, with your own characters in it. The shots, timing, camera and sound stay as filmed.</span><span lang="zh">保留原片的镜头、节奏、运镜和声音，把里面的人换成你的角色。</span></span>
+          <ul class="tags"><li><span lang="en">Film</span><span lang="zh">影视</span></li><li><span lang="en">AI recast</span><span lang="zh">AI换角</span></li></ul>
+          <span class="meta"><span class="shape"><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 14" width="18" height="13"><rect x="1" y="1" width="18" height="12" rx="1.6" stroke-dasharray="3 2.4"/></svg></span><span lang="en">Same shape as the clip</span><span lang="zh">跟随原片</span></span><span><span lang="en">Needs a video model</span><span lang="zh">需要视频模型</span></span></span>
+        </span>
+        <span class="vh"><span lang="en">(opens the skill page on GitHub in a new tab)</span><span lang="zh">（在新标签页打开 GitHub 上的技能介绍）</span></span>
+      </a>
+    </li>
+  </ul>
+  <p class="wrap none" id="none" hidden><span lang="en">No skill matches that yet. </span><span lang="zh">还没有符合的技能。</span><a href="#make"><span lang="en">Make one from a video you like.</span><span lang="zh">可以拿一条喜欢的视频，自己做一个。</span></a></p>
+  <p class="vh" id="found" aria-live="polite"></p>
 </section>
+<!--/SHELF-->
 
 <!-- ============================================================ inputs -->
 <section class="inputs" id="inputs">
@@ -620,7 +623,7 @@ py scripts/vf.py studio $HOME\my-videos</code></pre>
 <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Study And Relax — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
 </ul></div>
 <div class="film-credits"><h4><span lang="en">Sound effects in every film</span><span lang="zh">所有示例片中的音效</span></h4><ul><li>Almitory (OpenGameArt), CC0</li><li>cori (PDSounds), public domain</li><li>Kenney (kenney.nl), CC0</li><li>PWL (OpenGameArt), CC0</li><li>spt3125 (Freesound), CC0</li></ul></div>
-<div class="film-credits"><h4><span lang="en">This page</span><span lang="zh">本页</span></h4><ul><li><span lang="en">Headings set in a subset of </span><span lang="zh">标题字体取自 </span><a href="https://github.com/atelier-anchor/smiley-sans">Smiley Sans (得意黑)</a>, atelierAnchor, SIL OFL 1.1</li><li><span lang="en">The opening reel is cut from the films above, with </span><span lang="zh">片头混剪剪自上面的示例片，配乐 </span>Voice Over Under — Kevin MacLeod (incompetech.com), CC BY 4.0</li></ul></div>
+<div class="film-credits"><h4><span lang="en">This page</span><span lang="zh">本页</span></h4><ul><li><span lang="en">Headings set in a subset of </span><span lang="zh">标题字体取自 </span><a href="https://github.com/atelier-anchor/smiley-sans">Smiley Sans (得意黑)</a>, atelierAnchor, SIL OFL 1.1</li><li><span lang="en">The opening reel is cut from these films, with </span><span lang="zh">片头混剪剪自这些示例片，配乐 </span>Voice Over Under — Kevin MacLeod (incompetech.com), CC BY 4.0</li></ul></div>
     </div>
     <p><span lang="en">Pictures and clips are from Wikimedia Commons and NASA and are used under the licence shown; the music is free to use with credit. Each film also credits them in its own last frames and description.</span><span lang="zh">图片和视频片段来自 Wikimedia Commons 和 NASA，按所示许可使用；配乐可免费使用并署名。每条示例片的发布说明里也都列有出处。</span></p>
 <!--/CREDITS-->

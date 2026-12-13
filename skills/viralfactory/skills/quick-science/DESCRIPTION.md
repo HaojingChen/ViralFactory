@@ -2,6 +2,8 @@
 
 > 一个问题，一分钟讲明白
 
+![冷知识科普](cover.jpg)
+
 ## 能做什么
 
 - 输入：输入一个问题或题目，比如：章鱼为什么有三颗心？蜂蜜为什么放不坏？
@@ -10,9 +12,15 @@
 
 ## 效果展示
 
-![蜂蜜为什么放不坏](examples/honey.jpg)
-![章鱼为什么有三颗心](examples/octopus.jpg)
-![章鱼为什么有三颗心（横屏）](examples/octopus-wide.jpg)
+点海报可以有声播放示例片。
+
+<table>
+<tr>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/honey.mp4"><img src="examples/honey.jpg" height="200" alt="蜂蜜为什么放不坏"></a><br><sub>蜂蜜为什么放不坏</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/octopus.mp4"><img src="examples/octopus.jpg" height="200" alt="章鱼为什么有三颗心"></a><br><sub>章鱼为什么有三颗心</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/octopus-wide.mp4"><img src="examples/octopus-wide.jpg" height="200" alt="章鱼为什么有三颗心（横屏）"></a><br><sub>章鱼为什么有三颗心（横屏）</sub></td>
+</tr>
+</table>
 
 ## 如何使用
 

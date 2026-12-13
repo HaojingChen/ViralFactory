@@ -106,7 +106,8 @@
      "layout": "cover"
     }
    ],
-   "poster": "examples/planets.jpg"
+   "poster": "examples/planets.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/planets.mp4"
   },
   {
    "slug": "planets-wide",
@@ -156,7 +157,8 @@
      "layout": "cover"
     }
    ],
-   "poster": "examples/planets-wide.jpg"
+   "poster": "examples/planets-wide.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/planets-wide.mp4"
   },
   {
    "slug": "vitamin-c",
@@ -211,7 +213,8 @@
      "layout": "split"
     }
    ],
-   "poster": "examples/vitamin-c.jpg"
+   "poster": "examples/vitamin-c.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/vitamin-c.mp4"
   }
  ]
 }

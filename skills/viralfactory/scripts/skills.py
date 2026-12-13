@@ -56,6 +56,7 @@ the study environment (`vf.py setup --install --study`) when it is there.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import re
@@ -217,6 +218,8 @@ def check(d: Path) -> tuple[list[str], list[str]]:
                     errs.append(f"example {e.get('title', '?')}: {k} points outside the skill")
                 elif not p.is_file() and k != "video":
                     errs.append(f"example {e.get('title', '?')}: no {e[k]}")
+        if e.get("film_url") and not str(e["film_url"]).startswith("https://"):
+            warns.append(f"example {e.get('title', '?')}: film_url should be an https:// address")
     if not s.get("examples"):
         warns.append("no examples: an agent writes better with one finished script to follow")
     total, n = 0, 0
@@ -425,7 +428,23 @@ def _example_lines(exs: list) -> str:
 
 
 def _shows(exs: list) -> str:
-    return "\n".join(f"![{x.get('title', '')}]({x['poster']})" for x in exs if x.get("poster")) or "（还没有示例）"
+    """The examples as rows of posters with their titles; a poster opens its film when the skill has one to open
+    (film_url: a published copy, for the built-in skills; video: the preview a shared skill carries)."""
+    cells = []
+    for x in exs:
+        if not x.get("poster"):
+            continue
+        t = html.escape(str(x.get("title", "")))
+        img = f'<img src="{html.escape(x["poster"])}" height="200" alt="{t}">'
+        film = x.get("film_url") or x.get("video")
+        if film:
+            img = f'<a href="{html.escape(film)}">{img}</a>'
+        cells.append(f'<td align="center" valign="top">{img}<br><sub>{t}</sub></td>')
+    if not cells:
+        return "（还没有示例）"
+    rows = ["<tr>\n" + "\n".join(cells[i:i + 4]) + "\n</tr>" for i in range(0, len(cells), 4)]
+    playable = any(x.get("poster") and (x.get("film_url") or x.get("video")) for x in exs)
+    return ("点海报可以有声播放示例片。\n\n" if playable else "") + "<table>\n" + "\n".join(rows) + "\n</table>"
 
 
 def _set_section(md: str, heading: str, body: str) -> str:
@@ -539,11 +558,12 @@ def description_md(s: dict, draft: bool = False) -> str:
                       for r in s.get("ratios") or [])
     hint = (s.get("input") or {}).get("hint", "一个题目，或者你自己的稿子")
     mark = "<!-- vf:description-template -->\n" if draft else ""
+    cover = f"![{s['name']}](cover.jpg)\n\n" if s.get("dir") and (Path(s["dir"]) / "cover.jpg").is_file() else ""
     return f"""{mark}# {s['name']}
 
 > {s['tagline']}
 
-## 能做什么
+{cover}## 能做什么
 
 - 输入：{hint}
 - 产出：{ratios}讲解短片，1 分钟左右，本地配音、真实图片、代码排版的画面和字幕
@@ -1732,7 +1752,13 @@ def add_example(ref: str, work: Path, slug: str | None = None, video: bool = Tru
         ex["video"] = f"examples/{sl}.mp4"
     elif (d / "examples" / f"{sl}.mp4").exists():
         (d / "examples" / f"{sl}.mp4").unlink()
-    exs = [x for x in exs if x.get("slug") != sl] + [ex]
+    old = next((i for i, x in enumerate(exs) if x.get("slug") == sl), None)
+    if old is None:
+        exs.append(ex)
+    else:                                    # made again: same place in the list, and its published copy stays linked
+        if exs[old].get("film_url"):
+            ex["film_url"] = exs[old]["film_url"]
+        exs[old] = ex
     meta = json.loads((d / "skill.json").read_text(encoding="utf-8"))
     meta["examples"] = exs
     (d / "skill.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -1753,7 +1779,9 @@ def add_example(ref: str, work: Path, slug: str | None = None, video: bool = Tru
         if dm.startswith("<!-- vf:description-template -->"):   # still the draft: write it again from skill.json as it is now
             dm = description_md(meta, draft=True)
         (d / "DESCRIPTION.md").write_text(_set_section(dm, "效果展示", _shows(exs)), encoding="utf-8")
-    return load(d, s.get("origin", ""))
+    out = load(d, s.get("origin", ""))
+    out["added"], out["replaced"] = sl, old is not None
+    return out
 
 
 # ------------------------------------------------------------------ cli
@@ -1867,8 +1895,8 @@ def main() -> None:
         return
     if args.cmd == "add-example":
         s = add_example(args.ref, Path(args.work), args.slug, not args.no_video, args.replace, args.showcase)
-        ex = s["examples"][-1] if s.get("examples") else {}
-        print(f"{s['name']} ({s['id']}): example {ex.get('slug')} added ({len(s.get('examples') or [])} in all)")
+        print(f"{s['name']} ({s['id']}): example {s['added']} {'replaced' if s['replaced'] else 'added'} "
+              f"({len(s.get('examples') or [])} in all)")
         errs, warns = check(Path(s["dir"]))
         for w in warns:
             print(f"warning: {w}")

@@ -2,6 +2,8 @@
 
 > TOP 榜和从夯到拉，一个一个砸进去
 
+![排行盘点](cover.jpg)
+
 ## 能做什么
 
 - 输入：输入要排的东西和标准，比如：太阳系最大的五颗行星；常见水果维C含量从夯到拉
@@ -10,9 +12,15 @@
 
 ## 效果展示
 
-![太阳系最大的五颗行星](examples/planets.jpg)
-![太阳系最大的五颗行星（横屏）](examples/planets-wide.jpg)
-![水果维C从夯到拉](examples/vitamin-c.jpg)
+点海报可以有声播放示例片。
+
+<table>
+<tr>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/planets.mp4"><img src="examples/planets.jpg" height="200" alt="太阳系最大的五颗行星"></a><br><sub>太阳系最大的五颗行星</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/planets-wide.mp4"><img src="examples/planets-wide.jpg" height="200" alt="太阳系最大的五颗行星（横屏）"></a><br><sub>太阳系最大的五颗行星（横屏）</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/vitamin-c.mp4"><img src="examples/vitamin-c.jpg" height="200" alt="水果维C从夯到拉"></a><br><sub>水果维C从夯到拉</sub></td>
+</tr>
+</table>
 
 ## 如何使用
 

@@ -112,7 +112,8 @@
      "layout": "photo"
     }
    ],
-   "poster": "examples/february.jpg"
+   "poster": "examples/february.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/february.mp4"
   },
   {
    "slug": "timezones",
@@ -167,7 +168,8 @@
      "layout": "photo"
     }
    ],
-   "poster": "examples/timezones.jpg"
+   "poster": "examples/timezones.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/timezones.mp4"
   },
   {
    "slug": "timezones-wide",
@@ -222,7 +224,8 @@
      "layout": "photo"
     }
    ],
-   "poster": "examples/timezones-wide.jpg"
+   "poster": "examples/timezones-wide.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/timezones-wide.mp4"
   }
  ]
 }

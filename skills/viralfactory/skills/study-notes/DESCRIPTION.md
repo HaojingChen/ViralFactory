@@ -2,6 +2,8 @@
 
 > 像翻一本手账，把方法讲得温柔又好记
 
+![手账知识笔记](cover.jpg)
+
 ## 能做什么
 
 - 输入：输入一个想分享的方法或知识点，比如：艾宾浩斯遗忘曲线、番茄工作法
@@ -10,8 +12,14 @@
 
 ## 效果展示
 
-![艾宾浩斯遗忘曲线](examples/forgetting-curve.jpg)
-![番茄工作法](examples/pomodoro.jpg)
+点海报可以有声播放示例片。
+
+<table>
+<tr>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/forgetting-curve.mp4"><img src="examples/forgetting-curve.jpg" height="200" alt="艾宾浩斯遗忘曲线"></a><br><sub>艾宾浩斯遗忘曲线</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/pomodoro.mp4"><img src="examples/pomodoro.jpg" height="200" alt="番茄工作法"></a><br><sub>番茄工作法</sub></td>
+</tr>
+</table>
 
 ## 如何使用
 

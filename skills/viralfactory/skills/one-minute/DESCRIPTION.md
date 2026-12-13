@@ -2,6 +2,8 @@
 
 > 新闻快报的节奏，讲清一件事的来龙去脉
 
+![一分钟看懂](cover.jpg)
+
 ## 能做什么
 
 - 输入：输入一个想弄懂的事，比如：为什么二月只有 28 天？时区是怎么来的？
@@ -10,9 +12,15 @@
 
 ## 效果展示
 
-![二月为什么只有28天](examples/february.jpg)
-![时区是怎么来的](examples/timezones.jpg)
-![时区是怎么来的（横屏）](examples/timezones-wide.jpg)
+点海报可以有声播放示例片。
+
+<table>
+<tr>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/february.mp4"><img src="examples/february.jpg" height="200" alt="二月为什么只有28天"></a><br><sub>二月为什么只有28天</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/timezones.mp4"><img src="examples/timezones.jpg" height="200" alt="时区是怎么来的"></a><br><sub>时区是怎么来的</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/timezones-wide.mp4"><img src="examples/timezones-wide.jpg" height="200" alt="时区是怎么来的（横屏）"></a><br><sub>时区是怎么来的（横屏）</sub></td>
+</tr>
+</table>
 
 ## 如何使用
 
