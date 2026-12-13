@@ -1,0 +1,553 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "pop",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Vivian",
+  "language": "Chinese",
+  "off": true,
+  "read_cps": 6,
+  "read_min": 0.5
+ },
+ "gap": 0,
+ "subtitles": {
+  "on": false,
+  "max_chars": 14
+ },
+ "sfx": false,
+ "look": {
+  "name": "手机实拍",
+  "base": "pop",
+  "enter": "none",
+  "transition": "cut",
+  "picture": {
+   "layout": "full",
+   "warm": 0.5
+  }
+ },
+ "export": {
+  "loudness": -14
+ },
+ "music": {
+  "src": "media/music/carefree.ogg",
+  "volume": 1.0,
+  "fade": 1.2,
+  "credit": "Carefree — Kevin MacLeod (incompetech.com) / Wikimedia Commons / CC BY 3.0",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Carefree_(ISRC_USUAN1400037).mp3",
+   "license": "CC BY 3.0"
+  },
+  "start": 0.882
+ },
+ "template": "shoot-along",
+ "schema": "viralfactory/explainer/v1",
+ "title": "一次备好一周的菜",
+ "shots": [
+  {
+   "id": "s01",
+   "line": "",
+   "duration": 0.6333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-clip.webm",
+   "video_start": 2.2,
+   "video_speed": 1.0,
+   "image": "media/shoot/s01.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "第一样主食举到镜头前，盛进碗/饭盒",
+    "beats": 1.0,
+    "fit": "take"
+   }
+  },
+  {
+   "id": "s02",
+   "line": "",
+   "duration": 0.6333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-clip.webm",
+   "video_start": 7.5,
+   "video_speed": 1.0,
+   "image": "media/shoot/s02.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "再加一勺，压一压",
+    "beats": 1.0,
+    "fit": "take"
+   }
+  },
+  {
+   "id": "s03",
+   "line": "",
+   "duration": 0.9333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-clip.webm",
+   "video_start": 11.3,
+   "video_speed": 1.0,
+   "image": "media/shoot/s03.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "第二样食材整包/整罐举给镜头看",
+    "beats": 1.5,
+    "fit": "take"
+   }
+  },
+  {
+   "id": "s04",
+   "line": "",
+   "duration": 0.6333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-clip.webm",
+   "video_start": 17.2,
+   "video_speed": 1.0,
+   "image": "media/shoot/s04.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "舀一勺放进去",
+    "beats": 1.0,
+    "fit": "take"
+   }
+  },
+  {
+   "id": "s05",
+   "line": "",
+   "duration": 0.9,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-clip.webm",
+   "video_start": 21.3,
+   "video_speed": 1.0,
+   "image": "media/shoot/s05.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "第三样食材切面对着镜头",
+    "beats": 1.5,
+    "fit": "take"
+   }
+  },
+  {
+   "id": "s06",
+   "line": "",
+   "duration": 0.6667,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-clip.webm",
+   "video_start": 22.2,
+   "video_speed": 1.0,
+   "image": "media/shoot/s06.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "用勺子挖/刀切下一块",
+    "beats": 1.0,
+    "fit": "take"
+   }
+  },
+  {
+   "id": "s07",
+   "line": "",
+   "duration": 0.9333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-clip.webm",
+   "video_start": 23.2,
+   "video_speed": 1.0,
+   "image": "media/shoot/s07.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "放进去，摆一摆",
+    "beats": 1.5,
+    "fit": "given"
+   }
+  },
+  {
+   "id": "s08",
+   "line": "",
+   "duration": 0.6,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-clip.webm",
+   "video_start": 36.0,
+   "video_speed": 1.0,
+   "image": "media/shoot/s08.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "第四样（切好的片）举给镜头",
+    "beats": 1.0,
+    "fit": "given"
+   }
+  },
+  {
+   "id": "s09",
+   "line": "",
+   "duration": 0.9667,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-clip.webm",
+   "video_start": 36.7,
+   "video_speed": 1.0,
+   "image": "media/shoot/s09.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "一片片铺进去",
+    "beats": 1.5,
+    "fit": "given"
+   }
+  },
+  {
+   "id": "s10",
+   "line": "",
+   "duration": 0.6333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-clip.webm",
+   "video_start": 38.4,
+   "video_speed": 1.0,
+   "image": "media/shoot/s10.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "第五样（叶子菜/配菜）拿起来放上",
+    "beats": 1.0,
+    "fit": "given"
+   }
+  },
+  {
+   "id": "s11",
+   "line": "",
+   "duration": 1.2333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-clip.webm",
+   "video_start": 39.1,
+   "video_speed": 1.0,
+   "image": "media/shoot/s11.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "最后一层盖上，用勺子压实",
+    "beats": 2.0,
+    "fit": "take"
+   }
+  },
+  {
+   "id": "s12",
+   "line": "",
+   "duration": 0.9667,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-clip.webm",
+   "video_start": 40.3,
+   "video_speed": 1.0,
+   "image": "media/shoot/s12.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "主料倒出来/翻到砧板或盘子上",
+    "beats": 1.5,
+    "fit": "take"
+   }
+  },
+  {
+   "id": "s13",
+   "line": "",
+   "duration": 0.6,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-clip.webm",
+   "video_start": 42.7,
+   "video_speed": 1.0,
+   "image": "media/shoot/s13.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "拿开容器或整理一下形状",
+    "beats": 1.0,
+    "fit": "take"
+   }
+  },
+  {
+   "id": "s14",
+   "line": "",
+   "duration": 0.6333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-clip.webm",
+   "video_start": 48.5,
+   "video_speed": 1.0,
+   "image": "media/shoot/s14.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "折、卷、拌或翻一下",
+    "beats": 1.0,
+    "fit": "take"
+   }
+  },
+  {
+   "id": "s15",
+   "line": "",
+   "duration": 0.6,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-clip.webm",
+   "video_start": 53.4,
+   "video_speed": 1.0,
+   "image": "media/shoot/s15.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "包好、压紧或盖上",
+    "beats": 1.0,
+    "fit": "take"
+   }
+  },
+  {
+   "id": "s16",
+   "line": "",
+   "duration": 1.2667,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-clip.webm",
+   "video_start": 57.9,
+   "video_speed": 1.0,
+   "image": "media/shoot/s16.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "一刀切开，或者用铲子分开",
+    "beats": 2.0,
+    "fit": "take"
+   }
+  },
+  {
+   "id": "s17",
+   "line": "",
+   "duration": 1.2667,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-clip.webm",
+   "video_start": 63.4,
+   "video_speed": 1.0,
+   "image": "media/shoot/s17.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "切面/成品特写，对着镜头",
+    "beats": 2.0,
+    "fit": "take"
+   }
+  },
+  {
+   "id": "s18",
+   "line": "",
+   "duration": 0.6,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/02-take-B.webm",
+   "video_start": 5.0,
+   "video_speed": 1.0,
+   "image": "media/shoot/s18.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 2,
+    "what": "成品举到镜头前，人在后面笑",
+    "beats": 1.0,
+    "fit": "given"
+   }
+  },
+  {
+   "id": "s19",
+   "line": "",
+   "duration": 0.6333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/02-take-B.webm",
+   "video_start": 6.6,
+   "video_speed": 1.0,
+   "image": "media/shoot/s19.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 2,
+    "what": "举着转一下给镜头看",
+    "beats": 1.0,
+    "fit": "take"
+   }
+  },
+  {
+   "id": "s20",
+   "line": "",
+   "duration": 1.5667,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/02-take-B.webm",
+   "video_start": 7.2,
+   "video_speed": 1.0,
+   "image": "media/shoot/s20.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 2,
+    "what": "挤酱/撒料",
+    "beats": 2.5,
+    "fit": "take"
+   }
+  },
+  {
+   "id": "s21",
+   "line": "",
+   "duration": 0.9333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/02-take-B.webm",
+   "video_start": 11.9,
+   "video_speed": 1.0,
+   "image": "media/shoot/s21.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 2,
+    "what": "再点一点辣酱/点缀",
+    "beats": 1.5,
+    "fit": "take"
+   }
+  },
+  {
+   "id": "s22",
+   "line": "",
+   "duration": 0.9333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/02-take-B.webm",
+   "video_start": 12.8,
+   "video_speed": 1.0,
+   "image": "media/shoot/s22.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 2,
+    "what": "尝一大口",
+    "beats": 1.5,
+    "fit": "take"
+   }
+  },
+  {
+   "id": "s23",
+   "line": "",
+   "duration": 0.9333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/02-take-B.webm",
+   "video_start": 17.9,
+   "video_speed": 1.0,
+   "image": "media/shoot/s23.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 2,
+    "what": "边嚼边竖大拇指",
+    "beats": 1.5,
+    "fit": "take"
+   }
+  }
+ ],
+ "mine": [
+  {
+   "n": 1,
+   "file": "media/mine/01-clip.webm",
+   "kind": "video",
+   "w": 608,
+   "h": 1080,
+   "seconds": 67.06,
+   "sound": true,
+   "poster": "media/mine/01-clip-poster.jpg",
+   "name": "clip.webm",
+   "sha1": "fe573b85cfdb1f5439d33de2f7579a1072bbe010"
+  },
+  {
+   "n": 2,
+   "file": "media/mine/02-take-B.webm",
+   "kind": "video",
+   "w": 480,
+   "h": 848,
+   "seconds": 20.0,
+   "sound": false,
+   "poster": "media/mine/02-take-B-poster.jpg",
+   "name": "take-B.webm",
+   "sha1": "c2afbe1a31b6fe4124ba27800d4857c1de80ed61"
+  }
+ ],
+ "texts": [
+  {
+   "id": "title",
+   "name": "开头标题",
+   "text": "一次备好一周的菜\n但是不想天天切",
+   "from": "s01",
+   "to": "s11",
+   "style": {
+    "size": 0.062,
+    "x": 0.5,
+    "y": 0.352,
+    "color": "#fbf7ef",
+    "stroke": "#3b2a20",
+    "shadow": true,
+    "bold": true,
+    "font": "sans",
+    "strokeWidth": 0.7
+   }
+  },
+  {
+   "id": "bye",
+   "name": "结尾一句",
+   "text": "下周也好好吃饭 <3",
+   "from": "s22",
+   "to": "s23",
+   "style": {
+    "size": 0.072,
+    "x": 0.5,
+    "y": 0.5,
+    "color": "#fbf7ef",
+    "stroke": "#3b2a20",
+    "shadow": true,
+    "bold": true,
+    "font": "sans",
+    "strokeWidth": 0.7
+   }
+  }
+ ]
+}

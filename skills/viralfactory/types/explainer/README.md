@@ -64,6 +64,7 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
 | `grid` | two to four pictures at once | `items` [{`image`, `label`, `focus`}] | `title` |
 | `tier` | a tier board (夯 / 顶级 / 人上人 / NPC / 拉完了): one entry lands per shot (shown big in a free part of the board, its name on a pill under it, then dropped into its row) | `items` [{`label`, `tier` (0 = top row), `image`}]: every entry placed so far, the new one last | `title`, `tiers` (row names), `active` (index of the entry that lands; default the last) |
 | `scene` | a flat (MG) illustration of a moment: a place, people doing something, the things in it, prices and signs; for 假如 / what-if stories, everyday-life explainers, any shot a photo cannot show | any of `set`, `people`, `props`, `tags`, `screen`, `title` | `kicker` (a topic tag, top left), `sign` (the shop's sign), `planet`; see "Scenes" below |
+| `lyric` | one sung line of a song as moving type (a lyric video; needs `song`, see "Lyric videos" below) | `line` (the words as sung), or `title` (an intro or outro card), or neither (an instrumental stretch: the picture alone) | `sung`, `words`, `cut`, `form`, `deco`, `label` (a translation), `pos`, `image` or `video`, `backdrop` |
 
 - **Scenes** (`layout: "scene"`, drawn by code in `scene.js`; no picture to search). Places are shares of the frame
   (x from the left, y from the top; a person's `y` is where their feet are, default the floor):
@@ -85,6 +86,64 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
   [label, value] (or {`label`, `value`, `color`}). It stays on every shot after it until a shot gives a new one
   (its numbers count up from the old) or `"hud": false`. Use it for what the story counts: days, a multiplier,
   a countdown, money.
+- **Lyric videos** (`song`; the skill `lyric-mv`). The user's own song is the sound, and its lyrics come in on
+  screen as they are sung: one `lyric` shot per sung line, no voice, no subtitles, no sound effects. Start with
+  `vf.py new DIR --skill lyric-mv --song FILE --lyrics FILE` (or `--lrc FILE`), or `scripts/lyrics.py DIR --song FILE
+  --lyrics FILE` in a project: it copies the song to `media/song/`, measures it (`runners/song_times.py` in the
+  study environment: the beats, and what the voice is heard to sing, SenseVoice over 8 s windows) and writes
+  `song` and the shots. Top level:
+
+  | key | what |
+  |---|---|
+  | `song.src` | the song (an audio file in the project) |
+  | `song.start`, `song.end` | the stretch of the song the film is (seconds); the film is exactly this long, its first shot at `start`, its last running to `end` |
+  | `song.fade`, `song.fade_in` | seconds the song fades out at `end` (3) and in at `start` |
+  | `song.title`, `song.artist`, `song.license`, `song.credit`, `song.source` | the now-playing card shows title and artist (and the licence, small); `credit` goes in the film's credits (`vf status`) |
+  | `song.cover` | a picture for the card's cover; a shot with no picture of its own shows it blurred, filling the frame |
+  | `song.times` | the measurements (`media/song/<name>.times.json`: `bpm`, `beats`, `downbeats`, the voice band, what was heard) |
+  | `song.lyrics` / `song.lrc` | where the timing came from |
+
+  On each shot, in the song's seconds: `sung` [start, end] (when its line is sung), `words` (when each sung unit
+  starts: a Chinese, Japanese or Korean character, or a word of letters; punctuation and `**` are not units),
+  `cut` (when the shot starts: `lyrics.py` puts it on a beat 0.1–0.45 s before the line, else 0.25 s before it;
+  the first shot starts at `song.start`). A shot lasts until the next one's `cut`, so shots never leave a gap. An
+  LRC gives `sung` from its `[mm:ss.xx]` and `words` from its `<mm:ss.xx>` (enhanced LRC); without word times a line's
+  units are spread over 80% of `sung`. Without an LRC the lyrics you give are lined up with what is heard (a global
+  alignment, so a verse sung twice lines up with each singing; a homophone or a 繁/简 character still gives its
+  time): the lyrics are always the words on screen, the hearing only says when. Then **check**: `lyrics.py DIR
+  --check` prints every shot's place in the song, its line and what is heard sung in its `sung`, with an agreement
+  score; a line under 0.5 wants a look (by ear: play the song from `sung[0]`). After moving a `sung` by hand,
+  `lyrics.py DIR --cuts` places every `cut` again. `lyrics.py DIR --lrc-out FILE` writes the timing as an LRC.
+
+  The `lyric` layout sets the line in the look's `lyric` fonts: `**key words**` big (a brush for Chinese, a script
+  for Latin, in the accent with a glow that breathes on the beats), the rest small (a bold serif; Latin words in
+  condensed caps). Each unit comes in at its `words` time (a quick fade with a little rise and blur; a key word
+  lands from larger); the line leaves as one block, blurred, 1.2 s after it is sung or at the cut. A line breaks into
+  two rows at a `|`, else at a comma near its middle when it is long; commas inside a row show as a space.
+  `form` (else the look's `lyric.forms` in turn): `mix` (big and small characters staggered), `stack` (a small row
+  over a big one), `spaced` (one letter-spaced row after a ›), `vertical` (columns, right to left; wide frames),
+  `script` (Latin: a big script word and caps), `quote` (in 「」), `title` (an intro or outro card: `title` big,
+  `label` under it). With no `**` in a `mix` or `script` line its first unit is the big one. `deco`: `bars` (accent
+  bars wipe in after the line), `dots`, `chevrons` (one more on each beat), `none`. `label`: a second line in the
+  accent (a translation). `pos` [x, y]: the words' centre (shares of the frame). Behind the words: the shot's
+  `image` or `video` (blurred and dimmed by `look.lyric.blur` and `dim`), else its `backdrop` (drawn by code:
+  `stars`, `bokeh`, `aurora`, `dust`), else `song.cover`. Everything behind moves by the song's clock, not the shot's: shots
+  in a row with the same picture, clip or backdrop run on across their cuts as one take (a clip plays on where the
+  shot before left it). The beats in the shot (`song.times`) pulse the picture and the glows. `look.lyric`:
+
+  | key | what | values |
+  |---|---|---|
+  | `card` | the now-playing card (cover, title, artist, player icons, a progress line that fills over the film) | `left` (the words go right of it; a tall frame always puts the card on top), `top`, `none` |
+  | `fonts` | `big`, `small`, `latin`, `caps` | any font above (default `brush`, `serif`, `script`, `caps`) |
+  | `glow` | the colour behind key words | a colour (default the accent) |
+  | `blur`, `dim`, `tint` | the picture behind: its blur (share of the short side), how much darker (0–0.95), how much of the look's `bg` colour lies over it (0–1) | 0.014, 0.35, 0.3 |
+  | `size` | the words × this | 0.5–2 |
+  | `region` | [x0, x1]: where the words go across the frame | shares |
+  | `forms`, `deco` | the forms and decorations the shots take in turn | lists of the above |
+  | `backdrop` | the drawn backdrop of shots without a picture | `stars`, `bokeh`, `aurora`, `dust` |
+
+  Two more fonts for it, fetched with the others (`vf.py setup --install`): `script` (Pacifico) and `caps`
+  (Bebas Neue), both SIL OFL.
 - **No voice** (`"voice": {"off": true}`): the subtitles carry the script over the music (music is needed:
   `vf music`). A shot stays up as long as its line takes to read: `read_cps` characters a second (5.5) plus
   0.4 s, at least `read_min` (1.6 s), or its own `duration`. Write the line as it should be read, numbers in
@@ -185,13 +244,13 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
   | `name` | what the look is called where people choose skills (the gallery's 画面风格) | a few characters, e.g. `黑底皱纸`; without it the gallery says 自定（以 base 为底） |
   | `base` | the style it starts from | a style above |
   | `colors` | the palette | `bg`, `fg`, `accent`, `accent2`, `muted`, `card`, `line` (#hex or rgba) |
-  | `fonts` | `title`, `body`, `number` | `sans`, `serif`, `kai` (霞鹜文楷), `smiley` (得意黑), `mono`, `brush` (马善政毛笔), `round` (站酷快乐体), `block` (站酷庆科黄油体) |
+  | `fonts` | `title`, `body`, `number` | `sans`, `serif`, `kai` (霞鹜文楷), `smiley` (得意黑), `mono`, `brush` (马善政毛笔), `round` (站酷快乐体), `block` (站酷庆科黄油体), `script` (Pacifico, Latin), `caps` (Bebas Neue, Latin capitals) |
   | `title` | how titles and big numbers are set | `weight` (100–900), `italic`, `stroke` (colour) + `strokeWidth` (em, 0.06), `shadow` (`soft`, `hard`, `glow`, `none`) + `shadowColor`, `spacing` (em), `color`, `align: "center"`, `valign: "middle"` (a cover's title in the middle of the frame), `bar: false` (no line under a cover's title), `scale` (size × this) |
   | `number` | big figures | `scale`, `color` (default: the accent) |
   | `keyword` | the keyword layout's word | `scale` (default: `title.scale`) |
   | `mark` | the `**…**` words | `color`, `marker` (highlighter), `underline`, `box` |
   | `kicker` | the small tag over a title | `pill`, `box`, `outline`, `tag`, `plain`, `label` (a bold line in the text colour, like "总长度：" over a figure) |
-  | `picture` | photos | `radius`, `border` (shares of the short side), `borderColor`, `shadow` (`soft`/`hard`/`glow`/`none`), `layout` (`framed`, `full`), `dim` (0–0.95 darker), `saturate` (0 grey … 1 as is … 2), `blur` (share of the short side), `shade` (0–1: how dark the cover's shade behind its title is; 1 the usual; a low one still keeps a soft dark pool behind the title) |
+  | `picture` | photos | `radius`, `border` (shares of the short side), `borderColor`, `shadow` (`soft`/`hard`/`glow`/`none`), `layout` (`framed`, `full`), `dim` (0–0.95 darker), `saturate` (0 grey … 1 as is … 2), `blur` (share of the short side), `warm` (0–1, a warm grade for filmed footage), `shade` (0–1: how dark the cover's shade behind its title is; 1 the usual; a low one still keeps a soft dark pool behind the title) |
   | `background` | behind everything | `kind`: `solid`, `gradient`, `radial`, `dots`, `grid`, `lines`, `stripes`, `crumple` (crumpled paper: a new sheet each shot, drifting; `vary: false` keeps one sheet, `drift: 0` stills it), `paper`, `noise`, `image`; `color` (or `colors`, a list: base first, then the pattern's colour), `angle`, `size`, `amount`, `seed`; `image` + `fit` (`cover`/`contain`/`tile`) + `position`; extras on any kind: `dim`, `tint`, `vignette`, `grain` (0–1) |
   | `window` | the layouts draw inside this rectangle (a template's picture window) | `x`, `y`, `w`, `h` (shares of the frame), `radius`, `border`, `borderColor`, `shadow`, `bg`, `subs` (`below` default, or `inside`) |
   | `decor` | things drawn on every shot (list) | `kind`: `rect`, `image` (`src`), `bar`, `text`, `frame`, `letterbox`, `progress`, `page`, `film` (sprocket bands around the window, or at `top` and `bottom`: the y of each band's top edge; `numbers: true` prints film edge numbers under the bottom band's holes; `hole` the holes' colour); `x`, `y`, `w`, `h` (shares), `color`, `opacity`, `z` (`under`/`over` the layout), `on` (only these layouts); `text` may hold `{brand}`, `{date}`, `{title}`, `{n}`, `{count}`, with `size` (share of the short side), `font`, `color`, `stroke`, `weight`, `align` |
@@ -200,6 +259,7 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
   | `transition` | between shots | `cut`, `flash`, `dip`, `zoom`, `slide`, `push`, `blur`, `dissolve` (the last frame of the shot before fades into this one, 0.5 s) |
   | `subtitles` | the burned-in lines | `x`, `y` (centre, shares), `size` (font size as a share of the short side), `color`, `stroke`, `strokeWidth` (× the usual), `box` + `boxColor` + `boxOpacity`, `bold`, `font` |
   | `keep_decor` | keep the base style's own header, grid or bars as well | `true` |
+  | `lyric` | how the `lyric` layout sets a song's words ("Lyric videos" above) | `card`, `fonts`, `glow`, `blur`, `dim`, `tint`, `size`, `region`, `forms`, `deco`, `backdrop` |
 
   `vf skill study` measures a reference and writes the measurable part (`look-draft.json`:
   colours, subtitle place and size, background kind, a window, bars); `explainer.py check`
@@ -240,6 +300,10 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
   quieter (0–4); `"sfx": false` leaves them out (a skill can say either in its `explainer` block). A
   rebuild keeps what the user did to them in the editor: a volume, a move, a deletion, the track muted.
   The sounds are `types/explainer/sfx/<kind>.ogg` (CC0, see CREDITS.md there).
+- `texts` (top level, optional): words laid over the film on their own layer (the editor's text track), never
+  into a shot, as a filmed template's title and sign-off (`vf shoot fit` writes them). Each: `id`, `text`, `from`/`to`
+  (the first and last shot it stays over) or `start`/`end` (seconds), `style`: `size` (share of the short side),
+  `x`, `y`, `color`, `stroke`, `strokeWidth` (× the usual edge), `shadow`, `bold`, `font`, `box`, `boxColor`, `boxOpacity`.
 - `export` (top level, optional; copied into project.json): every export carries a small 「AI生成」 on a
   see-through dark plate in the top-right corner (it reads on white and cream pages too) and an AIGC note in
   the file's comment, as platforms ask of AI-made videos; leave it on (`"ai_mark": false` takes the mark off
@@ -280,6 +344,8 @@ only, 90 s at most); the sheet shows each clip's poster and length. Look at it t
 then `pick` as usual: a clip sets `video` (the clip) and `image` (its poster, for previews),
 with the credit. The clip plays from its start, or from `video_start` (seconds) if the good
 part comes later; one shorter than the shot plays a little slower, then holds its last frame.
+`video_speed` (0.25–4) plays it faster or slower than that (a filmed template's fit sets it).
+A shot's `shade` (0–1) sets the dark shade over a photo or clip (0 none: filmed footage as it is).
 Items cannot hold clips. The footage moves by itself, so the shot's `motion` defaults to
 `none` (a framed clip, in a `split` or `headline`, still drifts a little). Upright and square clips fill a portrait frame; a wide clip fills it only by cropping to
 its middle third (set `focus`), so give a wide clip a layout with a framed picture (`split`,

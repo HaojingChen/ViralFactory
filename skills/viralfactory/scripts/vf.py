@@ -11,6 +11,9 @@ that makes that kind of video, to keep or to give to someone else).
   vf.py voices [--json]                     the preset voices
   vf.py new DIR --skill ID|DIR (--topic TEXT [--title T] | --script FILE | --recording FILE) [--media FILES…]
                 [--ratio 9:16] [--speaker NAME]
+  vf.py new DIR --skill lyric-mv --song FILE (--lyrics FILE | --lrc FILE) [--title T --artist A] [--start S --end S]
+                                            a lyric video of the user's song: timed shots, one per sung line
+                                            (lyrics.py; check them with lyrics.py DIR --check)
                                             start a video with a skill (explainer skills; a recast
                                             starts from a reference video, see types/recast/README.md);
                                             --media: the user's own pictures and clips (files or folders),
@@ -27,6 +30,19 @@ that makes that kind of video, to keep or to give to someone else).
                                             check, voice, render, write project.json, export final.mp4
   vf.py status DIR [--json]                 where a project stands and what is missing
   vf.py open DIR [--port 8770]              the editor for one project (preview, change shots, chat)
+
+Filmed templates (照着拍: the user films, the template edits; scripts/shoot.py):
+
+  vf.py shoot card REF [-o FILE.jpg] [--html FILE]
+                                            the shooting card of a shoot-along skill (or of a project made
+                                            with one: which shots are filmed): what to film, shot size,
+                                            how the phone is held, seconds, action, tips
+  vf.py shoot fit DIR [CLIPS…] [--skill REF] [--map FILE] [--order name|look] [--text ID=TEXT]…
+                                            the user's clips into the template's shots (best stretch, speed
+                                            0.8–1.5×, cuts on the music's beats, words as a layer on top):
+                                            DIR/explainer.json and DIR/status.md; then vf.py make DIR
+  vf.py shoot study VIDEO -o DIR [--sizes …] a reference's live-action form: camera support and moves, motion,
+                                            the music's beats and the cuts on them, text layers
   vf.py studio [STUDIO] [--port 8780]       the gallery: skills with examples, "make one", my works
 
   vf.py skill show REF                      a skill's page (REF: an id or a folder)
@@ -180,6 +196,9 @@ def main() -> None:
     g.add_argument("--recording", help="your own voice (audio or video) as the narration")
     a.add_argument("--media", nargs="+", help="your own pictures and clips (files or folders) for the shots")
     a.add_argument("--title"); a.add_argument("--ratio"); a.add_argument("--speaker")
+    a.add_argument("--song", help="a lyric video: the user's song (then --lyrics FILE or --lrc FILE; lyrics.py)")
+    a.add_argument("--lyrics"); a.add_argument("--lrc"); a.add_argument("--artist")
+    a.add_argument("--start", help="seconds of the song where the film starts"); a.add_argument("--end")
     a = sub.add_parser("mine"); a.add_argument("dir"); a.add_argument("files", nargs="*")
     a = sub.add_parser("reframe"); a.add_argument("dir"); a.add_argument("to_dir"); a.add_argument("--ratio", required=True)
     a = sub.add_parser("pictures"); a.add_argument("dir"); a.add_argument("--n", default="6")
@@ -217,6 +236,12 @@ def main() -> None:
     a.add_argument("--no-video", action="store_true"); a.add_argument("--replace", action="store_true")
     a.add_argument("--showcase", action="store_true")
     a = sub.add_parser("use"); a.add_argument("dir"); a.add_argument("--skill", required=True); a.add_argument("--speaker")
+    sh = sub.add_parser("shoot").add_subparsers(dest="action", required=True)
+    a = sh.add_parser("card"); a.add_argument("ref"); a.add_argument("-o", "--out"); a.add_argument("--html")
+    a = sh.add_parser("fit"); a.add_argument("dir"); a.add_argument("clips", nargs="*"); a.add_argument("--skill")
+    a.add_argument("--map"); a.add_argument("--order", default="name"); a.add_argument("--text", action="append", default=[])
+    a.add_argument("--title"); a.add_argument("--credits")
+    a = sh.add_parser("study"); a.add_argument("video"); a.add_argument("-o", "--out", required=True); a.add_argument("--sizes")
     args = p.parse_args()
 
     if args.cmd == "setup":
@@ -272,6 +297,18 @@ def main() -> None:
             for v in vs:
                 print(f"{v['speaker']:10} {v['about']}")
         return
+    if args.cmd == "shoot":       # filmed templates: scripts/shoot.py
+        a = args.action
+        if a == "card":
+            sys.exit(run("shoot.py", "card", args.ref, *(["-o", args.out] if args.out else []),
+                         *(["--html", args.html] if args.html else [])))
+        if a == "fit":
+            sys.exit(run("shoot.py", "fit", args.dir, *args.clips, *(["--skill", args.skill] if args.skill else []),
+                         *(["--map", args.map] if args.map else []), "--order", args.order,
+                         *[x for t in args.text for x in ("--text", t)], *(["--title", args.title] if args.title else []),
+                         *(["--credits", args.credits] if args.credits else [])))
+        if a == "study":
+            sys.exit(run("shoot.py", "study", args.video, "-o", args.out, *(["--sizes", args.sizes] if args.sizes else [])))
     if args.cmd == "studio":
         sys.exit(run("gallery.py", "serve", args.studio, "--port", args.port, "--editor-port", args.editor_port))
 
@@ -282,8 +319,10 @@ def main() -> None:
         t = K.resolve(args.skill)
         if t.get("type", "explainer") != "explainer":
             sys.exit(f"error: {t['name']} starts from a reference video, not a topic; see types/recast/README.md")
-        if not (args.topic or args.script or args.recording or args.media):
-            sys.exit("error: give --topic, --script, --recording or --media (your own pictures and clips)")
+        if not (args.topic or args.script or args.recording or args.media or args.song):
+            sys.exit("error: give --topic, --script, --recording, --media (your own pictures and clips) or --song")
+        if args.song and not (args.lyrics or args.lrc):
+            sys.exit("error: a song needs its lyrics: --lyrics FILE (one sung line per line) or --lrc FILE")
         cmd = ["new", str(root), "--skill", t["dir"]]
         if args.topic:
             cmd += ["--topic", args.topic] + (["--title", args.title] if args.title else [])
@@ -297,6 +336,11 @@ def main() -> None:
             cmd += ["--media", *[str(Path(x).resolve()) for x in args.media]]
         cmd += (["--ratio", args.ratio] if args.ratio else []) + (["--speaker", args.speaker] if args.speaker else [])
         rc = run("explainer.py", *cmd)
+        if rc == 0 and args.song:      # a lyric video: the song and its lyrics into timed shots
+            rc = run("lyrics.py", str(root), "--song", str(Path(args.song).resolve()),
+                     *(["--lyrics", str(Path(args.lyrics).resolve())] if args.lyrics else ["--lrc", str(Path(args.lrc).resolve())]),
+                     *(["--title", args.title] if args.title else []), *(["--artist", args.artist] if args.artist else []),
+                     *(["--start", args.start] if args.start else []), *(["--end", args.end] if args.end else []))
         if rc == 0:
             print(f"next: write the script following {Path(t['dir']) / 'SKILL.md'}, then vf.py pictures / pick / make")
         sys.exit(rc)

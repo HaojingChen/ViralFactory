@@ -1,0 +1,229 @@
+{
+ "id": "lyric-mv",
+ "name": "歌词MV",
+ "version": "1.0.0",
+ "type": "explainer",
+ "tagline": "你的歌和歌词，做成一条动态歌词排版的 MV",
+ "summary": "把你的一首歌和它的歌词做成动态歌词排版 MV：歌词跟着演唱一个字一个字出现，关键词毛笔大字发光，其余小字大小混排、错落、竖排；左边是“正在播放”唱片卡，背后是模糊的封面、图片、视频或代码画的星空，切镜落在节拍上。整首歌就是声音，没有配音和字幕条。适合原创歌曲和 CC 授权歌曲。",
+ "tags": [
+  "音乐",
+  "MV",
+  "动画"
+ ],
+ "author": "ViralFactory",
+ "input": {
+  "hint": "放进歌曲文件（mp3/wav/m4a）和它的歌词（每行一句，或 LRC），说明用哪一段（比如 0:55–2:15）和歌的授权（自己的歌，或 CC BY 等）",
+  "accepts": [
+   "song",
+   "lyrics",
+   "lrc"
+  ]
+ },
+ "ratios": [
+  "16:9",
+  "9:16"
+ ],
+ "minute": {
+  "minutes": [
+   4,
+   8
+  ],
+  "cost": "本地运行，免费"
+ },
+ "explainer": {
+  "style": "pop",
+  "voice": {
+   "off": true
+  },
+  "gap": 0,
+  "subtitles": {
+   "on": false,
+   "max_chars": 14
+  },
+  "sfx": false,
+  "export": {
+   "loudness": -14
+  },
+  "look": {
+   "name": "动态歌词",
+   "base": "pop",
+   "colors": {
+    "bg": "#3c394c",
+    "fg": "#fbf4fa",
+    "accent": "#f4a6c9",
+    "accent2": "#a98bd8",
+    "muted": "rgba(251,244,250,.7)"
+   },
+   "fonts": {
+    "title": "brush",
+    "body": "serif",
+    "number": "serif"
+   },
+   "background": {
+    "kind": "solid",
+    "color": "#3c394c"
+   },
+   "transition": "cut",
+   "lyric": {
+    "card": "left",
+    "fonts": {
+     "big": "brush",
+     "small": "serif",
+     "latin": "script",
+     "caps": "caps"
+    },
+    "glow": "#ff9fcd",
+    "blur": 0.05,
+    "dim": 0.15,
+    "tint": 0.62
+   }
+  }
+ },
+ "accent": "#f4a6c9",
+ "parent": null,
+ "made_from": "一条中文动态歌词排版视频（左侧唱片卡，右侧逐字出现的大小混排歌词，模糊封面做底）",
+ "examples": [
+  {
+   "slug": "every-planet",
+   "title": "每顆星球都在加速離去",
+   "script": "examples/every-planet.json",
+   "shots": 15,
+   "studio": "lyric-mv--planets",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "每顆星球都在加速離去",
+     "layout": "lyric"
+    },
+    {
+     "t": 4.97,
+     "text": "每一天清醒，總發現心被困在不相稱的肉體",
+     "layout": "lyric"
+    },
+    {
+     "t": 12.97,
+     "text": "每一天清醒，總發現心被困在不相稱的壽命",
+     "layout": "lyric"
+    },
+    {
+     "t": 20.97,
+     "text": "明知是場遊戲，但始終無緣看見遊戲的結局",
+     "layout": "lyric"
+    },
+    {
+     "t": 28.8,
+     "text": "時間的源頭他在哪裡？",
+     "layout": "lyric"
+    },
+    {
+     "t": 32.8,
+     "text": "時間的流逝又去往哪裡？",
+     "layout": "lyric"
+    },
+    {
+     "t": 37.0,
+     "text": "創世到滅絕之間，你又在那裡？",
+     "layout": "lyric"
+    },
+    {
+     "t": 48.0,
+     "text": "好想化作一束電子，射向天際",
+     "layout": "lyric"
+    },
+    {
+     "t": 52.6,
+     "text": "化作一道有意義的訊息",
+     "layout": "lyric"
+    },
+    {
+     "t": 56.0,
+     "text": "滿載所有思念、所有怨懟與哭泣",
+     "layout": "lyric"
+    },
+    {
+     "t": 60.43,
+     "text": "投訴這無從更審的不幸",
+     "layout": "lyric"
+    },
+    {
+     "t": 63.87,
+     "text": "就算在這個無限膨脹的宇宙裡",
+     "layout": "lyric"
+    },
+    {
+     "t": 68.63,
+     "text": "每顆星球都在加速離去",
+     "layout": "lyric"
+    },
+    {
+     "t": 71.53,
+     "text": "不停遠去，不停遠去…",
+     "layout": "lyric"
+    }
+   ],
+   "poster": "examples/every-planet.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/every-planet.mp4"
+  },
+  {
+   "slug": "afterglow",
+   "title": "Afterglow",
+   "script": "examples/afterglow.json",
+   "shots": 10,
+   "studio": "lyric-mv--afterglow",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "Afterglow",
+     "layout": "lyric"
+    },
+    {
+     "t": 3.07,
+     "text": "Rainbow, waiting by my window",
+     "layout": "lyric"
+    },
+    {
+     "t": 7.9,
+     "text": "Rainbow, singing at my door",
+     "layout": "lyric"
+    },
+    {
+     "t": 12.17,
+     "text": "And the Georgia pines and dandelions  are bobbing in the careless summer breeze",
+     "layout": "lyric"
+    },
+    {
+     "t": 22.17,
+     "text": "Sunshine, skipping on the sidewalk",
+     "layout": "lyric"
+    },
+    {
+     "t": 27.13,
+     "text": "Sunshine, but not as bright as you",
+     "layout": "lyric"
+    },
+    {
+     "t": 31.57,
+     "text": "When you shattered free, you blinded me,  and now I'm seeing stars around my head",
+     "layout": "lyric"
+    },
+    {
+     "t": 40.63,
+     "text": "And it's all I know",
+     "layout": "lyric"
+    },
+    {
+     "t": 45.73,
+     "text": "You're the afterglow",
+     "layout": "lyric"
+    },
+    {
+     "t": 50.3,
+     "text": "That never fades",
+     "layout": "lyric"
+    }
+   ],
+   "poster": "examples/afterglow.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/afterglow.mp4"
+  }
+ ]
+}

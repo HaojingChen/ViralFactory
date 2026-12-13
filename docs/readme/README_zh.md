@@ -18,7 +18,7 @@ ViralFactory（爆款工厂）给你的编程 Agent 一套**做视频的技能**
 
 ## 技能
 
-一个技能就是一类视频：画面、声音、节奏、结构，再加几条示例片，都装在一个文件夹里。内置十个，其中九个讲解类技能在普通电脑上就能跑。点技能名或图，可以打开它的介绍页和示例片。
+一个技能就是一类视频：画面、声音、节奏、结构，再加几条示例片，都装在一个文件夹里。内置十二个，除了真人换角，其余都在普通电脑上就能跑。点技能名或图，可以打开它的介绍页和示例片。
 
 <table>
 <tr>
@@ -39,11 +39,15 @@ ViralFactory（爆款工厂）给你的编程 Agent 一套**做视频的技能**
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="../../skills/viralfactory/skills/what-if/DESCRIPTION.md"><img src="../assets/readme/skills/what-if.webp" alt="假如推演示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/what-if/DESCRIPTION.md">假如推演</a></b><br>一个“假如”的设定，按天推演下去，扁平动画讲完一个世界的变化。没有配音，字幕配音乐。<br><sub>横屏</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/lyric-mv/DESCRIPTION.md"><img src="../assets/readme/skills/lyric-mv.webp" alt="歌词MV示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/lyric-mv/DESCRIPTION.md">歌词MV</a></b><br>你的歌和歌词，做成逐字跟唱、大小混排的动态歌词 MV。整首歌就是声音。<br><sub>横屏或竖屏</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/shoot-along/DESCRIPTION.md"><img src="../assets/readme/skills/shoot-along.webp" alt="照着拍示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/shoot-along/DESCRIPTION.md">照着拍</a></b><br>照着拍摄卡用手机拍几段，自动剪成一条卡点 vlog：每段挑最好的一截、切点对上节拍、叠上字和配乐。<br><sub>竖屏</sub></td>
 <td width="50%" valign="top"></td>
 </tr>
 </table>
 
-[**真人换角**](../../skills/viralfactory/skills/recast/DESCRIPTION.md)是第十个技能：保留原片的镜头、节奏、运镜和声音，把里面的人换成你的角色。它需要视频模型，用自己的显卡或云端都可以；花钱之前，会先给你看一次方案和报价。请只用你拥有或已获授权的视频。[换角是怎么做的](../../skills/viralfactory/types/recast/README.md)。
+[**真人换角**](../../skills/viralfactory/skills/recast/DESCRIPTION.md)是第十二个技能：保留原片的镜头、节奏、运镜和声音，把里面的人换成你的角色。它需要视频模型，用自己的显卡或云端都可以；花钱之前，会先给你看一次方案和报价。请只用你拥有或已获授权的视频。[换角是怎么做的](../../skills/viralfactory/types/recast/README.md)。
 
 **你自己的技能**做好后，和这些内置技能放在一起用。见[做自己的技能](#做自己的技能)。
 
@@ -150,7 +154,7 @@ Windows 上把 `python3` 换成 `py`，或者在 WSL2 里运行。缺什么，`s
 
 ## 出处和协议
 
-示例片中的图片和视频片段来自 Wikimedia Commons 和 NASA，按各自的许可使用；配乐来自 Kevin MacLeod（incompetech.com，CC BY），音效为 CC0；假如推演的场景用了 [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) 图标（Microsoft，MIT 许可）。所有出处都列在[项目主页](https://haojingchen.github.io/ViralFactory/)和每条片子里。项目主页的标题字体取自[得意黑 Smiley Sans](https://github.com/atelier-anchor/smiley-sans)（SIL OFL 1.1）的子集；片子里用到的字体和许可见 [types/explainer/fonts](../../skills/viralfactory/types/explainer/fonts)。
+示例片中的图片和视频片段来自 Wikimedia Commons 和 NASA，按各自的许可使用；配乐来自 Kevin MacLeod（incompetech.com，CC BY），音效为 CC0；歌词MV的示例片用的是 zonble 的[《每顆星球都在加速離去》](https://archive.org/details/every_planet_Is_leaving)（CC BY 3.0）和 Josh Woodward 的 [Afterglow](https://www.joshwoodward.com/song/Afterglow)（CC BY 4.0），歌词是歌曲本身的歌词；照着拍的示例片用 Wikimedia Commons 上的手机实拍片段（Wiki Loves Africa，大多为 CC BY-SA 4.0）代替用户自己拍的素材，因此这两条片子也按 CC BY-SA 4.0 发布；假如推演的场景用了 [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) 图标（Microsoft，MIT 许可）。所有出处都列在[项目主页](https://haojingchen.github.io/ViralFactory/)和每条片子里。项目主页的标题字体取自[得意黑 Smiley Sans](https://github.com/atelier-anchor/smiley-sans)（SIL OFL 1.1）的子集；片子里用到的字体和许可见 [types/explainer/fonts](../../skills/viralfactory/types/explainer/fonts)。
 
 请只对你拥有或已获授权的视频换角。ViralFactory 不去除水印、台标或平台标识：原片里有的，成片里也会有。
 

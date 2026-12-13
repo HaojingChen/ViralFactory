@@ -59,6 +59,9 @@ explainer.json (format and layouts: types/explainer/README.md):
                                             the music, each line up for as long as it takes to read
                                             (read_cps 5.5 characters a second, read_min 1.6 s)
                                             the voice is levelled to -14 LUFS unless voice.loudness says otherwise
+   "song": {"src": "media/song/song.mp3", "start": 55, "end": 135, "title": "…", "artist": "…", "times": "…"},
+                                            a lyric video (lyrics.py writes it): the song is the sound, no voice;
+                                            each shot sits in the song by its "cut" / "sung" / "words" (README)
    "gap": 0.25,
    "subtitles": {"on": true, "max_chars": 14, "digits": true, "style": {...editor text style...}},
                                             digits: numbers the voice says in words show as digits
@@ -134,7 +137,7 @@ NEEDS = {"cover": ["title"], "photo": ["image"], "number": ["number"], "quote": 
          "list": ["title", "bullets"], "split": ["image", "title"], "headline": ["title"],
          "compare": ["items"], "rank": ["rank", "title"], "timeline": ["items"], "chart": ["items"],
          "keyword": ["title"], "grid": ["items"], "qa": ["title", "label"], "tier": ["items"],
-         "line": ["items"], "steps": [], "route": ["items"], "scene": []}
+         "line": ["items"], "steps": [], "route": ["items"], "scene": [], "lyric": []}
 MOST_ITEMS = {"timeline": 6, "chart": 6, "steps": 6, "line": 8, "route": 10}   # what fits on one page
 STYLES = ("pop", "news", "paper", "neon", "bold", "minimal", "cinema")
 # subtitle look per style (editor text style; size is set by sub_style)
@@ -195,7 +198,8 @@ def is_dark(c) -> bool | None:
 # ---------------------------------------------------------------- a skill's look (data the layout page draws)
 
 LOOK_FONT_FAMILY = {"sans": "Noto Sans CJK SC", "serif": "Noto Serif CJK SC", "kai": "LXGW WenKai", "smiley": "Smiley Sans",
-                    "mono": "Noto Sans Mono CJK SC", "brush": "Ma Shan Zheng", "round": "ZCOOL KuaiLe", "block": "ZCOOL QingKe HuangYou"}
+                    "mono": "Noto Sans Mono CJK SC", "brush": "Ma Shan Zheng", "round": "ZCOOL KuaiLe", "block": "ZCOOL QingKe HuangYou",
+                    "script": "Pacifico", "caps": "Bebas Neue"}
 LOOK_ENUMS = {
     "enter": ("rise", "slide", "soft", "wipe", "pop", "fade", "cine", "zoom", "type", "none"),
     "transition": ("cut", "flash", "dip", "zoom", "slide", "push", "blur", "dissolve"),
@@ -205,7 +209,7 @@ LOOK_ENUMS = {
 LOOK_BG = ("solid", "gradient", "radial", "dots", "grid", "lines", "stripes", "crumple", "paper", "noise", "image")
 LOOK_DECOR = ("rect", "image", "bar", "text", "frame", "letterbox", "progress", "page", "film")
 LOOK_KEYS = {"base", "colors", "fonts", "title", "number", "keyword", "mark", "kicker", "picture", "background", "window", "decor",
-             "enter", "speed", "transition", "subtitles", "keep_decor", "note", "name"}
+             "enter", "speed", "transition", "subtitles", "keep_decor", "note", "name", "lyric"}
 LOOK_COLOR = re.compile(r"^(#[0-9a-fA-F]{3}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|rgba?\([0-9., %]+\)|var\(--[a-z0-9]+\)|transparent)$")
 LOOK_ASSET = {".jpg", ".jpeg", ".png", ".webp"}
 
@@ -273,6 +277,7 @@ def look_problems(look, base: Path | None = None) -> list[str]:
     colour("look.picture.borderColor", pc.get("borderColor"))
     frac("look.picture.dim", pc.get("dim"), 0, 0.95)
     frac("look.picture.saturate", pc.get("saturate"), 0, 2)
+    frac("look.picture.warm", pc.get("warm"), 0, 1)
     frac("look.picture.blur", pc.get("blur"), 0, 0.05)
     frac("look.picture.shade", pc.get("shade"), 0, 1)
     if pc.get("layout") and pc["layout"] not in ("full", "framed"):
@@ -327,12 +332,50 @@ def look_problems(look, base: Path | None = None) -> list[str]:
     frac("look.subtitles.strokeWidth", sb.get("strokeWidth"), 0, 4)
     if sb.get("font") and sb["font"] not in LOOK_FONT_FAMILY:
         probs.append(f"look.subtitles.font must be one of {', '.join(LOOK_FONT_FAMILY)}")
+    probs += lyric_look_problems(look.get("lyric"), colour, frac)
     for f in look_files(look):
         fp = Path(f)
         if fp.is_absolute() or ".." in fp.parts or fp.suffix.lower() not in LOOK_ASSET:
             probs.append(f"look file {f!r}: a .jpg, .png or .webp inside the folder, by a relative path")
         elif base is not None and not (base / fp).is_file():
             probs.append(f"look file {f!r} not found in {base}")
+    return probs
+
+
+LYRIC_FORMS = ("mix", "stack", "spaced", "vertical", "script", "quote", "title")
+LYRIC_DECO = ("bars", "dots", "chevrons", "none")
+LYRIC_BACKDROPS = ("stars", "bokeh", "aurora", "dust")
+
+
+def lyric_look_problems(ly, colour, frac) -> list[str]:
+    """look.lyric: how the lyric layout sets a song's words (README, "Lyric videos")."""
+    if ly in (None, {}):
+        return []
+    if not isinstance(ly, dict):
+        return ["look.lyric must be an object"]
+    probs = []
+    for k in ly:
+        if k not in ("card", "fonts", "glow", "blur", "dim", "tint", "region", "forms", "deco", "backdrop", "size"):
+            probs.append(f"look.lyric: unknown key {k!r}")
+    if ly.get("card") not in (None, False, "left", "top", "none"):
+        probs.append("look.lyric.card must be left, top or none (the now-playing card: the cover, the title and a progress line)")
+    for k, v in (ly.get("fonts") or {}).items():
+        if k not in ("big", "small", "latin", "caps") or v not in LOOK_FONT_FAMILY:
+            probs.append(f"look.lyric.fonts.{k}: keys big, small, latin, caps; fonts {', '.join(LOOK_FONT_FAMILY)}")
+    colour("look.lyric.glow", ly.get("glow"))
+    frac("look.lyric.blur", ly.get("blur"), 0, 0.05)
+    frac("look.lyric.dim", ly.get("dim"), 0, 0.95)
+    frac("look.lyric.tint", ly.get("tint"), 0, 1)
+    frac("look.lyric.size", ly.get("size"), 0.5, 2.0)
+    r = ly.get("region")
+    if r is not None and not (isinstance(r, list) and len(r) == 2 and all(isinstance(x, (int, float)) and 0 <= x <= 1 for x in r) and r[0] < r[1]):
+        probs.append("look.lyric.region is [x0, x1]: where the words go across the frame (shares)")
+    if any(f not in LYRIC_FORMS for f in ly.get("forms") or []):
+        probs.append(f"look.lyric.forms: the forms the shots take in turn, from {', '.join(LYRIC_FORMS)}")
+    if any(d not in LYRIC_DECO for d in ly.get("deco") or []):
+        probs.append(f"look.lyric.deco: from {', '.join(LYRIC_DECO)}")
+    if ly.get("backdrop") and ly["backdrop"] not in LYRIC_BACKDROPS:
+        probs.append(f"look.lyric.backdrop must be one of {', '.join(LYRIC_BACKDROPS)}")
     return probs
 
 
@@ -409,8 +452,9 @@ def check(root: Path, doc: dict) -> list[str]:
         probs.append("voice.loudness must be LUFS from -30 to -8 (short videos play at about -14)")
     if "off" in (doc.get("voice") or {}) and not isinstance(doc["voice"]["off"], bool):
         probs.append("voice.off must be true or false (true: no voice; the subtitles carry the words, over the music)")
-    if silent(doc) and not (doc.get("music") or {}).get("src"):
+    if silent(doc) and not (doc.get("music") or {}).get("src") and doc.get("song") is None:
         probs.append("voice.off: a video without a voice needs music (vf music DIR QUERY, then --pick N)")
+    probs += song_problems(root, doc)
     if not isinstance(doc["subtitles"].get("digits", True), bool):
         probs.append("subtitles.digits must be true or false (false: numbers in the subtitles as the voice says them)")
     probs += music_problems(root, doc.get("music"))
@@ -436,6 +480,12 @@ def check(root: Path, doc: dict) -> list[str]:
                 probs.append(f"{w}: a video needs its poster as `image` (pick sets both)")
             if not isinstance(s.get("video_start", 0), (int, float)) or s.get("video_start", 0) < 0:
                 probs.append(f"{w}: video_start is the second of the clip the shot starts at (0 or more)")
+            vsp = s.get("video_speed")
+            if vsp is not None and not (isinstance(vsp, (int, float)) and not isinstance(vsp, bool) and 0.25 <= vsp <= 4):
+                probs.append(f"{w}: video_speed is how fast the clip plays (0.25–4; 1.2 = 20% faster)")
+        if s.get("shade") is not None and not (isinstance(s["shade"], (int, float)) and not isinstance(s["shade"], bool)
+                                               and 0 <= s["shade"] <= 1):
+            probs.append(f"{w}: shade is how dark a photo's shade is (0 none … 1 the usual)")
         if any(it.get("video") for it in s.get("items") or []):
             probs.append(f"{w}: items show pictures only; a moving clip goes in the shot's own `video`")
         n = len(s.get("items") or [])
@@ -465,8 +515,10 @@ def check(root: Path, doc: dict) -> list[str]:
                 tv = it.get("tier")
                 if not (isinstance(tv, int) and 0 <= tv < len(names) or tv in names):
                     probs.append(f"{w}: tier item {it.get('label')!r} needs a tier (one of {names} or its index)")
-        if not str(s.get("line", "")).strip() and not s.get("duration"):
+        if not str(s.get("line", "")).strip() and not s.get("duration") and not song_of(doc):
             probs.append(f"{w}: no line, so it needs a duration")
+        if lay == "lyric" and not song_of(doc):
+            probs.append(f"{w}: the lyric layout sets a song's words; it needs a song (lyrics.py PROJECT --song FILE)")
         if lay == "scene":
             probs += scene_problems(root, s, w)
         if s.get("hud") not in (None, False) and not hud_rows(s.get("hud")):
@@ -518,8 +570,168 @@ def voice_cfg(root: Path, doc: dict) -> dict:
 
 
 def silent(doc: dict) -> bool:
-    """voice.off: no voice at all; each line is shown as subtitles for as long as it takes to read, over the music."""
-    return (doc.get("voice") or {}).get("off") is True
+    """voice.off: no voice at all; each line is shown as subtitles for as long as it takes to read, over the music.
+    A lyric video (`song`) has no voice either: the song is the sound, its lines are timed by the singing."""
+    return (doc.get("voice") or {}).get("off") is True or song_of(doc) is not None
+
+
+# ---------------------------------------------------------------- a song: lyric videos
+
+SONG_LEAD = 0.25   # a lyric shot without its own `cut` starts this long before its line is sung
+SONG_MIN = 0.4     # seconds a shot lasts at least
+LYRIC_UNIT = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\uac00-\ud7af]|[0-9A-Za-z\u00c0-\u024f'\u2019]+")
+
+
+def song_of(doc: dict) -> dict | None:
+    """The song of a lyric video (`song`: {src, start, end, …}), or None."""
+    s = doc.get("song")
+    return s if isinstance(s, dict) and s.get("src") else None
+
+
+def lyric_units(line: str) -> list[str]:
+    """What is sung one at a time in a lyric line, as layout.html counts it: each Chinese (Japanese, Korean)
+    character, each word of letters or digits; `**`, `|` and punctuation are not."""
+    return LYRIC_UNIT.findall(re.sub(r"\*\*|[|｜]", "", str(line or "")))
+
+
+def song_spans(doc: dict) -> dict:
+    """Where every shot sits in the song, {id: (start, end)} in the song's seconds: the first at `song.start`; each
+    other at its `cut` (lyrics.py puts it on a beat just before the line), else SONG_LEAD before its `sung`, else
+    right after the shot before it (its `duration`); each ends where the next starts, the last at `song.end`."""
+    sg = song_of(doc) or {}
+    shots = doc.get("shots") or []
+    start = float(sg.get("start") or 0)
+    end = float(sg.get("end") or 0)
+    starts = []
+    for k, s in enumerate(shots):
+        if k == 0:
+            t = start
+        elif isinstance(s.get("cut"), (int, float)) and not isinstance(s.get("cut"), bool):
+            t = float(s["cut"])
+        elif isinstance(s.get("sung"), list) and s["sung"] and isinstance(s["sung"][0], (int, float)):
+            t = float(s["sung"][0]) - SONG_LEAD
+        else:
+            t = starts[-1] + float(shots[k - 1].get("duration") or 3)
+        starts.append(round(t, 3))
+    if not end:
+        end = starts[-1] + float((shots[-1] if shots else {}).get("duration") or 4) if starts else start
+    ends = starts[1:] + [round(end, 3)]
+    return {s["id"]: (a, b) for s, a, b in zip(shots, starts, ends)}
+
+
+def song_problems(root: Path, doc: dict) -> list[str]:
+    sg = doc.get("song")
+    if sg is None:
+        return []
+    if not isinstance(sg, dict) or not sg.get("src"):
+        return ['song must be {"src": "media/song/x.mp3", "start": 0, "end": 90, …} (lyrics.py PROJECT --song FILE makes it)']
+    probs, fp = [], Path(str(sg["src"]))
+    if fp.is_absolute() or ".." in fp.parts or fp.suffix.lower() not in MUSIC_ASSET:
+        probs.append(f"song.src {sg['src']!r}: an audio file inside the project, by a relative path")
+    elif not (root / fp).is_file():
+        probs.append(f"song.src {sg['src']!r} not found")
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    for k, lo, hi in (("start", 0, 3600), ("end", 0, 3600), ("fade", 0, 10), ("fade_in", 0, 10)):
+        if sg.get(k) is not None and not (num(sg[k]) and lo <= sg[k] <= hi):
+            probs.append(f"song.{k} must be a number of seconds from {lo} to {hi}")
+    if not num(sg.get("end")):
+        probs.append("song.end: where the film stops in the song (seconds); the last shot runs to it")
+    elif num(sg.get("start") or 0) and sg["end"] <= (sg.get("start") or 0) + 3:
+        probs.append("song.end must come after song.start")
+    if sg.get("times") and not (root / str(sg["times"])).is_file():
+        probs.append(f"song.times {sg['times']!r} not found (lyrics.py writes it: the song's beats)")
+    if sg.get("cover") and not (root / str(sg["cover"])).is_file():
+        probs.append(f"song.cover {sg['cover']!r} not found")
+    if probs or not doc.get("shots"):
+        return probs
+    spans = song_spans(doc)
+    for s in doc["shots"]:
+        w = f"shot {s.get('id')}"
+        a, b = spans[s["id"]]
+        if b - a < SONG_MIN:
+            probs.append(f"{w}: lasts {b - a:.2f} s in the song ({a:.2f}–{b:.2f}); a shot needs {SONG_MIN} s at least "
+                         "(its cut, or its sung, is at or before the shot before it)")
+        sung = s.get("sung")
+        if sung is not None:
+            if not (isinstance(sung, list) and len(sung) == 2 and all(num(x) for x in sung) and sung[0] < sung[1]):
+                probs.append(f"{w}: sung is [start, end], the seconds of the song the line is sung in")
+            elif not (a - 0.05 <= sung[0] < b):
+                probs.append(f"{w}: sung starts at {sung[0]} but the shot runs {a:.2f}–{b:.2f} in the song")
+        words = s.get("words")
+        if words is not None:
+            n = len(lyric_units(s.get("line", "")))
+            if not (isinstance(words, list) and all(num(x) for x in words)):
+                probs.append(f"{w}: words is a list of seconds in the song, when each character (or word of letters) is sung")
+            elif len(words) != n:
+                probs.append(f"{w}: words has {len(words)} times but its line has {n} sung characters or words")
+            elif any(y < x for x, y in zip(words, words[1:])):
+                probs.append(f"{w}: words must not go back in time")
+        if s.get("layout") == "lyric":
+            if s.get("form") and s["form"] not in LYRIC_FORMS:
+                probs.append(f"{w}: form must be one of {', '.join(LYRIC_FORMS)}")
+            if s.get("deco") and s["deco"] not in LYRIC_DECO:
+                probs.append(f"{w}: deco must be one of {', '.join(LYRIC_DECO)}")
+            if s.get("backdrop") and s["backdrop"] not in LYRIC_BACKDROPS:
+                probs.append(f"{w}: backdrop must be one of {', '.join(LYRIC_BACKDROPS)}")
+            if not str(s.get("line", "")).strip() and not s.get("title") and not (s.get("image") or s.get("backdrop") or sg.get("cover")):
+                probs.append(f"{w}: a lyric shot needs its line (the words sung), a title (an intro card), or a picture "
+                             "(an instrumental stretch)")
+    if doc["shots"][0].get("cut") not in (None, sg.get("start") or 0):
+        probs.append("the first shot starts at song.start: leave its cut out")
+    return probs
+
+
+def song_beats(root: Path, doc: dict) -> tuple[list, list]:
+    """The song's beats and downbeats (seconds in the song), from song.times (lyrics.py); empty without one."""
+    sg = song_of(doc) or {}
+    try:
+        t = json.loads((root / str(sg["times"])).read_text(encoding="utf-8")) if sg.get("times") else {}
+    except (OSError, ValueError):
+        t = {}
+    return [float(x) for x in t.get("beats") or []], [float(x) for x in t.get("downbeats") or []]
+
+
+def song_shot(root: Path, doc: dict, s: dict, t0: float, t1: float) -> dict:
+    """What the lyric layout needs to know of the song for one shot: where the shot is in it (so the background,
+    the clip and the card's progress line run on across cuts), when each character is sung (seconds into the shot:
+    `words`, else spread evenly over `sung`), and the beats inside the shot."""
+    sg = song_of(doc) or {}
+    out = {"song_t0": round(t0, 3), "song_film": [float(sg.get("start") or 0), float(sg.get("end") or t1)]}
+    units = lyric_units(s.get("line", ""))
+    sung = s.get("sung") if isinstance(s.get("sung"), list) and len(s["sung"]) == 2 else None
+    words = s.get("words") if isinstance(s.get("words"), list) and len(s["words"]) == len(units) else None
+    if units:
+        if words:
+            times = [float(x) for x in words]
+        else:
+            a, b = (float(sung[0]), float(sung[1])) if sung else (t0 + SONG_LEAD, t0 + SONG_LEAD + 0.28 * len(units))
+            step = (b - a) * 0.8 / max(1, len(units))     # the last held note takes the rest of the line
+            times = [a + k * step for k in range(len(units))]
+        out["times"] = [round(x - t0, 3) for x in times]
+    if sung:
+        out["sung"] = [round(float(sung[0]) - t0, 3), round(float(sung[1]) - t0, 3)]
+    beats, downs = song_beats(root, doc)
+    dset = {round(x, 3) for x in downs}
+    out["beats"] = [[round(b - t0, 3), 1 if round(b, 3) in dset else 0] for b in beats if t0 - 0.5 <= b <= t1 + 0.1]
+    if sg.get("title"):
+        out["song_title"] = str(sg["title"])
+    if sg.get("artist"):
+        out["song_artist"] = str(sg["artist"])
+    if sg.get("cover"):
+        out["song_cover"] = str((root / str(sg["cover"])).resolve())
+    if sg.get("license"):
+        out["song_license"] = str(sg["license"])
+    return out
+
+
+def music_of(doc: dict) -> dict:
+    """The music track: a lyric video's song (whole, at its own level), else `music`."""
+    sg = song_of(doc)
+    if not sg:
+        return doc.get("music") or {}
+    return {"src": sg["src"], "start": float(sg.get("start") or 0), "fade": float(sg.get("fade", 3)),
+            "fade_in": float(sg.get("fade_in", 0.3 if sg.get("start") else 0)), "volume": 1.0,
+            **({"credit": sg["credit"]} if sg.get("credit") else {}), **({"source": sg["source"]} if sg.get("source") else {})}
 
 
 def read_time(doc: dict, line: str) -> float:
@@ -547,6 +759,10 @@ def line_audio(root: Path) -> dict:
 # ---------------------------------------------------------------- render
 
 def shot_timing(doc: dict, s: dict, audio: dict) -> tuple[float, dict | None]:
+    if song_of(doc):       # a lyric video: the shot lasts from its place in the song to the next shot's
+        t0, t1 = song_spans(doc).get(s["id"], (0.0, float(s.get("duration", 3))))
+        d = round(max(SONG_MIN, t1 - t0), 3)
+        return d, {"id": s["id"], "text": spoken(s.get("line", "")), "duration": d, "file": None, "song": [t0, t1]}
     if silent(doc):
         line = spoken(s.get("line", ""))
         if not line.strip():
@@ -867,7 +1083,8 @@ def shot_data(root: Path, doc: dict, s: dict, dur: float, heard: dict | None = N
     """What layout.html draws the shot from; `heard`: its line's speech times (speech_times), for when its items come up."""
     keys = ("layout", "kicker", "title", "number", "label", "bullets", "focus", "motion", "credit", "size",
             "items", "rank", "active", "unit", "tiers", "transition", "zoom",
-            "set", "sign", "planet", "people", "tags", "screen", "title_y", "title_at")
+            "set", "sign", "planet", "people", "tags", "screen", "title_y", "title_at", "shade",
+            "form", "deco", "backdrop", "pos")
     shot = {k: json.loads(json.dumps(s[k])) for k in keys if s.get(k) not in (None, "", [])}
     shot["layout"] = s.get("layout", "photo")
     shot["duration"] = dur
@@ -879,12 +1096,18 @@ def shot_data(root: Path, doc: dict, s: dict, dur: float, heard: dict | None = N
         shot["image"] = str((root / s["image"]).resolve())
     if s.get("video"):
         shot["video"] = {"src": s["video"], "start": float(s.get("video_start") or 0)}
+        if s.get("video_speed") is not None:   # a set speed (shoot.py fit); without it the clip plays as before
+            shot["video"]["speed"] = float(s["video_speed"])
         shot.setdefault("motion", "none")      # the footage moves by itself
     for it in shot.get("items") or []:
         if it.get("image"):
             it["image"] = str((root / it["image"]).resolve())
     if shot["layout"] == "scene" and s.get("props"):
         shot["props"] = [{**pr, "src": str(prop_file(root, pr).resolve())} for pr in s["props"] if isinstance(pr, dict) and prop_file(root, pr)]
+    if song_of(doc) and shot["layout"] == "lyric":
+        t0, t1 = song_spans(doc).get(s["id"], (0.0, dur))
+        shot.update(song_shot(root, doc, s, t0, t1))
+        shot["line"] = str(s.get("line", ""))
     hud, hud_from = hud_of(doc, s)
     if hud:
         shot["hud"] = hud
@@ -923,11 +1146,17 @@ def clip_seconds(f: Path) -> float:
 def clip_frames(root: Path, doc: dict, s: dict, dur: float, dest: Path, at: float | None = None) -> dict:
     """The shot's clip as numbered JPEGs (dest/00001.jpg …) at the video's frame rate, scaled to cover the
     canvas; the page shows frame k at k / fps. A clip shorter than the shot plays a little slower (down to
-    0.6x), then holds its last frame. `at`: only the frame of that moment (a still)."""
+    0.6x), then holds its last frame. `at`: only the frame of that moment (a still). A shot's `video_speed`
+    sets the speed instead (0.25–4: 1.2 plays it 20% faster), still holding the last frame if the clip runs out."""
     W, H, fps = doc["canvas"]["w"], doc["canvas"]["h"], int(doc["canvas"].get("fps", 30))
     src, start = root / s["video"], float(s.get("video_start") or 0)
     left = clip_seconds(src) - start
     speed = 1.0 if left >= dur or left <= 0 else max(0.6, left / dur)
+    if s.get("video_speed") is not None:
+        speed = min(4.0, max(0.25, float(s["video_speed"])))
+    if song_of(doc):      # a lyric video plays its clips at their own speed, on from shot to shot (song_clip_offset)
+        speed = min(4.0, max(0.25, float(s.get("video_speed") or 1.0)))
+        start += song_clip_offset(doc, s) * speed
     shutil.rmtree(dest, ignore_errors=True)
     dest.mkdir(parents=True)
     first = 0 if at is None else int(at * fps)
@@ -942,6 +1171,17 @@ def clip_frames(root: Path, doc: dict, s: dict, dur: float, dest: Path, at: floa
     if r.returncode != 0 or not got:
         raise RuntimeError(f"shot {s['id']}: could not read the clip {s['video']}: {r.stderr.strip()[-300:]}")
     return {"dir": dest.resolve().as_uri(), "n": got, "fps": fps, "first": first}
+
+
+def song_clip_offset(doc: dict, s: dict) -> float:
+    """In a lyric video, shots in a row with the same clip play it on, as one take across their cuts: this shot's
+    clip starts where the shot before it left off (seconds since the first of them)."""
+    shots, spans = doc["shots"], song_spans(doc)
+    k = next((i for i, x in enumerate(shots) if x["id"] == s["id"]), 0)
+    j = k
+    while j > 0 and shots[j - 1].get("video") == s.get("video") and float(shots[j - 1].get("video_start") or 0) == float(s.get("video_start") or 0):
+        j -= 1
+    return round(spans[s["id"]][0] - spans[shots[j]["id"]][0], 3)
 
 
 def render_key(data: dict, files: list[Path], fps: int) -> str:
@@ -1304,13 +1544,13 @@ def music_volume(root: Path, m: dict, entry: dict, total: float = 0.0) -> float:
 def music_track(root: Path, doc: dict, total: float, old_tracks: list) -> tuple[dict, list]:
     """(media entries, audio tracks): the user's own audio kept, the music under the voice (re)placed;
     a volume the user changed in the editor is kept while the music stays the same file."""
-    m = doc.get("music") or {}
+    m = music_of(doc)
     keep = [{**tr, "elements": [e for e in tr.get("elements", []) if e.get("auto") != "music"]} for tr in old_tracks]
     keep = [tr for tr in keep if tr["elements"] or tr.get("id") != "music"]
     if not m.get("src") or total <= 0:
         return {}, keep
     old = next((e for tr in old_tracks for e in tr.get("elements", []) if e.get("auto") == "music"), None)
-    entry = P.describe(root, m["src"], "配乐")
+    entry = P.describe(root, m["src"], "歌曲" if song_of(doc) else "配乐")
     start = float(m.get("start", 0))
     dur = round(max(0.0, min(entry["duration"] - start, total)), 4)
     vol = music_volume(root, m, entry, dur)
@@ -1553,8 +1793,8 @@ def sfx_track(root: Path, doc: dict, placed: list, total: float, old_tracks: lis
     for k, (s, start, dur, *reveal) in enumerate(placed):
         count = {}
         mine = [(off, kind, "own-") for off, kind in shot_sfx(s)]
-        for off, kind, own in sorted([(off, kind, "") for off, kind in ([(0.0, "whoosh")] if k else [])
-                                      + shot_cues(doc, s, dur, reveal[0] if reveal else None)] + mine):
+        auto = [] if song_of(doc) else ([(0.0, "whoosh")] if k else []) + shot_cues(doc, s, dur, reveal[0] if reveal else None)
+        for off, kind, own in sorted([(off, kind, "") for off, kind in auto] + mine):
             count[own + kind] = count.get(own + kind, 0) + 1
             if kind in lib and 0 <= off < dur:
                 cues.append((round(start + off, 4), kind, f"sfx-{s['id']}-{own}{kind}{count[own + kind]}", bool(own)))
@@ -1620,7 +1860,7 @@ def still(root: Path, doc: dict, sid: str, at: float | None) -> Path:
     s = next((x for x in doc["shots"] if x["id"] == sid), None)
     if not s:
         sys.exit(f"error: no shot {sid}")
-    dur, a = shot_timing(doc, s, line_audio(root)) if str(s.get("line", "")).strip() and (line_audio(root) or silent(doc)) \
+    dur, a = shot_timing(doc, s, line_audio(root)) if song_of(doc) or str(s.get("line", "")).strip() and (line_audio(root) or silent(doc)) \
         else (float(s.get("duration", 3)), None)
     data = shot_data(root, doc, s, dur, speech_times(root, {sid: a}, note=False).get(sid) if a and a.get("file") else None)
     rdir = root / "render"
@@ -1864,8 +2104,8 @@ def shown_line(doc: dict, s: dict) -> str:
 
 
 def subtitle_elements(doc: dict, s: dict, start: float, a: dict | None, heard: dict | None = None) -> list[dict]:
-    if not a or not doc["subtitles"].get("on", True) or s.get("subtitles") is False:
-        return []
+    if not a or not doc["subtitles"].get("on", True) or s.get("subtitles") is False or s.get("layout") == "lyric":
+        return []     # a lyric shot sets its words itself
     parts = chunks(s["line"], int(doc["subtitles"].get("max_chars", 14)), sub_fit(doc))
     if not parts:
         return []
@@ -1888,6 +2128,41 @@ def subtitle_elements(doc: dict, s: dict, start: float, a: dict | None, heard: d
                     "auto": "subtitle", "attach": {"shot": s["id"], "offset": round(t, 4)},
                     "startTime": round(start + t, 4), "duration": round(d, 4), "style": sub_style(doc), "autoStyle": sub_style(doc)})
     return els
+
+
+def text_layer_elements(doc: dict, starts: dict, total: float) -> list[dict]:
+    """explainer.json "texts": words laid over the film on their own layer (the editor's text track), never drawn into
+    a shot: a filmed template's title and sign-off (shoot.py fit). Each: `text`, `from` / `to` (shot ids, the first
+    and last shot it stays over; default the first and the last shot) or `start` / `end` (seconds), and `style`:
+    `size` (share of the frame's short side), `x`, `y` (centre, shares), `color`, `stroke`, `strokeWidth` (× the
+    usual edge), `shadow`, `bold`, `font` (a look font: sans, serif, kai, round…), `box`, `boxColor`, `boxOpacity`."""
+    w, h = doc["canvas"]["w"], doc["canvas"]["h"]
+    k = 1080 / h
+    ends = {sid: t1 for sid, (t0, t1) in starts.items()}
+    order = list(starts)
+    out = []
+    for n, x in enumerate(doc.get("texts") or [], 1):
+        if not isinstance(x, dict) or not str(x.get("text", "")).strip():
+            continue
+        t0 = starts[x["from"]][0] if x.get("from") in starts else float(x.get("start", 0))
+        t1 = ends[x["to"]] if x.get("to") in ends else float(x.get("end", ends[order[-1]] if order else total))
+        if t1 <= t0:
+            continue
+        st = x.get("style") or {}
+        style = {"fontSize": round(float(st.get("size", 0.05)) * min(w, h) * k, 1), "x": float(st.get("x", 0.5)),
+                 "y": float(st.get("y", 0.2)), "color": st.get("color", "#ffffff"), "stroke": st.get("stroke", "#000000"),
+                 "strokeWidth": round(0.005 * min(w, h) * k * float(st.get("strokeWidth", 0)), 1),
+                 "bold": st.get("bold", True), "box": bool(st.get("box", False))}
+        for key in ("shadow", "boxColor", "boxOpacity"):
+            if key in st:
+                style[key] = st[key]
+        if st.get("font") in LOOK_FONT_FAMILY:
+            style["font"] = LOOK_FONT_FAMILY[st["font"]]
+        tid = str(x.get("id") or n)
+        out.append({"id": f"layer-{tid}", "type": "text", "name": x.get("name") or "文字", "text": x["text"],
+                    "autoText": x["text"], "auto": "layer", "startTime": round(t0, 4), "duration": round(t1 - t0, 4),
+                    "style": style, "autoStyle": style})
+    return out
 
 
 def write_project(root: Path, doc: dict, rendered: dict, jobs: int = 3) -> Path:
@@ -1915,14 +2190,16 @@ def write_project(root: Path, doc: dict, rendered: dict, jobs: int = 3) -> Path:
                          "versions": [mid], "status": "done", "redo": None})
         subs += subtitle_elements(doc, s, t, a, heard.get(s["id"]))
         t += dur
+    # words over the film on their own layer ("texts"; none in most films)
+    layers = text_layer_elements(doc, {x["id"]: (t0, t0 + d) for x, t0, d, _ in placed}, t) if doc.get("texts") else []
     out = root / "project.json"
     with P.project_lock(root):
         old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
         if old:
             # keep what the user added or rewrote
-            o_sub = {e["id"]: e for tr in old["tracks"].get("overlay", []) for e in tr.get("elements", []) if e.get("auto") == "subtitle"}
+            o_sub = {e["id"]: e for tr in old["tracks"].get("overlay", []) for e in tr.get("elements", []) if e.get("auto") in ("subtitle", "layer")}
             said = lambda e: e.get("spoken", e.get("autoText"))     # a subtitle's words as the voice says them
-            for e in subs:
+            for e in subs + layers:
                 prev = o_sub.get(e["id"])
                 if not prev:
                     continue
@@ -1930,7 +2207,7 @@ def write_project(root: Path, doc: dict, rendered: dict, jobs: int = 3) -> Path:
                     e["text"] = prev["text"]             # the user rewrote it; the line is unchanged
                 if prev.get("style") != prev.get("autoStyle"):
                     e["style"] = prev.get("style", e["style"])   # the user restyled it
-            user_texts = [e for tr in old["tracks"].get("overlay", []) for e in tr.get("elements", []) if e.get("auto") != "subtitle"]
+            user_texts = [e for tr in old["tracks"].get("overlay", []) for e in tr.get("elements", []) if e.get("auto") not in ("subtitle", "layer")]
             for mid, m in old.get("media", {}).items():
                 if mid not in media and not mid.endswith(".render") and mid != "music.bed" and not mid.startswith("sfx."):
                     media[mid] = m
@@ -1959,7 +2236,7 @@ def write_project(root: Path, doc: dict, rendered: dict, jobs: int = 3) -> Path:
                          "background": "#000000", "font": doc["subtitles"].get("font", P.DEFAULT_FONT)},
             "media": media,
             "tracks": {"main": {"id": "main", "name": "主视频", "type": "video", "muted": False, "hidden": False, "elements": elements},
-                       "overlay": [{"id": "text-1", "name": "字幕", "type": "text", "hidden": False, "elements": subs + user_texts}],
+                       "overlay": [{"id": "text-1", "name": "字幕", "type": "text", "hidden": False, "elements": subs + layers + user_texts}],
                        "audio": audio_tracks}})
         with cf.ThreadPoolExecutor(max_workers=max(1, jobs)) as ex:   # the editor's small copies, made once per file
             for f in [ex.submit(P.make_preview, root, mid, entry) for mid, entry in media.items()]:
@@ -1967,7 +2244,7 @@ def write_project(root: Path, doc: dict, rendered: dict, jobs: int = 3) -> Path:
         P.commit_project(root, doc_p, "init" if not old else "sync")
     gone = prune_renders(root)
     print(f"project.json: {len(elements)} shots, {len(subs)} subtitles, {t:.1f} s"
-          + ("; music under the voice" if (doc.get("music") or {}).get("src") else "")
+          + ("; the song" if song_of(doc) else "; music under the voice" if (doc.get("music") or {}).get("src") else "")
           + (f"; {n_sfx} sound effects" if n_sfx else "")
           + (f"; removed {gone} old shot renders" if gone else ""))
     return out
@@ -2018,7 +2295,7 @@ def picture_slots(doc: dict, all_: bool = False):
 
 
 # the layouts that show the shot's own picture (or clip): as the shot, beside the words, behind them, or as the map
-IMAGE_LAYOUTS = {"cover", "photo", "number", "quote", "split", "headline", "rank", "keyword", "qa", "list", "timeline",
+IMAGE_LAYOUTS = {"cover", "photo", "number", "quote", "split", "headline", "rank", "keyword", "qa", "list", "timeline", "lyric",
                  "chart", "compare", "line", "steps", "route"}
 
 
@@ -2527,9 +2804,9 @@ def credits(doc: dict) -> list[str]:
         out += names
         if s.get("credit") and not names and (owed or not any(o.get("source") for o in [s] + items)):
             out.append(str(s["credit"]))
-    m = doc.get("music") or {}
+    m = music_of(doc)
     if m.get("src") and m.get("credit") and needs_credit({"license": (m.get("source") or {}).get("license") or "cc by"}):
-        out.append(f"音乐：{m['credit']}")
+        out.append(f"{'歌曲' if song_of(doc) else '音乐'}：{m['credit']}")
     return list(dict.fromkeys(out))
 
 

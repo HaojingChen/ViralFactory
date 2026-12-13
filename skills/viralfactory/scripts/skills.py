@@ -462,14 +462,30 @@ def skill_md(s: dict, how_to_write: str) -> str:
     ratios = s.get("ratios") or ["9:16"]
     exs = s.get("examples") or []
     mute = v.get("off") is True        # no voice: the subtitles carry the script over the music
-    what = ("a video told in subtitles over music, no voice "
+    song = "song" in ((s.get("input") or {}).get("accepts") or [])     # a lyric video of the user's own song
+    what = (f"a lyric video ({'/'.join(ratios)}, MP4, the length of the stretch of the song) from the user's own song "
+            "and its lyrics: the words set as moving type, each character in as it is sung, cut on the beat, over "
+            "pictures, footage or backdrops drawn by code") if song else ("a video told in subtitles over music, no voice "
             f"({'/'.join(ratios)}, MP4, one to three minutes) from a topic or the user's own script: flat scenes drawn by code, "
             "a counter, subtitles and music") if mute else (
             f"a voice-over explainer video ({'/'.join(ratios)}, MP4, about a minute) from a topic or the user's own script: "
             "a local TTS voice, real pictures, code-drawn shots and subtitles")
     desc = (f"{s['name']}（ViralFactory 技能）：{s['tagline']}。{s.get('summary', '')} Makes {what}. Use it when the user asks "
             f"for a {s['name']} video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf).").replace('"', "'")
-    steps = (f"""1. Start: `vf new DIR --skill {s['id']}` with `--topic "…"` (you write the script) or
+    steps = (f"""1. Start: `vf new DIR --skill {s['id']} --song SONG --lyrics LYRICS.txt` (or `--lrc FILE.lrc`)
+   `--title "…" --artist "…"`, and `--start S --end S` for the stretch of the song (seconds). `--ratio` one of
+   {', '.join(ratios)}. Not installed? Pass this folder's path to `--skill` instead of the id. It copies the song
+   in, measures it (beats; with the study environment, what is sung) and writes one timed `lyric` shot per line.
+2. Check the timing: `python3 <viralfactory>/scripts/lyrics.py DIR --check`, line by line (below).
+3. Set each shot by the rules below and the explainer guide (`<viralfactory>/types/explainer/README.md`,
+   "Lyric videos"): its key words (`**…**`), `form`, `label`, picture, clip or backdrop.
+4. Check it: `python3 <viralfactory>/scripts/explainer.py check DIR`, and look at a few shots:
+   `python3 <viralfactory>/scripts/explainer.py still DIR s05 --at 3` (a JPG in `DIR/render/`).
+5. Make it: `vf make DIR` → `DIR/final.mp4` (render, the song, export; a few minutes).
+   `vf open DIR` is the editor: preview, change any shot, chat, export again.
+
+Nothing costs money; only picture searches leave the machine, never the song. Show the user the film and the
+timing table when done.""" if song else f"""1. Start: `vf new DIR --skill {s['id']}` with `--topic "…"` (you write the script) or
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    {', '.join(ratios)}. Not installed? Pass this folder's path to `--skill` instead of the id.
 2. Write `DIR/explainer.json` by the rules below and the explainer guide
@@ -550,7 +566,10 @@ def _look_lines(e: dict) -> list[str]:
         out = [f"style `{e.get('style', 'pop')}` ({STYLE_NAMES.get(e.get('style', 'pop'), '')})"]
         if e.get("theme"):
             out.append("theme " + ", ".join(f"{k} {val}" for k, val in e["theme"].items()))
-    if v.get("off") is True:
+    if (lk.get("lyric") or {}) or e.get("song"):
+        out.append("no voice, no subtitles, no sound effects: the user's song is the sound (`song`, at full level; the "
+                   "export levels the film to -14 LUFS); each line is timed by the singing")
+    elif v.get("off") is True:
         out.append(f"no voice (voice.off): each line stays up {v.get('read_cps', 5.5)} characters a second, at least "
                    f"{v.get('read_min', 1.6)} s; music at full level")
     else:

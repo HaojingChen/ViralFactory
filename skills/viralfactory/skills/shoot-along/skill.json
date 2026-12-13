@@ -1,0 +1,722 @@
+{
+ "id": "shoot-along",
+ "name": "照着拍",
+ "version": "1.0.0",
+ "type": "explainer",
+ "tagline": "照着拍摄卡用手机拍几段，自动剪成一条卡点 vlog：挑好每段、对上节拍、叠字配乐",
+ "summary": "实拍模板，像剪映模板一样用，但模板是从一条爆款视频里学来的：先给一张拍摄卡（每镜拍什么、景别、机位、手机怎么放、几秒、动作节点），用户用手机照着拍；再把拍好的素材对到镜头上，每段挑动作最足、最清楚的一截，速度只在 0.8–1.5 倍之间微调，切点全部落在音乐的节拍上，开头标题和结尾一句作为单独的文字层叠在上面，配上轻快的尤克里里。这一套是“给自己做一顿饭”的节奏：备料一样一样举到镜头前、台面上成型切开、举给镜头看、咬一口收尾。适合早餐、便当、饮品、甜点、手作，任何“做一样东西给你看”的生活 vlog。",
+ "tags": [
+  "生活",
+  "Vlog",
+  "实拍"
+ ],
+ "author": "ViralFactory",
+ "input": {
+  "hint": "先说你要做什么（比如：工作日的早餐、周末的便当、一杯冰咖啡），拿到拍摄卡照着拍；拍好把视频发过来",
+  "accepts": [
+   "clips",
+   "text"
+  ]
+ },
+ "ratios": [
+  "9:16"
+ ],
+ "minute": {
+  "minutes": [
+   2,
+   4
+  ],
+  "cost": "本地运行，免费"
+ },
+ "explainer": {
+  "style": "pop",
+  "voice": {
+   "off": true,
+   "read_cps": 6,
+   "read_min": 0.5,
+   "mode": "preset",
+   "speaker": "Vivian",
+   "language": "Chinese"
+  },
+  "gap": 0,
+  "subtitles": {
+   "on": false,
+   "max_chars": 14
+  },
+  "look": {
+   "name": "手机实拍",
+   "base": "pop",
+   "enter": "none",
+   "transition": "cut",
+   "picture": {
+    "layout": "full",
+    "warm": 0.5
+   }
+  },
+  "sfx": false,
+  "export": {
+   "loudness": -14,
+   "ai_mark": false
+  },
+  "music": {
+   "src": "media/music/carefree.ogg",
+   "volume": 1.0,
+   "fade": 1.2,
+   "credit": "Carefree — Kevin MacLeod (incompetech.com) / Wikimedia Commons / CC BY 3.0",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Carefree_(ISRC_USUAN1400037).mp3",
+    "license": "CC BY 3.0"
+   }
+  }
+ },
+ "shoot": {
+  "version": 1,
+  "name": "给自己做一顿饭",
+  "intro": "手机竖着拍，两个机位，每个机位一口气拍完它的动作（或者一镜一条）。每个动作做完停半秒，多拍 2–3 秒，剪的时候会挑最好的一截。",
+  "ratio": "9:16",
+  "bpm": 95.7,
+  "transition": "cut",
+  "grade": "后期统一加一点暖色（look.picture.warm 0.5）；拍的时候用自然光或暖一点的室内光，脸和食物都要亮",
+  "setups": [
+   {
+    "id": "A",
+    "name": "台面正面",
+    "support": "tripod",
+    "size": "近景",
+    "how": "手机竖着立在台面上（支架，或靠着水杯），镜头大约胸口高、平视；人站在桌后，胸口以上入画，东西举到离镜头 20–30 厘米。面朝窗户或灯。"
+   },
+   {
+    "id": "B",
+    "name": "砧板俯拍",
+    "support": "overhead",
+    "size": "近景",
+    "how": "手机架高，斜着向下（约 45°）对准砧板，只拍到手和台面，不用露脸。"
+   }
+  ],
+  "beats": [
+   {
+    "id": "prep",
+    "name": "① 一样一样加进去",
+    "what": "开头标题一直在；每镜一样东西，举到镜头前再放进去"
+   },
+   {
+    "id": "build",
+    "name": "② 台面上做成型",
+    "what": "换俯拍：倒出来、整理、包或切，最后一个特写"
+   },
+   {
+    "id": "show",
+    "name": "③ 举给镜头看",
+    "what": "回到正面：成品凑近镜头，加酱"
+   },
+   {
+    "id": "eat",
+    "name": "④ 咬一口收尾",
+    "what": "结尾一句话叠在中间"
+   }
+  ],
+  "shots": [
+   {
+    "id": "s01",
+    "beat": "prep",
+    "setup": "A",
+    "beats": 1,
+    "size": "近景",
+    "subject": "hands",
+    "face": true,
+    "support": "tripod",
+    "move": "static",
+    "angle": "平视",
+    "what": "第一样主食举到镜头前，盛进碗/饭盒",
+    "action": [
+     [
+      0.0,
+      "已经举在镜头前"
+     ],
+     [
+      0.4,
+      "放进去"
+     ]
+    ],
+    "tip": "第一镜就要有动作，不要从空台面开始"
+   },
+   {
+    "id": "s02",
+    "beat": "prep",
+    "setup": "A",
+    "beats": 1,
+    "size": "近景",
+    "subject": "hands",
+    "face": true,
+    "support": "tripod",
+    "move": "static",
+    "angle": "平视",
+    "what": "再加一勺，压一压",
+    "action": [
+     [
+      0.0,
+      "勺子进画"
+     ],
+     [
+      0.4,
+      "压平"
+     ]
+    ]
+   },
+   {
+    "id": "s03",
+    "beat": "prep",
+    "setup": "A",
+    "beats": 1.5,
+    "size": "近景",
+    "subject": "hands",
+    "face": true,
+    "support": "tripod",
+    "move": "static",
+    "angle": "平视",
+    "what": "第二样食材整包/整罐举给镜头看",
+    "action": [
+     [
+      0.0,
+      "举起"
+     ],
+     [
+      0.6,
+      "停住让镜头看清"
+     ]
+    ],
+    "tip": "包装上的牌子转到背面"
+   },
+   {
+    "id": "s04",
+    "beat": "prep",
+    "setup": "A",
+    "beats": 1,
+    "size": "近景",
+    "subject": "hands",
+    "face": true,
+    "support": "tripod",
+    "move": "static",
+    "angle": "平视",
+    "what": "舀一勺放进去",
+    "action": [
+     [
+      0.0,
+      "舀起"
+     ],
+     [
+      0.4,
+      "倒进去"
+     ]
+    ]
+   },
+   {
+    "id": "s05",
+    "beat": "prep",
+    "setup": "A",
+    "beats": 1.5,
+    "size": "近景",
+    "subject": "hands",
+    "face": true,
+    "support": "tripod",
+    "move": "static",
+    "angle": "平视",
+    "what": "第三样食材切面对着镜头",
+    "action": [
+     [
+      0.0,
+      "切面朝镜头"
+     ],
+     [
+      0.7,
+      "停一下"
+     ]
+    ]
+   },
+   {
+    "id": "s06",
+    "beat": "prep",
+    "setup": "A",
+    "beats": 1,
+    "size": "近景",
+    "subject": "hands",
+    "face": true,
+    "support": "tripod",
+    "move": "static",
+    "angle": "平视",
+    "what": "用勺子挖/刀切下一块",
+    "action": [
+     [
+      0.0,
+      "下勺"
+     ],
+     [
+      0.4,
+      "挖起"
+     ]
+    ]
+   },
+   {
+    "id": "s07",
+    "beat": "prep",
+    "setup": "A",
+    "beats": 1.5,
+    "size": "近景",
+    "subject": "hands",
+    "face": true,
+    "support": "tripod",
+    "move": "static",
+    "angle": "平视",
+    "what": "放进去，摆一摆",
+    "action": [
+     [
+      0.0,
+      "放下"
+     ],
+     [
+      0.6,
+      "摆整齐"
+     ]
+    ]
+   },
+   {
+    "id": "s08",
+    "beat": "prep",
+    "setup": "A",
+    "beats": 1,
+    "size": "近景",
+    "subject": "hands",
+    "face": true,
+    "support": "tripod",
+    "move": "static",
+    "angle": "平视",
+    "what": "第四样（切好的片）举给镜头",
+    "action": [
+     [
+      0.0,
+      "举起"
+     ],
+     [
+      0.4,
+      "晃一下"
+     ]
+    ]
+   },
+   {
+    "id": "s09",
+    "beat": "prep",
+    "setup": "A",
+    "beats": 1.5,
+    "size": "近景",
+    "subject": "hands",
+    "face": true,
+    "support": "tripod",
+    "move": "static",
+    "angle": "平视",
+    "what": "一片片铺进去",
+    "action": [
+     [
+      0.0,
+      "铺第一片"
+     ],
+     [
+      0.6,
+      "铺满"
+     ]
+    ]
+   },
+   {
+    "id": "s10",
+    "beat": "prep",
+    "setup": "A",
+    "beats": 1,
+    "size": "近景",
+    "subject": "hands",
+    "face": true,
+    "support": "tripod",
+    "move": "static",
+    "angle": "平视",
+    "what": "第五样（叶子菜/配菜）拿起来放上",
+    "action": [
+     [
+      0.0,
+      "拿起"
+     ],
+     [
+      0.4,
+      "放上"
+     ]
+    ]
+   },
+   {
+    "id": "s11",
+    "beat": "prep",
+    "setup": "A",
+    "beats": 2,
+    "size": "近景",
+    "subject": "hands",
+    "face": true,
+    "support": "tripod",
+    "move": "static",
+    "angle": "平视",
+    "what": "最后一层盖上，用勺子压实",
+    "action": [
+     [
+      0.0,
+      "盖上"
+     ],
+     [
+      0.6,
+      "压"
+     ],
+     [
+      1.0,
+      "再压一下"
+     ]
+    ]
+   },
+   {
+    "id": "s12",
+    "beat": "build",
+    "setup": "B",
+    "beats": 1.5,
+    "size": "近景",
+    "subject": "hands",
+    "support": "overhead",
+    "move": "static",
+    "angle": "斜俯拍 45°",
+    "what": "主料倒出来/翻到砧板或盘子上",
+    "action": [
+     [
+      0.0,
+      "倒出来"
+     ],
+     [
+      0.6,
+      "放稳"
+     ]
+    ],
+    "tip": "砧板占满画面下半部分"
+   },
+   {
+    "id": "s13",
+    "beat": "build",
+    "setup": "B",
+    "beats": 1,
+    "size": "近景",
+    "subject": "hands",
+    "support": "overhead",
+    "move": "static",
+    "angle": "斜俯拍 45°",
+    "what": "拿开容器或整理一下形状",
+    "action": [
+     [
+      0.0,
+      "提起/拨开"
+     ],
+     [
+      0.4,
+      "露出来"
+     ]
+    ]
+   },
+   {
+    "id": "s14",
+    "beat": "build",
+    "setup": "B",
+    "beats": 1,
+    "size": "近景",
+    "subject": "hands",
+    "support": "overhead",
+    "move": "static",
+    "angle": "斜俯拍 45°",
+    "what": "折、卷、拌或翻一下",
+    "action": [
+     [
+      0.0,
+      "动手"
+     ],
+     [
+      0.4,
+      "按住"
+     ]
+    ]
+   },
+   {
+    "id": "s15",
+    "beat": "build",
+    "setup": "B",
+    "beats": 1,
+    "size": "近景",
+    "subject": "hands",
+    "support": "overhead",
+    "move": "static",
+    "angle": "斜俯拍 45°",
+    "what": "包好、压紧或盖上",
+    "action": [
+     [
+      0.0,
+      "包/压"
+     ],
+     [
+      0.4,
+      "收好"
+     ]
+    ]
+   },
+   {
+    "id": "s16",
+    "beat": "build",
+    "setup": "B",
+    "beats": 2,
+    "size": "近景",
+    "subject": "hands",
+    "support": "overhead",
+    "move": "static",
+    "angle": "斜俯拍 45°",
+    "what": "一刀切开，或者用铲子分开",
+    "action": [
+     [
+      0.0,
+      "刀放上去"
+     ],
+     [
+      0.6,
+      "切下去"
+     ]
+    ],
+    "tip": "刀从画面中间下去"
+   },
+   {
+    "id": "s17",
+    "beat": "build",
+    "setup": "B",
+    "beats": 2,
+    "size": "特写",
+    "subject": "food",
+    "support": "overhead",
+    "move": "static",
+    "angle": "斜俯拍 45°",
+    "what": "切面/成品特写，对着镜头",
+    "action": [
+     [
+      0.0,
+      "掰开或端近"
+     ],
+     [
+      0.8,
+      "停住"
+     ]
+    ],
+    "tip": "这一镜最好看：停够 1 秒"
+   },
+   {
+    "id": "s18",
+    "beat": "show",
+    "setup": "A",
+    "beats": 1,
+    "size": "近景",
+    "subject": "food",
+    "face": true,
+    "support": "tripod",
+    "move": "static",
+    "angle": "平视",
+    "what": "成品举到镜头前，人在后面笑",
+    "action": [
+     [
+      0.0,
+      "举到镜头前"
+     ]
+    ]
+   },
+   {
+    "id": "s19",
+    "beat": "show",
+    "setup": "A",
+    "beats": 1,
+    "size": "近景",
+    "subject": "food",
+    "face": true,
+    "support": "tripod",
+    "move": "static",
+    "angle": "平视",
+    "what": "举着转一下给镜头看",
+    "action": [
+     [
+      0.0,
+      "转"
+     ],
+     [
+      0.4,
+      "停"
+     ]
+    ]
+   },
+   {
+    "id": "s20",
+    "beat": "show",
+    "setup": "A",
+    "beats": 2.5,
+    "size": "近景",
+    "subject": "hands",
+    "face": true,
+    "support": "tripod",
+    "move": "static",
+    "angle": "平视",
+    "what": "挤酱/撒料",
+    "action": [
+     [
+      0.0,
+      "瓶子进画"
+     ],
+     [
+      0.6,
+      "挤"
+     ],
+     [
+      1.2,
+      "挤满"
+     ]
+    ]
+   },
+   {
+    "id": "s21",
+    "beat": "show",
+    "setup": "A",
+    "beats": 1.5,
+    "size": "近景",
+    "subject": "hands",
+    "face": true,
+    "support": "tripod",
+    "move": "static",
+    "angle": "平视",
+    "what": "再点一点辣酱/点缀",
+    "action": [
+     [
+      0.0,
+      "点"
+     ],
+     [
+      0.6,
+      "放下瓶子"
+     ]
+    ]
+   },
+   {
+    "id": "s22",
+    "beat": "eat",
+    "setup": "A",
+    "beats": 1.5,
+    "size": "近景",
+    "subject": "person",
+    "support": "tripod",
+    "move": "static",
+    "angle": "平视",
+    "what": "尝一大口",
+    "action": [
+     [
+      0.0,
+      "张嘴"
+     ],
+     [
+      0.5,
+      "咬下去"
+     ]
+    ],
+    "tip": "咬完别马上走出画"
+   },
+   {
+    "id": "s23",
+    "beat": "eat",
+    "setup": "A",
+    "beats": 1.5,
+    "size": "近景",
+    "subject": "person",
+    "support": "tripod",
+    "move": "static",
+    "angle": "平视",
+    "what": "边嚼边竖大拇指",
+    "action": [
+     [
+      0.0,
+      "嚼"
+     ],
+     [
+      0.5,
+      "竖大拇指"
+     ]
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "id": "title",
+    "role": "开头标题",
+    "from": "s01",
+    "to": "s11",
+    "example": "周末自己做饭\n但是不想点外卖",
+    "max_chars": 10,
+    "pattern": "两行小字：「什么时候的哪一顿」/「但是不想吃老一套」",
+    "style": {
+     "size": 0.062,
+     "x": 0.5,
+     "y": 0.352,
+     "color": "#fbf7ef",
+     "stroke": "#3b2a20",
+     "shadow": true,
+     "bold": true,
+     "font": "sans",
+     "strokeWidth": 0.7
+    }
+   },
+   {
+    "id": "bye",
+    "role": "结尾一句",
+    "from": "s22",
+    "to": "s23",
+    "example": "吃饱了 下周见 <3",
+    "max_chars": 12,
+    "pattern": "一句祝福，句尾 <3",
+    "style": {
+     "size": 0.072,
+     "x": 0.5,
+     "y": 0.5,
+     "color": "#fbf7ef",
+     "stroke": "#3b2a20",
+     "shadow": true,
+     "bold": true,
+     "font": "sans",
+     "strokeWidth": 0.7
+    }
+   }
+  ],
+  "music": {
+   "src": "media/music/carefree.ogg",
+   "credit": "Carefree — Kevin MacLeod (incompetech.com) / Wikimedia Commons / CC BY 3.0",
+   "bpm": 95.7
+  }
+ },
+ "accent": "#e8833a",
+ "parent": null,
+ "made_from": "一条 19 秒的竖屏做饭实拍短视频（手机固定在台面，23 个镜头，开头两行小字标题，结尾一句，配乐）",
+ "examples": [
+  {
+   "slug": "weekend-cooking",
+   "title": "周末自己做饭",
+   "script": "examples/weekend-cooking.json",
+   "shots": 23,
+   "studio": "shoot-along--weekend-cooking",
+   "poster": "examples/weekend-cooking.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/weekend-cooking.mp4"
+  },
+  {
+   "slug": "prep-day",
+   "title": "一次备好一周的菜",
+   "script": "examples/prep-day.json",
+   "shots": 23,
+   "studio": "shoot-along--prep-day",
+   "poster": "examples/prep-day.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/prep-day.mp4"
+  }
+ ]
+}

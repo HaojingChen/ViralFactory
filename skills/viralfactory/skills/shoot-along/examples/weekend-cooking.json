@@ -1,0 +1,805 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "pop",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Vivian",
+  "language": "Chinese",
+  "off": true,
+  "read_cps": 6,
+  "read_min": 0.5
+ },
+ "gap": 0,
+ "subtitles": {
+  "on": false,
+  "max_chars": 14
+ },
+ "sfx": false,
+ "look": {
+  "name": "手机实拍",
+  "base": "pop",
+  "enter": "none",
+  "transition": "cut",
+  "picture": {
+   "layout": "full",
+   "warm": 0.5
+  }
+ },
+ "export": {
+  "loudness": -14
+ },
+ "music": {
+  "src": "media/music/carefree.ogg",
+  "volume": 1.0,
+  "fade": 1.2,
+  "credit": "Carefree — Kevin MacLeod (incompetech.com) / Wikimedia Commons / CC BY 3.0",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Carefree_(ISRC_USUAN1400037).mp3",
+   "license": "CC BY 3.0"
+  },
+  "start": 0.882
+ },
+ "template": "shoot-along",
+ "schema": "viralfactory/explainer/v1",
+ "title": "周末自己做饭",
+ "shots": [
+  {
+   "id": "s01",
+   "line": "",
+   "duration": 0.6333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/01-01.mp4",
+   "video_start": 1.2,
+   "video_speed": 1.0,
+   "image": "media/shoot/s01.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 1,
+    "what": "第一样主食举到镜头前，盛进碗/饭盒",
+    "beats": 1.0,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s02",
+   "line": "",
+   "duration": 0.6333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/02-02.mp4",
+   "video_start": 0.7,
+   "video_speed": 1.0,
+   "image": "media/shoot/s02.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 2,
+    "what": "再加一勺，压一压",
+    "beats": 1.0,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s03",
+   "line": "",
+   "duration": 0.9333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/03-03.mp4",
+   "video_start": 1.1,
+   "video_speed": 1.0,
+   "image": "media/shoot/s03.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 3,
+    "what": "第二样食材整包/整罐举给镜头看",
+    "beats": 1.5,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s04",
+   "line": "",
+   "duration": 0.6333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/04-04.mp4",
+   "video_start": 1.7,
+   "video_speed": 1.0,
+   "image": "media/shoot/s04.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 4,
+    "what": "舀一勺放进去",
+    "beats": 1.0,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s05",
+   "line": "",
+   "duration": 0.9,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/05-05.mp4",
+   "video_start": 1.8,
+   "video_speed": 1.0,
+   "image": "media/shoot/s05.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 5,
+    "what": "第三样食材切面对着镜头",
+    "beats": 1.5,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s06",
+   "line": "",
+   "duration": 0.6667,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/06-06.mp4",
+   "video_start": 2.0,
+   "video_speed": 1.0,
+   "image": "media/shoot/s06.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 6,
+    "what": "用勺子挖/刀切下一块",
+    "beats": 1.0,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s07",
+   "line": "",
+   "duration": 0.9333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/07-07.mp4",
+   "video_start": 0.3,
+   "video_speed": 1.0,
+   "image": "media/shoot/s07.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 7,
+    "what": "放进去，摆一摆",
+    "beats": 1.5,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s08",
+   "line": "",
+   "duration": 0.6,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/08-08.mp4",
+   "video_start": 2.3,
+   "video_speed": 1.0,
+   "image": "media/shoot/s08.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 8,
+    "what": "第四样（切好的片）举给镜头",
+    "beats": 1.0,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s09",
+   "line": "",
+   "duration": 0.9667,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/09-09.mp4",
+   "video_start": 1.6,
+   "video_speed": 1.0,
+   "image": "media/shoot/s09.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 9,
+    "what": "一片片铺进去",
+    "beats": 1.5,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s10",
+   "line": "",
+   "duration": 0.6333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/10-10.mp4",
+   "video_start": 1.3,
+   "video_speed": 1.0,
+   "image": "media/shoot/s10.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 10,
+    "what": "第五样（叶子菜/配菜）拿起来放上",
+    "beats": 1.0,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s11",
+   "line": "",
+   "duration": 1.2333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/11-11.mp4",
+   "video_start": 1.5,
+   "video_speed": 1.0,
+   "image": "media/shoot/s11.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 11,
+    "what": "最后一层盖上，用勺子压实",
+    "beats": 2.0,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s12",
+   "line": "",
+   "duration": 0.9667,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/12-12.mp4",
+   "video_start": 0.3,
+   "video_speed": 1.5,
+   "image": "media/shoot/s12.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 12,
+    "what": "主料倒出来/翻到砧板或盘子上",
+    "beats": 1.5,
+    "fit": "whole, faster"
+   }
+  },
+  {
+   "id": "s13",
+   "line": "",
+   "duration": 0.6,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/13-13.mp4",
+   "video_start": 0.3,
+   "video_speed": 1.0,
+   "image": "media/shoot/s13.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 13,
+    "what": "拿开容器或整理一下形状",
+    "beats": 1.0,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s14",
+   "line": "",
+   "duration": 0.6333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/14-14.mp4",
+   "video_start": 1.6,
+   "video_speed": 1.0,
+   "image": "media/shoot/s14.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 14,
+    "what": "折、卷、拌或翻一下",
+    "beats": 1.0,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s15",
+   "line": "",
+   "duration": 0.6,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/15-15.mp4",
+   "video_start": 0.6,
+   "video_speed": 1.0,
+   "image": "media/shoot/s15.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 15,
+    "what": "包好、压紧或盖上",
+    "beats": 1.0,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s16",
+   "line": "",
+   "duration": 1.2667,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/16-16.mp4",
+   "video_start": 1.2,
+   "video_speed": 1.0,
+   "image": "media/shoot/s16.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 16,
+    "what": "一刀切开，或者用铲子分开",
+    "beats": 2.0,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s17",
+   "line": "",
+   "duration": 1.2667,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/17-17.mp4",
+   "video_start": 2.5,
+   "video_speed": 1.0,
+   "image": "media/shoot/s17.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 17,
+    "what": "切面/成品特写，对着镜头",
+    "beats": 2.0,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s18",
+   "line": "",
+   "duration": 0.6,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/18-18.mp4",
+   "video_start": 0.3,
+   "video_speed": 1.0,
+   "image": "media/shoot/s18.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 18,
+    "what": "成品举到镜头前，人在后面笑",
+    "beats": 1.0,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s19",
+   "line": "",
+   "duration": 0.6333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/19-19.mp4",
+   "video_start": 2.5,
+   "video_speed": 1.0,
+   "image": "media/shoot/s19.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 19,
+    "what": "举着转一下给镜头看",
+    "beats": 1.0,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s20",
+   "line": "",
+   "duration": 1.5667,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/20-20.mp4",
+   "video_start": 2.7,
+   "video_speed": 1.0,
+   "image": "media/shoot/s20.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 20,
+    "what": "挤酱/撒料",
+    "beats": 2.5,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s21",
+   "line": "",
+   "duration": 0.9333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/21-21.mp4",
+   "video_start": 1.2,
+   "video_speed": 1.0,
+   "image": "media/shoot/s21.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 21,
+    "what": "再点一点辣酱/点缀",
+    "beats": 1.5,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s22",
+   "line": "",
+   "duration": 0.9333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/22-22.mp4",
+   "video_start": 0.8,
+   "video_speed": 1.0,
+   "image": "media/shoot/s22.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 22,
+    "what": "尝一大口",
+    "beats": 1.5,
+    "fit": "trimmed"
+   }
+  },
+  {
+   "id": "s23",
+   "line": "",
+   "duration": 0.9333,
+   "transition": "cut",
+   "layout": "photo",
+   "video": "media/mine/23-23.mp4",
+   "video_start": 2.3,
+   "video_speed": 1.0,
+   "image": "media/shoot/s23.jpg",
+   "shade": 0,
+   "motion": "none",
+   "shoot": {
+    "clip": 23,
+    "what": "边嚼边竖大拇指",
+    "beats": 1.5,
+    "fit": "trimmed"
+   }
+  }
+ ],
+ "mine": [
+  {
+   "n": 1,
+   "file": "media/mine/01-01.mp4",
+   "kind": "video",
+   "w": 608,
+   "h": 1080,
+   "seconds": 3.63,
+   "sound": false,
+   "poster": "media/mine/01-01-poster.jpg",
+   "name": "01.mp4",
+   "sha1": "74e7d8632e5c2767406e043e25b8df936da41614"
+  },
+  {
+   "n": 2,
+   "file": "media/mine/02-02.mp4",
+   "kind": "video",
+   "w": 720,
+   "h": 1280,
+   "seconds": 3.0,
+   "sound": false,
+   "poster": "media/mine/02-02-poster.jpg",
+   "name": "02.mp4",
+   "sha1": "423fcd470753666409dffd13a2ee50bdf8ebdead"
+  },
+  {
+   "n": 3,
+   "file": "media/mine/03-03.mp4",
+   "kind": "video",
+   "w": 608,
+   "h": 1080,
+   "seconds": 3.5,
+   "sound": false,
+   "poster": "media/mine/03-03-poster.jpg",
+   "name": "03.mp4",
+   "sha1": "1331c3e78e7a4b082838d5c1e3487404d157bceb"
+  },
+  {
+   "n": 4,
+   "file": "media/mine/04-04.mp4",
+   "kind": "video",
+   "w": 720,
+   "h": 1280,
+   "seconds": 3.0,
+   "sound": false,
+   "poster": "media/mine/04-04-poster.jpg",
+   "name": "04.mp4",
+   "sha1": "baf51d662a02c300fad2ca8318242b8a1a91bee1"
+  },
+  {
+   "n": 5,
+   "file": "media/mine/05-05.mp4",
+   "kind": "video",
+   "w": 608,
+   "h": 1080,
+   "seconds": 3.5,
+   "sound": false,
+   "poster": "media/mine/05-05-poster.jpg",
+   "name": "05.mp4",
+   "sha1": "4c3e48f0d528a4925bddc923ecae57346c5b6c21"
+  },
+  {
+   "n": 6,
+   "file": "media/mine/06-06.mp4",
+   "kind": "video",
+   "w": 720,
+   "h": 1280,
+   "seconds": 3.0,
+   "sound": false,
+   "poster": "media/mine/06-06-poster.jpg",
+   "name": "06.mp4",
+   "sha1": "7c1b7112d6eaf53252f92e14b707102a61320771"
+  },
+  {
+   "n": 7,
+   "file": "media/mine/07-07.mp4",
+   "kind": "video",
+   "w": 608,
+   "h": 1080,
+   "seconds": 3.21,
+   "sound": false,
+   "poster": "media/mine/07-07-poster.jpg",
+   "name": "07.mp4",
+   "sha1": "e5d961f025bc40e7d639f090466dd6558094faee"
+  },
+  {
+   "n": 8,
+   "file": "media/mine/08-08.mp4",
+   "kind": "video",
+   "w": 608,
+   "h": 1080,
+   "seconds": 3.5,
+   "sound": false,
+   "poster": "media/mine/08-08-poster.jpg",
+   "name": "08.mp4",
+   "sha1": "8e0b59f93b81f16783624b4920b219f3d1adc0a6"
+  },
+  {
+   "n": 9,
+   "file": "media/mine/09-09.mp4",
+   "kind": "video",
+   "w": 608,
+   "h": 1080,
+   "seconds": 3.5,
+   "sound": false,
+   "poster": "media/mine/09-09-poster.jpg",
+   "name": "09.mp4",
+   "sha1": "ae48694f1bb3669ea6adcb3766c9d11d25acd0a0"
+  },
+  {
+   "n": 10,
+   "file": "media/mine/10-10.mp4",
+   "kind": "video",
+   "w": 608,
+   "h": 1080,
+   "seconds": 3.0,
+   "sound": false,
+   "poster": "media/mine/10-10-poster.jpg",
+   "name": "10.mp4",
+   "sha1": "f10bdb9929bc25e41391d077cf6a064e00ed0dac"
+  },
+  {
+   "n": 11,
+   "file": "media/mine/11-11.mp4",
+   "kind": "video",
+   "w": 608,
+   "h": 1080,
+   "seconds": 4.0,
+   "sound": false,
+   "poster": "media/mine/11-11-poster.jpg",
+   "name": "11.mp4",
+   "sha1": "bc76f8b1990fc764f196ce1b4ddcf69209e0539e"
+  },
+  {
+   "n": 12,
+   "file": "media/mine/12-12.mp4",
+   "kind": "video",
+   "w": 608,
+   "h": 1080,
+   "seconds": 1.9,
+   "sound": false,
+   "poster": "media/mine/12-12-poster.jpg",
+   "name": "12.mp4",
+   "sha1": "9d407170113e5191a7b15044d161766ac661eef5"
+  },
+  {
+   "n": 13,
+   "file": "media/mine/13-13.mp4",
+   "kind": "video",
+   "w": 608,
+   "h": 1080,
+   "seconds": 3.0,
+   "sound": false,
+   "poster": "media/mine/13-13-poster.jpg",
+   "name": "13.mp4",
+   "sha1": "9acc1221e13a2b3fb901b57e6bb3035f364c4c05"
+  },
+  {
+   "n": 14,
+   "file": "media/mine/14-14.mp4",
+   "kind": "video",
+   "w": 480,
+   "h": 848,
+   "seconds": 2.8,
+   "sound": false,
+   "poster": "media/mine/14-14-poster.jpg",
+   "name": "14.mp4",
+   "sha1": "05e2ac9c53b339d4b5baf8fae179729b912e1c28"
+  },
+  {
+   "n": 15,
+   "file": "media/mine/15-15.mp4",
+   "kind": "video",
+   "w": 480,
+   "h": 848,
+   "seconds": 2.6,
+   "sound": false,
+   "poster": "media/mine/15-15-poster.jpg",
+   "name": "15.mp4",
+   "sha1": "99a44eaf739dde0777e4be93b2224fa606e5a473"
+  },
+  {
+   "n": 16,
+   "file": "media/mine/16-16.mp4",
+   "kind": "video",
+   "w": 480,
+   "h": 848,
+   "seconds": 3.5,
+   "sound": false,
+   "poster": "media/mine/16-16-poster.jpg",
+   "name": "16.mp4",
+   "sha1": "7278c132fb375924ea8130217abf2afd6bba6c5a"
+  },
+  {
+   "n": 17,
+   "file": "media/mine/17-17.mp4",
+   "kind": "video",
+   "w": 608,
+   "h": 1080,
+   "seconds": 4.0,
+   "sound": false,
+   "poster": "media/mine/17-17-poster.jpg",
+   "name": "17.mp4",
+   "sha1": "d473a72811517847258576bd1321fd1f04348af2"
+  },
+  {
+   "n": 18,
+   "file": "media/mine/18-18.mp4",
+   "kind": "video",
+   "w": 720,
+   "h": 1280,
+   "seconds": 3.0,
+   "sound": false,
+   "poster": "media/mine/18-18-poster.jpg",
+   "name": "18.mp4",
+   "sha1": "e826de861ffd39f6ac435d3128272a40ab94af46"
+  },
+  {
+   "n": 19,
+   "file": "media/mine/19-19.mp4",
+   "kind": "video",
+   "w": 720,
+   "h": 1280,
+   "seconds": 3.5,
+   "sound": false,
+   "poster": "media/mine/19-19-poster.jpg",
+   "name": "19.mp4",
+   "sha1": "8b8c6128849be59e8b22d1ef643706f211a7cd32"
+  },
+  {
+   "n": 20,
+   "file": "media/mine/20-20.mp4",
+   "kind": "video",
+   "w": 624,
+   "h": 1280,
+   "seconds": 4.47,
+   "sound": false,
+   "poster": "media/mine/20-20-poster.jpg",
+   "name": "20.mp4",
+   "sha1": "17187e344bcaef4452ab2d4075c3518391254e32"
+  },
+  {
+   "n": 21,
+   "file": "media/mine/21-21.mp4",
+   "kind": "video",
+   "w": 720,
+   "h": 1280,
+   "seconds": 2.6,
+   "sound": false,
+   "poster": "media/mine/21-21-poster.jpg",
+   "name": "21.mp4",
+   "sha1": "85e1587490a3cf059cd851ae1822dcb0bfe692a0"
+  },
+  {
+   "n": 22,
+   "file": "media/mine/22-22.mp4",
+   "kind": "video",
+   "w": 720,
+   "h": 1280,
+   "seconds": 1.9,
+   "sound": false,
+   "poster": "media/mine/22-22-poster.jpg",
+   "name": "22.mp4",
+   "sha1": "9d024c2fcb8e7d73d8d19de7029b7ee7f3ab4dea"
+  },
+  {
+   "n": 23,
+   "file": "media/mine/23-23.mp4",
+   "kind": "video",
+   "w": 720,
+   "h": 1280,
+   "seconds": 4.2,
+   "sound": false,
+   "poster": "media/mine/23-23-poster.jpg",
+   "name": "23.mp4",
+   "sha1": "3f1e9fc78c97f4d12e1b472db6baea5dabb91829"
+  }
+ ],
+ "texts": [
+  {
+   "id": "title",
+   "name": "开头标题",
+   "text": "周末自己做饭\n但是不想点外卖",
+   "from": "s01",
+   "to": "s11",
+   "style": {
+    "size": 0.062,
+    "x": 0.5,
+    "y": 0.352,
+    "color": "#fbf7ef",
+    "stroke": "#3b2a20",
+    "shadow": true,
+    "bold": true,
+    "font": "sans",
+    "strokeWidth": 0.7
+   }
+  },
+  {
+   "id": "bye",
+   "name": "结尾一句",
+   "text": "吃饱了 下周见 <3",
+   "from": "s22",
+   "to": "s23",
+   "style": {
+    "size": 0.072,
+    "x": 0.5,
+    "y": 0.5,
+    "color": "#fbf7ef",
+    "stroke": "#3b2a20",
+    "shadow": true,
+    "bold": true,
+    "font": "sans",
+    "strokeWidth": 0.7
+   }
+  }
+ ]
+}

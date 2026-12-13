@@ -9,8 +9,8 @@
 
   Styles (look): pop, news, paper, neon, bold, minimal, cinema  — STYLES below
   Layouts (what is on screen): cover, photo, number, quote, list, split, headline, compare,
-    rank, timeline, chart, keyword, grid, qa, tier, the drawn ones: line, steps, route, and scene (a flat illustration,
-    scene.js)  — L.* below
+    rank, timeline, chart, keyword, grid, qa, tier, the drawn ones: line, steps, route, scene (a flat illustration,
+    scene.js), and lyric (a song's line as moving type, for lyric videos)  — L.* below
   A word layout over the shot's `image` (or clip) shows it behind the words (backdrop); without one the page
   itself moves a little (ground).
   Any layout works in any style. Fonts beyond Noto come from fonts/ (get-fonts.sh).
@@ -27,6 +27,8 @@
   @font-face { font-family: "LXGW WenKai"; src: url("fonts/LXGWWenKai-Medium.ttf"); }
   @font-face { font-family: "Ma Shan Zheng"; src: url("fonts/MaShanZheng-Regular.ttf"); }
   @font-face { font-family: "ZCOOL KuaiLe"; src: url("fonts/ZCOOLKuaiLe-Regular.ttf"); }
+  @font-face { font-family: "Pacifico"; src: url("fonts/Pacifico-Regular.ttf"); }
+  @font-face { font-family: "Bebas Neue"; src: url("fonts/BebasNeue-Regular.ttf"); }
   /* its '.' sits below the line like a comma (0,999), its '%' is cramped, its '…' is three specks that run into the next
      digit and its '——' breaks in two: these come from the next font ('·' it does not have at all) */
   @font-face { font-family: "ZCOOL QingKe HuangYou"; src: url("fonts/ZCOOLQingKeHuangYou-Regular.ttf");
@@ -271,6 +273,8 @@
     brush: '"Ma Shan Zheng", "LXGW WenKai", "Kaiti SC", "KaiTi", serif',
     round: '"ZCOOL KuaiLe", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif',
     block: '"ZCOOL QingKe HuangYou", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif',
+    script: '"Pacifico", "LXGW WenKai", "Noto Serif CJK SC", cursive',
+    caps: '"Bebas Neue", "Noto Sans CJK SC", "PingFang SC", sans-serif',
   };
   const LF = LK.fonts || {}, LT = LK.title || {};
   for (const [k, v] of [['ft', LF.title], ['fb', LF.body], ['fn', LF.number]]) if (FONTS[v]) root.setProperty('--' + k, FONTS[v]);
@@ -321,6 +325,7 @@
   const pf = [];
   if (PC.dim != null) pf.push(`brightness(${(1 - clamp(+PC.dim)).toFixed(3)})`);
   if (PC.saturate != null) pf.push(`saturate(${+PC.saturate})`);
+  if (PC.warm) pf.push(`sepia(${(0.3 * clamp(+PC.warm)).toFixed(3)}) saturate(${(1 + 0.2 * clamp(+PC.warm)).toFixed(3)})`);   // a warm grade (filmed footage)
   if (PC.blur) pf.push(`blur(${(+PC.blur * Math.min(W, H)).toFixed(1)}px)`);
   if (pf.length) css.push(`.bgimg,.pic img{filter:${pf.join(' ')}}`);
   if (PC.layout === 'framed') ST.framedPhoto = true;
@@ -530,10 +535,12 @@
     }
     const bg = img(S.image, 'bgimg');
     // dark behind the title: the top band in portrait; in landscape the title runs down the left, so the left side too
-    el('div', 'shade', { background: !(S.title || S.kicker)
+    // a shot's `shade` (0–1) sets how dark it is: 0 shows filmed footage as it is, its words a layer of their own
+    const psh = el('div', 'shade', { background: !(S.title || S.kicker)
       ? 'linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 62%, rgba(0,0,0,.55) 100%)'
       : portrait ? 'linear-gradient(180deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,.45) 26%, rgba(0,0,0,0) 48%, rgba(0,0,0,0) 62%, rgba(0,0,0,.55) 100%)'
       : 'radial-gradient(ellipse 72% 66% at 0% 14%, rgba(0,0,0,.82) 0%, rgba(0,0,0,.68) 42%, rgba(0,0,0,0) 100%), linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 62%, rgba(0,0,0,.55) 100%)' });
+    if (S.shade != null) psh.style.opacity = clamp(+S.shade);
     const k = S.kicker ? el('div', 'kicker t', { left: px(64), top: `${top0 + (portrait ? 70 : 60) * u}px`, fontSize: px(36) }, esc(S.kicker)) : null;
     const t = S.title ? el('div', 'title t', { left: px(64), right: px(64), top: `${top0 + (portrait ? 150 : 130) * u}px`, fontSize: px(S.size || 78),
       color: '#fff', textShadow: '0 2px 4px rgba(0,0,0,.55), 0 4px 28px rgba(0,0,0,.7)' }, mark(S.title)) : null;
@@ -1355,6 +1362,324 @@
   // scene: a flat illustration drawn by code (scene.js): a set, people, props, tags, a report screen
   L.scene = () => (window.VFScene ? window.VFScene({ S, D, LK, W, H, u, el, sv, esc, prog, ease, back, clamp, dur, idx, kenEase, img }) : L.photo());
 
+  // lyric: a song's line set as moving type (a lyric video; explainer.py `song`, README "Lyric videos"). Each
+  // character (or word of letters) comes in as it is sung (shot.times: seconds into the shot, from `words` or spread
+  // over `sung`); **key words** big in the look's big font (a brush), the rest small (a serif), Latin words in a
+  // script or condensed caps; the line leaves before the next one. Behind it: the shot's picture or clip, blurred and
+  // dimmed, or a backdrop drawn by code (stars, bokeh, aurora, dust), moving by the song's clock (shot.song_t0 + t),
+  // so a picture runs on unbroken across cuts; a now-playing card (cover, title, artist, a progress line) at the
+  // left (top in a tall frame). `form`: mix, stack, spaced, vertical, script, quote, title; `deco`: bars, dots,
+  // chevrons, none; `label`: a second line (a translation) in the accent; `pos`: [x, y], the words' centre.
+  L.lyric = () => {
+    const Y = LK.lyric || {}, YF = Y.fonts || {}, K = +Y.size || 1;
+    const T0 = +S.song_t0 || 0, FILM = Array.isArray(S.song_film) ? S.song_film : [T0, T0 + dur];
+    const FBIG = FONTS[YF.big || 'brush'], FSMALL = FONTS[YF.small || 'serif'], FLAT = FONTS[YF.latin || 'script'], FCAPS = FONTS[YF.caps || 'caps'];
+    const GLOW = Y.glow || 'var(--accent)';
+    const side = Y.card === false || Y.card === 'none' ? null : wide ? (Y.card || 'left') : 'top';   // a tall frame has no room beside the card
+    const rnd = (k) => { const x = Math.sin((idx + 1) * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+    // the beats inside the shot: a soft pulse (1 on a downbeat, .5 on a beat) that dies away in .2 s
+    const BT = Array.isArray(S.beats) ? S.beats : [];
+    const pulse = (tt) => { let p = 0; for (const [b, d] of BT) { const x = tt - b; if (x >= 0 && x < 0.6) p = Math.max(p, (d ? 1 : 0.5) * Math.exp(-x / 0.2)); } return p; };
+    const songT = (tt) => T0 + tt;
+
+    // ---- behind: the picture (clip), a drawn backdrop, or the look's own background with a slow light
+    const behind = el('div', 'abs', { inset: 0, overflow: 'hidden' });
+    let bgMove = null;
+    const BD = S.backdrop || (S.image ? null : Y.backdrop);
+    const BGI = S.image || (!BD && S.song_cover);        // no picture of its own: the cover, blurred (the record's sleeve)
+    if (BGI) {
+      const bi = img(BGI, 'bgimg', behind);
+      const bl = (Y.blur != null ? +Y.blur : 0.012) * Math.min(CW, CH), dm = Y.dim != null ? +Y.dim : 0.35;
+      bi.style.filter = `blur(${bl.toFixed(1)}px) brightness(${(1 - dm).toFixed(3)}) saturate(1.08)`;
+      // the look's colour over it (a dusky cast that ties picture, card and words together)
+      el('div', 'abs', { inset: 0, background: 'var(--bg)', opacity: Y.tint != null ? +Y.tint : 0.3 }, null, behind);
+      bgMove = (tt) => { const T = songT(tt), p = pulse(tt);
+        const s = 1.1 + 0.035 * Math.sin(T * 2 * Math.PI / 47) + 0.006 * p;
+        bi.style.transform = `translate(${(1.6 * Math.sin(T * 2 * Math.PI / 61)).toFixed(3)}%, ${(1.1 * Math.cos(T * 2 * Math.PI / 53)).toFixed(3)}%) scale(${s.toFixed(4)})`; };
+    } else if (BD) {
+      const cv = el('canvas', 'abs', { inset: 0, width: `${W}px`, height: `${H}px` }, null, behind); cv.width = W; cv.height = H;
+      const g = cv.getContext('2d');
+      let seed = 7; const R = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      const css = getComputedStyle(document.documentElement);
+      const C = (n, d) => (css.getPropertyValue('--' + n).trim() || d);
+      const acc = C('accent', '#f2a5c8'), acc2 = C('accent2', '#b48ce0'), bg = C('bg', '#1b1826');
+      const P = Array.from({ length: BD === 'stars' ? 420 : BD === 'dust' ? 260 : BD === 'bokeh' ? 34 : 0 }, () => ({ x: R(), y: R(), r: R(), s: R(), c: R() }));
+      const DIM = Y.dim != null ? +Y.dim : 0.35;
+      bgMove = (tt) => {
+        const T = songT(tt), p = pulse(tt);
+        g.globalCompositeOperation = 'source-over'; g.fillStyle = bg; g.fillRect(0, 0, W, H);
+        const neb = (x, y, r, col, a) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)');
+          g.globalAlpha = a; g.fillStyle = gr; g.fillRect(0, 0, W, H); g.globalAlpha = 1; };
+        if (BD === 'stars' || BD === 'dust') {
+          neb(W * (0.62 + 0.05 * Math.sin(T / 23)), H * (0.42 + 0.04 * Math.cos(T / 29)), Math.max(W, H) * 0.55, acc2, 0.34);
+          neb(W * (0.2 + 0.04 * Math.cos(T / 31)), H * 0.8, Math.max(W, H) * 0.45, acc, 0.16);
+          for (const q of P) {
+            const z = 0.3 + 0.7 * q.s;                       // near ones move more
+            const x = ((q.x * W + T * (BD === 'dust' ? 9 : 4) * z * u) % W + W) % W;
+            const y = ((q.y * H - T * (BD === 'dust' ? 14 : 1.5) * z * u) % H + H) % H;
+            const tw = 0.55 + 0.45 * Math.sin(T * (1.3 + 2.2 * q.c) + q.r * 40);
+            const rad = (BD === 'dust' ? 1.2 + 2.2 * q.r : 0.6 + 1.9 * Math.pow(q.r, 3)) * u * (1 + 0.25 * p * (q.c > 0.8 ? 1 : 0));
+            g.globalAlpha = clamp((BD === 'dust' ? 0.35 : 0.85) * tw * z);
+            g.fillStyle = q.c > 0.86 ? acc : '#ffffff';
+            g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill();
+            if (BD === 'stars' && q.r > 0.93) { g.globalAlpha *= 0.25; g.beginPath(); g.arc(x, y, rad * 4, 0, 7); g.fill(); }
+          }
+          g.globalAlpha = 1;
+        } else if (BD === 'bokeh') {
+          neb(W * 0.7, H * 0.35, Math.max(W, H) * 0.6, acc, 0.22); neb(W * 0.25, H * 0.75, Math.max(W, H) * 0.5, acc2, 0.2);
+          for (const q of P) {
+            const rad = (40 + 120 * q.r) * u, sp = 6 + 14 * q.s;
+            const x = q.x * W + Math.sin(T / (7 + 9 * q.c) + q.r * 9) * 60 * u;
+            const y = (((q.y * (H + 2 * rad) - T * sp * u) % (H + 2 * rad)) + H + 2 * rad) % (H + 2 * rad) - rad;
+            const gr = g.createRadialGradient(x, y, 0, x, y, rad); const col = q.c > 0.55 ? acc : q.c > 0.25 ? acc2 : '#ffffff';
+            gr.addColorStop(0, col); gr.addColorStop(0.65, col); gr.addColorStop(1, 'rgba(0,0,0,0)');
+            g.globalAlpha = (0.08 + 0.14 * q.s) * (1 + 0.3 * p); g.fillStyle = gr; g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill();
+          }
+          g.globalAlpha = 1;
+        } else if (BD === 'aurora') {
+          for (let k = 0; k < 4; k++) {
+            const y0 = H * (0.25 + 0.14 * k), a = T / (9 + 3 * k) + k * 1.7;
+            const gr = g.createLinearGradient(0, y0 - 220 * u, 0, y0 + 220 * u);
+            const col = k % 2 ? acc : acc2;
+            gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, col); gr.addColorStop(1, 'rgba(0,0,0,0)');
+            g.globalAlpha = 0.2 + 0.05 * Math.sin(a); g.fillStyle = gr;
+            g.beginPath(); g.moveTo(0, H);
+            for (let x = 0; x <= W; x += W / 48) g.lineTo(x, y0 + Math.sin(x / W * 5 + a) * 70 * u + Math.sin(x / W * 13 - a * 1.3) * 22 * u);
+            g.lineTo(W, H); g.closePath(); g.fill();
+          }
+          g.globalAlpha = 1;
+        }
+        g.globalAlpha = DIM * 0.5; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+      };
+    } else {
+      const R0 = Math.hypot(W, H);
+      const a = el('div', 'abs', { left: 0, top: 0, width: `${R0 * 0.7}px`, height: `${R0 * 0.7}px`, borderRadius: '50%', opacity: 0.22,
+        background: `radial-gradient(circle closest-side, ${GLOW}, transparent)` }, null, behind);
+      bgMove = (tt) => { const T = songT(tt); a.style.transform = `translate(${(W * (0.55 + 0.15 * Math.sin(T / 17)) - R0 * 0.35).toFixed(1)}px, ${(H * (0.45 + 0.1 * Math.cos(T / 21)) - R0 * 0.35).toFixed(1)}px)`; };
+    }
+    el('div', 'shade', { background: 'radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0,0,0,.45) 100%)' }, null, behind);
+
+    // ---- the now-playing card
+    let cardAt = null, X0 = W * 0.1, X1 = W * 0.9, CY = H * 0.5;
+    if (side) {
+      const card = el('div', 'abs', { left: 0, top: 0, width: `${W}px`, height: `${H}px` });
+      const cs = side === 'left' ? Math.round(Math.min(W * 0.255, H * 0.46)) : Math.round(W * 0.5);
+      const cx = side === 'left' ? W * 0.275 : W / 2, cy0 = side === 'left' ? H * 0.2 : H * 0.07;
+      const cov = el('div', 'abs', { left: `${cx - cs / 2}px`, top: `${cy0}px`, width: `${cs}px`, height: `${cs}px`, overflow: 'hidden',
+        borderRadius: `${4 * u}px`, boxShadow: `0 ${10 * u}px ${40 * u}px rgba(0,0,0,.45), 0 0 ${30 * u}px rgba(255,255,255,.06)` }, null, card);
+      const csrc = S.song_cover || S.image;
+      if (csrc) { const ci = img(csrc, '', cov); Object.assign(ci.style, { width: '100%', height: '100%', objectFit: 'cover' }); }
+      else el('div', 'abs', { inset: 0, background: `linear-gradient(135deg, var(--accent2), var(--accent))` }, null, cov);
+      const ty = cy0 + cs + 26 * u;
+      const tt1 = el('div', 'abs', { left: `${cx - cs * 0.75}px`, width: `${cs * 1.5}px`, top: `${ty}px`, textAlign: 'center', color: '#fff',
+        fontFamily: FSMALL, fontWeight: 700, fontSize: `${30 * u * K}px`, letterSpacing: '.32em', whiteSpace: 'nowrap', textShadow: '0 1px 8px rgba(0,0,0,.5)' },
+        esc(S.song_title || D.title || ''), card);
+      const tt2 = el('div', 'abs', { left: `${cx - cs * 0.75}px`, width: `${cs * 1.5}px`, top: `${ty + 46 * u * K}px`, textAlign: 'center', color: 'rgba(255,255,255,.86)',
+        fontFamily: FSMALL, fontWeight: 600, fontSize: `${24 * u * K}px`, letterSpacing: '.3em', whiteSpace: 'nowrap', textShadow: '0 1px 8px rgba(0,0,0,.5)' },
+        esc(S.song_artist || ''), card);
+      for (const t of [tt1, tt2]) { const k = Math.min(1, cs * 1.5 / Math.max(1, t.scrollWidth)); if (k < 1) t.style.fontSize = `${parseFloat(t.style.fontSize) * k}px`; }
+      const iy = ty + 120 * u * K, isz = 30 * u, ic = (d, x, sz = isz, sw = 2.2) => { const s = sv('svg', { viewBox: '0 0 24 24', width: sz, height: sz }, card,
+        { position: 'absolute', left: `${x - sz / 2}px`, top: `${iy - sz / 2}px`, overflow: 'visible' });
+        sv('path', { d, fill: 'none', stroke: 'rgba(255,255,255,.9)', 'stroke-width': sw, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, s); return s; };
+      const w2 = cs * 0.5;
+      ic('M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z', cx - w2 * 1.05, isz * 0.9);
+      ic('M19 6v12l-8-6zM11 6v12l-8-6z', cx - w2 * 0.45);
+      ic('M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM10 8l6 4l-6 4z', cx, isz * 1.25, 1.6);
+      ic('M5 6v12l8-6zM13 6v12l8-6z', cx + w2 * 0.45);
+      ic('M17 2l3 3l-3 3M20 5H8a4 4 0 0 0-4 4v1M7 22l-3-3l3-3M4 19h12a4 4 0 0 0 4-4v-1', cx + w2 * 1.05, isz * 0.85);
+      const py = iy + 48 * u, pw = cs * 0.95, px0 = cx - pw / 2;
+      el('div', 'abs', { left: `${px0}px`, top: `${py}px`, width: `${pw}px`, height: `${2 * u}px`, background: 'rgba(255,255,255,.3)' }, null, card);
+      const done = el('div', 'abs', { left: `${px0}px`, top: `${py}px`, width: '0px', height: `${2 * u}px`, background: '#fff' }, null, card);
+      const knob = el('div', 'abs', { left: `${px0}px`, top: `${py - 4 * u}px`, width: `${10 * u}px`, height: `${10 * u}px`, borderRadius: '50%', background: '#fff', marginLeft: `${-5 * u}px` }, null, card);
+      const lic = S.song_license ? el('div', 'abs', { left: `${px0}px`, width: `${pw}px`, top: `${py + 16 * u}px`, textAlign: 'center', color: 'rgba(255,255,255,.55)',
+        fontFamily: FONTS.sans, fontSize: `${15 * u}px`, letterSpacing: '.12em' }, esc(S.song_license), card) : null;
+      cardAt = (tt) => { const p = clamp((songT(tt) - FILM[0]) / Math.max(1, FILM[1] - FILM[0])); done.style.width = `${(p * pw).toFixed(1)}px`; knob.style.left = `${(px0 + p * pw).toFixed(1)}px`; };
+      if (side === 'left') { X0 = W * 0.47; X1 = W * 0.95; CY = H * 0.47; } else { X0 = W * 0.07; X1 = W * 0.93; CY = (py + 40 * u + H) / 2; }
+      void lic;
+    }
+    if (Array.isArray(Y.region)) { X0 = W * +Y.region[0]; X1 = W * +Y.region[1]; }
+
+    // ---- the words
+    const UNIT = /[぀-ヿ㐀-鿿豈-﫿가-힯]|[0-9A-Za-zÀ-ɏ'’]+/g;
+    const isCJK = (s) => /[぀-ヿ㐀-鿿豈-﫿가-힯]/.test(s);
+    const raw = String(S.line || '');
+    const card0 = !raw.trim() && !!String(S.title || '').trim();   // an intro or outro card: the title, the artist
+    const bare = !raw.trim() && !card0;                // an instrumental stretch: the picture alone
+    const latinLine = !isCJK(raw) && /[A-Za-z]/.test(raw);
+    const FORMS = Array.isArray(Y.forms) && Y.forms.length ? Y.forms : latinLine ? ['script', 'mix', 'spaced', 'stack'] : ['mix', 'stack', 'spaced', 'mix', 'vertical', 'quote'];
+    let form = card0 ? 'title' : bare ? 'mix' : S.form || FORMS[idx % FORMS.length];
+    if (form === 'vertical' && (latinLine || !wide)) form = 'stack';
+    const nUnits = (raw.replace(/\*\*/g, '').match(UNIT) || []).length;
+    if (form === 'vertical' && nUnits > 9) form = 'mix';
+    if (form === 'spaced' && (latinLine ? raw.length > 34 : nUnits > 11)) form = 'stack';
+    const DECO = Array.isArray(Y.deco) && Y.deco.length ? Y.deco : ['bars', 'none', 'dots', 'chevrons', 'none'];
+    const deco = card0 || bare || form === 'vertical' ? 'none' : S.deco || DECO[(idx * 3 + 1) % DECO.length];
+    // the rows: `|` breaks where the writer wants; a long line breaks at its punctuation, else near its middle
+    const text = card0 ? String(S.title || '') : bare ? '' : raw;
+    let rows = text.split(/[|｜\n]/).map((r) => r.trim()).filter(Boolean);
+    const unitsOf = (s) => (s.replace(/\*\*/g, '').match(UNIT) || []);
+    const longest = latinLine ? 30 : form === 'vertical' ? 8 : 11;
+    if (rows.length === 1 && !card0) {
+      const r = rows[0], len = r.replace(/\*\*/g, '').length;
+      if (len > longest || form === 'stack') {
+        const plain = r; let best = -1, bd = 1e9;
+        for (let i = 1; i < plain.length - 1; i++) {
+          if (/[，,。.！!？?；;、\s]/.test(plain[i - 1]) && !/\*/.test(plain[i])) { const d = Math.abs(i - plain.length / 2); if (d < bd) { bd = d; best = i; } }
+        }
+        if (best < 0 || bd > plain.length * 0.3) {   // no comma near the middle: between two units near it, outside a mark
+          let open = false; bd = 1e9;
+          for (let i = 1; i < plain.length - 1; i++) { if (plain.startsWith('**', i - 1)) open = !open;
+            if (!open && !/\*/.test(plain[i]) && !/\*/.test(plain[i - 1]) && (isCJK(plain[i]) || plain[i - 1] === ' ')) { const d = Math.abs(i - plain.length / 2); if (d < bd) { bd = d; best = i; } } }
+        }
+        if (best > 0) rows = [plain.slice(0, best).trim(), plain.slice(best).trim()];
+      }
+    }
+    const block = el('div', 'abs', { left: 0, top: 0, transformOrigin: '50% 50%', whiteSpace: 'nowrap' });
+    if (form === 'vertical') block.style.writingMode = 'vertical-rl';
+    const units = [];                                    // {node, key, i}
+    const others = [];                                   // punctuation and spaces: they come with the unit before them
+    const keys = [];
+    const small = 58 * u * K, big = small * (form === 'stack' ? 2.15 : 2.3);
+    const anyKey = /\*\*.+?\*\*/.test(text);
+    const rowNodes = rows.map((r, ri) => {
+      const rowEl = el('div', '', { position: 'relative', display: 'flex', alignItems: form === 'vertical' ? 'center' : 'baseline',
+        justifyContent: 'flex-start', gap: 0, lineHeight: 1.15 }, null, block);
+      let segs = r.split(/(\*\*.+?\*\*)/).filter(Boolean).map((sg) => ({ key: /^\*\*.+\*\*$/.test(sg), s: sg.replace(/\*\*/g, '') }));
+      // with no word marked, the mix form makes the line's first character (or word) its big one
+      if (!anyKey && ri === 0 && (form === 'mix' || form === 'script') && !card0) {
+        const m = segs[0].s.match(UNIT); if (m) { const k = segs[0].s.indexOf(m[0]) + m[0].length; segs = [{ key: true, s: segs[0].s.slice(0, k) }, { key: false, s: segs[0].s.slice(k) }, ...segs.slice(1)].filter((x) => x.s); }
+      }
+      if (form === 'stack' && ri === rows.length - 1 && !anyKey) segs = segs.map((x) => ({ ...x, key: true }));
+      let normals = 0;
+      segs.forEach((sg) => {
+        const seg = el('span', '', { position: 'relative', display: 'inline-block', whiteSpace: 'pre' }, null, rowEl);
+        const latin = !isCJK(sg.s);
+        const fam = card0 ? (latin ? FLAT : FBIG) : sg.key ? (latin ? FLAT : FBIG) : form === 'script' || latin ? FCAPS : FSMALL;
+        let size = sg.key ? big * (latin ? 0.95 : 1) : small * (latin && !card0 ? 1.12 : 1);
+        if (card0) size = big * 0.95;
+        if (form === 'spaced' || form === 'quote') size = small * (sg.key ? 1.25 : 1.0);
+        Object.assign(seg.style, { fontFamily: fam, fontSize: `${size}px`, fontWeight: sg.key || card0 ? 400 : 700,
+          color: sg.key && latin ? 'var(--accent)' : '#fff', letterSpacing: form === 'spaced' && !(sg.key && latin) ? '.55em' : sg.key ? '0' : latin ? '.04em' : '.08em',
+          textShadow: '0 2px 14px rgba(0,0,0,.35)' });
+        // small words beside a big one sit high, then low, as a typesetter staggers them (in a row with a big word)
+        if (!sg.key && segs.some((x) => x.key) && form === 'mix' && !card0) { seg.style.top = `${(normals % 2 ? 0.1 : -0.3) * big}px`; normals++; }
+        if (sg.key && !card0) keys.push(seg);
+        if (sg.key && latin && !card0) seg.style.margin = `0 ${(0.22 * small).toFixed(1)}px`;   // a script word needs air beside the caps
+        let last = 0;
+        const s = sg.s; UNIT.lastIndex = 0; let m;
+        const parts = [];
+        while ((m = UNIT.exec(s))) { if (m.index > last) parts.push([s.slice(last, m.index), false]); parts.push([m[0], true]); last = m.index + m[0].length; }
+        if (last < s.length) parts.push([s.slice(last), false]);
+        for (const [str, isU] of parts) {
+          // a comma or full stop inside a line is a breath: a space, not a mark (quotes and ? ! stay)
+          const shown = isU ? str : str.replace(/[，,。、；;]/g, ' ').replace(/ {2,}/g, ' ').replace(/ /g, '\u00a0');
+          if (!shown) continue;
+          const n = el('span', '', { position: 'relative', display: 'inline-block', whiteSpace: 'pre' }, esc(shown), seg);
+          if (isU) units.push({ node: n, key: sg.key, latin: !isCJK(str) }); else others.push({ node: n, after: units.length - 1 });
+          if (isU && latin && parts.length > 1) n.style.marginRight = '0';
+        }
+      });
+      if (ri > 0 && form !== 'vertical') rowEl.style.marginLeft = `${(form === 'stack' ? 1.4 : 0.9) * small * (ri % 2 ? 1 : 0.4)}px`;
+      if (form === 'vertical') rowEl.style.marginLeft = `${0.3 * small}px`;
+      return rowEl;
+    });
+    void rowNodes;
+    // when each unit comes in: the sung times (a count that does not match the line: spread from .25 s)
+    const n = units.length;
+    let TS = Array.isArray(S.times) && S.times.length === n ? S.times.map(Number) : null;
+    if (card0) TS = units.map((_, i) => 0.35 + i * Math.min(0.12, 1.2 / Math.max(1, n)));
+    if (!TS) TS = units.map((_, i) => 0.25 + i * Math.min(0.3, (dur * 0.6) / Math.max(1, n)));
+    const sungEnd = Array.isArray(S.sung) ? +S.sung[1] : TS.length ? TS[TS.length - 1] + 0.6 : 1;
+    // when the words leave: a while after the line is sung, or at the cut (the next line's shot starts on a beat)
+    // (a line sung right up to the next one: it stays whole until its last character is in, then leaves fast)
+    const lastT = TS[TS.length - 1] || 0;
+    const outAt = card0 ? dur - 0.45 : Math.max(Math.min(dur - 0.3, Math.max(sungEnd + 1.2, lastT + 0.8)), Math.min(lastT + 0.45, dur - 0.1));
+    const outLen = card0 ? 0.4 : dur - outAt > 0.6 ? 0.5 : Math.max(0.08, dur - outAt - 0.02);
+    // the label: a second line (a translation), small, in the accent, coming in once the line has started
+    const lab = S.label ? el('div', '', { position: 'relative', marginTop: `${(card0 && !isCJK(String(S.title || '')) ? 0.7 : 0.25) * small}px`,   /* a script title's descenders */ marginLeft: `${0.6 * small}px`, fontFamily: card0 ? FCAPS : isCJK(S.label) ? FSMALL : FLAT,
+      fontSize: `${(card0 ? 0.62 : 0.6) * small}px`, color: card0 ? 'rgba(255,255,255,.85)' : 'var(--accent)', letterSpacing: card0 ? '.4em' : '.04em', opacity: 0.9,
+      writingMode: 'horizontal-tb', whiteSpace: 'nowrap' }, esc(S.label), block) : null;
+    // glows behind the key words
+    const glows = keys.map(() => el('div', 'abs', { left: 0, top: 0, width: '10px', height: '10px', borderRadius: '50%', pointerEvents: 'none', opacity: 0,
+      background: `radial-gradient(circle closest-side, ${GLOW}, transparent)` }));
+    for (const gw of glows) behind.after(gw);
+    // the decoration
+    const DEC = [];
+    if (deco === 'bars') { for (let k = 0; k < 2; k++) DEC.push(el('div', 'abs', { left: 0, top: 0, height: `${(k ? 4 : 9) * u}px`, width: `${(k ? 120 : 170) * u}px`,
+      background: k ? '#fff' : 'var(--accent)', opacity: 0, boxShadow: `0 0 ${12 * u}px ${GLOW}` })); }
+    if (deco === 'dots') for (let k = 0; k < 2; k++) DEC.push(el('div', 'abs', { left: 0, top: 0, width: `${10 * u}px`, height: `${10 * u}px`, borderRadius: '50%', background: '#fff', opacity: 0 }));
+    if (deco === 'chevrons') DEC.push(el('div', 'abs', { left: 0, top: 0, fontFamily: FSMALL, fontSize: `${small * 0.8}px`, color: 'var(--accent)', letterSpacing: '.35em', opacity: 0 }, '‹ ‹ ‹'));
+    if (form === 'quote') { DEC.push(el('div', 'abs', { left: 0, top: 0, fontFamily: FSMALL, fontSize: `${small * 1.4}px`, color: 'var(--accent)', opacity: 0 }, '「'));
+      DEC.push(el('div', 'abs', { left: 0, top: 0, fontFamily: FSMALL, fontSize: `${small * 1.4}px`, color: 'var(--accent)', opacity: 0 }, '」')); }
+    if (form === 'spaced') DEC.push(el('div', 'abs', { left: 0, top: 0, fontFamily: FSMALL, fontSize: `${small * 0.9}px`, color: '#fff', opacity: 0 }, '›'));
+    if (card0) DEC.push(el('div', 'abs', { left: 0, top: 0, height: `${2 * u}px`, width: '0px', background: 'var(--accent)', opacity: 0.9 }));
+    // place: fit the region, centre on pos (or the region's centre, nudged a little each line)
+    let placed = false, bx = 0, by = 0, bw = 0, bh = 0, fitK = 1;
+    const place = () => {
+      placed = true; block.style.transform = 'none';
+      bw = block.offsetWidth; bh = block.offsetHeight;
+      fitK = Math.min(1, (X1 - X0) / Math.max(1, bw), (H * 0.62) / Math.max(1, bh));
+      const P0 = Array.isArray(S.pos) ? [S.pos[0] * W, S.pos[1] * H] : [(X0 + X1) / 2 + (rnd(1) - 0.5) * 0.08 * (X1 - X0), CY + (rnd(2) - 0.5) * 0.08 * H];
+      const hw = bw * fitK / 2, hh = bh * fitK / 2;
+      const cx = clamp(P0[0], X0 + hw, X1 - hw), cy = clamp(P0[1], H * 0.12 + hh, H * 0.88 - hh);
+      bx = cx - bw / 2; by = cy - bh / 2;
+      block.style.left = `${bx.toFixed(1)}px`; block.style.top = `${by.toFixed(1)}px`;
+    };
+    const rel = (node) => { const r = node.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height }; };
+    return (tt) => {
+      if (bgMove) bgMove(tt);
+      if (cardAt) cardAt(tt);
+      if (!placed) place();
+      const p = pulse(tt);
+      const out = clamp((tt - outAt) / outLen);
+      const outE = smooth(out);
+      block.style.transform = `translateY(${(-outE * 18 * u).toFixed(2)}px) scale(${(fitK * (1 + 0.012 * clamp(tt / Math.max(dur, 3)))).toFixed(4)})`;
+      block.style.opacity = (1 - outE).toFixed(3);
+      block.style.filter = outE > 0 ? `blur(${(outE * 10 * u).toFixed(2)}px)` : 'none';
+      units.forEach((q, i) => {
+        const a = TS[i], x = clamp((tt - a + 0.05) / (q.key ? 0.26 : 0.2)), e = ease(x);
+        q.node.style.opacity = x.toFixed(3);
+        if (q.key) {
+          const b = back(x), land = tt >= a ? Math.exp(-(tt - a) / 0.3) : 0;
+          q.node.style.transform = `translateY(${((1 - e) * 0.12).toFixed(3)}em) scale(${(1.45 - 0.45 * b).toFixed(4)})`;
+          q.node.style.filter = x < 1 ? `blur(${((1 - e) * 0.08).toFixed(3)}em)` : 'none';
+          q.node.style.textShadow = `0 0 ${(0.15 + 0.25 * land + 0.12 * p).toFixed(3)}em ${GLOW}, 0 2px 14px rgba(0,0,0,.35)`;
+        } else {
+          q.node.style.transform = `translateY(${((1 - e) * 0.35).toFixed(3)}em)`;
+          q.node.style.filter = x < 1 ? `blur(${((1 - e) * 0.12).toFixed(3)}em)` : 'none';
+        }
+      });
+      for (const o of others) { const a = o.after >= 0 ? TS[o.after] + 0.05 : TS[0] || 0; o.node.style.opacity = clamp((tt - a) / 0.2).toFixed(3); }
+      if (lab) { const a = (TS[0] || 0.3) + (card0 ? 0.9 : 0.5); const x = ease(clamp((tt - a) / 0.6)); lab.style.opacity = (0.9 * x).toFixed(3); lab.style.transform = `translateX(${((1 - x) * -24 * u).toFixed(1)}px)`; }
+      // glows behind the key words: in with the word, breathing on the beats
+      keys.forEach((k, i) => { const r = rel(k), sz = Math.max(r.w, r.h) * 2.1, first = units.findIndex((q) => k.contains(q.node));
+        const a = first >= 0 ? TS[first] : 0, x = ease(clamp((tt - a) / 0.5));
+        Object.assign(glows[i].style, { width: `${sz}px`, height: `${sz}px`, left: `${(r.x + r.w / 2 - sz / 2).toFixed(1)}px`, top: `${(r.y + r.h / 2 - sz / 2).toFixed(1)}px`,
+          opacity: ((0.38 + 0.18 * p) * x * (1 - outE)).toFixed(3), transform: `scale(${(1 + 0.08 * p).toFixed(3)})` }); });
+      // the decoration, placed by the words
+      if (DEC.length) {
+        const br = rel(block), first = TS[0] || 0.25, lastT = TS[TS.length - 1] || first;
+        const vis = (a) => clamp((tt - a) / 0.3) * (1 - outE);
+        // bars after the words, or under them when the frame has no room on the right
+        const roomR = W - (br.x + br.w) > 200 * u;
+        if (deco === 'bars') DEC.forEach((d, k) => { const a = first + 0.15 + k * 0.12, x = ease(clamp((tt - a) / 0.35));
+          d.style.left = `${((roomR ? br.x + br.w + 18 * u : br.x + br.w - 170 * u) - (1 - x) * 60 * u).toFixed(1)}px`;
+          d.style.top = `${(roomR ? br.y + br.h * (0.62 + k * 0.08) : br.y + br.h + (10 + 14 * k) * u).toFixed(1)}px`;
+          d.style.opacity = (vis(a) * (k ? 0.8 : 0.95)).toFixed(3); d.style.clipPath = `inset(0 ${((1 - x) * 100).toFixed(1)}% 0 0)`; });
+        if (deco === 'dots') DEC.forEach((d, k) => { const a = first - 0.05 + k * Math.max(0.1, lastT - first);
+          d.style.left = `${(k ? br.x + br.w + 26 * u : br.x - 36 * u).toFixed(1)}px`; d.style.top = `${(br.y + br.h / 2 - 5 * u).toFixed(1)}px`; d.style.opacity = vis(a).toFixed(3); });
+        if (deco === 'chevrons') { const d = DEC[0]; d.style.left = `${(roomR ? br.x + br.w + 20 * u : br.x).toFixed(1)}px`;
+          d.style.top = `${(roomR ? br.y + br.h * 0.5 - d.offsetHeight / 2 : br.y + br.h + 8 * u).toFixed(1)}px`;
+          const k = BT.filter(([b]) => b >= first && b <= tt).length; d.textContent = '‹ '.repeat(clamp(k + 1, 1, 3)).trim(); d.style.opacity = vis(first + 0.1).toFixed(3); }
+        if (form === 'quote') { const [o, c] = DEC.slice(-2); o.style.left = `${(br.x - o.offsetWidth - 6 * u).toFixed(1)}px`; o.style.top = `${(br.y - o.offsetHeight * 0.35).toFixed(1)}px`;
+          c.style.left = `${(br.x + br.w + 6 * u).toFixed(1)}px`; c.style.top = `${(br.y + br.h - c.offsetHeight * 0.65).toFixed(1)}px`; o.style.opacity = vis(first - 0.1).toFixed(3); c.style.opacity = vis(lastT).toFixed(3); }
+        if (form === 'spaced') { const d = DEC[DEC.length - 1]; d.style.left = `${(br.x - d.offsetWidth - 22 * u).toFixed(1)}px`; d.style.top = `${(br.y + br.h / 2 - d.offsetHeight / 2).toFixed(1)}px`; d.style.opacity = vis(first - 0.1).toFixed(3); }
+        if (card0) { const d = DEC[DEC.length - 1], x = ease(clamp((tt - 0.6) / 0.8)); d.style.left = `${(br.x + br.w / 2 - x * br.w * 0.45).toFixed(1)}px`;
+          d.style.width = `${(x * br.w * 0.9).toFixed(1)}px`; d.style.top = `${(br.y + br.h + 18 * u).toFixed(1)}px`; d.style.opacity = (0.9 * (1 - outE)).toFixed(3); }
+      }
+    };
+  };
+
   // the slow push-in (PUSH above) for the one-by-one layouts
   for (const name of ['list', 'timeline', 'chart', 'line', 'steps']) {
     const make = L[name];
@@ -1704,6 +2029,7 @@
     else if (TR === 'blur') moving.style.filter = p < 1 ? `blur(${(1 - p) * 18 * u}px)` : 'none';
   };
   const fams = ['"Smiley Sans"', '"LXGW WenKai"', '"Ma Shan Zheng"', '"ZCOOL KuaiLe"', '"ZCOOL QingKe HuangYou"'];
+  if (S.layout === 'lyric') fams.push('"Pacifico"', '"Bebas Neue"');
   window.__ready = Promise.all([
     ...imgs.map((i) => (i.complete ? Promise.resolve() : new Promise((r) => { i.onload = i.onerror = r; }))),
     ...fams.map((f) => document.fonts.load(`700 64px ${f}`, '字').catch(() => null)),

@@ -1,0 +1,335 @@
+{
+ "canvas": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30
+ },
+ "style": "pop",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Serena",
+  "language": "Chinese",
+  "off": true
+ },
+ "gap": 0,
+ "subtitles": {
+  "on": false,
+  "max_chars": 14
+ },
+ "sfx": {
+  "on": false,
+  "volume": 1.0
+ },
+ "export": {
+  "loudness": -14
+ },
+ "look": {
+  "name": "动态歌词",
+  "base": "pop",
+  "colors": {
+   "bg": "#3b2a2e",
+   "fg": "#fff7ee",
+   "accent": "#ffc46b",
+   "accent2": "#ff8a6b",
+   "muted": "rgba(255,247,238,.7)"
+  },
+  "fonts": {
+   "title": "brush",
+   "body": "serif",
+   "number": "serif"
+  },
+  "background": {
+   "kind": "solid",
+   "color": "#3b2a2e"
+  },
+  "transition": "cut",
+  "lyric": {
+   "card": "left",
+   "fonts": {
+    "big": "brush",
+    "small": "serif",
+    "latin": "script",
+    "caps": "caps"
+   },
+   "glow": "#ffb067",
+   "blur": 0.045,
+   "dim": 0.15,
+   "tint": 0.55
+  }
+ },
+ "template": "lyric-mv",
+ "schema": "viralfactory/explainer/v1",
+ "title": "Afterglow",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "lyric",
+   "form": "title",
+   "title": "Afterglow",
+   "label": "Josh Woodward",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Rainbow_over_trees_(26559374099).jpg",
+    "license": "CC BY 2.0",
+    "credit": "Freddy Fehmarn / Wikimedia Commons / CC BY 2.0"
+   },
+   "credit": "Freddy Fehmarn / Wikimedia Commons / CC BY 2.0"
+  },
+  {
+   "id": "s02",
+   "layout": "lyric",
+   "line": "**Rainbow**, waiting by my window",
+   "sung": [
+    5.2,
+    9.1
+   ],
+   "words": [
+    5.2,
+    6.88,
+    7.24,
+    7.42,
+    7.6
+   ],
+   "cut": 5.06,
+   "form": "script",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Rainbow_over_trees_(26559374099).jpg",
+    "license": "CC BY 2.0",
+    "credit": "Freddy Fehmarn / Wikimedia Commons / CC BY 2.0"
+   },
+   "credit": "Freddy Fehmarn / Wikimedia Commons / CC BY 2.0"
+  },
+  {
+   "id": "s03",
+   "layout": "lyric",
+   "line": "**Rainbow**, singing at my door",
+   "sung": [
+    10.04,
+    14.0
+   ],
+   "words": [
+    10.04,
+    11.12,
+    11.72,
+    12.2,
+    12.68
+   ],
+   "cut": 9.9,
+   "form": "spaced",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Rainbow_over_trees_(26559374099).jpg",
+    "license": "CC BY 2.0",
+    "credit": "Freddy Fehmarn / Wikimedia Commons / CC BY 2.0"
+   },
+   "credit": "Freddy Fehmarn / Wikimedia Commons / CC BY 2.0"
+  },
+  {
+   "id": "s04",
+   "layout": "lyric",
+   "line": "And the Georgia pines and **dandelions** | are bobbing in the careless summer **breeze**",
+   "sung": [
+    14.4,
+    20.7
+   ],
+   "words": [
+    14.4,
+    14.64,
+    14.88,
+    15.42,
+    15.78,
+    16.35,
+    16.92,
+    17.28,
+    17.69,
+    18.1,
+    18.34,
+    19.12,
+    19.84
+   ],
+   "cut": 14.18,
+   "image": "media/s04.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Meadows_above_Les_Diablerets.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Sabol / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Peter Sabol / Wikimedia Commons / CC BY-SA 4.0",
+   "form": "mix"
+  },
+  {
+   "id": "s05",
+   "layout": "lyric",
+   "line": "**Sunshine**, skipping on the sidewalk",
+   "sung": [
+    24.44,
+    27.9
+   ],
+   "words": [
+    24.44,
+    26.22,
+    26.64,
+    26.76,
+    27.3
+   ],
+   "cut": 24.19,
+   "image": "media/s05.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Brick_sidewalk_along_building_facade_at_square_Mr._Visseplein;_free_photo_Amsterdam,_Fons_Heijnsbroek,_10-2022.jpg",
+    "license": "CC0",
+    "credit": "Fons Heijnsbroek / Wikimedia Commons / CC0"
+   },
+   "form": "script"
+  },
+  {
+   "id": "s06",
+   "layout": "lyric",
+   "line": "**Sunshine**, but not as bright as **you**",
+   "sung": [
+    29.4,
+    33.5
+   ],
+   "words": [
+    29.4,
+    30.02,
+    30.64,
+    30.94,
+    31.24,
+    31.66,
+    32.08
+   ],
+   "cut": 29.15,
+   "form": "stack",
+   "image": "media/s05.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Brick_sidewalk_along_building_facade_at_square_Mr._Visseplein;_free_photo_Amsterdam,_Fons_Heijnsbroek,_10-2022.jpg",
+    "license": "CC0",
+    "credit": "Fons Heijnsbroek / Wikimedia Commons / CC0"
+   }
+  },
+  {
+   "id": "s07",
+   "layout": "lyric",
+   "line": "When you shattered free, you blinded me, | and now I'm seeing **stars** around my head",
+   "sung": [
+    33.82,
+    40.8
+   ],
+   "words": [
+    33.82,
+    34.04,
+    34.34,
+    34.82,
+    35.18,
+    35.54,
+    35.9,
+    36.2,
+    36.5,
+    36.86,
+    37.22,
+    37.64,
+    38.22,
+    38.58,
+    39.18
+   ],
+   "cut": 33.58,
+   "form": "mix",
+   "backdrop": "stars"
+  },
+  {
+   "id": "s08",
+   "layout": "lyric",
+   "line": "And it's all I **know**",
+   "sung": [
+    43.0,
+    47.1
+   ],
+   "words": [
+    43.0,
+    43.54,
+    43.96,
+    45.34,
+    46.22
+   ],
+   "cut": 42.66,
+   "video": "media/s08.webm",
+   "image": "media/s08.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:2011-11-20_17-15-27-timelapse-clouds-belfort-47.651795-6.846655.ogv",
+    "license": "CC BY 3.0",
+    "credit": "Thomas Bresson / Wikimedia Commons / CC BY 3.0"
+   },
+   "credit": "Thomas Bresson / Wikimedia Commons / CC BY 3.0",
+   "form": "stack",
+   "video_start": 62.0
+  },
+  {
+   "id": "s09",
+   "layout": "lyric",
+   "line": "You're the **afterglow**",
+   "sung": [
+    48.02,
+    52.1
+   ],
+   "words": [
+    48.02,
+    48.5,
+    49.46
+   ],
+   "cut": 47.77,
+   "form": "script",
+   "image": "media/s08.jpg",
+   "video": "media/s08.webm",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:2011-11-20_17-15-27-timelapse-clouds-belfort-47.651795-6.846655.ogv",
+    "license": "CC BY 3.0",
+    "credit": "Thomas Bresson / Wikimedia Commons / CC BY 3.0"
+   },
+   "credit": "Thomas Bresson / Wikimedia Commons / CC BY 3.0",
+   "video_start": 62.0
+  },
+  {
+   "id": "s10",
+   "layout": "lyric",
+   "line": "That never **fades**",
+   "sung": [
+    52.56,
+    53.87
+   ],
+   "words": [
+    52.56,
+    52.98,
+    53.52
+   ],
+   "cut": 52.35,
+   "form": "spaced",
+   "image": "media/s08.jpg",
+   "video": "media/s08.webm",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:2011-11-20_17-15-27-timelapse-clouds-belfort-47.651795-6.846655.ogv",
+    "license": "CC BY 3.0",
+    "credit": "Thomas Bresson / Wikimedia Commons / CC BY 3.0"
+   },
+   "credit": "Thomas Bresson / Wikimedia Commons / CC BY 3.0",
+   "video_start": 62.0,
+   "deco": "none"
+  }
+ ],
+ "song": {
+  "src": "media/song/song.mp3",
+  "lyrics": "media/song/lyrics.txt",
+  "title": "Afterglow",
+  "artist": "Josh Woodward",
+  "credit": "Afterglow — Josh Woodward (joshwoodward.com) / CC BY 4.0",
+  "times": "media/song/song.times.json",
+  "bpm": 99.25,
+  "start": 2.0,
+  "end": 58.0,
+  "fade": 3.0,
+  "cover": "media/s02.jpg",
+  "license": "CC BY 4.0",
+  "source": {
+   "page": "https://www.joshwoodward.com/song/Afterglow",
+   "license": "CC BY 4.0"
+  }
+ }
+}

@@ -52,6 +52,11 @@ FONT_FILES = {
                                 "OFL-ZCOOLKuaiLe.txt", "https://github.com/google/fonts/raw/main/ofl/zcoolkuaile/OFL.txt"),
     "ZCOOLQingKeHuangYou-Regular.ttf": ("https://github.com/google/fonts/raw/main/ofl/zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular.ttf",
                                         "OFL-ZCOOLQingKeHuangYou.txt", "https://github.com/google/fonts/raw/main/ofl/zcoolqingkehuangyou/OFL.txt"),
+    # Latin faces of the lyric layout (a script and condensed caps)
+    "Pacifico-Regular.ttf": ("https://github.com/google/fonts/raw/main/ofl/pacifico/Pacifico-Regular.ttf",
+                             "OFL-Pacifico.txt", "https://github.com/google/fonts/raw/main/ofl/pacifico/OFL.txt"),
+    "BebasNeue-Regular.ttf": ("https://github.com/google/fonts/raw/main/ofl/bebasneue/BebasNeue-Regular.ttf",
+                              "OFL-BebasNeue.txt", "https://github.com/google/fonts/raw/main/ofl/bebasneue/OFL.txt"),
 }
 AGENT_DIRS = {"claude": Path.home() / ".claude" / "skills",
               "codex": Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "skills",
