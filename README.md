@@ -18,7 +18,7 @@ ViralFactory gives your coding agent a set of **video skills**. Pick one, hand i
 
 ## Skills
 
-A skill is one kind of video: its look, voice, pace and structure, with example films, in a folder of its own. ViralFactory comes with nine. The eight explainers need nothing but an ordinary computer. Click a skill's name or picture to open its page and example films.
+A skill is one kind of video: its look, voice, pace and structure, with example films, in a folder of its own. ViralFactory comes with ten. The nine explainers need nothing but an ordinary computer. Click a skill's name or picture to open its page and example films.
 
 <table>
 <tr>
@@ -37,9 +37,13 @@ A skill is one kind of video: its look, voice, pace and structure, with example 
 <td width="50%" valign="top"><a href="skills/viralfactory/skills/history-film/DESCRIPTION.md"><img src="docs/assets/readme/skills/history-film.webp" alt="History Film examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/history-film/DESCRIPTION.md">History Film</a></b><br>Little-known facts about a historical figure, over classical paintings in a carved-wood film frame.<br><sub>Portrait</sub></td>
 <td width="50%" valign="top"><a href="skills/viralfactory/skills/study-notes/DESCRIPTION.md"><img src="docs/assets/readme/skills/study-notes.webp" alt="Study Notes examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/study-notes/DESCRIPTION.md">Study Notes</a></b><br>A method, explained like a page from a notebook.<br><sub>Portrait or 3:4</sub></td>
 </tr>
+<tr>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/what-if/DESCRIPTION.md"><img src="docs/assets/readme/skills/what-if.webp" alt="What If examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/what-if/DESCRIPTION.md">What If</a></b><br>One impossible change, followed day by day in flat cartoon scenes. No voice: captions over music.<br><sub>Landscape</sub></td>
+<td width="50%" valign="top"></td>
+</tr>
 </table>
 
-[**Recast**](skills/viralfactory/skills/recast/DESCRIPTION.md), the ninth, keeps a clip's shots, timing, camera and sound and puts your own characters in it. It needs a video model, on your own GPU or hosted, and shows you the plan and the price before anything is spent. Use it only on footage you own or may use. [How a recast is made](skills/viralfactory/types/recast/README.md).
+[**Recast**](skills/viralfactory/skills/recast/DESCRIPTION.md), the tenth, keeps a clip's shots, timing, camera and sound and puts your own characters in it. It needs a video model, on your own GPU or hosted, and shows you the plan and the price before anything is spent. Use it only on footage you own or may use. [How a recast is made](skills/viralfactory/types/recast/README.md).
 
 **Your own.** Any skill you make sits in the list beside these. See [Make your own skill](#make-your-own-skill).
 
@@ -146,7 +150,7 @@ Your own first. Then Wikimedia Commons, which also holds NASA's public-domain ar
 
 ## Credits and licence
 
-The example films use pictures and clips from Wikimedia Commons and NASA under their stated licences, music by Kevin MacLeod (incompetech.com, CC BY) and CC0 sound effects; every source is listed on the [project page](https://haojingchen.github.io/ViralFactory/) and in each film. Headings on the project page use a subset of [Smiley Sans](https://github.com/atelier-anchor/smiley-sans) (SIL OFL 1.1); the fonts in the films are listed with their licences in [types/explainer/fonts](skills/viralfactory/types/explainer/fonts).
+The example films use pictures and clips from Wikimedia Commons and NASA under their stated licences, music by Kevin MacLeod (incompetech.com, CC BY) and CC0 sound effects; the What If scenes use icons from [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (Microsoft, MIT); every source is listed on the [project page](https://haojingchen.github.io/ViralFactory/) and in each film. Headings on the project page use a subset of [Smiley Sans](https://github.com/atelier-anchor/smiley-sans) (SIL OFL 1.1); the fonts in the films are listed with their licences in [types/explainer/fonts](skills/viralfactory/types/explainer/fonts).
 
 Recast only footage you own or have permission to use. ViralFactory does not remove watermarks, logos or platform marks: a mark in a clip stays in the result.
 

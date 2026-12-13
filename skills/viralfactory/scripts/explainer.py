@@ -55,6 +55,9 @@ explainer.json (format and layouts: types/explainer/README.md):
    "theme": {"accent": "#ff5a1f"},          optional: override the style's colours (bg, fg, accent, accent2)
    "brand": "每日快报", "date": "3月8日",    shown by the news style's header (no date unless set)
    "voice": {"mode": "preset", "speaker": "Serena", "instruct": "", "language": "Chinese"},
+                                            "off": true: no voice; the subtitles carry the script over
+                                            the music, each line up for as long as it takes to read
+                                            (read_cps 5.5 characters a second, read_min 1.6 s)
                                             the voice is levelled to -14 LUFS unless voice.loudness says otherwise
    "gap": 0.25,
    "subtitles": {"on": true, "max_chars": 14, "digits": true, "style": {...editor text style...}},
@@ -112,6 +115,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SKILL = HERE.parent
 LAYOUT = SKILL / "types" / "explainer" / "layout.html"
+SCENE_JS = SKILL / "types" / "explainer" / "scene.js"
 RENDER = SKILL / "runners" / "render_html" / "render.cjs"
 TRANSCRIBE = SKILL / "runners" / "transcribe.py"
 SPEECH_TIMES = SKILL / "runners" / "speech_times.py"
@@ -123,13 +127,14 @@ import project as P  # noqa: E402
 import skills as K  # noqa: E402
 import voice as V  # noqa: E402
 import cn_digits as CN  # noqa: E402
+import icons as IC  # noqa: E402
 
 SCHEMA = "viralfactory/explainer/v1"
 NEEDS = {"cover": ["title"], "photo": ["image"], "number": ["number"], "quote": ["title"],
          "list": ["title", "bullets"], "split": ["image", "title"], "headline": ["title"],
          "compare": ["items"], "rank": ["rank", "title"], "timeline": ["items"], "chart": ["items"],
          "keyword": ["title"], "grid": ["items"], "qa": ["title", "label"], "tier": ["items"],
-         "line": ["items"], "steps": [], "route": ["items"]}
+         "line": ["items"], "steps": [], "route": ["items"], "scene": []}
 MOST_ITEMS = {"timeline": 6, "chart": 6, "steps": 6, "line": 8, "route": 10}   # what fits on one page
 STYLES = ("pop", "news", "paper", "neon", "bold", "minimal", "cinema")
 # subtitle look per style (editor text style; size is set by sub_style)
@@ -402,6 +407,10 @@ def check(root: Path, doc: dict) -> list[str]:
     loud = (doc.get("voice") or {}).get("loudness")
     if loud is not None and not (isinstance(loud, (int, float)) and not isinstance(loud, bool) and -30 <= loud <= -8):
         probs.append("voice.loudness must be LUFS from -30 to -8 (short videos play at about -14)")
+    if "off" in (doc.get("voice") or {}) and not isinstance(doc["voice"]["off"], bool):
+        probs.append("voice.off must be true or false (true: no voice; the subtitles carry the words, over the music)")
+    if silent(doc) and not (doc.get("music") or {}).get("src"):
+        probs.append("voice.off: a video without a voice needs music (vf music DIR QUERY, then --pick N)")
     if not isinstance(doc["subtitles"].get("digits", True), bool):
         probs.append("subtitles.digits must be true or false (false: numbers in the subtitles as the voice says them)")
     probs += music_problems(root, doc.get("music"))
@@ -458,6 +467,10 @@ def check(root: Path, doc: dict) -> list[str]:
                     probs.append(f"{w}: tier item {it.get('label')!r} needs a tier (one of {names} or its index)")
         if not str(s.get("line", "")).strip() and not s.get("duration"):
             probs.append(f"{w}: no line, so it needs a duration")
+        if lay == "scene":
+            probs += scene_problems(root, s, w)
+        if s.get("hud") not in (None, False) and not hud_rows(s.get("hud")):
+            probs.append(f'{w}: hud is a list of rows, [["第 3 天"…]] as [label, value] or {{"label", "value"}}; false hides it')
         sec = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool) and x >= 0
         if any(isinstance(it, dict) and "at" in it and not sec(it["at"]) for it in s.get("items") or []):
             probs.append(f"{w}: an item's `at` is when it comes up, in seconds into the shot (0 or more)")
@@ -495,7 +508,7 @@ def voice_cfg(root: Path, doc: dict) -> dict:
     vdir.mkdir(exist_ok=True)
     lines = [{"id": s["id"], "text": spoken(s["line"]), "pause_after": s.get("pause_after", doc["gap"]),
               **({"span": s["span"]} if s.get("span") else {})}
-             for s in doc["shots"] if str(s.get("line", "")).strip()]
+             for s in doc["shots"] if str(s.get("line", "")).strip() and not silent(doc)]
     v = dict(doc["voice"])
     if v.get("loudness") is None:     # levelled anyway: a voice-over as made plays far too quiet (-20 to -26 LUFS)
         v["loudness"] = VOICE_LOUDNESS
@@ -504,7 +517,22 @@ def voice_cfg(root: Path, doc: dict) -> dict:
     return V.load(root) if lines else cfg
 
 
+def silent(doc: dict) -> bool:
+    """voice.off: no voice at all; each line is shown as subtitles for as long as it takes to read, over the music."""
+    return (doc.get("voice") or {}).get("off") is True
+
+
+def read_time(doc: dict, line: str) -> float:
+    """How long a line stays up without a voice: its characters at voice.read_cps a second (default 5.5), plus
+    0.4 s, at least voice.read_min (1.6)."""
+    v = doc.get("voice") or {}
+    n = len(re.sub(r"\W", "", re.sub(r"\*\*", "", spoken(line))))
+    return round(max(float(v.get("read_min", 1.6)), n / float(v.get("read_cps", 5.5)) + 0.4), 3)
+
+
 def voice(root: Path, doc: dict, via: str | None) -> None:
+    if silent(doc):
+        return
     if voice_cfg(root, doc)["lines"]:
         V.make(root, via, False)
 
@@ -519,6 +547,12 @@ def line_audio(root: Path) -> dict:
 # ---------------------------------------------------------------- render
 
 def shot_timing(doc: dict, s: dict, audio: dict) -> tuple[float, dict | None]:
+    if silent(doc):
+        line = spoken(s.get("line", ""))
+        if not line.strip():
+            return float(s.get("duration", 3)), None
+        d = float(s["duration"]) if s.get("duration") else read_time(doc, s["line"])
+        return round(d, 3), {"id": s["id"], "text": line, "duration": d, "file": None}
     a = audio.get(s["id"])
     if a and a["text"].strip() == spoken(s.get("line", "")).strip():
         return round(a["duration"] + float(s.get("pause_after", doc["gap"])), 3), a
@@ -738,10 +772,102 @@ def reveal_times(doc: dict, s: dict, dur: float, heard: dict | None = None) -> l
     return [round(max(0.0, x), 2) for x in t]
 
 
+SCENE_SETS = ("plain", "room", "shop", "office", "lab", "city", "street", "field", "sea", "night", "sunset", "space", "control")
+SCENE_POSES = ("stand", "walk", "run", "point", "cheer", "think", "phone", "wave", "shrug", "sit", "sad", "carry")
+SCENE_TAGS = ("tag", "price", "sticker", "label", "sign", "badge", "big", "strike")
+
+
+def doc_voice_off(root: Path) -> bool:
+    try:
+        return silent(json.loads((root / "explainer.json").read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        return False
+
+
+def prop_file(root: Path, pr: dict) -> Path | None:
+    """A scene prop's picture: a file in the project (`image`), or a flat icon by name (`icon`, written to
+    media/icons/ the first time)."""
+    if pr.get("image"):
+        f = root / pr["image"]
+        return f if f.is_file() else None
+    try:
+        return IC.get(str(pr.get("icon", "")), root)
+    except (KeyError, OSError, ValueError):
+        return None
+
+
+def scene_problems(root: Path, s: dict, w: str) -> list[str]:
+    probs = []
+    num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
+    if s.get("set", "plain") not in SCENE_SETS:
+        probs.append(f"{w}: set must be one of {', '.join(SCENE_SETS)}")
+    for p in s.get("people") or []:
+        if not isinstance(p, dict) or not num(p.get("x", 0.5)) and "x0" not in p:
+            probs.append(f"{w}: every person needs x (0–1, where they stand)")
+        elif p.get("pose", "stand") not in SCENE_POSES:
+            probs.append(f"{w}: pose {p.get('pose')!r} must be one of {', '.join(SCENE_POSES)}")
+    for pr in s.get("props") or []:
+        if not isinstance(pr, dict) or not (pr.get("icon") or pr.get("image")):
+            probs.append(f"{w}: a prop needs an icon (icons.py search WORD) or an image")
+        elif pr.get("icon"):
+            try:
+                ok = IC.exists(str(pr["icon"]))
+            except Exception as e:          # no network the first time
+                probs.append(f"{w}: the icon set is not here yet ({e}); it is fetched once, online")
+                break
+            if not ok:
+                hint = IC.search(str(pr["icon"]).split("-")[:1], 6)
+                probs.append(f"{w}: no icon {pr['icon']!r}" + (f"; near: {', '.join(hint)}" if hint else "; icons.py search WORD"))
+        elif not (root / pr["image"]).is_file():
+            probs.append(f"{w}: prop image {pr['image']} not found")
+    for t in s.get("tags") or []:
+        if not isinstance(t, dict) or t.get("kind", "tag") not in SCENE_TAGS:
+            probs.append(f"{w}: a tag's kind must be one of {', '.join(SCENE_TAGS)}")
+    sc = s.get("screen")
+    if sc is not None and not isinstance(sc, dict):
+        probs.append(f'{w}: screen is {{"title", "note", "value", "from", "label"}}')
+    if not any(s.get(k) for k in ("people", "props", "tags", "screen", "title")) and s.get("set", "plain") == "plain":
+        probs.append(f"{w}: an empty scene; give it a set, people, props, tags, a screen or a title")
+    return probs
+
+
+def hud_rows(h) -> list[list]:
+    if not isinstance(h, list):
+        return []
+    rows = []
+    for r in h:
+        if isinstance(r, (list, tuple)) and len(r) >= 2:
+            rows.append([str(r[0]), str(r[1])] + ([str(r[2])] if len(r) > 2 and r[2] else []))
+        elif isinstance(r, dict) and r.get("value") not in (None, ""):
+            rows.append([str(r.get("label", "")), str(r["value"])] + ([str(r["color"])] if r.get("color") else []))
+    return rows
+
+
+def hud_of(doc: dict, s: dict) -> tuple[list, list]:
+    """The counter panel a shot shows: its own `hud`, else the last one before it (it stays up until a shot says
+    `"hud": false`); and each row's value in the shot before, for the number to count up from."""
+    shots = doc["shots"]
+    k = next((i for i, x in enumerate(shots) if x["id"] == s["id"]), 0)
+    def at(i):
+        for j in range(i, -1, -1):
+            h = shots[j].get("hud")
+            if h is False:
+                return []
+            if h:
+                return hud_rows(h)
+        return []
+    cur = at(k)
+    if not cur:
+        return [], []
+    prev = {r[0]: r[1] for r in at(k - 1)} if k else {}
+    return cur, [prev.get(r[0]) for r in cur] if prev else []
+
+
 def shot_data(root: Path, doc: dict, s: dict, dur: float, heard: dict | None = None) -> dict:
     """What layout.html draws the shot from; `heard`: its line's speech times (speech_times), for when its items come up."""
     keys = ("layout", "kicker", "title", "number", "label", "bullets", "focus", "motion", "credit", "size",
-            "items", "rank", "active", "unit", "tiers", "transition", "zoom")
+            "items", "rank", "active", "unit", "tiers", "transition", "zoom",
+            "set", "sign", "planet", "people", "tags", "screen", "title_y", "title_at")
     shot = {k: json.loads(json.dumps(s[k])) for k in keys if s.get(k) not in (None, "", [])}
     shot["layout"] = s.get("layout", "photo")
     shot["duration"] = dur
@@ -757,6 +883,13 @@ def shot_data(root: Path, doc: dict, s: dict, dur: float, heard: dict | None = N
     for it in shot.get("items") or []:
         if it.get("image"):
             it["image"] = str((root / it["image"]).resolve())
+    if shot["layout"] == "scene" and s.get("props"):
+        shot["props"] = [{**pr, "src": str(prop_file(root, pr).resolve())} for pr in s["props"] if isinstance(pr, dict) and prop_file(root, pr)]
+    hud, hud_from = hud_of(doc, s)
+    if hud:
+        shot["hud"] = hud
+        if hud_from:
+            shot["hud_from"] = hud_from
     data = {"w": doc["canvas"]["w"], "h": doc["canvas"]["h"], "style": base_style(doc), "theme": doc.get("theme") or {},
             "brand": doc.get("brand", ""), "date": doc.get("date", ""), "count": len(doc["shots"]), "shot": shot}
     look = resolved_look(root, doc)
@@ -814,6 +947,8 @@ def clip_frames(root: Path, doc: dict, s: dict, dur: float, dest: Path, at: floa
 def render_key(data: dict, files: list[Path], fps: int) -> str:
     h = hashlib.sha1()
     h.update(LAYOUT.read_bytes())
+    if (data.get("shot") or {}).get("layout") == "scene":
+        h.update(SCENE_JS.read_bytes())
     h.update(json.dumps([data, fps], sort_keys=True, ensure_ascii=False).encode())
     for f in files:
         if f and f.exists():
@@ -884,7 +1019,7 @@ def draw(root: Path, doc: dict, s: dict, dur: float, heard: dict | None = None) 
 
 def render_one(root: Path, doc: dict, s: dict, audio: dict, heard: dict | None = None) -> tuple[str, str, bool]:
     dur, a = shot_timing(doc, s, audio)
-    afile = root / a["file"] if a else None
+    afile = root / a["file"] if a and a.get("file") else None
     heard = heard if heard is not None else heard_of(root, a)
     data, key, vkey = shot_keys(root, doc, s, dur, afile, heard)
     rdir = root / "render"
@@ -929,7 +1064,7 @@ def note_finished(root: Path, doc: dict) -> None:
         if str(s.get("line", "")).strip() and not (a and a["text"].strip() == spoken(s["line"]).strip()):
             continue
         dur, a = shot_timing(doc, s, audio)
-        data, key, vkey = shot_keys(root, doc, s, dur, root / a["file"] if a else None, heard_of(root, a))
+        data, key, vkey = shot_keys(root, doc, s, dur, root / a["file"] if a and a.get("file") else None, heard_of(root, a))
         if (root / "render" / f"{s['id']}-{key}.mp4").exists():
             note_pictures(root / "render" / f"{s['id']}-{key}.json", data, vkey)
 
@@ -941,7 +1076,7 @@ def resounded(root: Path, doc: dict, s: dict, audio: dict) -> bool:
         dur, a = shot_timing(doc, s, audio)
     except SystemExit:
         return False
-    if not a:
+    if not a or not a.get("file"):
         return False
     _, key, vkey = shot_keys(root, doc, s, dur, root / a["file"], heard_of(root, a))
     rdir = root / "render"
@@ -990,7 +1125,7 @@ def early_duration(root: Path, doc: dict, s: dict, v: dict) -> float | None:
     """A shot's length from its line as voiced so far (None: not voiced yet). It is what the timeline will
     say: the levelling that comes after changes the loudness, not the length."""
     line = spoken(s.get("line", ""))
-    if not line.strip():
+    if not line.strip() or silent(doc):
         return shot_timing(doc, s, {})[0]
     said = said_wav(root, s, v)
     if said is None:
@@ -1155,6 +1290,8 @@ def music_volume(root: Path, m: dict, entry: dict, total: float = 0.0) -> float:
     level of the voice, against the 30th percentile of the music's), so a study's suggestion lands."""
     if m.get("volume") is not None:
         return round(float(m["volume"]), 3)
+    if (doc_voice_off(root)):
+        return 1.0                 # no voice: the music is the sound; the export levels the whole film
     said = said_levels(root)
     start = float(m.get("start", 0))
     music = sorted(level_frames(root / entry["path"], start, total or None))
@@ -1483,8 +1620,9 @@ def still(root: Path, doc: dict, sid: str, at: float | None) -> Path:
     s = next((x for x in doc["shots"] if x["id"] == sid), None)
     if not s:
         sys.exit(f"error: no shot {sid}")
-    dur, a = shot_timing(doc, s, line_audio(root)) if str(s.get("line", "")).strip() and line_audio(root) else (float(s.get("duration", 3)), None)
-    data = shot_data(root, doc, s, dur, speech_times(root, {sid: a}, note=False).get(sid) if a else None)
+    dur, a = shot_timing(doc, s, line_audio(root)) if str(s.get("line", "")).strip() and (line_audio(root) or silent(doc)) \
+        else (float(s.get("duration", 3)), None)
+    data = shot_data(root, doc, s, dur, speech_times(root, {sid: a}, note=False).get(sid) if a and a.get("file") else None)
     rdir = root / "render"
     rdir.mkdir(exist_ok=True)
     dfile, out = rdir / f"still-{sid}.json", rdir / f"still-{sid}.jpg"
@@ -1633,7 +1771,7 @@ def times_file(f: Path) -> tuple[Path, Path]:
 
 def heard_of(root: Path, a: dict | None) -> dict | None:
     """A line's speech times as speech_times left them (None: not timed)."""
-    tj = times_file(root / a["file"])[0] if a else None
+    tj = times_file(root / a["file"])[0] if a and a.get("file") else None
     try:
         return json.loads(tj.read_text(encoding="utf-8")) if tj and tj.exists() else None
     except (OSError, ValueError):
@@ -1768,7 +1906,7 @@ def write_project(root: Path, doc: dict, rendered: dict, jobs: int = 3) -> Path:
         except SystemExit:
             drawn = dur
         placed.append((s, round(t, 4), dur, reveal_times(doc, s, drawn, heard.get(s["id"]))))
-        a = audio.get(s["id"])
+        a = shot_timing(doc, s, audio)[1] if silent(doc) else audio.get(s["id"])
         elements.append({"id": s["id"], "type": "video", "name": f"第 {n} 镜", "mediaId": mid, "startTime": round(t, 4),
                          "duration": dur, "trimStart": 0.0, "trimEnd": 0.0, "volume": 1.0,
                          "origin": {"shot": s["id"], "type": "explainer", "layout": s.get("layout", "photo"),

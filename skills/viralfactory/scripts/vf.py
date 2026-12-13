@@ -313,8 +313,8 @@ def main() -> None:
         sys.exit(run("explainer.py", "music", str(root), *([args.query] if args.query else []), "--n", args.n,
                      *(["--pick", args.pick] if args.pick else [])))
     if args.cmd == "make":
-        recorded = (json.loads((root / "explainer.json").read_text(encoding="utf-8")).get("voice") or {}).get("mode") == "recording" \
-            if (root / "explainer.json").exists() else False
+        vo = (json.loads((root / "explainer.json").read_text(encoding="utf-8")).get("voice") or {}) if (root / "explainer.json").exists() else {}
+        recorded = vo.get("mode") == "recording" or vo.get("off") is True     # the user's own voice, or none at all
         if not recorded and not (os.environ.get("VF_TTS_PYTHON") or os.environ.get("VF_TTS_CMD") or V.default_tts_python().is_file()):
             print("note: no voice environment yet; run `vf.py setup --install --tts` first", file=sys.stderr)
         rc = run("explainer.py", "build", str(root), "--jobs", args.jobs, *(["--only", args.only] if args.only else []))

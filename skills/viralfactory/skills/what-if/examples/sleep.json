@@ -1,0 +1,894 @@
+{
+ "schema": "viralfactory/explainer/v1",
+ "canvas": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30
+ },
+ "style": "pop",
+ "title": "假如人类每天少睡1%",
+ "voice": {
+  "mode": "preset",
+  "speaker": "Serena",
+  "language": "Chinese",
+  "off": true,
+  "read_cps": 6.5
+ },
+ "gap": 0,
+ "subtitles": {
+  "on": true,
+  "max_chars": 22
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "scene",
+   "set": "night",
+   "title": "假如人类的睡眠\n每天**少 1%**",
+   "line": "假如从今天起，人需要的睡眠每天少1%",
+   "props": [
+    {
+     "icon": "zzz",
+     "x": 0.8,
+     "y": 0.42,
+     "size": 0.12,
+     "to": [
+      0.84,
+      0.36
+     ]
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 0 天"
+    ],
+    [
+     "每晚要睡",
+     "7.50 小时"
+    ],
+    [
+     "全球每天多出",
+     "0 亿小时"
+    ]
+   ]
+  },
+  {
+   "id": "s02",
+   "layout": "scene",
+   "set": "room",
+   "line": "你24岁，在城里写代码",
+   "people": [
+    {
+     "x": 0.4,
+     "pose": "phone",
+     "k": 2,
+     "hair": "short"
+    }
+   ],
+   "props": [
+    {
+     "icon": "laptop",
+     "x": 0.68,
+     "y": 0.66,
+     "size": 0.14,
+     "float": false
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "layout": "scene",
+   "set": "room",
+   "line": "每晚11点睡，睡够7个半小时",
+   "people": [
+    {
+     "x": 0.3,
+     "pose": "stand",
+     "k": 2,
+     "hair": "short"
+    }
+   ],
+   "props": [
+    {
+     "icon": "bed",
+     "x": 0.62,
+     "y": 0.78,
+     "size": 0.26,
+     "float": false
+    },
+    {
+     "icon": "alarm-clock",
+     "x": 0.82,
+     "y": 0.6,
+     "size": 0.1
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "23:00",
+     "x": 0.8,
+     "y": 0.36
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "layout": "scene",
+   "set": "plain",
+   "line": "规则只有一条：每天少睡1%，醒来照样精神",
+   "props": [
+    {
+     "icon": "bed",
+     "x": 0.5,
+     "y": 0.52,
+     "size": 0.26,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "tag",
+     "text": "少睡 1%",
+     "sub": "今晚 7.43 小时",
+     "x": 0.24,
+     "y": 0.42,
+     "color": "#3f8f6b"
+    },
+    {
+     "kind": "tag",
+     "text": "照样精神",
+     "sub": "和睡够了一样",
+     "x": 0.76,
+     "y": 0.42,
+     "color": "#d9485f"
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 1 天"
+    ],
+    [
+     "每晚要睡",
+     "7.43 小时"
+    ],
+    [
+     "全球每天多出",
+     "6 亿小时"
+    ]
+   ]
+  },
+  {
+   "id": "s05",
+   "layout": "line",
+   "title": "每晚要睡几个小时",
+   "unit": "小时",
+   "active": 2,
+   "label": "一年后只剩**11分钟**",
+   "items": [
+    {
+     "label": "今天",
+     "value": 7.5,
+     "x": 0
+    },
+    {
+     "label": "第70天",
+     "value": 3.7,
+     "x": 70
+    },
+    {
+     "label": "第1年",
+     "value": 0.19,
+     "x": 365
+    }
+   ],
+   "line": "70天后只用睡一半，一年后只剩11分钟"
+  },
+  {
+   "id": "s06",
+   "layout": "scene",
+   "set": "control",
+   "line": "城东的床垫厂，每天早上收到一份「床垫日报」",
+   "screen": {
+    "title": "床垫日报",
+    "note": "第 1 天",
+    "value": "销量 ×1.00",
+    "from": "1.00",
+    "curve": false
+   },
+   "people": [
+    {
+     "x": 0.12,
+     "pose": "stand",
+     "role": "office",
+     "size": 0.5,
+     "k": 5,
+     "hair": "short"
+    }
+   ],
+   "transition": "dissolve"
+  },
+  {
+   "id": "s07",
+   "layout": "scene",
+   "set": "control",
+   "line": "第7天，老板看了一眼：没事",
+   "screen": {
+    "title": "床垫日报",
+    "note": "第 7 天",
+    "value": "销量 ×0.93",
+    "from": "1.00",
+    "down": true
+   },
+   "people": [
+    {
+     "x": 0.12,
+     "pose": "shrug",
+     "role": "office",
+     "size": 0.5,
+     "k": 5,
+     "say": "没事",
+     "hair": "short"
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 7 天"
+    ],
+    [
+     "每晚要睡",
+     "6.99 小时"
+    ],
+    [
+     "全球每天多出",
+     "41 亿小时"
+    ]
+   ]
+  },
+  {
+   "id": "s08",
+   "layout": "scene",
+   "set": "room",
+   "kicker": "第7天",
+   "line": "闹钟还没响，你就醒了",
+   "people": [
+    {
+     "x": 0.38,
+     "pose": "cheer",
+     "k": 2,
+     "hair": "short"
+    }
+   ],
+   "props": [
+    {
+     "icon": "alarm-clock",
+     "x": 0.72,
+     "y": 0.5,
+     "size": 0.12,
+     "rot": -8
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "layout": "scene",
+   "set": "night",
+   "kicker": "夜宵",
+   "line": "第30天：每人每天多出2个小时",
+   "people": [
+    {
+     "n": 4,
+     "x0": 0.12,
+     "x1": 0.8,
+     "pose": "walk"
+    }
+   ],
+   "tags": [
+    {
+     "kind": "badge",
+     "sub": "营业到",
+     "text": "3:00",
+     "x": 0.86,
+     "y": 0.3
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 30 天"
+    ],
+    [
+     "每晚要睡",
+     "5.55 小时"
+    ],
+    [
+     "全球每天多出",
+     "158 亿小时"
+    ]
+   ]
+  },
+  {
+   "id": "s10",
+   "layout": "scene",
+   "set": "street",
+   "line": "夜宵店的队，排到了凌晨三点",
+   "people": [
+    {
+     "n": 5,
+     "x0": 0.3,
+     "x1": 0.9,
+     "pose": "phone"
+    }
+   ],
+   "props": [
+    {
+     "icon": "steaming-bowl",
+     "x": 0.16,
+     "y": 0.42,
+     "size": 0.16
+    },
+    {
+     "icon": "dumpling",
+     "x": 0.24,
+     "y": 0.28,
+     "size": 0.09
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "layout": "scene",
+   "set": "office",
+   "kicker": "加班",
+   "line": "公司也发现了：反正你也不困",
+   "people": [
+    {
+     "x": 0.2,
+     "pose": "point",
+     "role": "office",
+     "k": 9,
+     "say": "反正你也不困"
+    },
+    {
+     "x": 0.66,
+     "pose": "sad",
+     "k": 2,
+     "hair": "short"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "layout": "scene",
+   "set": "office",
+   "line": "第50天：下班从6点，推到了9点",
+   "tags": [
+    {
+     "kind": "strike",
+     "text": "下班 18:00",
+     "x": 0.5,
+     "y": 0.22
+    },
+    {
+     "kind": "sticker",
+     "text": "下班 21:00",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 0.07
+    }
+   ],
+   "people": [
+    {
+     "x": 0.78,
+     "pose": "shrug",
+     "k": 2,
+     "hair": "short"
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 50 天"
+    ],
+    [
+     "每晚要睡",
+     "4.55 小时"
+    ],
+    [
+     "全球每天多出",
+     "239 亿小时"
+    ]
+   ]
+  },
+  {
+   "id": "s13",
+   "layout": "scene",
+   "set": "control",
+   "line": "床垫日报：销量少了一半，老板皱起了眉",
+   "screen": {
+    "title": "床垫日报",
+    "note": "第 70 天",
+    "value": "销量 ×0.49",
+    "from": "0.93",
+    "down": true,
+    "label": "腰斩"
+   },
+   "people": [
+    {
+     "x": 0.12,
+     "pose": "think",
+     "role": "office",
+     "size": 0.5,
+     "k": 5,
+     "hair": "short"
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 70 天"
+    ],
+    [
+     "每晚要睡",
+     "3.71 小时"
+    ],
+    [
+     "全球每天多出",
+     "307 亿小时"
+    ]
+   ]
+  },
+  {
+   "id": "s14",
+   "layout": "number",
+   "number": "307亿",
+   "label": "全世界每天多出来的小时",
+   "line": "第70天：全世界每天多出307亿个小时"
+  },
+  {
+   "id": "s15",
+   "layout": "scene",
+   "set": "lab",
+   "line": "可医生发现：人能专心的时间，没有变长",
+   "people": [
+    {
+     "x": 0.62,
+     "pose": "point",
+     "role": "scientist",
+     "k": 4,
+     "flip": true
+    }
+   ],
+   "tags": [
+    {
+     "kind": "tag",
+     "text": "专心",
+     "sub": "还是那几个小时",
+     "x": 0.3,
+     "y": 0.3,
+     "color": "#d9485f"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "layout": "scene",
+   "set": "office",
+   "line": "半夜写的代码，第二天全要重写",
+   "people": [
+    {
+     "x": 0.3,
+     "pose": "shrug",
+     "k": 2,
+     "hair": "short"
+    }
+   ],
+   "props": [
+    {
+     "icon": "laptop",
+     "x": 0.62,
+     "y": 0.6,
+     "size": 0.14,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "重写",
+     "x": 0.78,
+     "y": 0.3,
+     "color": "#d9485f"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "layout": "scene",
+   "set": "city",
+   "line": "第100天：新规出来，每天最多工作8小时",
+   "tags": [
+    {
+     "kind": "sign",
+     "rows": [
+      [
+       "每天工作",
+       "≤ 8 小时"
+      ],
+      [
+       "多干的",
+       "付加班费"
+      ]
+     ],
+     "x": 0.5,
+     "y": 0.32
+    }
+   ],
+   "people": [
+    {
+     "n": 3,
+     "x0": 0.2,
+     "x1": 0.8,
+     "pose": "cheer"
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 100 天"
+    ],
+    [
+     "每晚要睡",
+     "2.74 小时"
+    ],
+    [
+     "全球每天多出",
+     "385 亿小时"
+    ]
+   ]
+  },
+  {
+   "id": "s18",
+   "layout": "scene",
+   "set": "night",
+   "kicker": "夜生活",
+   "line": "多出来的时间，有人学吉他，有人打夜场篮球",
+   "people": [
+    {
+     "x": 0.26,
+     "pose": "cheer",
+     "k": 7
+    },
+    {
+     "x": 0.7,
+     "pose": "wave",
+     "k": 1
+    }
+   ],
+   "props": [
+    {
+     "icon": "guitar",
+     "x": 0.36,
+     "y": 0.42,
+     "size": 0.15,
+     "rot": -12
+    },
+    {
+     "icon": "basketball",
+     "x": 0.6,
+     "y": 0.36,
+     "size": 0.09
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "layout": "scene",
+   "set": "shop",
+   "sign": "24小时书店",
+   "line": "凌晨两点的书店，坐满了人",
+   "people": [
+    {
+     "n": 4,
+     "x0": 0.15,
+     "x1": 0.85,
+     "pose": "phone",
+     "k": 3
+    }
+   ],
+   "props": [
+    {
+     "icon": "books",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 0.1
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "layout": "scene",
+   "set": "control",
+   "line": "第150天，床垫日报：卖出去的床只剩两成",
+   "screen": {
+    "title": "床垫日报",
+    "note": "第 150 天",
+    "value": "销量 ×0.22",
+    "from": "0.49",
+    "down": true
+   },
+   "people": [
+    {
+     "x": 0.12,
+     "pose": "sad",
+     "role": "office",
+     "size": 0.5,
+     "k": 5,
+     "hair": "short"
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 150 天"
+    ],
+    [
+     "每晚要睡",
+     "1.66 小时"
+    ],
+    [
+     "全球每天多出",
+     "473 亿小时"
+    ]
+   ]
+  },
+  {
+   "id": "s21",
+   "layout": "scene",
+   "set": "shop",
+   "sign": "躺平家居",
+   "kicker": "转行",
+   "line": "老板连夜换了招牌：不卖床，改卖沙发",
+   "props": [
+    {
+     "icon": "couch-and-lamp",
+     "x": 0.55,
+     "y": 0.6,
+     "size": 0.3,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "发呆沙发",
+     "x": 0.78,
+     "y": 0.32
+    }
+   ],
+   "people": [
+    {
+     "x": 0.22,
+     "pose": "point",
+     "role": "office",
+     "k": 5,
+     "hair": "short"
+    }
+   ],
+   "transition": "dissolve"
+  },
+  {
+   "id": "s22",
+   "layout": "scene",
+   "set": "room",
+   "line": "第200天：你每晚睡1个小时，学会了做饭",
+   "people": [
+    {
+     "x": 0.32,
+     "pose": "cheer",
+     "k": 2,
+     "hair": "short"
+    }
+   ],
+   "props": [
+    {
+     "icon": "cooking",
+     "x": 0.62,
+     "y": 0.5,
+     "size": 0.15
+    },
+    {
+     "icon": "steaming-bowl",
+     "x": 0.78,
+     "y": 0.62,
+     "size": 0.12
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 200 天"
+    ],
+    [
+     "每晚要睡",
+     "1.01 小时"
+    ],
+    [
+     "全球每天多出",
+     "526 亿小时"
+    ]
+   ]
+  },
+  {
+   "id": "s23",
+   "layout": "number",
+   "number": "11分钟",
+   "label": "第365天，每晚要睡的时间",
+   "line": "第365天：每晚只用睡11分钟",
+   "hud": [
+    [
+     "时间",
+     "第 365 天"
+    ],
+    [
+     "每晚要睡",
+     "0.19 小时"
+    ],
+    [
+     "全球每天多出",
+     "592 亿小时"
+    ]
+   ]
+  },
+  {
+   "id": "s24",
+   "layout": "scene",
+   "set": "control",
+   "line": "沙发日报：销量涨了12倍，老板第一次笑了",
+   "screen": {
+    "title": "沙发日报",
+    "note": "第 365 天",
+    "value": "销量 ×12.0",
+    "from": "1.0"
+   },
+   "people": [
+    {
+     "x": 0.12,
+     "pose": "cheer",
+     "role": "office",
+     "size": 0.5,
+     "k": 5,
+     "hair": "short"
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "layout": "scene",
+   "set": "night",
+   "line": "「晚上11点睡觉」，慢慢没人说了",
+   "tags": [
+    {
+     "kind": "strike",
+     "text": "晚上 11 点睡觉",
+     "x": 0.5,
+     "y": 0.34
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "layout": "scene",
+   "set": "room",
+   "line": "只有你妈，每晚11点，还是会打来电话",
+   "people": [
+    {
+     "x": 0.42,
+     "pose": "phone",
+     "k": 2,
+     "hair": "short"
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "23:00",
+     "x": 0.75,
+     "y": 0.34
+    }
+   ],
+   "props": [
+    {
+     "icon": "telephone-receiver",
+     "x": 0.62,
+     "y": 0.5,
+     "size": 0.1,
+     "rot": -15
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "layout": "scene",
+   "set": "room",
+   "line": "早点睡。",
+   "duration": 3.2,
+   "hud": false,
+   "people": [
+    {
+     "x": 0.45,
+     "pose": "phone",
+     "k": 2,
+     "hair": "short",
+     "say": "早点睡",
+     "saySize": 0.06
+    }
+   ],
+   "transition": "dissolve"
+  }
+ ],
+ "theme": {},
+ "sfx": {
+  "on": true,
+  "volume": 0.5
+ },
+ "music": {
+  "src": "media/music/got-funk-isrc-usuan1200005.ogg",
+  "credit": "Got Funk (ISRC USUAN1200005) — Kevin MacLeod / Wikimedia Commons / CC BY 3.0",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Got_Funk_(ISRC_USUAN1200005).mp3",
+   "license": "CC BY 3.0"
+  },
+  "volume": 1.0
+ },
+ "look": {
+  "name": "扁平动画",
+  "colors": {
+   "bg": "#ece9e2",
+   "fg": "#2a2c38",
+   "accent": "#d9485f",
+   "accent2": "#3aa39a",
+   "muted": "rgba(42,44,56,.68)",
+   "card": "rgba(255,255,255,.65)",
+   "line": "rgba(42,44,56,.18)"
+  },
+  "fonts": {
+   "title": "sans",
+   "body": "sans",
+   "number": "sans"
+  },
+  "title": {
+   "weight": 900,
+   "bar": false
+  },
+  "number": {
+   "color": "#2f7d5b"
+  },
+  "mark": "color",
+  "kicker": "box",
+  "enter": "fade",
+  "transition": "cut",
+  "speed": 1.1,
+  "subtitles": {
+   "y": 0.913,
+   "size": 0.049,
+   "color": "#f4f4f2",
+   "stroke": "#1b191e",
+   "strokeWidth": 0.7
+  },
+  "background": {
+   "kind": "solid",
+   "color": "#ece9e2"
+  }
+ },
+ "export": {
+  "loudness": -14,
+  "subtitles": {
+   "box": false
+  }
+ },
+ "template": "what-if"
+}

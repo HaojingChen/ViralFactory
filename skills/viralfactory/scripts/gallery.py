@@ -446,7 +446,8 @@ def first_message(t: dict, topic: str, ratio: str, speaker: str, root: Path, kin
                  "总览图 media/mine/sheet.jpg）。先看总览图，围绕这些素材分镜：能用用户素材的镜头优先用"
                  "（vf.py pick 项目 s03=mine:2；视频可以写 mine:4@12.5，从第 12.5 秒开始），素材不够的镜头再搜图。"
                  "用户的素材不用署名；画面里的事实以素材为准，不要编造素材里没有的东西。")
-    voice = "旁白是用户的录音" if kind == "recording" else f"音色 {speaker}"
+    mute = ((t.get("explainer") or {}).get("voice") or {}).get("off") is True
+    voice = "旁白是用户的录音" if kind == "recording" else "没有配音（字幕讲故事，配音乐）" if mute else f"音色 {speaker}"
     return (f"用「{t['name']}」技能做一条视频。\n{what}\n比例 {ratio}，{voice}。\n\n"
             f"先读 {Path(t['dir']) / 'SKILL.md'}（这个技能的写法）和 {SKILL / 'types' / 'explainer' / 'README.md'}，"
             f"然后在 {root} 里{doing}（explainer.json 已建好）。"
@@ -560,14 +561,15 @@ def create(studio: Studio, editor: Editor, body: dict, agent_cmd: list | None) -
     write_agent_cfg(root, agent_cmd)
     editor.open(root)
     sent = True
+    sound = "无配音" if ((t.get("explainer") or {}).get("voice") or {}).get("off") is True else f"音色 {speaker}"
     if script:
-        shown = f"用「{t['name']}」技能，把我的稿子做成视频（{len(raw)} 字，{ratio}，音色 {speaker}）"
+        shown = f"用「{t['name']}」技能，把我的稿子做成视频（{len(raw)} 字，{ratio}，{sound}）"
     elif rec:
         shown = f"用「{t['name']}」技能，把我的录音「{rec['name']}」做成视频（{rec['duration']:.0f} 秒，{rec['lines']} 句，{ratio}）"
     elif topic:
-        shown = f"用「{t['name']}」技能做一条视频：{topic}（{ratio}，音色 {speaker}）"
+        shown = f"用「{t['name']}」技能做一条视频：{topic}（{ratio}，{sound}）"
     else:
-        shown = f"用「{t['name']}」技能，拿我的素材做一条视频（{ratio}，音色 {speaker}）"
+        shown = f"用「{t['name']}」技能，拿我的素材做一条视频（{ratio}，{sound}）"
     if have:
         pics = sum(1 for m in have if m["kind"] == "image")
         got = "、".join(x for x in (f"{pics} 张图片" if pics else "", f"{len(have) - pics} 段视频" if len(have) > pics else "") if x)

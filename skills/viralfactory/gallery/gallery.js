@@ -284,7 +284,8 @@ function renderDetail(view, t) {
     ['清晰度', '1080P'],
   ];
   if (styleName(t)) facts.push(['画面风格', styleName(t)]);
-  if (ex.voice?.speaker) facts.push(['默认音色', ex.voice.speaker.replace('_', ' ')]);
+  if (ex.voice?.off) facts.push(['声音', '无配音：字幕讲故事，配音乐']);
+  else if (ex.voice?.speaker) facts.push(['默认音色', ex.voice.speaker.replace('_', ' ')]);
   if (t.examples.length) facts.push(['示例片', h('span', {}, h('b', {}, t.examples.length), ' 条，点下面的缩略图切换')]);
   if (t.mine) facts.push(['来源', t.made_from ? `从你的作品「${t.made_from}」做成` : `导入的技能包${t.author && t.author !== '我' ? `，作者 ${t.author}` : ''}`]);
   const dl = $('.facts', view);
@@ -415,7 +416,8 @@ function renderMake(form, t) {
   mineShow();
 
   const kinds = h('div', { class: 'seg kinds', role: 'group', 'aria-label': '从哪里开始' });
-  for (const [k, name] of [['topic', '给题目'], ['script', '贴稿子'], ['recording', '用我的录音']]) {
+  // a skill without a voice takes no recording (the recording would be its narration)
+  for (const [k, name] of [['topic', '给题目'], ['script', '贴稿子'], ...(ex.voice?.off ? [] : [['recording', '用我的录音']])]) {
     kinds.append(h('button', { type: 'button', 'aria-pressed': String(k === kind), onclick: (ev) => {
       kind = k;
       if (k !== 'recording') { ta.placeholder = HINT[k]; label.textContent = k === 'script' ? '稿子' : '题目'; }
@@ -457,7 +459,7 @@ function renderMake(form, t) {
     recField,
     mineField,
     (t.ratios || []).length > 1 ? h('div', { class: 'field' }, h('span', {}, '画面比例'), segs) : null,
-    voiceField,
+    ex.voice?.off ? null : voiceField,
     go, err,
     note,
   ].filter(Boolean));

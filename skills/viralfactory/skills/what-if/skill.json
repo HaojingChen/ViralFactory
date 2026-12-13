@@ -1,0 +1,261 @@
+{
+ "id": "what-if",
+ "name": "假如推演",
+ "version": "1.0.0",
+ "type": "explainer",
+ "tagline": "一个“假如”的设定，按天推演下去，扁平动画讲完一个世界的变化",
+ "summary": "把一个“假如……每天……”的设定一天天推下去：角落里的计数器一直在跳，扁平卡通场景（代码画的房间、商店、城市、太空，简笔小人、图标、价签）讲每一步后果，一个收“日报”的旁观者反复登场。没有配音，字幕讲故事，配欢快的放克音乐。适合脑洞推演、经济常识、科技与生活的连锁反应。",
+ "tags": [
+  "脑洞",
+  "科学科普",
+  "经济",
+  "动画"
+ ],
+ "author": "ViralFactory",
+ "input": {
+  "hint": "写一个“假如”，比如：假如人每天需要的睡眠少1%？假如钱每天贬值1%？假如电池每天进步1%？",
+  "accepts": [
+   "topic",
+   "script"
+  ]
+ },
+ "ratios": [
+  "16:9"
+ ],
+ "minute": {
+  "minutes": [
+   3,
+   6
+  ],
+  "cost": "本地运行，免费"
+ },
+ "explainer": {
+  "style": "pop",
+  "voice": {
+   "off": true,
+   "read_cps": 6.5,
+   "read_min": 1.6,
+   "mode": "preset",
+   "speaker": "Vivian",
+   "language": "Chinese"
+  },
+  "gap": 0,
+  "subtitles": {
+   "on": true,
+   "max_chars": 22
+  },
+  "look": {
+   "name": "扁平动画",
+   "colors": {
+    "bg": "#ece9e2",
+    "fg": "#2a2c38",
+    "accent": "#d9485f",
+    "accent2": "#3aa39a",
+    "muted": "rgba(42,44,56,.68)",
+    "card": "rgba(255,255,255,.65)",
+    "line": "rgba(42,44,56,.18)"
+   },
+   "fonts": {
+    "title": "sans",
+    "body": "sans",
+    "number": "sans"
+   },
+   "title": {
+    "weight": 900,
+    "bar": false
+   },
+   "number": {
+    "color": "#2f7d5b"
+   },
+   "mark": "color",
+   "kicker": "box",
+   "enter": "fade",
+   "transition": "cut",
+   "speed": 1.1,
+   "subtitles": {
+    "y": 0.913,
+    "size": 0.049,
+    "color": "#f4f4f2",
+    "stroke": "#1b191e",
+    "strokeWidth": 0.7
+   },
+   "background": {
+    "kind": "solid",
+    "color": "#ece9e2"
+   },
+   "base": "pop"
+  },
+  "theme": {},
+  "sfx": {
+   "on": true,
+   "volume": 0.5
+  },
+  "export": {
+   "loudness": -14,
+   "subtitles": {
+    "box": false
+   }
+  },
+  "music": {
+   "src": "media/music/got-funk.ogg",
+   "volume": 1.0,
+   "fade": 1.5,
+   "credit": "Got Funk — Kevin MacLeod (incompetech.com) / Wikimedia Commons / CC BY 3.0",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Got_Funk_(ISRC_USUAN1200005).mp3",
+    "license": "CC BY 3.0"
+   }
+  }
+ },
+ "accent": "#3aa39a",
+ "parent": null,
+ "made_from": "一条“假如……每天进步1%”的扁平 MG 动画推演视频（无配音，字幕加音乐）",
+ "examples": [
+  {
+   "slug": "sleep",
+   "title": "假如人类每天少睡1%",
+   "script": "examples/sleep.json",
+   "shots": 27,
+   "studio": "what-if--sleep",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "假如从今天起，人需要的睡眠每天少1%",
+     "layout": "scene"
+    },
+    {
+     "t": 2.87,
+     "text": "你24岁，在城里写代码",
+     "layout": "scene"
+    },
+    {
+     "t": 4.8,
+     "text": "每晚11点睡，睡够7个半小时",
+     "layout": "scene"
+    },
+    {
+     "t": 7.2,
+     "text": "规则只有一条：每天少睡1%，醒来照样精神",
+     "layout": "scene"
+    },
+    {
+     "t": 10.2,
+     "text": "70天后只用睡一半，一年后只剩11分钟",
+     "layout": "line"
+    },
+    {
+     "t": 13.37,
+     "text": "城东的床垫厂，每天早上收到一份「床垫日报」",
+     "layout": "scene"
+    },
+    {
+     "t": 16.53,
+     "text": "第7天，老板看了一眼：没事",
+     "layout": "scene"
+    },
+    {
+     "t": 18.63,
+     "text": "闹钟还没响，你就醒了",
+     "layout": "scene"
+    },
+    {
+     "t": 20.43,
+     "text": "第30天：每人每天多出2个小时",
+     "layout": "scene"
+    },
+    {
+     "t": 23.0,
+     "text": "夜宵店的队，排到了凌晨三点",
+     "layout": "scene"
+    },
+    {
+     "t": 25.23,
+     "text": "公司也发现了：反正你也不困",
+     "layout": "scene"
+    },
+    {
+     "t": 27.47,
+     "text": "第50天：下班从6点，推到了9点",
+     "layout": "scene"
+    },
+    {
+     "t": 30.03,
+     "text": "床垫日报：销量少了一半，老板皱起了眉",
+     "layout": "scene"
+    },
+    {
+     "t": 32.9,
+     "text": "第70天：全世界每天多出307亿个小时",
+     "layout": "number"
+    },
+    {
+     "t": 36.07,
+     "text": "可医生发现：人能专心的时间，没有变长",
+     "layout": "scene"
+    },
+    {
+     "t": 38.93,
+     "text": "半夜写的代码，第二天全要重写",
+     "layout": "scene"
+    },
+    {
+     "t": 41.33,
+     "text": "第100天：新规出来，每天最多工作8小时",
+     "layout": "scene"
+    },
+    {
+     "t": 44.5,
+     "text": "多出来的时间，有人学吉他，有人打夜场篮球",
+     "layout": "scene"
+    },
+    {
+     "t": 47.67,
+     "text": "凌晨两点的书店，坐满了人",
+     "layout": "scene"
+    },
+    {
+     "t": 49.77,
+     "text": "第150天，床垫日报：卖出去的床只剩两成",
+     "layout": "scene"
+    },
+    {
+     "t": 52.93,
+     "text": "老板连夜换了招牌：不卖床，改卖沙发",
+     "layout": "scene"
+    },
+    {
+     "t": 55.63,
+     "text": "第200天：你每晚睡1个小时，学会了做饭",
+     "layout": "scene"
+    },
+    {
+     "t": 58.8,
+     "text": "第365天：每晚只用睡11分钟",
+     "layout": "number"
+    },
+    {
+     "t": 61.37,
+     "text": "沙发日报：销量涨了12倍，老板第一次笑了",
+     "layout": "scene"
+    },
+    {
+     "t": 64.53,
+     "text": "「晚上11点睡觉」，慢慢没人说了",
+     "layout": "scene"
+    },
+    {
+     "t": 66.93,
+     "text": "只有你妈，每晚11点，还是会打来电话",
+     "layout": "scene"
+    },
+    {
+     "t": 69.8,
+     "text": "早点睡。",
+     "layout": "scene"
+    }
+   ],
+   "poster": "examples/sleep.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/sleep.mp4"
+  }
+ ]
+}

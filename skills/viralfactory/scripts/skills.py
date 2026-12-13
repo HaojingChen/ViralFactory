@@ -461,10 +461,39 @@ def skill_md(s: dict, how_to_write: str) -> str:
     v = e.get("voice") or {}
     ratios = s.get("ratios") or ["9:16"]
     exs = s.get("examples") or []
-    desc = (f"{s['name']}（ViralFactory 技能）：{s['tagline']}。{s.get('summary', '')} Makes a voice-over explainer video "
-            f"({'/'.join(ratios)}, MP4, about a minute) from a topic or the user's own script: a local TTS voice, real "
-            f"pictures, code-drawn shots and subtitles. Use it when the user asks for a {s['name']} video, a video like "
-            f"its examples, or names this skill. Needs the ViralFactory runtime (vf).").replace('"', "'")
+    mute = v.get("off") is True        # no voice: the subtitles carry the script over the music
+    what = ("a video told in subtitles over music, no voice "
+            f"({'/'.join(ratios)}, MP4, one to three minutes) from a topic or the user's own script: flat scenes drawn by code, "
+            "a counter, subtitles and music") if mute else (
+            f"a voice-over explainer video ({'/'.join(ratios)}, MP4, about a minute) from a topic or the user's own script: "
+            "a local TTS voice, real pictures, code-drawn shots and subtitles")
+    desc = (f"{s['name']}（ViralFactory 技能）：{s['tagline']}。{s.get('summary', '')} Makes {what}. Use it when the user asks "
+            f"for a {s['name']} video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf).").replace('"', "'")
+    steps = (f"""1. Start: `vf new DIR --skill {s['id']}` with `--topic "…"` (you write the script) or
+   `--script FILE` (the user's own words, kept word for word). `--ratio` one of
+   {', '.join(ratios)}. Not installed? Pass this folder's path to `--skill` instead of the id.
+2. Write `DIR/explainer.json` by the rules below and the explainer guide
+   (`<viralfactory>/types/explainer/README.md`, "Scenes"): one shot per subtitle line, its
+   scene (set, people, props, tags) or layout, the counter. Facts must be right.
+3. Check it: `python3 <viralfactory>/scripts/explainer.py check DIR`, and look at a few shots:
+   `python3 <viralfactory>/scripts/explainer.py still DIR s05` (a JPG in `DIR/render/`).
+4. Make it: `vf make DIR` → `DIR/final.mp4` (render, subtitles, music, export; a few minutes).
+   `vf open DIR` is the editor: preview, change any shot, chat, export again.
+
+Nothing costs money and nothing leaves the machine (the flat icon set is fetched once). Show the
+user the film and the script shot by shot when done.""" if mute else f"""1. Start: `vf new DIR --skill {s['id']}` with `--topic "…"` (you write the script) or
+   `--script FILE` (the user's own words, kept word for word). `--ratio` one of
+   {', '.join(ratios)}; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
+   `--skill` instead of the id.
+2. Write `DIR/explainer.json` by the rules below and the explainer guide
+   (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
+   words on screen and a picture search. Facts must be right.
+3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
+4. Make it: `vf make DIR` → `DIR/final.mp4` (voice, render, subtitles, export; a few minutes).
+   `vf open DIR` is the editor: preview, change any shot, chat, export again.
+
+Nothing costs money; only picture searches leave the machine. Show the user the film and the
+script shot by shot when done.""")
     ex_lines = _example_lines(exs)
     look = _look_lines(e)
     return f"""---
@@ -482,19 +511,7 @@ The runtime is `vf`: `python3 <viralfactory>/scripts/vf.py`, where `<viralfactor
 `viralfactory` skill (installed beside this one, or wherever `$VF_ROOT` points). If it is
 missing, tell the user this skill needs ViralFactory installed; do not imitate it by hand.
 
-1. Start: `vf new DIR --skill {s['id']}` with `--topic "…"` (you write the script) or
-   `--script FILE` (the user's own words, kept word for word). `--ratio` one of
-   {', '.join(ratios)}; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
-   `--skill` instead of the id.
-2. Write `DIR/explainer.json` by the rules below and the explainer guide
-   (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
-   words on screen and a picture search. Facts must be right.
-3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
-4. Make it: `vf make DIR` → `DIR/final.mp4` (voice, render, subtitles, export; a few minutes).
-   `vf open DIR` is the editor: preview, change any shot, chat, export again.
-
-Nothing costs money; only picture searches leave the machine. Show the user the film and the
-script shot by shot when done.
+{steps}
 
 ## How to write it
 
@@ -533,13 +550,17 @@ def _look_lines(e: dict) -> list[str]:
         out = [f"style `{e.get('style', 'pop')}` ({STYLE_NAMES.get(e.get('style', 'pop'), '')})"]
         if e.get("theme"):
             out.append("theme " + ", ".join(f"{k} {val}" for k, val in e["theme"].items()))
-    out.append(f"voice {v.get('speaker', 'Serena')}" + (f": {v['instruct']}" if v.get("instruct") else "")
-               + (f"; played at {v['rate']}× (keep it)" if v.get("rate") and float(v["rate"]) != 1 else "")
-               + ("; silence around lines cut (trim)" if v.get("trim") else "")
-               + (f"; loudness {v['loudness']} LUFS" if v.get("loudness") is not None else ""))
+    if v.get("off") is True:
+        out.append(f"no voice (voice.off): each line stays up {v.get('read_cps', 5.5)} characters a second, at least "
+                   f"{v.get('read_min', 1.6)} s; music at full level")
+    else:
+      out.append(f"voice {v.get('speaker', 'Serena')}" + (f": {v['instruct']}" if v.get("instruct") else "")
+                 + (f"; played at {v['rate']}× (keep it)" if v.get("rate") and float(v["rate"]) != 1 else "")
+                 + ("; silence around lines cut (trim)" if v.get("trim") else "")
+                 + (f"; loudness {v['loudness']} LUFS" if v.get("loudness") is not None else ""))
     m = e.get("music") or {}
     if m.get("src"):
-        out.append(f"music under the voice: {m.get('credit') or Path(m['src']).name}"
+        out.append(f"music{'' if v.get('off') is True else ' under the voice'}: {m.get('credit') or Path(m['src']).name}"
                    + (f", {m['under']} dB under it" if m.get("under") is not None and m.get("volume") is None else "")
                    + " (keep it, or `vf music` for another piece of the same kind)")
     if (e.get("subtitles") or {}).get("max_chars"):

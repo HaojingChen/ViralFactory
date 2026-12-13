@@ -9,7 +9,8 @@
 
   Styles (look): pop, news, paper, neon, bold, minimal, cinema  — STYLES below
   Layouts (what is on screen): cover, photo, number, quote, list, split, headline, compare,
-    rank, timeline, chart, keyword, grid, qa, tier, and the drawn ones: line, steps, route  — L.* below
+    rank, timeline, chart, keyword, grid, qa, tier, the drawn ones: line, steps, route, and scene (a flat illustration,
+    scene.js)  — L.* below
   A word layout over the shot's `image` (or clip) shows it behind the words (backdrop); without one the page
   itself moves a little (ground).
   Any layout works in any style. Fonts beyond Noto come from fonts/ (get-fonts.sh).
@@ -164,6 +165,7 @@
 </head>
 <body>
 <div id="stage"></div>
+<script src="scene.js"></script>
 <script>
 (() => {
   const D = window.__DATA__ || { w: 1080, h: 1920, style: 'pop', shot: { layout: 'cover', title: '示例 **标题**', duration: 3 } };
@@ -1350,6 +1352,9 @@
       if (cap) { enter(cap, prog(tt, A[n - 1] || 1, 0.5)); sweep(cap, prog(tt, (A[n - 1] || 1) + 0.4, 0.5)); } };
   };
 
+  // scene: a flat illustration drawn by code (scene.js): a set, people, props, tags, a report screen
+  L.scene = () => (window.VFScene ? window.VFScene({ S, D, LK, W, H, u, el, sv, esc, prog, ease, back, clamp, dur, idx, kenEase, img }) : L.photo());
+
   // the slow push-in (PUSH above) for the one-by-one layouts
   for (const name of ['list', 'timeline', 'chart', 'line', 'steps']) {
     const make = L[name];
@@ -1661,6 +1666,30 @@
   };
   credit();
   decorate('over');
+  // A counter panel in the top-left corner on any layout (a shot's `hud`: rows of [label, value] or {label, value,
+  // color}): 第 66 天 · ×1.932 · 399.8 年后到. The first number in a value counts up from the same row's value in the
+  // shot before (`hud_from`, explainer.py) over the first 0.7 s, keeping its decimals and the words around it.
+  const hudAt = (() => {
+    const rows = (Array.isArray(S.hud) ? S.hud : []).map((r) => (Array.isArray(r) ? { label: r[0], value: r[1], color: r[2] } : r))
+      .filter((r) => r && r.value != null && String(r.value) !== '');
+    if (!rows.length) return null;
+    const HC = ['#ffffff', '#f2c14e', '#b49cff', '#7fd8c8'], k = Math.min(CW, CH);
+    const panel = el('div', 'hud', { position: 'absolute', left: `${0.014 * CW}px`, top: `${0.022 * CH}px`, zIndex: 40, background: 'rgba(30,31,40,.92)',
+      borderRadius: `${0.008 * k}px`, padding: `${0.008 * k}px ${0.016 * k}px`, display: 'grid', gridTemplateColumns: 'auto auto',
+      columnGap: `${0.022 * k}px`, rowGap: `${0.002 * k}px`, alignItems: 'baseline', fontFamily: 'var(--ft)', boxShadow: '0 .2em .6em rgba(0,0,0,.18)' }, null, canvas);
+    const from = Array.isArray(S.hud_from) ? S.hud_from : [];
+    const parts = rows.map((r, i) => {
+      el('span', '', { position: 'static', fontSize: `${0.021 * k}px`, color: 'rgba(225,226,235,.72)', fontWeight: 700, whiteSpace: 'nowrap' }, esc(r.label || ''), panel);
+      const v = el('b', '', { position: 'static', fontSize: `${0.029 * k}px`, color: r.color || HC[i % HC.length], fontWeight: 900, whiteSpace: 'nowrap',
+        fontVariantNumeric: 'tabular-nums' }, esc(r.value), panel);
+      const sv0 = String(r.value), m = /-?\d[\d,]*(\.\d+)?/.exec(sv0), f = from[i] != null ? /-?\d[\d,]*(\.\d+)?/.exec(String(from[i])) : null;
+      return m && f ? { v, sv0, m, a: +f[0].replace(/,/g, ''), b: +m[0].replace(/,/g, ''), dec: m[1] ? m[1].length - 1 : 0, comma: m[0].includes(',') } : null;
+    });
+    return (tt) => { const c = ease(clamp(tt / 0.7));
+      for (const q of parts) { if (!q) continue;
+        let t = (q.a + (q.b - q.a) * c).toFixed(q.dec); if (q.comma) t = t.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        q.v.textContent = q.sv0.slice(0, q.m.index) + t + q.sv0.slice(q.m.index + q.m[0].length); } };
+  })();
   // the cut into this shot: a flash, a dip through black, or the picture zooming, sliding or focusing in
   const TR = S.transition || LK.transition || 'cut', TD = { flash: 0.22, dip: 0.3, zoom: 0.4, slide: 0.32, blur: 0.35, push: 0.32 }[TR] || 0;
   const veil = TR === 'flash' || TR === 'dip' ? el('div', 'abs', { inset: 0, zIndex: 60, background: TR === 'flash' ? '#fff' : '#000' }, null, canvas) : null;
@@ -1680,7 +1709,7 @@
     ...fams.map((f) => document.fonts.load(`700 64px ${f}`, '字').catch(() => null)),
   ]).then(() => document.fonts.ready).then(keepPhrases).then(() => { try { clearCorner(); } catch (e) { console.warn('corner', e); } });
   const frameAt = (tt) => `${FR.dir}/${String(clamp(Math.floor(tt * FR.fps + 1e-6) - (FR.first || 0), 0, FR.n - 1) + 1).padStart(5, '0')}.jpg`;
-  window.renderAt = (t) => { const tt = clamp(t, 0, dur); if (groundAt) groundAt(tt); if (decor) decor(tt); draw(tt); for (const f of ticks) f(tt); transit(tt);
+  window.renderAt = (t) => { const tt = clamp(t, 0, dur); if (groundAt) groundAt(tt); if (decor) decor(tt); draw(tt); for (const f of ticks) f(tt); transit(tt); if (hudAt) hudAt(tt);
     if (!FR || !movers.length) return undefined;
     const want = frameAt(tt);
     return Promise.all(movers.map((m) => { if (m.dataset.frame === want) return null; m.dataset.frame = want; m.src = want; return m.decode().catch(() => null); }));
