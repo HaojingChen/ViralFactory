@@ -1,163 +1,153 @@
 <div align="center">
 
-[English](../../README.md) · **简体中文**
+<a href="https://haojingchen.github.io/ViralFactory/"><img src="../assets/banner.jpg" alt="ViralFactory：挑一个技能，出一条视频" width="100%"></a>
 
-<img src="../assets/logo.svg" alt="ViralFactory 图标" width="88">
+[English](../../README.md) | **简体中文**
 
-# ViralFactory 爆款工厂
-
-### 选一个技能，交给你的编程 Agent，在自己的电脑上出片。
-
-给一个题目、一段稿子或一段视频，就能得到一条做好的视频，之后还能接着改。<br>
-看到喜欢的视频？把它的做法变成你自己的技能，再分享给别人。
-
-[![MIT 协议](https://img.shields.io/badge/协议-MIT-ff3d8b?style=flat-square)](../../LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/HaojingChen/ViralFactory?style=flat-square&logo=github&color=ff7a45)](https://github.com/HaojingChen/ViralFactory/stargazers)
-[![Agent](https://img.shields.io/badge/Agent-Codex%20%7C%20Claude%20Code-6c5cff?style=flat-square)](#-快速开始)
-[![系统](https://img.shields.io/badge/系统-Linux%20%7C%20macOS%20%7C%20Windows-0ea5e9?style=flat-square)](#-快速开始)
-
-[技能](#-技能) · [怎么做的](#️-怎么做的) · [快速开始](#-快速开始) · [做自己的技能](#-做自己的技能) · [路线图](#️-路线图) · [常见问题](#-常见问题)
+[![MIT 协议](https://img.shields.io/badge/协议-MIT-b9722f?style=flat-square)](../../LICENSE)
+[![系统](https://img.shields.io/badge/系统-Linux%20%7C%20macOS%20%7C%20Windows-3b332b?style=flat-square)](#快速开始)
+[![Agent](https://img.shields.io/badge/Agent-Codex%20%7C%20Claude%20Code-3b332b?style=flat-square)](#快速开始)
+[![项目主页](https://img.shields.io/badge/项目主页-看示例片-c8963a?style=flat-square)](https://haojingchen.github.io/ViralFactory/)
 
 </div>
 
----
+ViralFactory（爆款工厂）给你的编程 Agent 一套**做视频的技能**。选一个技能，交给它一个题目、一份稿子、一段你的录音，或者一文件夹照片和视频，Agent 就在你自己的电脑上写稿、找图、配音，把每个镜头画出来。你拿到的是一条竖屏或横屏的 MP4，外加一个随时能接着改的工程。在别处看到喜欢的视频，也可以把它的做法变成你自己的技能，再分享给别人。
 
-## 🧩 技能
+<a href="https://haojingchen.github.io/ViralFactory/"><img src="../assets/readme/reel.webp" alt="示例片混剪：图表、地图、排行和历史故事，竖屏和横屏都有" width="100%"></a>
+<p align="center"><sub>剪自示例片，全部由内置技能做成。<a href="https://haojingchen.github.io/ViralFactory/">到项目主页带声音看完整版。</a></sub></p>
 
-一个技能就是一类视频：画面风格、音色、节奏、结构和示例片，都装在一个文件夹里。内置 9 个：8 个讲解类，只用 CPU 就能做；1 个真人换角，需要视频模型。
+## 技能
+
+一个技能就是一类视频：画面、声音、节奏、结构，再加几条示例片，都装在一个文件夹里。内置九个，其中八个讲解类技能在普通电脑上就能跑。
 
 <table>
 <tr>
-<td align="center" valign="top" width="25%"><img src="../assets/skills/quick-science.gif" width="180"><br><b>冷知识科普</b><br><sub>一个问题，一分钟讲明白</sub></td>
-<td align="center" valign="top" width="25%"><img src="../assets/skills/ranking.gif" width="180"><br><b>排行盘点</b><br><sub>TOP 榜和从夯到拉，一个一个砸进去</sub></td>
-<td align="center" valign="top" width="25%"><img src="../assets/skills/study-notes.gif" width="180"><br><b>手账知识笔记</b><br><sub>像翻一本手账，把方法讲得好记</sub></td>
-<td align="center" valign="top" width="25%"><img src="../assets/skills/tech-decoded.gif" width="180"><br><b>硬核科技拆解</b><br><sub>把一个技术拆开，看清里面的原理</sub></td>
+<td width="50%" valign="top"><img src="../assets/readme/skills/quick-science.webp" alt="冷知识科普示例" width="100%"><br><b>冷知识科普</b><br>一个好奇的问题，一分钟内讲明白。<br><sub>竖屏或横屏</sub></td>
+<td width="50%" valign="top"><img src="../assets/readme/skills/ranking.webp" alt="排行盘点示例" width="100%"><br><b>排行盘点</b><br>TOP 榜和从夯到拉，一个一个揭晓。<br><sub>竖屏或横屏</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="25%"><img src="../assets/skills/history-story.gif" width="180"><br><b>人文历史解说</b><br><sub>电影感的旁白，讲一个地方的故事</sub></td>
-<td align="center" valign="top" width="25%"><img src="../assets/skills/one-minute.gif" width="180"><br><b>一分钟看懂</b><br><sub>新闻快报的节奏，讲清来龙去脉</sub></td>
-<td align="center" valign="top" width="25%"><img src="../assets/skills/fallacy-debunk.gif" width="180"><br><b>谬误拆解</b><br><sub>一个看似成立的结论，用数字和图一步步推翻</sub></td>
-<td align="center" valign="top" width="25%"><img src="../assets/skills/history-film.gif" width="180"><br><b>胶片冷知识</b><br><sub>历史人物的冷知识，装进一格木纹胶片里</sub></td>
+<td width="50%" valign="top"><img src="../assets/readme/skills/one-minute.webp" alt="一分钟看懂示例" width="100%"><br><b>一分钟看懂</b><br>新闻快报的节奏，讲清一件事的来龙去脉。<br><sub>竖屏或横屏</sub></td>
+<td width="50%" valign="top"><img src="../assets/readme/skills/tech-decoded.webp" alt="硬核科技拆解示例" width="100%"><br><b>硬核科技拆解</b><br>把一个技术拆开，讲清里面的原理。<br><sub>竖屏或横屏</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top"><a href="#-真人换角"><img src="../assets/skills/recast-zh.svg" width="180"></a><br><b>真人换角</b><br><sub>保留原片动作和镜头，换成你的角色</sub></td>
-<td align="center" valign="top"><a href="#-做自己的技能"><img src="../assets/skills/yours-zh.svg" width="180"></a><br><b>你的技能</b><br><sub>从任何一条喜欢的视频做出来</sub></td>
+<td width="50%" valign="top"><img src="../assets/readme/skills/history-story.webp" alt="人文历史解说示例" width="100%"><br><b>人文历史解说</b><br>电影感的旁白，讲一个地方、一段航程或一个时代。<br><sub>竖屏或横屏</sub></td>
+<td width="50%" valign="top"><img src="../assets/readme/skills/fallacy-debunk.webp" alt="谬误拆解示例" width="100%"><br><b>谬误拆解</b><br>一个看似成立的结论，用数字一步步推翻。<br><sub>横屏</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="../assets/readme/skills/history-film.webp" alt="胶片冷知识示例" width="100%"><br><b>胶片冷知识</b><br>历史人物的冷知识，配上古画，装进一格木纹胶片。<br><sub>竖屏</sub></td>
+<td width="50%" valign="top"><img src="../assets/readme/skills/study-notes.webp" alt="手账知识笔记示例" width="100%"><br><b>手账知识笔记</b><br>像翻一页手账，把方法讲得好懂又好记。<br><sub>竖屏或 3:4</sub></td>
 </tr>
 </table>
 
-## ⚙️ 怎么做的
+**真人换角**是第九个技能：保留原片的镜头、节奏、运镜和声音，把里面的人换成你的角色。它需要视频模型，用自己的显卡或云端都可以；花钱之前，会先给你看一次方案和报价。请只用你拥有或已获授权的视频。[换角是怎么做的](../../skills/viralfactory/types/recast/README.md)。
 
-每次都有两种产出：一条**视频**，或者一个能做出同类视频的**技能**。新做的技能会和内置技能排在一起。
+**你自己的技能**做好后，和这些内置技能放在一起用。见[做自己的技能](#做自己的技能)。
 
-<p align="center"><img src="../assets/skills/flow-zh.svg" alt="题目、稿子或原视频经过技能变成视频；喜欢的视频经过做技能变成新技能" width="720"></p>
+## 手里有什么，就从什么开始
 
-**讲解类技能。** Agent 一句一句写稿，本地配音模型朗读（Qwen3-TTS，在 CPU 上跑），配图和动态片段来自 Wikimedia Commons、NASA 或 Pexels 并标注出处，画面缓缓移动。每句话是一个镜头，用代码画出来：18 种版式、7 种风格，字幕跟着配音走，数字显示成阿拉伯数字。柱状图、曲线图、步骤、地图上的路线、时间线和排行榜，会在配音念到每一项时画出来。每个技能有自己的免费、署名的配乐，音效落在画面出现的地方。声音统一到 -14 LUFS（短视频平台的响度），真峰值低于 -1 dBTP；文件里带一个小小的「AI生成」标识和 AIGC 说明（可以关掉）。也可以录下自己的声音当旁白，自动转成镜头。一分钟的视频几分钟做完，不花钱。
+| 交给它 | 会怎样 |
+| --- | --- |
+| **一个题目** | 「章鱼为什么有三颗心？」Agent 查资料、写稿。 |
+| **一份稿子** | 你自己写的稿子，一句一个镜头，一字不改。 |
+| **你的录音** | 你自己录的旁白，转写成分镜，原声留作配音。 |
+| **照片和视频** | 一文件夹你自己的图片和视频，先用在镜头里，缺的再去搜；你自己的素材不加署名。 |
 
-**真人换角。** Agent 把原片切成镜头，画角色设定图和参考帧，用你选的视频模型（本地或云端）逐段生成，逐镜质检，不合格的重做。背景、运镜、剪辑和声音都保留原片的。生成之前，方案和费用只需要你确认一次。[详见下文](#-真人换角)。
+<table>
+<tr>
+<td width="50%" valign="top"><img src="../media/apollo-in.jpg" alt="放进去的照片和视频" width="100%"><br><sub>放进去的：一文件夹阿波罗 11 号的素材，10 张 NASA 照片和 2 段 NASA 视频。</sub></td>
+<td width="50%" valign="top"><img src="../assets/readme/apollo11.webp" alt="做出来的人文历史解说" width="100%"><br><sub>做出来的：围绕这些素材的一条横屏人文历史解说。</sub></td>
+</tr>
+</table>
 
-**编辑器。** 每条视频都能在网页编辑器里打开：预览，换某一镜，改图、改字、换音色，或者在旁边的对话框里直接让 Agent 改，然后重新导出。
+## 能得到什么
 
-## 🚀 快速开始
+**一条视频，要什么比例出什么比例**。可以直接发布的 MP4，连同背后的工程文件。要另一种比例？一条命令就能用同一份稿子和配音，把它重做一遍：
 
-做讲解视频，一台普通的 Linux、macOS 或 Windows 电脑就够。先用系统的包管理器装好 Python 3.10+、ffmpeg 6+、Node.js 18+ 和 Chrome（Windows 自带的 Edge 也可以），然后：
+```bash
+python3 scripts/vf.py reframe octopus octopus-wide --ratio 16:9
+```
+
+**一个别人也能用的技能**。一类视频的做法，装在一个只有文字、数据、图片和视频的文件夹里，不含代码。打包成一个 .zip 发给别人，对方导入后，就能用自己的题目做出同款。
+
+```bash
+python3 scripts/vf.py skill pack my-style -o my-style.zip    # 打包发出去
+python3 scripts/vf.py skill install my-style.zip              # 对方导入
+```
+
+**一个浏览器里的编辑器**。每条视频都在编辑器里打开：左边文稿，中间视频，右边 Agent，下面一排分镜。改一句字幕，镜头跟着变；可以换图、剪头尾、调顺序；也可以直接对 Agent 说「第 3 镜换一张图」。只重做改到的部分。
+
+<img src="../assets/editor.jpg" alt="编辑器：文稿、视频、Agent 对话和分镜" width="100%">
+
+## 快速开始
+
+做讲解视频，一台普通的 Linux、macOS 或 Windows 电脑就够。先装好 Python 3.10+、ffmpeg 6+、Node.js 18+ 和 Chrome（Windows 上用自带的 Edge 也行），然后：
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/HaojingChen/ViralFactory.git
 cd ViralFactory && git sparse-checkout set skills/viralfactory && cd skills/viralfactory
 
-python3 scripts/vf.py setup                                  # 检查缺什么
-python3 scripts/vf.py setup --install --tts --agent codex     # 装好其余部分，并把技能装进 Codex
-python3 scripts/vf.py studio ~/my-videos                     # 打开网页：http://localhost:8780
+python3 scripts/vf.py setup                                  # 检查已经有什么、还缺什么
+python3 scripts/vf.py setup --install --tts --agent codex     # 装好其余部分，并把技能装进 Codex（或者 --agent claude）
+python3 scripts/vf.py studio ~/my-videos                     # 打开网页 http://localhost:8780
 ```
 
-Windows 上把 `python3` 换成 `py`，也可以全部放在 WSL2 里跑。缺什么，`setup` 会给出你这个系统的安装命令。配音环境约 2 GB，每个配音模型第一次使用时再下载约 4 GB。
+Windows 上把 `python3` 换成 `py`，或者在 WSL2 里运行。缺什么，`setup` 会给出你这个系统的安装命令。配音环境约 2 GB，每个配音模型第一次使用时再下载约 4 GB。
 
-也可以直接对 Agent 说：「用冷知识科普做一条：章鱼为什么有三颗心？」
+然后对 Agent 说：
 
-<sub>目前只在 Linux 上实测过。macOS 和 Windows 代码已支持，但还没有实际跑过，遇到问题欢迎提 issue。完整安装说明见 [skills/viralfactory/README.md](../../skills/viralfactory/README.md#install)。</sub>
+- 「用冷知识科普做一条：章鱼为什么有三颗心？」
+- 「用 ~/apollo 里的照片和视频，做一条横屏的人文历史解说」
+- 「把这条视频做成技能：~/Downloads/liked.mp4」
 
-## 📦 做自己的技能
+<sub>目前只在 Linux 上实测过；macOS 和 Windows 代码已支持，但还没有实际跑过，遇到问题欢迎提 issue。完整安装说明：[skills/viralfactory/README.md](../../skills/viralfactory/README.md#install)。</sub>
 
-看到一条风格很对的视频？交给 Agent。它会测出剪辑点、节奏、配色和声音，对应到版式、风格和音色，给你看一个方案确认，然后写好技能，再换一个题目试做一条。只学形式，不搬原片的文字、图片和人物。也可以从一段描述、或者你自己做过的视频开始。
+## 做自己的技能
 
-技能是一个只有文字、数据、图片和视频的文件夹，不含代码，导入是安全的。打包成一个 .zip 发给别人，对方导入后就能做出和你同款的视频。
+交给 Agent 一条喜欢的视频、一段描述，或者一条你已经做好的视频。它分四步：
 
-```bash
-python3 scripts/vf.py skill pack my-style -o my-style.zip    # 打包
-python3 scripts/vf.py skill install my-style.zip              # 对方导入
-```
+1. **拆解**：测出剪辑点、节奏、配色和声音，逐镜看画面。
+2. **对应**：对应到能做的版式、风格和音色，给你看一次方案。
+3. **写技能**：写清楚稿子怎么写、用哪些版式、什么音色和节奏。
+4. **试做**：换一个题目试做一条，和原片对比，留作这个技能的示例。
 
-## 🎭 真人换角
+技能只学形式，不搬原片的文字、图片、品牌和人。
 
-给 Agent 一段视频和每个角色的一张照片，拿回来的还是同一段视频：镜头、节奏、运镜、背景和声音都不变，里面的人换成你的角色。
-
-- **视频模型。** 方法在所有模型上都一样，每个模型能接受什么写在各自的模型卡里。Wan 3.0 和本地运行的 MiniMax H3 已经跑过真实任务；Seedance、Runway 和 Wan Animate 目前是按官方文档写的。
-- **需要什么。** 一个视频模型：用云端的（不需要显卡），或者用自己的显卡在本地跑。花钱之前，Agent 会先给整个方案报价（含重做的预留）。
-- **你的视频。** 请用你拥有或已获授权的视频。ViralFactory 不去除水印、台标或平台标识：原片里有的，成片里也会有，开始生成之前 Agent 会告诉你。
-
-<details>
-<summary><b>换角是怎么做出来的</b></summary>
-<br>
-
-每种输入在生成提示里只负责一件事：
-
-| 输入 | 用来决定 | 不用来决定 |
-| --- | --- | --- |
-| 原片 | 动作、走位、运镜、构图、背景 | 角色长相 |
-| 深度视频 | 谁在前、谁在后 | 轮廓和体型 |
-| 头部设定图和四视图 | 脸、发型、服装、身材、画风 | — |
-| 参考帧 | 对应时间点的构图和姿势 | 不能盖过设定图 |
-
-完整流程见 [types/recast](../../skills/viralfactory/types/recast/README.md)。
-
-</details>
-
-## 🗺️ 路线图
-
-- [x] 真人换角：切镜、设定图、参考帧、生成、自查、重做
-- [x] 通过 DashScope 和 OpenAI 兼容中转调用 Wan 3.0；本地运行 MiniMax H3
-- [x] 8 个讲解类技能：本地配音、找图和找片段、代码画镜头、字幕
-- [x] 画出来的图表、路线、时间线和排行榜，随配音逐项出现
-- [x] 每个技能自带配乐，加上音效，并标注出处
-- [x] 响度统一到 -14 LUFS，带小小的「AI生成」标识和 AIGC 说明
-- [x] 录音模式：用自己的声音当旁白
-- [x] 网页画廊和编辑器，旁边就能和 Agent 对话
-- [x] 技能作为第二种产出：从视频做技能、打包、分享
-- [x] Linux、macOS、Windows 单机安装
-- [ ] 在 macOS 和 Windows 上实测
-- [ ] 英文视频的技能
-- [ ] 支持更多视频模型和渠道
-
-## ❓ 常见问题
+## 常见问题
 
 <details>
 <summary><b>需要显卡吗？</b></summary>
 <br>
-做讲解视频不需要：配音在 CPU 上跑，镜头在浏览器里画。真人换角需要视频模型，可以用云端的（不需要显卡），也可以用自己的显卡在本地跑。
+讲解类视频不需要：配音在 CPU 上跑，画面在浏览器里画。真人换角需要视频模型，可以用云端的（不需要显卡），也可以用自己的显卡。
 </details>
 
 <details>
-<summary><b>做一条视频要花多少钱？</b></summary>
+<summary><b>做一条要花多少钱？</b></summary>
 <br>
-讲解视频除了 Agent 本身的用量，不花别的钱。真人换角的费用取决于视频模型和镜头数；Agent 会先给整个方案报价（含重做的预留），你同意之后才会花钱。
+讲解类视频除了 Agent 本身的用量，不花别的钱：配音、配乐、音效和搜图都是免费的。真人换角的费用取决于视频模型和镜头数；Agent 会先给整个方案报价（含重做的预留），得到你同意才花钱。
+</details>
+
+<details>
+<summary><b>竖屏还是横屏？</b></summary>
+<br>
+每个技能都写明了适合的比例：手机用 9:16，其他地方用 16:9，有的技能还支持 3:4。开始时选一个；已经做好的片子，也可以用 <code>vf reframe</code> 换个比例重做。
 </details>
 
 <details>
 <summary><b>能做英文视频吗？</b></summary>
 <br>
-内置技能是为中文视频写的。配音模型也能说英文，但英文技能还没有做，也没有测过。
+内置技能都是为中文视频写的。配音模型也会说英文，但英文技能还没有做和测试过。
 </details>
 
 <details>
-<summary><b>能换成真人吗？</b></summary>
+<summary><b>图片从哪里来？</b></summary>
 <br>
-请使用你拥有或获得授权的角色形象，不要用来冒充真人或误导观众。见下方免责声明。
+先用你自己的。不够再从 Wikimedia Commons 搜（NASA 的公有领域档案也在里面，不需要 key），或者用免费 key 接入 Pexels。每张图都记下出处和许可，需要署名的会写在片子里和发布说明里。
 </details>
 
-## ⚖️ 免责声明
+## 出处和协议
 
-请只对你拥有或已获授权的视频换角。ViralFactory 不去除视频里的水印、台标或平台标识：原片里有的，成片里也会有。讲解示例中的图片来自 Wikimedia Commons，按各自的许可使用，并在视频中注明出处。
+示例片中的图片和视频片段来自 Wikimedia Commons 和 NASA，按各自的许可使用；配乐来自 Kevin MacLeod（incompetech.com，CC BY），音效为 CC0。所有出处都列在[项目主页](https://haojingchen.github.io/ViralFactory/)和每条片子里。项目主页的标题字体取自[得意黑 Smiley Sans](https://github.com/atelier-anchor/smiley-sans)（SIL OFL 1.1）的子集；片子里用到的字体和许可见 [types/explainer/fonts](../../skills/viralfactory/types/explainer/fonts)。
 
-## 📄 开源协议
+请只对你拥有或已获授权的视频换角。ViralFactory 不去除水印、台标或平台标识：原片里有的，成片里也会有。
 
 [MIT](../../LICENSE) © 2026 HaojingChen

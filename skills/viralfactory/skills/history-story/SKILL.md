@@ -115,3 +115,4 @@ Finished scripts made with this skill: follow their rhythm and layouts, not thei
 
 - `examples/dunhuang.json` — 敦煌莫高窟 (11 shots)
 - `examples/zhenghe.json` — 郑和下西洋 (11 shots)
+- `examples/apollo11.json` — 阿波罗11号（横屏，用自己的素材） (11 shots)

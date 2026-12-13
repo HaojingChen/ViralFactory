@@ -9,11 +9,19 @@ that makes that kind of video, to keep or to give to someone else).
                                             ffmpeg, Node, a browser, fonts, the voice environment
   vf.py skills [--json]                     the skills, built-in and yours: id, name, type, ratios, voice
   vf.py voices [--json]                     the preset voices
-  vf.py new DIR --skill ID|DIR (--topic TEXT [--title T] | --script FILE | --recording FILE) [--ratio 9:16] [--speaker NAME]
+  vf.py new DIR --skill ID|DIR (--topic TEXT [--title T] | --script FILE | --recording FILE) [--media FILES…]
+                [--ratio 9:16] [--speaker NAME]
                                             start a video with a skill (explainer skills; a recast
-                                            starts from a reference video, see types/recast/README.md)
+                                            starts from a reference video, see types/recast/README.md);
+                                            --media: the user's own pictures and clips (files or folders),
+                                            with or without a topic
+  vf.py mine DIR [FILES…]                   the user's own pictures and clips in a project: add more, list
+                                            them, one numbered sheet (media/mine/sheet.jpg); pick s03=mine:2
+  vf.py reframe DIR NEW_DIR --ratio 16:9    the same film in another shape (landscape, portrait, square):
+                                            nothing re-voiced, every shot drawn again for the new frame
   vf.py pictures DIR [--n 6] [--only s03,s05.2] [--provider auto|pexels|wikimedia] [--videos]
-  vf.py pick DIR s01=3 s05.2=1 ...          search and choose pictures (explainer.py pictures / pick)
+  vf.py pick DIR s01=3 s05.2=1 s07=mine:2   search and choose pictures (explainer.py pictures / pick);
+                                            mine:N is the user's own picture or clip N (mine:N@S: from S s)
   vf.py music DIR QUERY [--n 6]             music under a free licence; then vf.py music DIR --pick N
   vf.py make DIR [--jobs 3] [--only s02,s05] [--no-export]
                                             check, voice, render, write project.json, export final.mp4
@@ -116,6 +124,10 @@ def status(root: Path) -> dict:
                   style=doc.get("style"), canvas=doc.get("canvas"), shots=len(shots),
                   voice=(doc.get("voice") or {}).get("speaker"))
         st["need_pictures"] = [k for k, _, _ in X.picture_slots(doc)]
+        if doc.get("mine"):
+            used = X.mine_used(doc)
+            st["mine"] = len(doc["mine"])
+            st["mine_unused"] = [m["n"] for m in doc["mine"] if m["n"] not in used]
         st["problems"] = X.check(root, doc) if shots else []
         st["credits"] = X.credits(doc)  # for the post's description
         try:
@@ -164,9 +176,12 @@ def main() -> None:
     sub.add_parser("voices").add_argument("--json", action="store_true")
     a = sub.add_parser("new"); a.add_argument("dir")
     a.add_argument("--skill", "--template", dest="skill", required=True, help="a skill id or a skill folder")
-    g = a.add_mutually_exclusive_group(required=True); g.add_argument("--topic"); g.add_argument("--script")
+    g = a.add_mutually_exclusive_group(); g.add_argument("--topic"); g.add_argument("--script")
     g.add_argument("--recording", help="your own voice (audio or video) as the narration")
+    a.add_argument("--media", nargs="+", help="your own pictures and clips (files or folders) for the shots")
     a.add_argument("--title"); a.add_argument("--ratio"); a.add_argument("--speaker")
+    a = sub.add_parser("mine"); a.add_argument("dir"); a.add_argument("files", nargs="*")
+    a = sub.add_parser("reframe"); a.add_argument("dir"); a.add_argument("to_dir"); a.add_argument("--ratio", required=True)
     a = sub.add_parser("pictures"); a.add_argument("dir"); a.add_argument("--n", default="6")
     a.add_argument("--only"); a.add_argument("--provider", default="auto")
     a.add_argument("--videos", action="store_true", help="moving clips for a shot's own picture")
@@ -267,18 +282,28 @@ def main() -> None:
         t = K.resolve(args.skill)
         if t.get("type", "explainer") != "explainer":
             sys.exit(f"error: {t['name']} starts from a reference video, not a topic; see types/recast/README.md")
+        if not (args.topic or args.script or args.recording or args.media):
+            sys.exit("error: give --topic, --script, --recording or --media (your own pictures and clips)")
         cmd = ["new", str(root), "--skill", t["dir"]]
         if args.topic:
             cmd += ["--topic", args.topic] + (["--title", args.title] if args.title else [])
         elif args.recording:
             cmd += ["--recording", str(Path(args.recording).resolve())] + (["--title", args.title] if args.title else [])
-        else:
+        elif args.script:
             cmd += ["--script", args.script]
+        elif args.title:
+            cmd += ["--title", args.title]
+        if args.media:
+            cmd += ["--media", *[str(Path(x).resolve()) for x in args.media]]
         cmd += (["--ratio", args.ratio] if args.ratio else []) + (["--speaker", args.speaker] if args.speaker else [])
         rc = run("explainer.py", *cmd)
         if rc == 0:
             print(f"next: write the script following {Path(t['dir']) / 'SKILL.md'}, then vf.py pictures / pick / make")
         sys.exit(rc)
+    if args.cmd == "mine":
+        sys.exit(run("explainer.py", "mine", str(root), *[str(Path(x).resolve()) for x in args.files]))
+    if args.cmd == "reframe":
+        sys.exit(run("explainer.py", "reframe", str(root), str(Path(args.to_dir).resolve()), "--ratio", args.ratio))
     if args.cmd == "pictures":
         sys.exit(run("explainer.py", "pictures", str(root), "--n", args.n, "--provider", args.provider,
                      *(["--only", args.only] if args.only else []), *(["--videos"] if args.videos else [])))
@@ -307,6 +332,10 @@ def main() -> None:
         for k in ("need_pictures", "problems"):
             if st.get(k):
                 print(f"  {k.replace('_', ' ')}: {', '.join(st[k])}")
+        if st.get("mine"):
+            left = st["mine_unused"]
+            print(f"  the user's pictures and clips: {st['mine']}" + (f"; not in a shot yet: {', '.join(map(str, left))}"
+                                                                    " (media/mine/sheet.jpg)" if left else ", all in shots"))
         if st.get("final"):
             f = st["final"]
             print(f"  final.mp4 {f['seconds']} s{' (project.json changed after it; export again if those edits should be in it)' if f.get('stale') else ''}")

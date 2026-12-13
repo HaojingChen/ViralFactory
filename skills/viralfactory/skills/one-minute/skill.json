@@ -168,6 +168,61 @@
     }
    ],
    "poster": "examples/timezones.jpg"
+  },
+  {
+   "slug": "timezones-wide",
+   "title": "时区是怎么来的（横屏）",
+   "script": "examples/timezones-wide.json",
+   "shots": 9,
+   "studio": "one-minute--timezones-wide",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "100多年前，每座城市都有自己的时间。",
+     "layout": "headline"
+    },
+    {
+     "t": 3.6,
+     "text": "那时候大家看太阳定时间，太阳最高的时候，就是中午12点。",
+     "layout": "photo"
+    },
+    {
+     "t": 8.4,
+     "text": "地球24小时转一圈，往东每走15度，正午就早来一个小时。",
+     "layout": "headline"
+    },
+    {
+     "t": 13.33,
+     "text": "火车出现以后就乱套了：每站的钟都不一样，时刻表没法排。",
+     "layout": "split"
+    },
+    {
+     "t": 18.2,
+     "text": "铁路带头统一时间。1884年，国际会议把本初子午线定在格林尼治。",
+     "layout": "timeline"
+    },
+    {
+     "t": 24.2,
+     "text": "从那以后，全世界按经度划成了24个时区。",
+     "layout": "photo"
+    },
+    {
+     "t": 27.9,
+     "text": "那中国这么大，为什么只用一个北京时间？",
+     "layout": "split"
+    },
+    {
+     "t": 30.83,
+     "text": "中国东西跨了大约5个时区，新疆的太阳，要比北京晚2个多小时才到头顶。",
+     "layout": "route"
+    },
+    {
+     "t": 36.9,
+     "text": "从一城一个钟，到全国一个钟，图的都是同步。",
+     "layout": "photo"
+    }
+   ],
+   "poster": "examples/timezones-wide.jpg"
   }
  ]
 }

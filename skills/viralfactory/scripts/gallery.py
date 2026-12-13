@@ -55,6 +55,7 @@ sys.path.insert(0, str(HERE))
 import _compat as C  # noqa: E402
 import skills as K  # noqa: E402
 import voice as V  # noqa: E402
+import explainer as X  # noqa: E402
 
 VOICE_LINE = "你好，我是{name}。给我一个题目，我用一分钟把它讲清楚。"
 STATE_NAMES = {"new": "刚开始", "writing": "写稿中", "making": "制作中", "ready": "可以预览", "exported": "已导出"}
@@ -422,7 +423,8 @@ class Editor:
 
 # ------------------------------------------------------------------ create
 
-def first_message(t: dict, topic: str, ratio: str, speaker: str, root: Path, kind: str, rec: dict | None = None) -> str:
+def first_message(t: dict, topic: str, ratio: str, speaker: str, root: Path, kind: str, rec: dict | None = None,
+                  mine: list | None = None) -> str:
     if kind == "recording":
         what = (f"用户上传了自己的录音「{rec['name']}」（{rec['duration']:.0f} 秒），旁白就用这段录音，不配音。"
                 f"录音已听写成 {rec['lines']} 句、一句一个镜头，写在 explainer.json 里（每镜的 span 是这句在录音里的起止秒数）。\n"
@@ -432,9 +434,18 @@ def first_message(t: dict, topic: str, ratio: str, speaker: str, root: Path, kin
     elif kind == "script":
         what = "用户给了现成的稿子（script.txt，已按句分进 explainer.json）：一字不改，只分镜、选版式、找图。"
         doing = "分镜、配音、找图、出片"
-    else:
+    elif topic:
         what = f"题目：{topic}\n先按技能的写法写稿。"
         doing = "写稿、配音、找图、出片"
+    else:
+        what = "用户没写题目，只给了自己的图片和视频：先看素材，定一个适合这个技能的题目，再按技能的写法写稿。"
+        doing = "定题、写稿、配音、补图、出片"
+    if mine:
+        pics = sum(1 for m in mine if m["kind"] == "image")
+        what += (f"\n用户附上了自己的 {pics} 张图片、{len(mine) - pics} 段视频（已放进 media/mine/，编号见 explainer.json 的 mine，"
+                 "总览图 media/mine/sheet.jpg）。先看总览图，围绕这些素材分镜：能用用户素材的镜头优先用"
+                 "（vf.py pick 项目 s03=mine:2；视频可以写 mine:4@12.5，从第 12.5 秒开始），素材不够的镜头再搜图。"
+                 "用户的素材不用署名；画面里的事实以素材为准，不要编造素材里没有的东西。")
     voice = "旁白是用户的录音" if kind == "recording" else f"音色 {speaker}"
     return (f"用「{t['name']}」技能做一条视频。\n{what}\n比例 {ratio}，{voice}。\n\n"
             f"先读 {Path(t['dir']) / 'SKILL.md'}（这个技能的写法）和 {SKILL / 'types' / 'explainer' / 'README.md'}，"
@@ -476,6 +487,15 @@ def create(studio: Studio, editor: Editor, body: dict, agent_cmd: list | None) -
     raw = str(body.get("topic", "")).strip()
     topic = re.sub(r"\s+", " ", raw)
     rec = up = None
+    toks = body.get("media") or []
+    if not isinstance(toks, list) or len(toks) > MAX_MINE:
+        raise ValueError(f"图片和视频一次最多 {MAX_MINE} 个")
+    mine = []
+    for tok in toks:
+        f = studio.g / "uploads" / str(tok)
+        if not re.fullmatch(r"[\w.-]+", str(tok)) or not f.is_file() or f.suffix.lower() not in IMAGE_EXT | VIDEO_EXT:
+            raise ValueError("有一个图片或视频没传上来，删掉它再传一次")
+        mine.append(f)
     if kind == "recording":
         tok = str(body.get("upload") or "")
         up = studio.g / "uploads" / tok
@@ -484,8 +504,8 @@ def create(studio: Studio, editor: Editor, body: dict, agent_cmd: list | None) -
         if not K.study_python():
             raise ValueError("用录音要先装听写环境：python3 scripts/vf.py setup --install --study")
         rec = json.loads(up.with_suffix(".json").read_text(encoding="utf-8"))
-    elif len(topic) < 2:
-        raise ValueError("先贴上稿子" if script else "先写一个题目")
+    elif len(topic) < 2 and not (mine and not script):
+        raise ValueError("先贴上稿子" if script else "先写一个题目，或者放几张图片、视频进来")
     if len(raw) > (8000 if script else 500):
         raise ValueError("稿子太长了（8000 字以内）" if script else "题目太长了（500 字以内）；有现成的稿子就选「贴稿子」")
     ratio = str(body.get("ratio") or (t.get("ratios") or ["9:16"])[0])
@@ -502,9 +522,27 @@ def create(studio: Studio, editor: Editor, body: dict, agent_cmd: list | None) -
         cmd += ["--script", str(root / "script.txt")]
     elif rec:
         cmd += ["--recording", str(up)]
-    else:
+    elif topic:
         cmd += ["--topic", topic, "--title", topic[:20]]
+    names, held = {}, studio.g / "uploads" / f"{root.name}-in"
+    if mine:              # under the user's own file names, so the agent and the work show them
+        held.mkdir(parents=True, exist_ok=True)
+        for f in mine:
+            meta = f.with_suffix(".json")
+            nm = (json.loads(meta.read_text(encoding="utf-8")).get("name") if meta.exists() else "") or f.name
+            stem = re.sub(r"[\\/:*?\"<>|\x00-\x1f]+", "-", Path(nm).stem).strip(" .-")[:60] or f.stem
+            named, k = held / f"{stem}{f.suffix}", 1
+            while named.exists():
+                k += 1
+                named = held / f"{stem} ({k}){f.suffix}"
+            os.replace(f, named)
+            names[named] = f
+        cmd += ["--media", *[str(f) for f in names]]
     r = subprocess.run(cmd, capture_output=True, text=True)
+    for named, f in names.items():        # back where they were, for a retry; dropped below once the work has them
+        if named.exists():
+            os.replace(named, f)
+    shutil.rmtree(held, ignore_errors=True)
     if r.returncode != 0:
         shutil.rmtree(root, ignore_errors=True)
         msg = (r.stderr or r.stdout).strip()
@@ -515,6 +553,10 @@ def create(studio: Studio, editor: Editor, body: dict, agent_cmd: list | None) -
         rec["lines"] = len(json.loads((root / "explainer.json").read_text(encoding="utf-8")).get("shots") or [])
         for f in (up, up.with_suffix(".json")):        # the project keeps its own copy
             f.unlink(missing_ok=True)
+    have = json.loads((root / "explainer.json").read_text(encoding="utf-8")).get("mine") or []
+    for f in mine:                                     # copied into media/mine/
+        for x in (f, f.with_suffix(".json"), f.with_name(f"{f.stem}-thumb.jpg")):
+            x.unlink(missing_ok=True)
     write_agent_cfg(root, agent_cmd)
     editor.open(root)
     sent = True
@@ -522,10 +564,16 @@ def create(studio: Studio, editor: Editor, body: dict, agent_cmd: list | None) -
         shown = f"用「{t['name']}」技能，把我的稿子做成视频（{len(raw)} 字，{ratio}，音色 {speaker}）"
     elif rec:
         shown = f"用「{t['name']}」技能，把我的录音「{rec['name']}」做成视频（{rec['duration']:.0f} 秒，{rec['lines']} 句，{ratio}）"
-    else:
+    elif topic:
         shown = f"用「{t['name']}」技能做一条视频：{topic}（{ratio}，音色 {speaker}）"
+    else:
+        shown = f"用「{t['name']}」技能，拿我的素材做一条视频（{ratio}，音色 {speaker}）"
+    if have:
+        pics = sum(1 for m in have if m["kind"] == "image")
+        got = "、".join(x for x in (f"{pics} 张图片" if pics else "", f"{len(have) - pics} 段视频" if len(have) > pics else "") if x)
+        shown += f"，附上 {got}"
     try:
-        editor.chat(first_message(t, topic, ratio, speaker, root, kind, rec), "从技能页新建", display=shown)
+        editor.chat(first_message(t, topic, ratio, speaker, root, kind, rec, have), "从技能页新建", display=shown)
     except (urllib.error.URLError, OSError):
         sent = False
     return {"work": root.name, "editor": editor.status(), "sent": sent}
@@ -601,6 +649,10 @@ MAX_REF_SECONDS = 600
 
 
 AUDIO_EXT = {".mp3", ".m4a", ".wav", ".aac", ".flac", ".ogg", ".opus"}
+IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tif", ".tiff", ".heic", ".heif", ".avif"}
+MAX_PICTURE = 40 << 20             # bytes, one of the user's own pictures
+MAX_CLIP = 600 << 20               # one of the user's own clips
+MAX_MINE = 40                      # pictures and clips in one new work
 MAX_RECORDING = 400 << 20
 
 
@@ -637,6 +689,41 @@ def save_recording(studio: Studio, read, n: int, name: str) -> dict:
     meta = {"name": Path(name).name[:80], "duration": round(dur, 2)}
     dest.with_suffix(".json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
     return {"upload": dest.name, **meta}
+
+
+def save_media(studio: Studio, read, n: int, name: str) -> dict:
+    """One of the user's own pictures or clips for a new work, kept in _gallery/uploads until create() takes it."""
+    ext = Path(name).suffix.lower()
+    if ext not in IMAGE_EXT | VIDEO_EXT:
+        raise ValueError("图片要是 jpg、png、webp、heic，视频要是 mp4、mov、webm、mkv")
+    clip = ext in VIDEO_EXT
+    if n > (MAX_CLIP if clip else MAX_PICTURE):
+        raise ValueError(f"{Path(name).name} 太大了（视频最多 {MAX_CLIP >> 20} MB，图片最多 {MAX_PICTURE >> 20} MB）")
+    dest = _receive(studio, read, n, ext)
+    up, token = dest.parent, dest.stem
+    if clip:
+        try:
+            info = K._probe(dest)
+        except SystemExit:
+            dest.unlink(missing_ok=True)
+            raise ValueError(f"读不出 {Path(name).name} 的画面")
+        if info["duration"] > MAX_REF_SECONDS:
+            dest.unlink(missing_ok=True)
+            raise ValueError(f"{Path(name).name} 超过 10 分钟了，剪出要用的那一段再传")
+        meta = {"kind": "video", "duration": info["duration"], "w": info["w"], "h": info["h"]}
+        ok = grab(dest, min(1.0, info["duration"] / 3), up / f"{token}-thumb.jpg", 320)
+    else:
+        sz = X.picture_size(dest)
+        if not sz:
+            dest.unlink(missing_ok=True)
+            raise ValueError(f"读不出 {Path(name).name}（先转成 JPG 再传）")
+        meta = {"kind": "image", "w": sz[0], "h": sz[1]}
+        th = up / f"{token}-thumb.jpg"      # no -ss: a seek on a still picture gives no frame
+        ok = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(dest), "-frames:v", "1", "-vf", "scale=320:-2",
+                             "-q:v", "3", str(th)], capture_output=True).returncode == 0 and th.exists()
+    meta["name"] = Path(name).name[:80]
+    (up / f"{token}.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+    return {"upload": dest.name, **meta, "thumb": f"/g/uploads/{token}-thumb.jpg" if ok else None}
 
 
 def _receive(studio: Studio, read, n: int, ext: str) -> Path:
@@ -930,9 +1017,10 @@ def make_handler(studio: Studio, editor: Editor, agent_cmd: list | None):
             path = urllib.parse.urlparse(self.path).path
             if path == "/api/skill/install":
                 return self.post_install()
-            if path in ("/api/make/upload", "/api/create/upload"):
+            if path in ("/api/make/upload", "/api/create/upload", "/api/create/media"):
                 q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
-                save = save_reference if path == "/api/make/upload" else save_recording
+                save = {"/api/make/upload": save_reference, "/api/create/upload": save_recording,
+                        "/api/create/media": save_media}[path]
                 try:
                     return self.send_json(save(studio, self.rfile.read, int(self.headers.get("Content-Length") or 0),
                                                (q.get("name") or ["video.mp4"])[0]))

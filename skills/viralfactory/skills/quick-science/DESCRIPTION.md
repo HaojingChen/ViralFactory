@@ -12,6 +12,7 @@
 
 ![蜂蜜为什么放不坏](examples/honey.jpg)
 ![章鱼为什么有三颗心](examples/octopus.jpg)
+![章鱼为什么有三颗心（横屏）](examples/octopus-wide.jpg)
 
 ## 如何使用
 

@@ -1,0 +1,260 @@
+{
+ "canvas": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30
+ },
+ "style": "news",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Serena",
+  "language": "Chinese",
+  "instruct": "像新闻主播一样字正腔圆，语速适中偏快，干脆利落",
+  "rate": 1.0,
+  "trim": true,
+  "loudness": -14
+ },
+ "gap": 0.15,
+ "subtitles": {
+  "on": true,
+  "max_chars": 15
+ },
+ "brand": "一分钟看懂",
+ "template": "one-minute",
+ "schema": "viralfactory/explainer/v1",
+ "title": "时区是怎么来的",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "headline",
+   "kicker": "百年老影像 · 旧金山",
+   "title": "每座城市\n都有自己的**时间**",
+   "size": 96,
+   "search": "A Trip Down Market Street 1906",
+   "line": "一百多年前，每座城市都有自己的时间。",
+   "image": "media/s01.jpg",
+   "video": "media/s01.mp4",
+   "zoom": 1.001,
+   "focus": [
+    0.5,
+    1
+   ],
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:A_Trip_Down_Market_Street_(1906).webm",
+    "license": "Public domain",
+    "credit": "Miles Brothers / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s02",
+   "layout": "photo",
+   "kicker": "北京雍和宫的日晷 · 1920 年代",
+   "title": "看**太阳**\n定时间",
+   "size": 110,
+   "search": "sundial Lama Temple Peking",
+   "line": "那时候大家看太阳定时间，太阳最高的时候，就是中午十二点。",
+   "image": "media/s02.jpg",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Lama_Temple,_Peking,_by_Harold_Stephen_Bucklin,_c._1923-1924,_from_the_Digital_Commonwealth_-_commonwealth_8w32tx991.jpg",
+    "license": "Public domain",
+    "credit": "Harold Stephen Bucklin / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s03",
+   "layout": "headline",
+   "kicker": "算一算",
+   "title": "往东每走 **15°**\n正午早来 1 小时",
+   "size": 92,
+   "label": "360° ÷ 24 小时 = 每小时 15°",
+   "search": "rotating earth",
+   "line": "地球二十四小时转一圈，往东每走十五度，正午就早来一个小时。",
+   "image": "media/s03.jpg",
+   "video": "media/s03.mp4",
+   "zoom": 1.001,
+   "focus": [
+    0.5,
+    1
+   ],
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Spinning_Earth_with_clouds,_atmosphere,_and_night_lights_(SVS5570).webm",
+    "license": "Public domain",
+    "credit": "NASA Scientific Visualization Studio / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s04",
+   "layout": "split",
+   "kicker": "卢米埃尔《火车进站》",
+   "title": "火车来了\n时间**乱套**了",
+   "size": 92,
+   "search": "Arrival of a Train La Ciotat",
+   "line": "火车出现以后就乱套了：每站的钟都不一样，时刻表没法排。",
+   "image": "media/s04.jpg",
+   "video": "media/s04.mp4",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:L%27Arriv%C3%A9e_d%27un_train_en_gare_de_La_Ciotat_(1897)_par_les_fr%C3%A8res_Lumi%C3%A8re.webm",
+    "license": "Public domain",
+    "credit": "Lumière Brothers / Wikimedia Commons / Public domain"
+   },
+   "label": "经度每差 **1°**，当地时间就差 **4 分钟**"
+  },
+  {
+   "id": "s05",
+   "layout": "timeline",
+   "title": "时间是怎么统一的",
+   "items": [
+    {
+     "label": "1847 年",
+     "text": "英国铁路统一使用格林尼治时间"
+    },
+    {
+     "label": "1883 年",
+     "text": "北美铁路划出标准时区"
+    },
+    {
+     "label": "1884 年",
+     "text": "国际子午线会议选定格林尼治"
+    }
+   ],
+   "line": "铁路带头统一时间。一八八四年，国际会议|把本初子午线定在格林尼治。",
+   "search": "Shepherd Gate Clock Greenwich",
+   "image": "media/s05.jpg",
+   "focus": [
+    0.47,
+    0.5
+   ],
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Shepherd_Gate_clock_2011_2.jpg",
+    "license": "CC0",
+    "credit": "Perituss / Wikimedia Commons / CC0"
+   },
+   "active": 2
+  },
+  {
+   "id": "s06",
+   "layout": "photo",
+   "title": "全球\n**24 个**时区",
+   "size": 120,
+   "search": "World Time Zones Map",
+   "line": "从那以后，全世界按经度划成了二十四个时区。",
+   "image": "media/s06.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:World_Time_Zones_Map(1).png",
+    "license": "Public domain",
+    "credit": "UnaitxuGV, Heitordp and others / Wikimedia Commons / Public domain"
+   }
+  },
+  {
+   "id": "s07",
+   "layout": "split",
+   "kicker": "北京电报大楼",
+   "title": "中国这么大\n为什么只用**一个**时间？",
+   "size": 80,
+   "label": "1949 年起，全国统一用北京时间（东八区）",
+   "search": "Beijing Telegraph Building clock",
+   "line": "那中国这么大，为什么只用一个北京时间？",
+   "image": "media/s07.jpg",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E4%BA%AC%E7%94%B5%E6%8A%A5%E5%A4%A7%E6%A5%BC,_2020.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "維基小霸王 / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "維基小霸王 / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s08",
+   "layout": "route",
+   "kicker": "太阳到头顶时（北京时间）",
+   "title": "中国横跨约**5个**时区",
+   "label": "喀什的正午，比北京晚**2小时42分**",
+   "line": "中国东西跨了大约五个时区，新疆的太阳，要比北京晚两个多小时才到头顶。",
+   "image": "media/s08-map.jpg",
+   "items": [
+    {
+     "label": "抚远 11:03",
+     "x": 0.959,
+     "y": 0.213,
+     "at": 0.3
+    },
+    {
+     "label": "北京 12:14",
+     "x": 0.688,
+     "y": 0.382,
+     "at": 0.9
+    },
+    {
+     "label": "兰州 13:05",
+     "x": 0.497,
+     "y": 0.459,
+     "at": 1.35
+    },
+    {
+     "label": "拉萨 13:55",
+     "x": 0.305,
+     "y": 0.587,
+     "at": 1.8
+    },
+    {
+     "label": "新疆喀什 14:56",
+     "x": 0.076,
+     "y": 0.391,
+     "at": 2.35
+    }
+   ],
+   "show": {
+    "五个时区": "5个时区",
+    "两个多小时": "2个多小时"
+   },
+   "search": "World.topo.2004-09 Blue Marble",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:World.topo.2004-09.png",
+    "license": "Public domain",
+    "credit": "NASA Goddard Space Flight Center (Reto Stöckli) / Wikimedia Commons / Public domain",
+    "note": "crop 71–137°E, 9–59°N; UTC+5…+9 bands and their names drawn on it; each time is the mean solar noon in Beijing time, 12:00 + (120° − longitude) × 4 min"
+   }
+  },
+  {
+   "id": "s09",
+   "layout": "photo",
+   "kicker": "关注一分钟看懂",
+   "title": "一城一钟 → **全国一钟**",
+   "size": 92,
+   "line": "从一城一个钟，到全国一个钟，图的都是同步。",
+   "search": "Earth terminator GOES portrait",
+   "video": "media/s09-earth.mp4",
+   "image": "media/s09-earth.jpg",
+   "pause_after": 0.6,
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Earth%E2%80%99s_Terminator_Swaying_Throughout_the_Year_(CIRA_2025-03-20_-_terminator_portrait).webm",
+    "license": "Public domain",
+    "credit": "GOES imagery: CSU/CIRA & NOAA / Wikimedia Commons / Public domain",
+    "note": "the 1080x1920 original at 30 fps, 4 frames blended (each frame is a day: the clouds would flicker), the NOAA/CIRA logo top right covered in black on the black sky"
+   },
+   "credit": "GOES imagery: CSU/CIRA & NOAA / Public domain"
+  }
+ ],
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/easy-lemon.ogg",
+  "under": 20,
+  "fade": 1.2,
+  "credit": "Easy Lemon — Kevin MacLeod (incompetech.com) / Wikimedia Commons / CC BY 3.0",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Easy_Lemon_(ISRC_USUAN1200076).mp3",
+   "license": "CC BY 3.0"
+  }
+ }
+}

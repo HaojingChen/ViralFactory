@@ -1,6 +1,6 @@
 ---
 name: viralfactory
-description: Make short viral-style videos with skills, on the user's own computer. Each skill is one kind of video. Explainer skills (冷知识科普, 一分钟看懂, 排行盘点, 人文历史解说, 手账知识笔记, 硬核科技拆解, or the user's own) turn a topic or a script into a voiced video with a local TTS voice, stock or generated pictures, code-drawn shots and subtitles. The recast skill (真人换角) replaces the people or characters in an existing clip with the user's pictures while keeping its background, motion, camera, cuts and sound, on whichever video model the user can reach (Wan, MiniMax H3, Seedance, Runway and others, cloud or local). It also makes new skills from a hit video whose form the user wants to copy, from a description or from a finished video, and packs a skill into one .zip to share. Every video is an editable project with a web editor and an MP4. Use this whenever the user asks for a short video, an explainer or 口播讲解, 知识科普, 冷知识, 资讯, a ranking or 从夯到拉 video, a reading of their script; to replace, swap or recast people in a video (视频换人, 换角色, 把视频里的人换成这张图里的角色, character replacement); to copy a viral video's form (拆解爆款, 做同款, 把这条视频做成模板/技能); to share or import a skill; or to set up ViralFactory on a computer. Always use it when the folder contains `explainer.json`, `viralfactory.json` or `project.json` from ViralFactory. Not for dubbing or lip-sync alone, or for editing a single still image.
+description: Short videos made with skills on the user's machine, a skill per kind of video. Explainer skills (冷知识科普, 一分钟看懂, 排行盘点, 人文历史解说, 手账知识笔记, 硬核科技拆解, 谬误拆解, 胶片冷知识, or the user's own) turn a topic, a script, the user's recorded voice, or their own photos and clips into a voiced portrait or landscape video: local voice, real pictures, code-drawn shots, subtitles, music. The recast skill (真人换角) puts the user's characters into an existing clip, keeping its motion and camera, on a model they choose. It also turns a video the user likes into a new skill (拆解爆款, 做同款) and packs skills to share. Videos stay editable in a web editor. Use it for any short video, explainer, 口播, 科普, 冷知识, ranking or 从夯到拉 video; a video from the user's script, voice, photos or clips (用我的素材做视频); a 横屏版 or 竖屏版; swapping people in a clip (视频换人); copying a viral video's form; sharing a skill; setting up ViralFactory; and whenever the folder holds ViralFactory's explainer.json, viralfactory.json or project.json. Not for lip-sync alone or editing a still.
 ---
 
 # ViralFactory: one skill per kind of video
@@ -20,7 +20,8 @@ data, pictures and films only, never code).
 
 | The user wants | Type | Follow |
 | --- | --- | --- |
-| A video from a topic or a script: explainers, 冷知识, news, rankings, history, study notes, tech breakdowns | explainer | [types/explainer/README.md](types/explainer/README.md), then the skill's own SKILL.md |
+| A video from a topic, a script, their recorded voice or their own pictures and clips: explainers, 冷知识, news, rankings, history, study notes, tech breakdowns | explainer | [types/explainer/README.md](types/explainer/README.md), then the skill's own SKILL.md |
+| The same video in another shape (横屏版 / 竖屏版) | explainer | `vf.py reframe` ([types/explainer/README.md](types/explainer/README.md), section 4) |
 | The same video with other people or characters | recast | [types/recast/README.md](types/recast/README.md) |
 | A new skill: from a video they like (拆解爆款, 做同款), a description, or one of their own videos | making a skill | [skills/MAKING.md](skills/MAKING.md) |
 | To share or import a skill | packages | [skills/README.md](skills/README.md) |
@@ -44,6 +45,8 @@ single still) is out of scope: say so.
 | `history-story` 人文历史解说 | a cinematic narration of a place or a moment in history |
 | `study-notes` 手账知识笔记 | a method explained gently, like leafing through a notebook |
 | `tech-decoded` 硬核科技拆解 | one technology taken apart |
+| `fallacy-debunk` 谬误拆解 | a belief that feels right, tested with numbers until it falls |
+| `history-film` 胶片冷知识 | a historical figure's lesser-known facts, in a carved-wood film frame |
 | `recast` 真人换角 | the user's clip with their own people in it |
 
 When none fits, use the closest and say what differs, or make a new one (MAKING.md).
@@ -91,7 +94,7 @@ your eyes disagree, the frames win and the disagreement becomes a finding.
 
 | Script | Use |
 | --- | --- |
-| `vf.py setup / skills / voices / new / pictures / pick / make / status / open / studio / skill …` | One command over the others, for people and agents (`--json` on the read commands): `setup` checks and prepares this computer (Linux, macOS, Windows); list skills and voices, start with a skill, find pictures, make the film, see where a project stands and what is next, open the editor or the gallery; `skill show / check / pack / install / from-work` for the second output |
+| `vf.py setup / skills / voices / new / mine / pictures / pick / make / reframe / status / open / studio / skill …` | One command over the others, for people and agents (`--json` on the read commands): `setup` checks and prepares this computer (Linux, macOS, Windows); list skills and voices, start with a skill (from a topic, a script, a recording, the user's own pictures and clips), find pictures, make the film, the same film in another shape, see where a project stands and what is next, open the editor or the gallery; `skill show / check / pack / install / from-work` for the second output |
 | `skills.py list / show / check / pack / install / from-work` | Skills: list built-in and yours, check a folder, pack one .zip to share, install a package (refuses anything but text, data, pictures and films), turn a finished explainer into a skill |
 | `init_project.py` | New project: layout, inputs, project-local scripts and cards, run log, doctor |
 | `doctor.py` | Python, Pillow, numpy, ffmpeg, and whether each channel's key is set (never prints one) |
@@ -109,7 +112,7 @@ your eyes disagree, the frames win and the disagreement becomes a finding.
 | `editor.py` | The web editor on `project.json`: script column, storyboard, preview, versions, trim, text, volume, redo marks, export, and a chat with the agent (`.editor/agent.json`) |
 | `voice.py speakers / make / layout` | Voice-over: preset, described or cloned voice (Qwen3-TTS, local), each line cached; `voice/lines.json` (timings) and `voice/narration.wav` |
 | `search_media.py images / videos / providers` | Stock pictures and clips (Pexels with a key in PEXELS_API_KEY_FILE; pictures also from Wikimedia Commons, no key), downloaded with their credit and license, and a numbered sheet to look at before picking |
-| `explainer.py new / skills / check / pictures / pick / voice / render / still / build` | The explainer type: start with a skill (`--skill ID|DIR`), search and pick pictures for every slot at once, then from `explainer.json` to rendered shots with their voice (a drawn chart, curve, list, steps, route or timeline brings each item up as the voice names it) and a `project.json` with subtitles and sound effects |
+| `explainer.py new / skills / mine / reframe / check / pictures / pick / voice / render / still / build` | The explainer type: start with a skill (`--skill ID|DIR`; `--media` the user's own pictures and clips), search and pick pictures for every slot at once (`s03=mine:2` puts the user's own), then from `explainer.json` to rendered shots with their voice (a drawn chart, curve, list, steps, route or timeline brings each item up as the voice names it) and a `project.json` with subtitles and sound effects |
 | `cn_digits.py PROJECT` | The explainer's subtitles show numbers as digits (一九〇〇年 → 1900年, 百分之五十点七 → 50.7%) while the voice says them: every line whose subtitle changes, and the numerals kept as words; `--test` checks the rules |
 | `gallery.py prepare / serve` | The gallery: skills by category with their example films, "用这个技能做视频" → a new project open in the editor with the agent started; download a skill as a package, import one, download a work's MP4, turn a work into a skill |
 | `check_project.py prep / final` | Files, frame counts, the plan, prompts against inputs, the agreement, review verdicts; exit 1 on any FAIL |

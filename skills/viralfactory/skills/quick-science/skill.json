@@ -171,6 +171,66 @@
     }
    ],
    "poster": "examples/octopus.jpg"
+  },
+  {
+   "slug": "octopus-wide",
+   "title": "章鱼为什么有三颗心（横屏）",
+   "script": "examples/octopus-wide.json",
+   "shots": 10,
+   "studio": "quick-science--octopus-wide",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "章鱼，有三颗心脏，流的还是蓝色的血。",
+     "layout": "cover"
+    },
+    {
+     "t": 4.23,
+     "text": "它为什么需要三颗心脏？答案，就藏在这蓝色的血里。",
+     "layout": "qa"
+    },
+    {
+     "t": 8.6,
+     "text": "人靠含铁的血红蛋白运氧，血是红的；章鱼靠含铜的血蓝蛋白，血是蓝的。",
+     "layout": "compare"
+    },
+    {
+     "t": 16.5,
+     "text": "可血蓝蛋白运氧气的本事比较弱，只靠一颗心脏供血，根本不够用。",
+     "layout": "keyword"
+    },
+    {
+     "t": 21.57,
+     "text": "所以章鱼长出了两颗鳃心，专门把血压过两片鳃，去吸收氧气。",
+     "layout": "split"
+    },
+    {
+     "t": 27.43,
+     "text": "第三颗叫体心，负责把吸饱了氧气的血，送到全身。",
+     "layout": "steps"
+    },
+    {
+     "t": 31.43,
+     "text": "更离谱的是，章鱼一游起泳来，体心就会停止跳动。",
+     "layout": "split"
+    },
+    {
+     "t": 36.93,
+     "text": "所以它游一会儿就累，平时更喜欢贴着海底爬。",
+     "layout": "headline"
+    },
+    {
+     "t": 40.4,
+     "text": "顺便一提，章鱼大约有5亿个神经元，三分之二都长在腕足上。",
+     "layout": "number"
+    },
+    {
+     "t": 45.5,
+     "text": "说到底，三颗心脏可不是多余，是被这蓝色的血逼出来的。",
+     "layout": "cover"
+    }
+   ],
+   "poster": "examples/octopus-wide.jpg"
   }
  ]
 }

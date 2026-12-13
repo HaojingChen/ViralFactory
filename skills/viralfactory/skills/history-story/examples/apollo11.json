@@ -1,0 +1,363 @@
+{
+ "canvas": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30
+ },
+ "style": "cinema",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Uncle_Fu",
+  "language": "Chinese",
+  "instruct": "低沉醇厚，语速稍快，像纪录片旁白一样有故事感",
+  "loudness": -14,
+  "rate": 1.2,
+  "trim": true
+ },
+ "gap": 0.35,
+ "subtitles": {
+  "on": true,
+  "max_chars": 14
+ },
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/finding-movement.mp3",
+  "under": 20,
+  "fade": 1.2,
+  "credit": "Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "template": "history-story",
+ "schema": "viralfactory/explainer/v1",
+ "title": "阿波罗11号",
+ "request": "阿波罗11号：人类第一次登上月球",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "photo",
+   "kicker": "1969年7月 · 佛罗里达",
+   "title": "飞向**月球**",
+   "line": "一九六九年七月，三个人坐上人类造过的最大火箭，飞向月球。",
+   "video": "media/mine/11-launch-70mm.mp4",
+   "image": "media/mine/11-launch-70mm-poster.jpg",
+   "video_start": 24.0,
+   "source": {
+    "license": "own",
+    "credit": "",
+    "file": "launch-70mm.mp4"
+   },
+   "zoom": 1.08,
+   "focus": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "id": "s02",
+   "layout": "cover",
+   "kicker": "人文历史",
+   "title": "阿波罗**11**号",
+   "line": "这，就是阿波罗十一号。",
+   "image": "media/mine/01-01-launch-tower.jpg",
+   "source": {
+    "license": "own",
+    "credit": "",
+    "file": "01-launch-tower.jpg"
+   }
+  },
+  {
+   "id": "s03",
+   "layout": "number",
+   "kicker": "土星五号火箭的高度",
+   "number": "110多米",
+   "label": "加满燃料重近 **3000** 吨",
+   "line": "土星五号火箭高一百一十多米，加满燃料重近三千吨。",
+   "show": {
+    "一百一十多米": "110多米"
+   },
+   "image": "media/mine/03-03-rollout.jpg",
+   "source": {
+    "license": "own",
+    "credit": "",
+    "file": "03-rollout.jpg"
+   }
+  },
+  {
+   "id": "s04",
+   "layout": "photo",
+   "kicker": "上午 9:32 · 39A 发射台",
+   "title": "**点火**",
+   "line": "七月十六日上午九点三十二分，五台发动机同时点火。",
+   "video": "media/mine/11-launch-70mm.mp4",
+   "image": "media/mine/11-launch-70mm-poster.jpg",
+   "video_start": 15.5,
+   "source": {
+    "license": "own",
+    "credit": "",
+    "file": "launch-70mm.mp4"
+   },
+   "zoom": 1.08,
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "id": "s05",
+   "layout": "photo",
+   "kicker": "左起：阿姆斯特朗、柯林斯、奥尔德林",
+   "title": "三名**宇航员**",
+   "focus": [
+    0.5,
+    0.32
+   ],
+   "line": "船上是阿姆斯特朗、奥尔德林，和留守轨道的柯林斯。",
+   "image": "media/mine/04-04-crew.jpg",
+   "source": {
+    "license": "own",
+    "credit": "",
+    "file": "04-crew.jpg"
+   }
+  },
+  {
+   "id": "s06",
+   "layout": "photo",
+   "kicker": "1969年7月20日 · 静海",
+   "title": "**鹰**着陆了",
+   "motion": "pull",
+   "line": "四天后，登月舱“鹰”号载着两个人，降落在月球的静海。",
+   "image": "media/mine/09-09-seismometer.jpg",
+   "source": {
+    "license": "own",
+    "credit": "",
+    "file": "09-seismometer.jpg"
+   }
+  },
+  {
+   "id": "s07",
+   "layout": "photo",
+   "kicker": "电视直播",
+   "title": "**6亿人**在看",
+   "line": "据估计，全世界约有六亿人守在电视机前，看着这模糊的黑白画面。",
+   "video": "media/mine/12-moonwalk-tv.mp4",
+   "image": "media/mine/12-moonwalk-tv-poster.jpg",
+   "video_start": 62.0,
+   "source": {
+    "license": "own",
+    "credit": "",
+    "file": "moonwalk-tv.mp4"
+   },
+   "zoom": 1.25
+  },
+  {
+   "id": "s08",
+   "layout": "photo",
+   "kicker": "奥尔德林拍下的脚印",
+   "title": "人类的**一大步**",
+   "motion": "push",
+   "line": "阿姆斯特朗踏上月面：这是个人的一小步，却是人类的一大步。",
+   "image": "media/mine/06-06-bootprint.jpg",
+   "source": {
+    "license": "own",
+    "credit": "",
+    "file": "06-bootprint.jpg"
+   }
+  },
+  {
+   "id": "s09",
+   "layout": "grid",
+   "title": "月面上的**两个半小时**",
+   "transition": "dissolve",
+   "items": [
+    {
+     "label": "走下舷梯",
+     "image": "media/mine/05-05-aldrin-ladder.jpg",
+     "source": {
+      "license": "own",
+      "credit": "",
+      "file": "05-aldrin-ladder.jpg"
+     },
+     "focus": [
+      0.5,
+      0.62
+     ]
+    },
+    {
+     "label": "插上国旗",
+     "image": "media/mine/08-08-flag.jpg",
+     "source": {
+      "license": "own",
+      "credit": "",
+      "file": "08-flag.jpg"
+     },
+     "focus": [
+      0.55,
+      0.5
+     ]
+    },
+    {
+     "label": "月面行走",
+     "image": "media/mine/12-moonwalk-tv-at104.jpg",
+     "source": {
+      "license": "own",
+      "credit": "",
+      "file": "moonwalk-tv.mp4"
+     },
+     "focus": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "line": "奥尔德林随后出舱，两人插上国旗、采集岩石，在月面待了两个半小时。"
+  },
+  {
+   "id": "s10",
+   "layout": "photo",
+   "kicker": "1969年7月21日 · 月球轨道",
+   "title": "除他以外的**全人类**",
+   "line": "柯林斯在月球轨道上拍下这张照片，除了他自己，全人类都在画面里。",
+   "image": "media/mine/10-10-eagle-earth.jpg",
+   "source": {
+    "license": "own",
+    "credit": "",
+    "file": "10-eagle-earth.jpg"
+   }
+  },
+  {
+   "id": "s11",
+   "layout": "cover",
+   "title": "月球上，从此有了\n**人类的脚印**。",
+   "transition": "dissolve",
+   "size": 84,
+   "subtitles": false,
+   "pause_after": 1.4,
+   "line": "七月二十四日，他们平安归来。月球上，从此有了人类的脚印。",
+   "image": "media/mine/07-07-aldrin-visor.jpg",
+   "source": {
+    "license": "own",
+    "credit": "",
+    "file": "07-aldrin-visor.jpg"
+   }
+  }
+ ],
+ "mine": [
+  {
+   "n": 1,
+   "file": "media/mine/01-01-launch-tower.jpg",
+   "kind": "image",
+   "w": 1920,
+   "h": 2791,
+   "name": "01-launch-tower.jpg",
+   "sha1": "181cd0a7fca4829f046d608b85386d04d2de9d12"
+  },
+  {
+   "n": 2,
+   "file": "media/mine/02-02-liftoff.jpg",
+   "kind": "image",
+   "w": 1920,
+   "h": 2400,
+   "name": "02-liftoff.jpg",
+   "sha1": "22a279818f2f80a4aafc8fe4f7ad15c2bf8e9871"
+  },
+  {
+   "n": 3,
+   "file": "media/mine/03-03-rollout.jpg",
+   "kind": "image",
+   "w": 2617,
+   "h": 2065,
+   "name": "03-rollout.jpg",
+   "sha1": "f9b1fd458df30dfc3fbf56c83fb88d9db045c198"
+  },
+  {
+   "n": 4,
+   "file": "media/mine/04-04-crew.jpg",
+   "kind": "image",
+   "w": 3840,
+   "h": 3017,
+   "name": "04-crew.jpg",
+   "sha1": "a5df74fdf3c8ebd2e1cbe81fc548dac1ba8034a6"
+  },
+  {
+   "n": 5,
+   "file": "media/mine/05-05-aldrin-ladder.jpg",
+   "kind": "image",
+   "w": 1920,
+   "h": 2387,
+   "name": "05-aldrin-ladder.jpg",
+   "sha1": "7e37951004b80d61db4275453ec6f3633870a986"
+  },
+  {
+   "n": 6,
+   "file": "media/mine/06-06-bootprint.jpg",
+   "kind": "image",
+   "w": 1920,
+   "h": 1936,
+   "name": "06-bootprint.jpg",
+   "sha1": "ee731ec47722c94235b593f8fcba99b5393284a9"
+  },
+  {
+   "n": 7,
+   "file": "media/mine/07-07-aldrin-visor.jpg",
+   "kind": "image",
+   "w": 1920,
+   "h": 1932,
+   "name": "07-aldrin-visor.jpg",
+   "sha1": "8ee07d4618f6387cbb0bb1399a0ccc72ea2db08c"
+  },
+  {
+   "n": 8,
+   "file": "media/mine/08-08-flag.jpg",
+   "kind": "image",
+   "w": 1920,
+   "h": 1986,
+   "name": "08-flag.jpg",
+   "sha1": "5b3f99c9e37e86f2fb5bd56c9fdeb1c8b0bf1d59"
+  },
+  {
+   "n": 9,
+   "file": "media/mine/09-09-seismometer.jpg",
+   "kind": "image",
+   "w": 1920,
+   "h": 1933,
+   "name": "09-seismometer.jpg",
+   "sha1": "ca7c0ebb53d5e77a64988f309b9e10c6d438df1d"
+  },
+  {
+   "n": 10,
+   "file": "media/mine/10-10-eagle-earth.jpg",
+   "kind": "image",
+   "w": 1920,
+   "h": 1853,
+   "name": "10-eagle-earth.jpg",
+   "sha1": "cc045dcd6c80a74f9d3c7036de503aba76f822dd"
+  },
+  {
+   "n": 11,
+   "file": "media/mine/11-launch-70mm.mp4",
+   "kind": "video",
+   "w": 720,
+   "h": 720,
+   "seconds": 84.2,
+   "sound": false,
+   "poster": "media/mine/11-launch-70mm-poster.jpg",
+   "name": "launch-70mm.mp4",
+   "sha1": "61297a2694aaa0137c618fa4d2c464b23ae4c1f3"
+  },
+  {
+   "n": 12,
+   "file": "media/mine/12-moonwalk-tv.mp4",
+   "kind": "video",
+   "w": 1280,
+   "h": 720,
+   "seconds": 120.17,
+   "sound": true,
+   "poster": "media/mine/12-moonwalk-tv-poster.jpg",
+   "name": "moonwalk-tv.mp4",
+   "sha1": "b9c3c9149fd07b08e7328654f83e968db830b2ac"
+  }
+ ]
+}

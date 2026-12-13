@@ -8,7 +8,11 @@ code-drawn layout over a picture, subtitles on top. Built from PROJECT/explainer
                                          ratio; one shot per sentence of the script) and an empty
                                          project.json so the editor can open at once. --recording:
                                          the user's own voice (audio or video) is the narration,
-                                         heard into one shot per sentence (needs the study environment)
+                                         heard into one shot per sentence (needs the study environment).
+                                         --media FILES/FOLDERS: the user's own pictures and clips
+  explainer.py reframe PROJECT_DIR NEW_DIR --ratio 16:9
+                                         the same film in another shape (lines, voice, pictures, clips,
+                                         music, look copied; every shot drawn again, nothing re-voiced)
   explainer.py use PROJECT_DIR --skill ID|DIR [--speaker NAME]
                                          switch a project to another skill's look and voice (its
                                          style, theme, voice, subtitles, pace); the shots stay
@@ -19,7 +23,13 @@ code-drawn layout over a picture, subtitles on top. Built from PROJECT/explainer
                                          media/search/sheet.jpg to look at before picking
   explainer.py pick PROJECT_DIR s01=3 s05.2=1 ...
                                          use those candidates: copied to media/, `image`, `source`
-                                         and the shot's `credit` (non-public-domain) filled in
+                                         and the shot's `credit` (non-public-domain) filled in;
+                                         s03=mine:2 (or mine:2@12.5, a clip from 12.5 s) puts the
+                                         user's own picture or clip number 2 there (no credit)
+  explainer.py mine PROJECT_DIR [FILES or FOLDERS...]
+                                         the user's own pictures and clips: copied to media/mine/,
+                                         numbered in "mine", one sheet media/mine/sheet.jpg to look at
+                                         (new --media FILES does the same when the project starts)
   explainer.py music PROJECT_DIR QUERY [--n 6]
                                          search music under a free licence (Wikimedia Commons):
                                          length, loudness, a rough tempo, media/search/music/sheet.jpg
@@ -1947,9 +1957,16 @@ def pictures_sheet(root: Path, rows: list) -> Path:
 
 def pick(root: Path, doc: dict, picks: list[str]) -> None:
     slots = {k: (o, s) for k, o, s in picture_slots(doc, all_=True)}
-    chosen, bad = [], []
+    chosen, bad, mine = [], [], []
     for p in picks:  # check every pick first, so one bad pick changes nothing
         key, _, num = p.partition("=")
+        if num.startswith("mine:"):
+            got = mine_pick_check(doc, key, num)
+            if isinstance(got, str):
+                bad.append(got)
+            else:
+                mine.append(got)
+            continue
         if key not in slots or not num.isdigit():
             bad.append(f"{p!r}: use KEY=N with KEY one of {', '.join(slots) or '(none: shots need a search)'}")
             continue
@@ -1970,6 +1987,8 @@ def pick(root: Path, doc: dict, picks: list[str]) -> None:
         chosen.append((key, item))
     if bad:
         sys.exit("error: nothing picked:\n  " + "\n  ".join(bad))
+    for got in mine:
+        mine_put(root, *got)
     for key, item in chosen:
         src = Path(item["file"])
         dest = root / "media" / f"{key}{src.suffix.lower()}"
@@ -1989,6 +2008,327 @@ def pick(root: Path, doc: dict, picks: list[str]) -> None:
         print(f"{key} ← {src.name}  ({item['credit']['text']})")
     refresh_credits(doc)
     save(root, doc)
+
+
+# ---------------------------------------------------------------- the user's own pictures and clips
+# The user can bring pictures and clips of their own (`new --media`, `mine`): they are copied into media/mine/,
+# listed in explainer.json "mine" ({n, file, kind, w, h, name; a clip also seconds, poster, sound}) and shown on one
+# numbered sheet, media/mine/sheet.jpg. `pick PROJECT s03=mine:2` puts number 2 in shot s03 (a clip from its start,
+# or `mine:2@12.5` from 12.5 s; an item gets a still of it). They are the user's: no credit line.
+
+MINE_IMAGES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tif", ".tiff", ".heic", ".heif", ".avif"}
+MINE_VIDEOS = {".mp4", ".mov", ".m4v", ".webm", ".mkv", ".avi"}
+MINE_KEEP = {".jpg", ".jpeg", ".png", ".webp"}     # pictures kept as they are (when not too big); the rest become JPEGs
+MINE_PLAY = {".mp4", ".mov", ".m4v", ".webm"}      # clips kept as they are (when not too big); the rest become MP4s
+MINE_LONG = 3840                                   # a bigger picture is made this size on its long side
+MINE_CLIP_LONG = 2560                              # a bigger clip is made 1920 on its long side
+OWN = "own"                                        # source.license of the user's own: no credit
+
+
+def mine_files(paths: list[Path]) -> tuple[list[Path], list[str]]:
+    """The pictures and clips among paths (a folder gives what is in it, by name), and what was skipped."""
+    out, skipped = [], []
+    for p in paths:
+        if p.is_dir():
+            got, sk = mine_files(sorted((k for k in p.iterdir() if k.is_file() and not k.name.startswith(".")),
+                                        key=lambda k: k.name.lower()))
+            out += got
+            skipped += sk
+        elif not p.is_file():
+            skipped.append(f"{p}: not found")
+        elif p.suffix.lower() in MINE_IMAGES | MINE_VIDEOS:
+            out.append(p)
+        else:
+            skipped.append(f"{p.name}: not a picture or a clip")
+    return out, skipped
+
+
+def jpeg_orientation(f: Path) -> int:
+    """A JPEG's EXIF orientation, 1–8 (1: upright; 5–8 turn it a quarter), read without Pillow."""
+    try:
+        with open(f, "rb") as fh:
+            if fh.read(2) != b"\xff\xd8":
+                return 1
+            while True:
+                m = fh.read(4)
+                if len(m) < 4 or m[0] != 0xFF or m[1] in (0xDA, 0xD9):
+                    return 1
+                size = int.from_bytes(m[2:4], "big")
+                if m[1] != 0xE1:
+                    fh.seek(size - 2, 1)
+                    continue
+                t = fh.read(size - 2)
+                if t[:6] != b"Exif\x00\x00":
+                    continue
+                t = t[6:]
+                end = "little" if t[:2] == b"II" else "big"
+                ifd = int.from_bytes(t[4:8], end)
+                for k in range(int.from_bytes(t[ifd:ifd + 2], end)):
+                    e = t[ifd + 2 + 12 * k: ifd + 14 + 12 * k]
+                    if int.from_bytes(e[:2], end) == 0x0112:
+                        v = int.from_bytes(e[8:10], end)
+                        return v if 1 <= v <= 8 else 1
+                return 1
+    except (OSError, ValueError):
+        return 1
+
+
+def picture_size(f: Path) -> tuple[int, int] | None:
+    """A picture's width and height as it is seen (a phone photo's EXIF turn applied)."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                        "-of", "csv=p=0", str(f)], capture_output=True, text=True)
+    try:
+        w, h = (int(x) for x in r.stdout.strip().split(",")[:2])
+    except ValueError:
+        return None
+    return (h, w) if f.suffix.lower() in (".jpg", ".jpeg") and jpeg_orientation(f) >= 5 else (w, h)
+
+
+def mine_picture(src: Path, dest: Path) -> Path:
+    """src as a picture the browser shows upright: kept when it is a JPEG, PNG or WebP no bigger than MINE_LONG,
+    else made a JPEG (upright, MINE_LONG at most). Returns the file written."""
+    size = picture_size(src)
+    if not size:
+        raise ValueError(f"{src.name}: cannot read this picture (convert it to JPG first)")
+    ext = src.suffix.lower()
+    if ext in MINE_KEEP and max(size) <= MINE_LONG:
+        out = dest.with_suffix(".jpg" if ext == ".jpeg" else ext)
+        shutil.copyfile(src, out)
+        return out
+    out = dest.with_suffix(".jpg")
+    try:                                    # Pillow when it is there: turns a phone photo upright, exactly
+        from PIL import Image, ImageOps
+        with Image.open(src) as im:
+            im = ImageOps.exif_transpose(im)
+            im.thumbnail((MINE_LONG, MINE_LONG))
+            im.convert("RGB").save(out, "JPEG", quality=92)
+        return out
+    except Exception:  # noqa: BLE001 — no Pillow, or a format it does not read: ffmpeg
+        pass
+    turn = jpeg_orientation(src) if ext in (".jpg", ".jpeg") else 1
+    fit = f"scale='min({MINE_LONG},iw)':'min({MINE_LONG},ih)':force_original_aspect_ratio=decrease"
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", fit, "-frames:v", "1", "-q:v", "2",
+                        str(out)], capture_output=True, text=True)
+    if r.returncode != 0 or not out.exists():
+        raise ValueError(f"{src.name}: cannot read this picture (convert it to JPG first)")
+    got = picture_size(out)
+    if turn >= 5 and got and (got[0] > got[1]) == (size[0] > size[1]) and got[0] != got[1]:
+        # this ffmpeg kept the EXIF turn out of the pixels: turn them
+        tr = {5: "transpose=0", 6: "transpose=1", 7: "transpose=3", 8: "transpose=2"}[turn]
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", f"{tr},{fit}", "-frames:v", "1", "-q:v", "2",
+                        str(out)], check=True)
+    return out
+
+
+def mine_clip(src: Path, dest: Path, info: dict) -> Path:
+    """src as a clip: kept when the browser plays it and it is no bigger than MINE_CLIP_LONG, else an MP4 1920 long."""
+    ext = src.suffix.lower()
+    if ext in MINE_PLAY and max(info["w"], info["h"]) <= MINE_CLIP_LONG:
+        out = dest.with_suffix(ext)
+        shutil.copyfile(src, out)
+        return out
+    out = dest.with_suffix(".mp4")
+    fit = "scale='if(gte(iw,ih),min(1920,iw),-2)':'if(gte(iw,ih),-2,min(1920,ih))'"
+    print(f"  {src.name}: making a lighter copy ({info['w']}x{info['h']}, {info['duration']:.0f} s)…", flush=True)
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", fit, "-c:v", "libx264", "-preset", "veryfast",
+                        "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
+                        "-threads", os.environ.get("VF_FFMPEG_THREADS", "4"), str(out)], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise ValueError(f"{src.name}: cannot read this clip: {r.stderr.strip()[-200:]}")
+    return out
+
+
+def add_mine(root: Path, doc: dict, paths: list[Path]) -> list[dict]:
+    """Copy the user's pictures and clips into media/mine/ and list them in doc["mine"] (numbered on from the ones
+    already there; a file already in is not added twice). Returns the new entries; the sheet is made by mine_sheet."""
+    files, skipped = mine_files(paths)
+    for x in skipped:
+        print(f"skipped {x}")
+    have = doc.setdefault("mine", [])
+    seen = {m.get("sha1"): m["n"] for m in have if m.get("sha1")}
+    folder = root / "media" / "mine"
+    folder.mkdir(parents=True, exist_ok=True)
+    added = []
+    for src in files:
+        digest = hashlib.sha1()
+        with open(src, "rb") as f:
+            for b in iter(lambda: f.read(1 << 20), b""):
+                digest.update(b)
+        sha = digest.hexdigest()
+        if sha in seen:
+            print(f"{src.name} is already number {seen[sha]}")
+            continue
+        n = max((m["n"] for m in have), default=0) + 1
+        stem = re.sub(r"[^\w-]+", "-", src.stem, flags=re.UNICODE).strip("-")[:32] or "file"
+        dest = folder / f"{n:02d}-{stem}"
+        try:
+            if src.suffix.lower() in MINE_VIDEOS:
+                try:
+                    info = K._probe(src)
+                except SystemExit as e:
+                    raise ValueError(f"{src.name}: {str(e).removeprefix('error: ')}")
+                if info["duration"] < 0.5:
+                    raise ValueError(f"{src.name}: too short to use as a clip")
+                out = mine_clip(src, dest, info)
+                if out.suffix.lower() == ".mp4" and src.suffix.lower() != ".mp4" or max(info["w"], info["h"]) > MINE_CLIP_LONG:
+                    info = {**info, **{k: v for k, v in K._probe(out).items() if k in ("w", "h", "duration")}}
+                poster = dest.with_name(dest.name + "-poster.jpg")
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{min(1.0, info['duration'] / 3):.2f}", "-i", str(out),
+                                "-frames:v", "1", "-q:v", "2", str(poster)], check=True)
+                e = {"n": n, "file": str(out.relative_to(root)), "kind": "video", "w": info["w"], "h": info["h"],
+                     "seconds": round(info["duration"], 2), "sound": bool(info.get("audio")),
+                     "poster": str(poster.relative_to(root))}
+            else:
+                out = mine_picture(src, dest)
+                w, h = picture_size(out) or (0, 0)
+                e = {"n": n, "file": str(out.relative_to(root)), "kind": "image", "w": w, "h": h}
+        except (ValueError, subprocess.CalledProcessError) as err:
+            print(f"skipped {err}")
+            continue
+        e.update(name=src.name[:80], sha1=sha)
+        have.append(e)
+        added.append(e)
+        seen[e["sha1"]] = n
+    return added
+
+
+def mine_moments(m: dict) -> list[float]:
+    """Where a clip is shown on the sheet: up to 6 moments across it, a few seconds in from either end."""
+    d = float(m.get("seconds") or 0)
+    k = 3 if d < 15 else 4 if d < 60 else 6
+    return [round(min(d - 0.3, max(0.0, d * (i + 0.5) / k)), 1) for i in range(k)]
+
+
+def mine_sheet(root: Path, doc: dict) -> Path | None:
+    """media/mine/sheet.jpg: the user's pictures six to a row, numbered; each clip on a row of its own, a few
+    moments across it, each labelled with its number and second (what `mine:N@S` takes)."""
+    ms = doc.get("mine") or []
+    if not ms:
+        return None
+    font, sz = C.any_font_file(), 240
+    tiles = root / "media" / "mine" / ".sheet"
+    shutil.rmtree(tiles, ignore_errors=True)
+    tiles.mkdir(parents=True)
+
+    def tile(src: Path, label: str, out: Path, at: float | None = None) -> None:
+        lab = label.replace(":", "\\:").replace("'", "")
+        vf = (f"scale={sz}:{sz}:force_original_aspect_ratio=decrease,pad={sz}:{sz}:(ow-iw)/2:(oh-ih)/2:color=0x1d1f24,"
+              f"drawtext={font}text='{lab}':x=8:y=6:fontsize=30:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=6")
+        r = subprocess.run(["ffmpeg", "-v", "error", "-y", *(["-ss", f"{at:.2f}"] if at is not None else []), "-i", str(src),
+                            "-vf", vf, "-frames:v", "1", "-q:v", "4", str(out)], capture_output=True, text=True)
+        if r.returncode != 0 or not out.exists():   # an unreadable moment: a blank tile with its label
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=0x1d1f24:s={sz}x{sz}:d=1",
+                            "-vf", vf.split(",", 2)[2], "-frames:v", "1", str(out)], capture_output=True)
+
+    rows, pics = [], [m for m in ms if m["kind"] == "image"]
+    for i in range(0, len(pics), 6):
+        rows.append([])
+        for m in pics[i:i + 6]:
+            out = tiles / f"{m['n']:03d}.jpg"
+            tile(root / m["file"], str(m["n"]), out)
+            rows[-1].append(out)
+    for m in (m for m in ms if m["kind"] == "video"):
+        rows.append([])
+        for j, t in enumerate(mine_moments(m)):
+            out = tiles / f"{m['n']:03d}-{j}.jpg"
+            tile(root / m["file"], f"{m['n']} @{t:g}s", out, t)
+            rows[-1].append(out)
+    names, lay, inputs = [], [], []
+    for ri, row in enumerate(rows):
+        for ci, f in enumerate(row):
+            inputs += ["-i", str(f)]
+            names.append(f"[{len(names)}:v]")
+            lay.append(f"{ci * sz}_{ri * sz}")
+    out = root / "media" / "mine" / "sheet.jpg"
+    if len(names) == 1:
+        shutil.copyfile(inputs[1], out)
+    else:
+        fc = "".join(names) + f"xstack=inputs={len(names)}:layout={'|'.join(lay)}:fill=0x111111"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-frames:v", "1", "-q:v", "4", str(out)],
+                       check=True)
+    shutil.rmtree(tiles, ignore_errors=True)
+    return out
+
+
+def mine_used(doc: dict) -> set[int]:
+    """The numbers of the user's pictures and clips some shot (or item) shows."""
+    files = {}
+    for m in doc.get("mine") or []:
+        for k in ("file", "poster"):
+            if m.get(k):
+                files[m[k]] = m["n"]
+    used = set()
+    for s in doc.get("shots") or []:
+        for o in [s] + list(s.get("items") or []):
+            for k in ("image", "video"):
+                v = str(o.get(k) or "")
+                if v in files:
+                    used.add(files[v])
+                elif v.startswith("media/mine/") and (m := re.match(r"media/mine/(\d+)-", v)):
+                    used.add(int(m.group(1)))
+    return used
+
+
+def mine_print(root: Path, doc: dict, sheet: Path | None) -> None:
+    used = mine_used(doc)
+    for m in doc.get("mine") or []:
+        what = (f"clip {m['seconds']:.1f} s{', with sound' if m.get('sound') else ''}" if m["kind"] == "video" else "picture")
+        shape = "upright" if m["h"] > m["w"] * 1.05 else "wide" if m["w"] > m["h"] * 1.05 else "square"
+        print(f"{m['n']:3}  {what}, {m['w']}x{m['h']} {shape}  {m.get('name', '')}{'  (in a shot)' if m['n'] in used else ''}")
+    if sheet:
+        print(f"look at {sheet}; then put them in shots: pick {root} s02=mine:1 s05=mine:3@4.5 (a clip from 4.5 s)")
+
+
+def mine_pick_check(doc: dict, key: str, val: str):
+    """(key, object, shot, entry, start) for `KEY=mine:N[@S]`, or a sentence saying what is wrong."""
+    m = re.fullmatch(r"mine:(\d+)(?:@(\d+(?:\.\d+)?))?", val)
+    if not m:
+        return f"{key}={val}: use mine:N (your picture or clip number N), or mine:N@S for a clip from second S"
+    entry = next((x for x in doc.get("mine") or [] if x["n"] == int(m.group(1))), None)
+    if not entry:
+        have = ", ".join(str(x["n"]) for x in doc.get("mine") or []) or "none yet: add them with `mine PROJECT FILES`"
+        return f"{key}={val}: there is no number {m.group(1)} among the user's pictures and clips ({have})"
+    sid, _, k = key.partition(".")
+    shot = next((s for s in doc.get("shots") or [] if s.get("id") == sid), None)
+    if not shot:
+        return f"{key}={val}: no shot {sid}"
+    if k:
+        items = shot.get("items") or []
+        if not k.isdigit() or not 1 <= int(k) <= len(items):
+            return f"{key}={val}: shot {sid} has {len(items)} items (keys {sid}.1 to {sid}.{len(items)})"
+        obj = items[int(k) - 1]
+    else:
+        if shot.get("layout", "photo") not in IMAGE_LAYOUTS:
+            return f"{key}={val}: layout {shot.get('layout')} does not show the shot's own picture (put it in an item, {sid}.1)"
+        obj = shot
+    start = float(m.group(2)) if m.group(2) else None
+    if start is not None and entry["kind"] != "video":
+        return f"{key}={val}: @{m.group(2)} is for clips; number {entry['n']} is a picture"
+    if start is not None and start > float(entry["seconds"]) - 0.5:
+        return f"{key}={val}: the clip is {entry['seconds']:.1f} s long"
+    return key, obj, shot, entry, start
+
+
+def mine_put(root: Path, key: str, obj: dict, shot: dict, entry: dict, start: float | None) -> None:
+    """The user's picture or clip into a shot (a clip in an item becomes a still of it, at `start` or its poster)."""
+    for k in ("video", "video_start", "search"):
+        obj.pop(k, None)
+    if entry["kind"] == "video" and "." not in key:
+        obj["video"] = entry["file"]
+        obj["image"] = entry["poster"]
+        if start:
+            obj["video_start"] = start
+    elif entry["kind"] == "video":
+        at = start if start is not None else min(1.0, float(entry["seconds"]) / 3)
+        still = root / "media" / "mine" / f"{Path(entry['file']).stem}-at{at:g}.jpg"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.2f}", "-i", str(root / entry["file"]),
+                        "-frames:v", "1", "-q:v", "2", str(still)], check=True)
+        obj["image"] = str(still.relative_to(root))
+    else:
+        obj["image"] = entry["file"]
+    obj["source"] = {"license": OWN, "credit": "", "file": entry.get("name", "")}
+    print(f"{key} ← the user's {'clip' if entry['kind'] == 'video' else 'picture'} {entry['n']} ({entry.get('name', '')})"
+          + (f" from {start:g} s" if start else ""))
 
 
 def music_search(root: Path, query: str, n: int) -> None:
@@ -2057,7 +2397,7 @@ def credits(doc: dict) -> list[str]:
 
 def needs_credit(source: dict | None) -> bool:
     lic = ((source or {}).get("license") or "").lower()
-    return bool(source) and not lic.startswith(("public domain", "pexels", "cc0", "pd"))
+    return bool(source) and not lic.startswith(("public domain", "pexels", "cc0", "pd", OWN))
 
 
 def refresh_credits(doc: dict) -> None:
@@ -2186,7 +2526,8 @@ def from_recording(root: Path, rec: Path) -> tuple[str, list[dict]]:
 
 
 def new(root: Path, script: Path | None, size: str | None, speaker: str | None, skill: str | None = None,
-        topic: str | None = None, ratio: str | None = None, title: str | None = None, recording: Path | None = None) -> None:
+        topic: str | None = None, ratio: str | None = None, title: str | None = None, recording: Path | None = None,
+        media: list[Path] | None = None) -> None:
     f = root / "explainer.json"
     if f.exists():
         sys.exit(f"error: {f} exists")
@@ -2226,10 +2567,56 @@ def new(root: Path, script: Path | None, size: str | None, speaker: str | None, 
                     for k, ln in enumerate(lines, 1)]
     save(root, doc)
     empty_project(root, doc)
+    if media:
+        add_mine(root, doc, media)
+        save(root, doc)
+        mine_print(root, doc, mine_sheet(root, doc))
     what = f"{len(lines)} shots" if lines else "no shots yet"
     print(f"{f}: {what}" + (f", skill {tpl['id']} (follow {Path(tpl['dir']) / 'SKILL.md'})" if tpl else "")
           + ("; the voice is the recording: fix what was misheard in each line (keep its span), then choose each "
-             "shot's layout, text and picture" if recording else "; now write the lines and choose each shot's layout, text and picture"))
+             "shot's layout, text and picture" if recording else "; now write the lines and choose each shot's layout, text and picture")
+          + ("; the user's pictures and clips come first: build the shots around them" if doc.get("mine") else ""))
+
+
+def reframe(src: Path, dst: Path, ratio: str) -> None:
+    """The same film in another shape: its lines, voice, pictures, clips, music and look copied into dst with the
+    new canvas. Every shot is drawn again for the new frame; the voice is reused (voice/cache), nothing said again."""
+    if not (src / "explainer.json").is_file():
+        sys.exit(f"error: {src} is not an explainer project (no explainer.json)")
+    if (dst / "explainer.json").exists():
+        sys.exit(f"error: {dst / 'explainer.json'} exists")
+    if ratio not in RATIOS:
+        sys.exit(f"error: ratio must be one of {', '.join(RATIOS)}")
+    doc = load(src)
+    w, h = RATIOS[ratio]
+    if (doc["canvas"]["w"], doc["canvas"]["h"]) == (w, h):
+        sys.exit(f"error: {src.name} is already {ratio}")
+    dst.mkdir(parents=True, exist_ok=True)
+    skip = shutil.ignore_patterns("search", ".sheet", "*.part.*")
+    for sub in ("media", "voice", "look"):
+        if (src / sub).is_dir():
+            shutil.copytree(src / sub, dst / sub, ignore=skip, dirs_exist_ok=True)
+    for f in look_files(doc.get("look")):       # look files kept elsewhere in the project
+        if (src / f).is_file() and not (dst / f).exists():
+            (dst / f).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src / f, dst / f)
+    doc["canvas"].update(w=w, h=h)
+    for k in ("made_skill", "making"):
+        doc.pop(k, None)
+    save(dst, doc)
+    empty_project(dst, doc)
+    tpl = None
+    try:
+        tpl = load_skill(doc["template"]) if doc.get("template") else None
+    except SystemExit:
+        pass
+    probs = check(dst, doc)
+    print(f"{dst / 'explainer.json'}: {src.name} at {ratio} ({w}x{h}), {len(doc.get('shots') or [])} shots; "
+          "make it to draw every shot for the new frame (the voice is reused)")
+    if tpl and ratio not in (tpl.get("ratios") or []):
+        print(f"note: skill {tpl['id']} is written for {', '.join(tpl.get('ratios') or [])}; look at the frames")
+    if probs:
+        print("to fix first:\n  " + "\n  ".join(probs))
 
 
 def use(root: Path, skill: str, speaker: str | None = None) -> None:
@@ -2269,6 +2656,9 @@ def main():
     a.add_argument("--ratio", help="9:16, 16:9, 1:1, 3:4, 4:3 (default: the skill's first, else --size)")
     a.add_argument("--size", help="WxH, e.g. 1080x1920"); a.add_argument("--speaker")
     a.add_argument("--recording", help="the user's own voice (audio or video): the narration, heard into lines")
+    a.add_argument("--media", nargs="+", help="the user's own pictures and clips (files or folders): media/mine/")
+    a = sub.add_parser("mine"); a.add_argument("project_dir"); a.add_argument("files", nargs="*")
+    a = sub.add_parser("reframe"); a.add_argument("project_dir"); a.add_argument("to_dir"); a.add_argument("--ratio", required=True)
     sub.add_parser("skills", aliases=["templates"])
     a = sub.add_parser("use"); a.add_argument("project_dir"); a.add_argument("--skill", required=True); a.add_argument("--speaker")
     a = sub.add_parser("pictures"); a.add_argument("project_dir"); a.add_argument("--n", type=int, default=6)
@@ -2292,15 +2682,26 @@ def main():
         return
     root = Path(args.project_dir).resolve()
     if args.cmd == "new":
-        if not (args.script or args.topic or args.skill or args.title or args.recording):
-            sys.exit("error: give --script, --topic, --recording, --skill or --title")
+        if not (args.script or args.topic or args.skill or args.title or args.recording or args.media):
+            sys.exit("error: give --script, --topic, --recording, --media, --skill or --title")
         new(root, Path(args.script) if args.script else None, args.size, args.speaker, args.skill, args.topic,
-            args.ratio, args.title, Path(args.recording).resolve() if args.recording else None)
+            args.ratio, args.title, Path(args.recording).resolve() if args.recording else None,
+            [Path(x).resolve() for x in args.media or []])
         return
     if args.cmd == "use":
         use(root, args.skill, args.speaker)
         return
+    if args.cmd == "reframe":
+        reframe(root, Path(args.to_dir).resolve(), args.ratio)
+        return
     doc = load(root)
+    if args.cmd == "mine":
+        if args.files:
+            added = add_mine(root, doc, [Path(x).resolve() for x in args.files])
+            save(root, doc)
+            print(f"added {len(added)}")
+        mine_print(root, doc, mine_sheet(root, doc))
+        return
     if args.cmd == "pictures":
         pictures(root, doc, args.n, args.provider, set(args.only.split(",")) if args.only else None, args.videos)
         return

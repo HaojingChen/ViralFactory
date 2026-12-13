@@ -3,216 +3,341 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ViralFactory: short videos from skills, made by your coding agent</title>
-<meta name="description" content="Pick a skill, write a topic, and your coding agent writes the script, finds the pictures, records the voice and renders the video on your own computer. Turn any video you like into a skill of your own.">
-<meta property="og:title" content="ViralFactory: short videos from skills">
-<meta property="og:description" content="Pick a skill, write a topic, get a video, made on your own computer by your coding agent.">
-<meta property="og:image" content="https://haojingchen.github.io/ViralFactory/assets/og.jpg">
+<title>ViralFactory: pick a skill, get a video</title>
+<meta name="description" content="Video skills for your coding agent. Give it a topic, a script, your own voice or a folder of photos and clips, and it writes, finds pictures, narrates and draws every shot on your own computer, in portrait or landscape. Turn any video you like into a skill of your own.">
+<meta name="theme-color" content="#15120f">
+<meta property="og:title" content="ViralFactory: pick a skill, get a video">
+<meta property="og:description" content="Video skills for your coding agent, made on your own computer. Portrait or landscape; from a topic, a script, your voice or your own photos and clips.">
+<meta property="og:image" content="https://haojingchen.github.io/ViralFactory/assets/banner.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/vf-display.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.dataset.theme=localStorage.getItem('cav-theme')||'light';document.documentElement.dataset.lang=localStorage.getItem('cav-lang')||((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en')</script>
+<script>document.documentElement.dataset.lang=localStorage.getItem('vf-lang')||((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en')</script>
 </head>
 <body>
 
-<header class="nav">
-  <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="28" height="28"><span>ViralFactory</span></a>
-  <nav>
-    <a href="#skills"><span lang="en">Skills</span><span lang="zh">技能</span></a>
-    <a href="#make"><span lang="en">Make a skill</span><span lang="zh">做技能</span></a>
-    <a href="#recast"><span lang="en">Recast</span><span lang="zh">真人换角</span></a>
-    <a href="#start"><span lang="en">Get started</span><span lang="zh">开始使用</span></a>
-    <a href="https://github.com/HaojingChen/ViralFactory" class="gh" aria-label="GitHub">
-      <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-    </a>
-    <button class="theme" id="theme" type="button" aria-label="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-    <button class="lang" id="lang" type="button" aria-label="Language"><span lang="en">中文</span><span lang="zh">EN</span></button>
-  </nav>
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="26" height="26"><span>ViralFactory</span></a>
+    <nav aria-label="Sections">
+      <a href="#films"><span lang="en">Films</span><span lang="zh">作品</span></a>
+      <a href="#inputs"><span lang="en">How it works</span><span lang="zh">怎么用</span></a>
+      <a href="#make"><span lang="en">Make a skill</span><span lang="zh">做技能</span></a>
+      <a href="#start"><span lang="en">Get started</span><span lang="zh">开始使用</span></a>
+    </nav>
+    <div class="nav-end">
+      <button class="lang" id="lang" type="button"><span lang="en">中文</span><span lang="zh">English</span></button>
+      <a class="gh" href="https://github.com/HaojingChen/ViralFactory" aria-label="ViralFactory on GitHub">
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+    </div>
+  </div>
 </header>
 
 <main id="top">
 
-<!-- ============================================================ hero: the skills are the hero -->
-<section class="hero" id="skills">
-  <div class="hero-copy">
+<!-- ============================================================ hero -->
+<section class="hero" id="hero">
+  <div class="wrap hero-copy">
     <h1><span lang="en">Pick a skill.<br>Get a video.</span><span lang="zh">挑一个技能，<br>出一条视频。</span></h1>
-    <p class="lead">
-      <span lang="en">ViralFactory gives your coding agent a set of video skills. Write a topic and it writes the script, finds the pictures, records the voice and draws every shot, all on your own computer. Like a video you saw somewhere? Turn it into a skill of your own.</span>
-      <span lang="zh">ViralFactory 给你的编程 Agent 一套做视频的技能。写下一个题目，它会写稿、找图、配音，再把每个镜头画出来，全部在你自己的电脑上完成。在别处看到喜欢的视频，也可以把它的做法变成你自己的技能。</span>
-    </p>
-    <div class="cta">
-      <a class="btn primary" href="#start"><span lang="en">Get started</span><span lang="zh">开始使用</span></a>
-      <a class="btn ghost" href="https://github.com/HaojingChen/ViralFactory"><span lang="en">View on GitHub</span><span lang="zh">去 GitHub 看看</span></a>
+    <div class="hero-side">
+      <p class="lead">
+        <span lang="en">ViralFactory gives your coding agent a set of video skills. Hand it a topic, a script, your own voice or a folder of photos and clips. It writes, finds pictures, narrates and draws every shot on your own computer, in portrait for phones or landscape for everything else.</span>
+        <span lang="zh">ViralFactory 给你的编程 Agent 一套做视频的技能。交给它一个题目、一份稿子、一段你的录音，或者一文件夹照片和视频，它就在你自己的电脑上写稿、找图、配音，把每个镜头画出来。手机上看的出竖屏，其他地方用的出横屏。</span>
+      </p>
+      <div class="cta">
+        <a class="btn" href="#start"><span lang="en">Get started</span><span lang="zh">开始使用</span></a>
+        <a class="btn quiet" href="https://github.com/HaojingChen/ViralFactory"><span lang="en">View on GitHub</span><span lang="zh">在 GitHub 上查看</span></a>
+      </div>
     </div>
-
-    <ul class="skills" role="tablist" aria-label="Skills">
-      <li><button role="tab" type="button" class="skill on" data-skill="quick-science" data-video="media/skills/quick-science.mp4" data-poster="media/skills/quick-science.jpg" style="--acc:#f5b41a">
-        <b><span lang="en">Quick Science</span><span lang="zh">冷知识科普</span></b>
-        <span class="tl"><span lang="en">One curious question, answered in a minute</span><span lang="zh">一个问题，一分钟讲明白</span></span>
-      </button></li>
-      <li><button role="tab" type="button" class="skill" data-skill="ranking" data-video="media/skills/ranking.mp4" data-poster="media/skills/ranking.jpg" style="--acc:#ff3d7f">
-        <b><span lang="en">Rankings</span><span lang="zh">排行盘点</span></b>
-        <span class="tl"><span lang="en">Top-5 lists and tier boards, one item at a time</span><span lang="zh">TOP 榜和从夯到拉，一个一个砸进去</span></span>
-      </button></li>
-      <li><button role="tab" type="button" class="skill" data-skill="study-notes" data-video="media/skills/study-notes.mp4" data-poster="media/skills/study-notes.jpg" style="--acc:#d9480f">
-        <b><span lang="en">Study Notes</span><span lang="zh">手账知识笔记</span></b>
-        <span class="tl"><span lang="en">A method, explained like a page of a notebook</span><span lang="zh">像翻一本手账，把方法讲得温柔又好记</span></span>
-      </button></li>
-      <li><button role="tab" type="button" class="skill" data-skill="tech-decoded" data-video="media/skills/tech-decoded.mp4" data-poster="media/skills/tech-decoded.jpg" style="--acc:#14b8c8">
-        <b><span lang="en">Tech Decoded</span><span lang="zh">硬核科技拆解</span></b>
-        <span class="tl"><span lang="en">One technology, taken apart</span><span lang="zh">把一个技术拆开，看清里面的原理</span></span>
-      </button></li>
-      <li><button role="tab" type="button" class="skill" data-skill="history-story" data-video="media/skills/history-story.mp4" data-poster="media/skills/history-story.jpg" style="--acc:#c8963a">
-        <b><span lang="en">History Stories</span><span lang="zh">人文历史解说</span></b>
-        <span class="tl"><span lang="en">A cinematic narration of a place or an era</span><span lang="zh">电影感的旁白，讲一段历史或一个地方的故事</span></span>
-      </button></li>
-      <li><button role="tab" type="button" class="skill" data-skill="one-minute" data-video="media/skills/one-minute.mp4" data-poster="media/skills/one-minute.jpg" style="--acc:#e3262f">
-        <b><span lang="en">One-Minute Brief</span><span lang="zh">一分钟看懂</span></b>
-        <span class="tl"><span lang="en">The background of one story, at a news pace</span><span lang="zh">新闻快报的节奏，讲清一件事的来龙去脉</span></span>
-      </button></li>
-      <li><button role="tab" type="button" class="skill" data-skill="fallacy-debunk" data-video="media/skills/fallacy-debunk.mp4" data-poster="media/skills/fallacy-debunk.jpg" style="--acc:#ef4444">
-        <b><span lang="en">Fallacy Debunk</span><span lang="zh">谬误拆解</span></b>
-        <span class="tl"><span lang="en">A belief that feels right, tested with numbers and a twist</span><span lang="zh">一个看似成立的结论，用数字和图一步步推翻</span></span>
-      </button></li>
-      <li><button role="tab" type="button" class="skill" data-skill="history-film" data-video="media/skills/history-film.mp4" data-poster="media/skills/history-film.jpg" style="--acc:#b9722f">
-        <b><span lang="en">History Film</span><span lang="zh">胶片冷知识</span></b>
-        <span class="tl"><span lang="en">A figure's lesser-known facts, in a carved-wood film frame</span><span lang="zh">历史人物的冷知识，装进一格木纹胶片里</span></span>
-      </button></li>
-      <li><button role="tab" type="button" class="skill" data-skill="recast" style="--acc:#8b5cf6">
-        <b><span lang="en">Recast</span><span lang="zh">真人换角</span></b>
-        <span class="tl"><span lang="en">Your clip, with your own characters in it</span><span lang="zh">保留原片的动作和镜头，把角色换成你的人</span></span>
-      </button></li>
-      <li><a class="skill yours" href="#make">
-        <b><span lang="en">Your own skill</span><span lang="zh">你自己的技能</span></b>
-        <span class="tl"><span lang="en">Made from any video you like</span><span lang="zh">从任何一条喜欢的视频做出来</span></span>
-      </a></li>
-    </ul>
   </div>
 
-  <div class="stage-col">
-    <div class="phone" id="phone" style="--acc:#f5b41a">
-      <div class="screen">
-        <video id="reel" src="media/skills/quick-science.mp4" poster="media/skills/quick-science.jpg" muted playsinline preload="metadata"></video>
-        <div class="art" id="reelArt" hidden>
-          <img lang="en" src="assets/skills/recast-en.svg" alt="Your clip plus your pictures gives the same clip back, with the same shots and timing and your characters in it." width="200" height="356">
-          <img lang="zh" src="assets/skills/recast-zh.svg" alt="你的视频加上你的照片，得到同一段视频：镜头和节奏不变，人换成你的角色" width="200" height="356">
-        </div>
-        <div class="bar" aria-hidden="true"><i id="reelBar"></i></div>
-      </div>
-      <button class="sound" id="sound" type="button"><span class="off"><span lang="en">Sound on</span><span lang="zh">打开声音</span></span><span class="onx"><span lang="en">Sound off</span><span lang="zh">关闭声音</span></span></button>
+  <figure class="screen-wrap wrap">
+    <div class="screen" id="screen">
+      <video id="reel" src="media/reel.mp4" poster="media/reel.jpg" muted loop playsinline preload="auto"
+             aria-label="A 31-second cut from the example films"></video>
     </div>
-    <div class="caption" aria-live="polite">
-      <p data-for="quick-science"><span lang="en">Example: why an octopus has three hearts. 52 seconds, narrated in Chinese.</span><span lang="zh">示例：章鱼为什么有三颗心，52 秒。</span></p>
-      <p data-for="ranking" hidden><span lang="en">Example: the five largest planets. 39 seconds, narrated in Chinese.</span><span lang="zh">示例：太阳系最大的五颗行星，39 秒。</span></p>
-      <p data-for="study-notes" hidden><span lang="en">Example: the forgetting curve. 42 seconds, narrated in Chinese.</span><span lang="zh">示例：艾宾浩斯遗忘曲线，42 秒。</span></p>
-      <p data-for="tech-decoded" hidden><span lang="en">Example: how a QR code is read. 47 seconds, narrated in Chinese.</span><span lang="zh">示例：二维码是怎么工作的，47 秒。</span></p>
-      <p data-for="history-story" hidden><span lang="en">Example: the Mogao Caves of Dunhuang. 61 seconds, narrated in Chinese.</span><span lang="zh">示例：敦煌莫高窟，61 秒。</span></p>
-      <p data-for="one-minute" hidden><span lang="en">Example: where time zones came from. 41 seconds, narrated in Chinese.</span><span lang="zh">示例：时区是怎么来的，41 秒。</span></p>
-      <p data-for="fallacy-debunk" hidden><span lang="en">Example: the birthday paradox. 49 seconds, narrated in Chinese.</span><span lang="zh">示例：生日悖论，49 秒。</span></p>
-      <p data-for="history-film" hidden><span lang="en">Example: Emperor Huizong of Song. 55 seconds, narrated in Chinese.</span><span lang="zh">示例：宋徽宗的冷知识，55 秒。</span></p>
-      <p data-for="recast" hidden><span lang="en">The same clip, with the same shots, timing and camera, and your own characters in it. Needs a video model, on your GPU or hosted.</span><span lang="zh">同一段视频，镜头、节奏和运镜都不变，人换成你自己的角色。需要视频模型，用自己的显卡或云端都可以。</span></p>
+    <figcaption class="screen-foot">
+      <span><span lang="en">A 31-second cut from the example films below, every one made by a built-in skill. The films are narrated in Chinese.</span><span lang="zh">剪自下面的示例片，每一条都由内置技能做成。</span></span>
+      <button class="sound" id="reelSound" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="off"><span lang="en">Sound on</span><span lang="zh">打开声音</span></span><span class="onx"><span lang="en">Sound off</span><span lang="zh">关闭声音</span></span>
+      </button>
+    </figcaption>
+  </figure>
+
+  <div class="wrap"><p class="facts">
+    <span lang="en">Works with Codex or Claude Code on Linux, macOS and Windows. Explainers need no GPU and no paid service; voice, music and sound effects are included. Open source under the MIT licence.</span>
+    <span lang="zh">配合 Codex 或 Claude Code，在 Linux、macOS 和 Windows 上运行。讲解类视频不需要显卡，也不用任何付费服务，配音、配乐和音效都自带。MIT 协议开源。</span>
+  </p></div>
+</section>
+
+<!-- ============================================================ the skills -->
+<section class="programme" id="films">
+  <div class="wrap head">
+    <h2><span lang="en">Nine skills, and the ones you make yourself.</span><span lang="zh">九个技能，还有你自己做的。</span></h2>
+    <p><span lang="en">A skill is one kind of video: its look, voice, pace and structure, with example films. The eight explainers run on any computer. Recast needs a video model.</span><span lang="zh">一个技能就是一类视频：画面、声音、节奏、结构，再加几条示例片。八个讲解类技能在普通电脑上就能跑；真人换角需要视频模型。</span></p>
+  </div>
+
+  <article class="row wrap" style="--acc:#f5b41a">
+    <div class="about">
+      <h3><span lang="en">Quick Science</span><span lang="zh">冷知识科普</span></h3>
+      <p class="zh-name" lang="en">冷知识科普</p>
+      <p><span lang="en">One curious question, answered in under a minute.</span><span lang="zh">一个好奇的问题，一分钟内讲明白。</span></p>
+      <p class="shape"><span lang="en">Portrait or landscape</span><span lang="zh">竖屏或横屏</span></p>
     </div>
+    <div class="films">
+      <figure class="film l"><video data-src="media/films/octopus-wide.mp4" poster="media/films/octopus-wide.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span lang="en">Why an octopus has three hearts</span><span lang="zh">章鱼为什么有三颗心</span><span class="len">52 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
+      <figure class="film p"><video data-src="media/films/honey.mp4" poster="media/films/honey.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span lang="en">Why honey never spoils</span><span lang="zh">蜂蜜为什么放不坏</span><span class="len">46 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
+    </div>
+  </article>
+
+  <article class="row wrap" style="--acc:#ff3d7f">
+    <div class="about">
+      <h3><span lang="en">Rankings</span><span lang="zh">排行盘点</span></h3>
+      <p class="zh-name" lang="en">排行盘点</p>
+      <p><span lang="en">Top lists and tier boards, revealed one entry at a time.</span><span lang="zh">TOP 榜和从夯到拉，一个一个揭晓。</span></p>
+      <p class="shape"><span lang="en">Portrait or landscape</span><span lang="zh">竖屏或横屏</span></p>
+    </div>
+    <div class="films">
+      <figure class="film l"><video data-src="media/films/planets-wide.mp4" poster="media/films/planets-wide.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span lang="en">The five largest planets</span><span lang="zh">太阳系最大的五颗行星</span><span class="len">39 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
+      <figure class="film p"><video data-src="media/films/vitamin-c.mp4" poster="media/films/vitamin-c.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span lang="en">Fruits ranked by vitamin C</span><span lang="zh">水果维C从夯到拉</span><span class="len">35 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
+    </div>
+  </article>
+
+  <article class="row wrap" style="--acc:#e3262f">
+    <div class="about">
+      <h3><span lang="en">One-Minute Brief</span><span lang="zh">一分钟看懂</span></h3>
+      <p class="zh-name" lang="en">一分钟看懂</p>
+      <p><span lang="en">The background of one story, at a news pace.</span><span lang="zh">新闻快报的节奏，讲清一件事的来龙去脉。</span></p>
+      <p class="shape"><span lang="en">Portrait or landscape</span><span lang="zh">竖屏或横屏</span></p>
+    </div>
+    <div class="films">
+      <figure class="film l"><video data-src="media/films/timezones-wide.mp4" poster="media/films/timezones-wide.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span lang="en">Where time zones came from</span><span lang="zh">时区是怎么来的</span><span class="len">41 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
+      <figure class="film p"><video data-src="media/films/february.mp4" poster="media/films/february.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span lang="en">Why February has 28 days</span><span lang="zh">二月为什么只有28天</span><span class="len">38 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
+    </div>
+  </article>
+
+  <article class="row wrap" style="--acc:#14b8c8">
+    <div class="about">
+      <h3><span lang="en">Tech Decoded</span><span lang="zh">硬核科技拆解</span></h3>
+      <p class="zh-name" lang="en">硬核科技拆解</p>
+      <p><span lang="en">One technology, taken apart and explained.</span><span lang="zh">把一个技术拆开，讲清里面的原理。</span></p>
+      <p class="shape"><span lang="en">Portrait or landscape</span><span lang="zh">竖屏或横屏</span></p>
+    </div>
+    <div class="films">
+      <figure class="film l"><video data-src="media/films/gpu.mp4" poster="media/films/gpu.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span lang="en">Why AI runs on graphics cards</span><span lang="zh">AI 为什么离不开显卡</span><span class="len">38 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
+      <figure class="film p"><video data-src="media/films/qrcode.mp4" poster="media/films/qrcode.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span lang="en">How a QR code works</span><span lang="zh">二维码是怎么工作的</span><span class="len">46 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
+    </div>
+  </article>
+
+  <article class="row wrap" style="--acc:#c8963a">
+    <div class="about">
+      <h3><span lang="en">History Stories</span><span lang="zh">人文历史解说</span></h3>
+      <p class="zh-name" lang="en">人文历史解说</p>
+      <p><span lang="en">A cinematic narration of a place, a voyage or an era.</span><span lang="zh">电影感的旁白，讲一个地方、一段航程或一个时代。</span></p>
+      <p class="shape"><span lang="en">Portrait or landscape</span><span lang="zh">竖屏或横屏</span></p>
+    </div>
+    <div class="films">
+      <figure class="film l"><video data-src="media/films/zhenghe.mp4" poster="media/films/zhenghe.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span lang="en">Zheng He’s voyages</span><span lang="zh">郑和下西洋</span><span class="len">54 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
+      <figure class="film p"><video data-src="media/films/dunhuang.mp4" poster="media/films/dunhuang.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span lang="en">The Mogao Caves of Dunhuang</span><span lang="zh">敦煌莫高窟</span><span class="len">60 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
+    </div>
+  </article>
+
+  <article class="row wrap" style="--acc:#ef4444">
+    <div class="about">
+      <h3><span lang="en">Fallacy Debunk</span><span lang="zh">谬误拆解</span></h3>
+      <p class="zh-name" lang="en">谬误拆解</p>
+      <p><span lang="en">A belief that feels right, taken apart with numbers.</span><span lang="zh">一个看似成立的结论，用数字一步步推翻。</span></p>
+      <p class="shape"><span lang="en">Landscape</span><span lang="zh">横屏</span></p>
+    </div>
+    <div class="films duo">
+      <figure class="film l"><video data-src="media/films/birthday.mp4" poster="media/films/birthday.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span lang="en">23 people, a shared birthday?</span><span lang="zh">23 个人里，有人同一天生日？</span><span class="len">49 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
+      <figure class="film l"><video data-src="media/films/point-nine.mp4" poster="media/films/point-nine.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span lang="en">Why 0.999… equals 1</span><span lang="zh">0.999… 为什么等于 1</span><span class="len">53 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
+    </div>
+  </article>
+
+  <article class="row wrap" style="--acc:#b9722f">
+    <div class="about">
+      <h3><span lang="en">History Film</span><span lang="zh">胶片冷知识</span></h3>
+      <p class="zh-name" lang="en">胶片冷知识</p>
+      <p><span lang="en">Little-known facts about a historical figure, over classical paintings in a carved-wood film frame.</span><span lang="zh">历史人物的冷知识，配上古画，装进一格木纹胶片。</span></p>
+      <p class="shape"><span lang="en">Portrait</span><span lang="zh">竖屏</span></p>
+    </div>
+    <div class="films">
+      <figure class="film p"><video data-src="media/films/song-huizong.mp4" poster="media/films/song-huizong.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span lang="en">Emperor Huizong of Song</span><span lang="zh">宋徽宗的冷知识</span><span class="len">54 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
+      <figure class="film p"><video data-src="media/films/su-dongpo.mp4" poster="media/films/su-dongpo.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span lang="en">Su Dongpo</span><span lang="zh">苏东坡的冷知识</span><span class="len">54 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
+    </div>
+  </article>
+
+  <article class="row wrap" style="--acc:#d9480f">
+    <div class="about">
+      <h3><span lang="en">Study Notes</span><span lang="zh">手账知识笔记</span></h3>
+      <p class="zh-name" lang="en">手账知识笔记</p>
+      <p><span lang="en">A method, explained like a page from a notebook.</span><span lang="zh">像翻一页手账，把方法讲得好懂又好记。</span></p>
+      <p class="shape"><span lang="en">Portrait or 3:4</span><span lang="zh">竖屏或 3:4</span></p>
+    </div>
+    <div class="films">
+      <figure class="film p"><video data-src="media/films/forgetting-curve.mp4" poster="media/films/forgetting-curve.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span lang="en">The forgetting curve</span><span lang="zh">艾宾浩斯遗忘曲线</span><span class="len">42 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
+      <figure class="film p"><video data-src="media/films/pomodoro.mp4" poster="media/films/pomodoro.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span lang="en">The Pomodoro technique</span><span lang="zh">番茄工作法</span><span class="len">42 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
+    </div>
+  </article>
+
+  <article class="row wrap recast" style="--acc:#a78bfa" id="recast">
+    <div class="about">
+      <h3><span lang="en">Recast</span><span lang="zh">真人换角</span></h3>
+      <p class="zh-name" lang="en">真人换角</p>
+      <p><span lang="en">Your clip, with your own characters in it. The shots, timing, camera and sound stay as filmed.</span><span lang="zh">保留原片的镜头、节奏、运镜和声音，把里面的人换成你的角色。</span></p>
+      <p class="shape"><span lang="en">Same shape as the clip</span><span lang="zh">跟随原片</span></p>
+    </div>
+    <ol class="recast-how">
+      <li><b><span lang="en">Your clip</span><span lang="zh">你的视频</span></b><span><span lang="en">Footage you own or may use.</span><span lang="zh">你拥有或已获授权的视频。</span></span></li>
+      <li><b><span lang="en">One picture per character</span><span lang="zh">每个角色一张照片</span></b><span><span lang="en">The agent draws character sheets and reference frames from it.</span><span lang="zh">Agent 据此画出角色设定图和参考帧。</span></span></li>
+      <li><b><span lang="en">The video model you choose</span><span lang="zh">你选的视频模型</span></b><span><span lang="en">On your own GPU or hosted. You see the plan and the price once, before anything is spent.</span><span lang="zh">自己的显卡或云端都行。花钱之前，先给你看一次方案和报价。</span></span></li>
+      <li><b><span lang="en">The same clip back</span><span lang="zh">拿回同一段视频</span></b><span><span lang="en">Every shot is reviewed, and the ones that fail are made again.</span><span lang="zh">每一镜都检查，不合格的重做。</span></span></li>
+    </ol>
+  </article>
+
+  <article class="row wrap yours">
+    <div class="about">
+      <h3><span lang="en">Your own skill</span><span lang="zh">你自己的技能</span></h3>
+      <p><span lang="en">Made from a video you like, a description, or a video you already made. It sits in the list beside the built-in ones.</span><span lang="zh">从一条喜欢的视频、一段描述，或者你做好的视频做出来，和内置技能放在一起用。</span></p>
+    </div>
+    <p class="yours-link"><a class="btn quiet" href="#make"><span lang="en">How a skill is made</span><span lang="zh">看看技能怎么做</span></a></p>
+  </article>
+</section>
+
+<!-- ============================================================ inputs -->
+<section class="inputs" id="inputs">
+  <div class="wrap head">
+    <h2><span lang="en">Start from what you have.</span><span lang="zh">手里有什么，就从什么开始。</span></h2>
+    <p><span lang="en">Pick a skill, then give it any of these. The agent does the rest and opens the video in an editor.</span><span lang="zh">选好技能，再交给它下面任何一种。其余的交给 Agent，做完在编辑器里打开给你看。</span></p>
+  </div>
+  <dl class="starts wrap">
+    <div>
+      <dt><span lang="en">A topic</span><span lang="zh">一个题目</span></dt>
+      <dd><span lang="en">“Why does an octopus have three hearts?” The agent looks it up and writes the script.</span><span lang="zh">「章鱼为什么有三颗心？」Agent 查资料、写稿。</span></dd>
+    </div>
+    <div>
+      <dt><span lang="en">A script</span><span lang="zh">一份稿子</span></dt>
+      <dd><span lang="en">Paste your own words. Each line becomes a shot, as written.</span><span lang="zh">贴上你写好的稿子，一句一个镜头，一字不改。</span></dd>
+    </div>
+    <div>
+      <dt><span lang="en">Your voice</span><span lang="zh">你的录音</span></dt>
+      <dd><span lang="en">Record the narration yourself. It is transcribed into shots and stays as the soundtrack.</span><span lang="zh">自己录旁白，转写成分镜，原声留作配音。</span></dd>
+    </div>
+    <div>
+      <dt><span lang="en">Photos and clips</span><span lang="zh">照片和视频</span></dt>
+      <dd><span lang="en">Drop in your own. They go into the shots first; the agent searches only for what is missing.</span><span lang="zh">放进你自己的素材，先用在镜头里，缺的再去搜。</span></dd>
+    </div>
+  </dl>
+
+  <div class="demo wrap" id="demo">
+    <figure class="demo-in">
+      <img src="media/apollo-in.jpg" alt="Contact sheet of the photos and clips that went in" width="1200" height="675" loading="lazy">
+      <figcaption><span lang="en">In: a folder of NASA photos and clips from Apollo 11, and the topic “Apollo 11”.</span><span lang="zh">放进去的：一文件夹阿波罗 11 号的 NASA 照片和视频，外加题目「阿波罗 11 号」。</span></figcaption>
+    </figure>
+    <figure class="film l demo-out"><video data-src="media/films/apollo11.mp4" poster="media/films/apollo11.jpg" muted loop playsinline preload="none"></video>
+      <figcaption><span lang="en">Out: a History Stories film built around them</span><span lang="zh">做出来的：围绕这些素材的一条人文历史解说</span><span class="len">59 <span lang="en">s</span><span lang="zh">秒</span></span></figcaption></figure>
   </div>
 </section>
 
-<p class="runs">
-  <span lang="en">Runs on Linux, macOS and Windows, with Codex or Claude Code. Explainers need no GPU and cost nothing beyond your agent; music and sound effects are included. Open source under the MIT license.</span>
-  <span lang="zh">支持 Linux、macOS 和 Windows，配合 Codex 或 Claude Code 使用。讲解类视频不需要显卡，除了 Agent 本身的用量不花别的钱，配乐和音效都自带。MIT 协议开源。</span>
-</p>
-
-<!-- ============================================================ two outputs -->
-<section class="section" id="outputs">
-  <div class="head">
+<!-- ============================================================ outputs -->
+<section class="outputs" id="outputs">
+  <div class="wrap head">
     <h2><span lang="en">Every run ends in a video, or in a skill.</span><span lang="zh">每次做完，得到一条视频，或者一个技能。</span></h2>
   </div>
-  <figure class="flow">
-    <img lang="en" src="assets/skills/flow-en.svg" alt="A topic, a script or an original clip goes through a skill and becomes a video. A video you like goes through make-a-skill and becomes a new skill." width="720">
-    <img lang="zh" src="assets/skills/flow-zh.svg" alt="题目、稿子或原视频经过技能变成视频；喜欢的视频经过做技能变成新技能" width="720">
-  </figure>
-  <div class="two">
-    <div>
-      <h3><span lang="en">A video</span><span lang="zh">一条视频</span></h3>
-      <p><span lang="en">An MP4 ready to post, plus the project behind it, so you can open it again and change one shot without making the rest again.</span><span lang="zh">可以直接发的 MP4，再加上它背后的工程文件。之后随时打开，只改其中一镜，其余镜头不用重做。</span></p>
+  <div class="wrap two">
+    <div class="out">
+      <h3><span lang="en">A video, in the shape you need</span><span lang="zh">一条视频，要什么比例出什么比例</span></h3>
+      <p><span lang="en">An MP4 ready to post, plus the project behind it, so you can open it again and change one shot. Need the other shape? One command makes the same film again, in portrait or landscape, with the same script and voice.</span><span lang="zh">可以直接发布的 MP4，连同背后的工程文件，之后随时打开、只改一镜。要另一种比例？一条命令就能用同一份稿子和配音，把它重做成竖屏或横屏。</span></p>
+      <div class="pair" id="pair">
+        <video data-src="media/films/octopus.mp4" poster="media/films/octopus.jpg" muted loop playsinline preload="none" aria-label="Portrait version"></video>
+        <video data-src="media/films/octopus-wide.mp4" poster="media/films/octopus-wide.jpg" muted loop playsinline preload="none" aria-label="Landscape version"></video>
+      </div>
+      <pre><code>python3 scripts/vf.py reframe octopus octopus-wide --ratio 16:9</code></pre>
     </div>
-    <div>
-      <h3><span lang="en">A skill</span><span lang="zh">一个技能</span></h3>
-      <p><span lang="en">The recipe for a kind of video: look, voice, pace, structure and examples. Pack it as a .zip and send it; whoever imports it makes the same kind of video about their own topic.</span><span lang="zh">一类视频的做法：画面风格、音色、节奏、结构和示例片。打包成一个 .zip 发给别人，对方导入后，就能用自己的题目做出同款。</span></p>
+    <div class="out">
+      <h3><span lang="en">A skill other people can use</span><span lang="zh">一个别人也能用的技能</span></h3>
+      <p><span lang="en">The recipe for a kind of video: look, voice, pace, structure and example films. Pack it into one .zip and send it; whoever imports it makes the same kind of video about their own topic. A skill holds text, data, pictures and films, and no code.</span><span lang="zh">一类视频的做法：画面、音色、节奏、结构和示例片。打包成一个 .zip 发给别人，对方导入后，就能用自己的题目做出同款。技能里只有文字、数据、图片和视频，不含代码。</span></p>
+<pre class="tree"><code>my-style/
+  SKILL.md         <span class="c"><span lang="en">how to write and shoot it</span><span lang="zh">稿子怎么写、镜头怎么排</span></span>
+  skill.json       <span class="c"><span lang="en">look, voice, pace, shapes</span><span lang="zh">画面、音色、节奏、比例</span></span>
+  DESCRIPTION.md   <span class="c"><span lang="en">the page people see</span><span lang="zh">展示给别人看的介绍</span></span>
+  examples/        <span class="c"><span lang="en">example films and their scripts</span><span lang="zh">示例片和它们的稿子</span></span></code></pre>
+<pre><code>python3 scripts/vf.py skill pack my-style -o my-style.zip
+python3 scripts/vf.py skill install my-style.zip</code></pre>
     </div>
   </div>
 </section>
 
 <!-- ============================================================ editor -->
-<section class="section" id="editor">
-  <div class="head">
+<section class="editor" id="editor">
+  <div class="wrap head">
     <h2><span lang="en">Not happy with one shot? Change just that one.</span><span lang="zh">哪一镜不满意，就只改那一镜。</span></h2>
-    <p><span lang="en">Every video opens in an editor in your browser. Preview it, change it, and export it again.</span><span lang="zh">每条视频都能在浏览器里的编辑器中打开：预览、修改，再重新导出。</span></p>
+    <p><span lang="en">Every video opens in an editor in your browser: the script on the left, the video in the middle, the agent on the right, the shots along the bottom.</span><span lang="zh">每条视频都在浏览器里的编辑器中打开：左边文稿，中间视频，右边 Agent，下面一排分镜。</span></p>
   </div>
-  <figure class="shot">
-    <img src="assets/editor.jpg" alt="The editor: the script on the left, the video in the middle, the agent on the right, the shots along the bottom" width="1600" height="955" loading="lazy">
-    <figcaption lang="en">The editor's interface is in Chinese for now.</figcaption>
+  <figure class="wrap shot">
+    <img src="assets/editor.jpg" alt="The editor: the script on the left, the video in the middle, the agent on the right, the shots along the bottom" width="1600" height="956" loading="lazy">
+    <figcaption lang="en">The editor’s interface is in Chinese for now.</figcaption>
   </figure>
-  <div class="three">
-    <p><b><span lang="en">The script, line by line.</span><span lang="zh">左边是文稿。</span></b> <span lang="en">Each line is one shot. Edit a subtitle and the video follows.</span><span lang="zh">一句话一个镜头，改了字幕，视频跟着变。</span></p>
-    <p><b><span lang="en">The shots, along the bottom.</span><span lang="zh">下面是分镜。</span></b> <span lang="en">Sized by length. Swap a picture or a version, trim, reorder, add text or music.</span><span lang="zh">按时长排开。可以换图、换版本、剪头尾、调顺序、加文字和音乐。</span></p>
-    <p><b><span lang="en">Or just ask the agent.</span><span lang="zh">也可以直接说。</span></b> <span lang="en">"Use another picture in shot 3." "A deeper voice, a little faster." Only what changed is made again.</span><span lang="zh">「第 3 镜换一张图」「换个低沉一点的声音，语速快一点」。只重做改到的部分。</span></p>
+  <div class="wrap three">
+    <p><b><span lang="en">Edit a line, the shot follows.</span><span lang="zh">改一句字幕，镜头跟着变。</span></b> <span lang="en">Each line of the script is one shot.</span><span lang="zh">一句话一个镜头。</span></p>
+    <p><b><span lang="en">Swap, trim, reorder.</span><span lang="zh">换图、剪头尾、调顺序。</span></b> <span lang="en">Change a picture or a version, add text or music.</span><span lang="zh">也可以换版本、加文字和音乐。</span></p>
+    <p><b><span lang="en">Or ask the agent.</span><span lang="zh">也可以直接说。</span></b> <span lang="en">“Use another picture in shot 3.” Only what changed is made again.</span><span lang="zh">「第 3 镜换一张图」，只重做改到的部分。</span></p>
   </div>
 </section>
 
 <!-- ============================================================ make a skill -->
-<section class="section" id="make">
-  <div class="head">
+<section class="make" id="make">
+  <div class="wrap head">
     <h2><span lang="en">Turn a video you like into a skill.</span><span lang="zh">把喜欢的视频，变成你的技能。</span></h2>
     <p><span lang="en">Give the agent the video, a description of what you want, or a video you already made with ViralFactory.</span><span lang="zh">交给 Agent 一条视频、一段描述，或者一条你已经用 ViralFactory 做好的视频。</span></p>
   </div>
-  <ol class="steps">
+  <ol class="steps wrap">
     <li><h3><span lang="en">Study</span><span lang="zh">拆解</span></h3><p><span lang="en">It measures the cuts, pace, colours and sound, and looks at every shot.</span><span lang="zh">测出剪辑点、节奏、配色和声音，逐镜看画面。</span></p></li>
     <li><h3><span lang="en">Match</span><span lang="zh">对应</span></h3><p><span lang="en">It maps them to layouts, styles and voices it can make, and shows you the plan once.</span><span lang="zh">对应到能做的版式、风格和音色，给你看一次方案。</span></p></li>
     <li><h3><span lang="en">Write</span><span lang="zh">写技能</span></h3><p><span lang="en">It writes the skill: how to write the script, which layouts to use, the voice and the pace.</span><span lang="zh">写清楚稿子怎么写、用哪些版式、什么音色和节奏。</span></p></li>
-    <li><h3><span lang="en">Try</span><span lang="zh">试做</span></h3><p><span lang="en">It makes a test video on a new topic and keeps it as the skill's example.</span><span lang="zh">换一个题目试做一条，留作这个技能的示例。</span></p></li>
+    <li><h3><span lang="en">Try</span><span lang="zh">试做</span></h3><p><span lang="en">It makes a test video on a new topic, compares it with the original, and keeps it as the skill’s example.</span><span lang="zh">换一个题目试做一条，和原片对比，留作这个技能的示例。</span></p></li>
   </ol>
-  <div class="note">
-    <p><span lang="en">A skill learns the form, not the content: no text, pictures, brands or people are copied from the original. It is a folder of text, data, pictures and video with no code in it, so importing one is safe.</span><span lang="zh">技能只学形式，不搬原片的文字、图片、品牌和人。它是一个只有文字、数据、图片和视频的文件夹，不含代码，导入是安全的。</span></p>
-<pre><code><span lang="en"># pack your skill and send the .zip
-python3 scripts/vf.py skill pack my-style -o my-style.zip
-# whoever receives it
-python3 scripts/vf.py skill install my-style.zip</span><span lang="zh"># 打包你的技能，把 .zip 发出去
-python3 scripts/vf.py skill pack my-style -o my-style.zip
-# 对方导入
-python3 scripts/vf.py skill install my-style.zip</span></code></pre>
-  </div>
-</section>
-
-<!-- ============================================================ recast -->
-<section class="section" id="recast">
-  <div class="head">
-    <h2><span lang="en">The recast skill</span><span lang="zh">真人换角技能</span></h2>
-    <p><span lang="en">Give the agent a clip and one picture of each character. You get the same clip back, with the same shots, timing and camera, and your characters in it.</span><span lang="zh">给 Agent 一段视频和每个角色的一张照片，拿回来的还是同一段视频：镜头、节奏和运镜都不变，里面的人换成你的角色。</span></p>
-  </div>
-  <div class="three">
-    <p><b><span lang="en">The video model you choose.</span><span lang="zh">视频模型由你选。</span></b> <span lang="en">Wan 3.0 and a locally run MiniMax H3 have carried real jobs; Seedance, Runway and Wan Animate are set up from their documentation.</span><span lang="zh">Wan 3.0 和本地运行的 MiniMax H3 已经跑过真实任务；Seedance、Runway 和 Wan Animate 目前按官方文档接入。</span></p>
-    <p><b><span lang="en">A GPU or a hosted model.</span><span lang="zh">自己的显卡，或者云端模型。</span></b> <span lang="en">Run the model on your own GPU, or use a hosted one and need no GPU. The agent prices the whole plan before anything is spent.</span><span lang="zh">可以用自己的显卡在本地跑，也可以用云端的（不需要显卡）。花钱之前，Agent 会先给整个方案报价。</span></p>
-    <p><b><span lang="en">Footage you may use.</span><span lang="zh">只用有权使用的视频。</span></b> <span lang="en">Recast footage you own or have permission to use. ViralFactory does not remove watermarks, logos or platform marks: a mark in the clip stays in the result.</span><span lang="zh">请用你自己拥有或已获授权的视频。ViralFactory 不去除水印、台标或平台标识，原片里有的，成片里也会有。</span></p>
-  </div>
+  <div class="wrap"><p class="note"><span lang="en">A skill learns the form, not the content: no words, pictures, brands or people are copied from the original.</span><span lang="zh">技能只学形式，不搬原片的文字、图片、品牌和人。</span></p></div>
 </section>
 
 <!-- ============================================================ get started -->
-<section class="section" id="start">
-  <div class="head">
+<section class="start" id="start">
+  <div class="wrap head">
     <h2><span lang="en">Run it on your own computer.</span><span lang="zh">在你自己的电脑上运行。</span></h2>
     <p><span lang="en">An ordinary computer is enough for explainers. Install four programs, then let <code>vf setup</code> do the rest.</span><span lang="zh">做讲解视频，一台普通电脑就够。装好四个程序，剩下的交给 <code>vf setup</code>。</span></p>
   </div>
 
-  <div class="os" role="tablist">
+  <div class="wrap">
+  <div class="os" role="tablist" aria-label="Operating system">
     <button role="tab" type="button" data-os="linux" class="on">Linux</button>
     <button role="tab" type="button" data-os="mac">macOS</button>
     <button role="tab" type="button" data-os="win">Windows</button>
   </div>
 
   <div class="term">
-    <button class="copy" type="button" data-copy><span lang="en">Copy</span><span lang="zh">复制</span></button>
+    <button class="copy" type="button" data-copy><span class="idle"><span lang="en">Copy</span><span lang="zh">复制</span></span><span class="done"><span lang="en">Copied</span><span lang="zh">已复制</span></span></button>
 <pre data-os="linux"><code><span class="c"><span lang="en"># 1. programs, on Ubuntu 24.04 or newer (Chrome works too)</span><span lang="zh"># 1. 装程序，Ubuntu 24.04 及以上（也可以用 Chrome）</span></span>
 sudo apt install python3 python3-venv ffmpeg nodejs npm chromium
 <span class="c"><span lang="en">#    older systems: ffmpeg 6+ as a static build, Node.js 18+ from nodejs.org</span><span lang="zh">#    更老的系统：ffmpeg 6+ 用静态版，Node.js 18+ 从 nodejs.org 装</span></span>
@@ -259,130 +384,250 @@ py scripts/vf.py studio $HOME\my-videos</code></pre>
   <div class="ask">
     <h3><span lang="en">Then ask your agent</span><span lang="zh">然后对 Agent 说</span></h3>
     <ul>
-      <li lang="en">"Make a Quick Science video: why does an octopus have three hearts?"</li>
-      <li lang="en">"Turn this video into a skill: ~/Downloads/liked.mp4"</li>
-      <li lang="en">"Recast clip.mp4 with the person in me.jpg."</li>
+      <li lang="en">“Make a Quick Science video: why does an octopus have three hearts?”</li>
+      <li lang="en">“Make a landscape History Stories video from the photos in ~/apollo.”</li>
+      <li lang="en">“Turn this video into a skill: ~/Downloads/liked.mp4”</li>
       <li lang="zh">「用冷知识科普做一条：章鱼为什么有三颗心？」</li>
+      <li lang="zh">「用 ~/apollo 里的照片和视频，做一条横屏的人文历史解说」</li>
       <li lang="zh">「把这条视频做成技能：~/Downloads/liked.mp4」</li>
-      <li lang="zh">「把 clip.mp4 里的人换成 me.jpg 里的人」</li>
     </ul>
   </div>
-
-  <dl class="uses">
-    <div><dt><span lang="en">Voice</span><span lang="zh">配音</span></dt><dd><span lang="en">Qwen3-TTS, on your CPU</span><span lang="zh">Qwen3-TTS，在 CPU 上跑</span></dd></div>
-    <div><dt><span lang="en">Pictures</span><span lang="zh">配图</span></dt><dd><span lang="en">Wikimedia Commons and Pexels, credited</span><span lang="zh">Wikimedia Commons 和 Pexels，标注出处</span></dd></div>
-    <div><dt><span lang="en">Shots</span><span lang="zh">画面</span></dt><dd><span lang="en">Drawn with code in your browser</span><span lang="zh">在浏览器里用代码画出来</span></dd></div>
-    <div><dt><span lang="en">Recast</span><span lang="zh">换角</span></dt><dd><span lang="en">The video model you choose, local or cloud</span><span lang="zh">你选的视频模型，本地或云端</span></dd></div>
-  </dl>
+  </div>
 </section>
 
 </main>
 
-<footer>
+<footer class="foot">
+  <div class="wrap">
   <details class="credits">
-    <summary><span lang="en">Picture credits for the example videos</span><span lang="zh">示例视频的图片出处</span></summary>
+    <summary><span lang="en">Credits for the pictures, clips and music in the example films</span><span lang="zh">示例片中图片、视频片段和配乐的出处</span></summary>
+<!--CREDITS-->
     <div class="cols">
-    <div><h4><span lang="en">Quick Science: why an octopus has three hearts</span><span lang="zh">冷知识科普：章鱼为什么有三颗心</span></h4><ul>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Pulpo_com%C3%BAn_(Octopus_vulgaris),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_33.jpg">Diego Delso, CC BY-SA 4.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Octopus_Vulgaris_-_Poulpe_commun.webm">Ericsfr, CC BY-SA 4.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Red_Blood_Cell.jpg">Arek Socha, CC0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Octopus_in_aquarium.jpg">Vincent Niochet, CC BY-SA 4.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Sealife-Munich-Octopus.ogv">MartinThoma, CC0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Anatomie_Oktopus.webm">ZDF/Terra X/N. Bergenthal/O. Roetz/WENDEVARGA/Michel Cren Pietsch, CC BY 4.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_Merculiano.jpg">Comingio Merculiano (1845-1915) in Jatta Giuseppe (1860-1903), Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Krake_(Octopus_vulgaris)_im_Roten_Meer._%C3%84gypten._%D0%9E%D1%81%D1%8C%D0%BC%D0%B8%D0%BD%D0%BE%D0%B3_%D0%B2_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%BC_%D0%BC%D0%BE%D1%80%D0%B5_DSCF1712.webm">Kora27, CC BY-SA 4.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_-_5919.ogg">Amada44, CC BY-SA 3.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Octopus_aquarius_Milano.jpg">Bramfab, CC BY-SA 4.0</a></li>
-    <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Doobly Doo — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
-    </ul></div>
-    <div><h4><span lang="en">Rankings: the five largest planets</span><span lang="zh">排行盘点：太阳系最大的五颗行星</span></h4><ul>
-    <li><a href="https://images.nasa.gov/details/GSFC_20180313_Jupiter_m12878_GreatRedSpot">NASA&#x27;s Goddard Space Flight Center (David Ladd), Public domain</a></li>
-    <li><a href="https://images.nasa.gov/details/GSFC_20180927_EPIC_m13056_Products">NASA&#x27;s Goddard Space Flight Center, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Neptune_Full.jpg">NASA, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Exploring_Planet_Uranus_Resource_Page_(SVS20390_-_Shot4_4k_mp4).webm">NASA&#x27;s Scientific Visualization Studio (Walt Feimer, Jenny McElligott, Kim Dongjae, Aaron E. Lepsch), Public domain</a></li>
-    <li><a href="https://images.nasa.gov/details/PIA06193">NASA/JPL/Space Science Institute (Cassini, PIA06193), Public domain</a></li>
-    <li><a href="https://images.nasa.gov/details/GSFC_20190808_HST_m13279_Jupiter">NASA&#x27;s Goddard Space Flight Center (Hubble: NASA, ESA, A. Simon, M.H. Wong), Public domain</a></li>
-    <li><a href="https://images.nasa.gov/details/GSFC_20160212_SDO_m12144_Year6">NASA&#x27;s Goddard Space Flight Center, Public domain</a></li>
-    <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Voice Over Under — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
-    </ul></div>
-    <div><h4><span lang="en">Study Notes: the forgetting curve</span><span lang="zh">手账知识笔记：艾宾浩斯遗忘曲线</span></h4><ul>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Ebbinghaus2.jpg">Unknown author, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Waltham_pocket_watch.webm">JayCubby, CC BY-SA 4.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Studying_for_a_Biochemistry_exam_-_Flickr_-_brewbooks.jpg">brewbooks from near Seattle, USA, CC BY-SA 2.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Aerra%27s_Films_of_the_Ordinary_IX_--_Dixon_Ticonderoga_Eraser.webm">Aerra Carnicom, CC BY-SA 4.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Tarjetas_para_aprender_vocabulario.jpg">Amoline2000, CC BY-SA 4.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Person_writing_in_a_notebook_while_sitting_at_a_desk.jpg">Shixart1985, CC BY 2.0</a></li>
-    <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Study And Relax — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
-    </ul></div>
-    <div><h4><span lang="en">Tech Decoded: how a QR code is read</span><span lang="zh">硬核科技拆解：二维码是怎么工作的</span></h4><ul>
-    <li><a href="https://commons.wikimedia.org/wiki/File:HK_%E9%87%91%E9%90%98%E6%B8%AF%E9%90%B5%E7%AB%99_Admiralty_MTR_Station_big_QR_Code_wall_April_2021_SS2_01.jpg">CWMBOA WLAIMEU 336, CC BY-SA 4.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Denso_903.jpg">Ocdp, CC0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Passengers_exit_or_enter_Wuhan_Metro_system_by_QR_code_(3).jpg">Painjet, CC BY-SA 4.0</a></li>
-    <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Brain Dance — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
-    </ul></div>
-    <div><h4><span lang="en">History Stories: the Mogao Caves</span><span lang="zh">人文历史解说：敦煌莫高窟</span></h4><ul>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Caves_(23603212609).jpg">Laika ac from UK, CC BY-SA 2.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Caves_(23675391910).jpg">Laika ac from UK, CC BY-SA 2.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Caves_(23888547351).jpg">Laika ac from UK, CC BY-SA 2.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Bodhisattva._Northern_Wei._Mogao_cave_435.jpg">Ismoon, CC BY-SA 4.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Cave_220_Tang_Dynasty_emperor_and_officials_%E8%8E%AB%E9%AB%98%E7%AA%9F220%E7%AA%9F%E4%B8%9C%E5%A3%81%E9%97%A8%E5%8C%97_%E5%88%9D%E5%94%90%E5%90%9B%E8%87%A3%E5%B8%9D%E7%8E%8B.jpg">Unknown author, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Cave_465,_bow_harp.jpg">unknown Yuan Dynasty artist, 1271–1368, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Grotta_nr_275.JPG">Bairuilong, CC BY-SA 4.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Western_Wei_Dynasty_in_Feitian,_Cave_285,_konghou_player.jpg">unknown artist, circa 535-557 A.D, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Wang_Yuanlu.jpg">Aurel Stein[1], Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Paul_Pelliot_examining_manuscripts_in_Cave_17_at_Mogao_Caves_in_1908.jpg">Charles Nouette (1869-1910), Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Jingangjing.jpg">Diamond Sutra (868), British Library, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Caves_(23344276603).jpg">Laika ac from UK, CC BY-SA 2.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Caves,_cave_159_musicians.jpg">Unknown painter, Mid-Tang Dynasty, Public domain</a></li>
-    <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
-    </ul></div>
-    <div><h4><span lang="en">One-Minute Brief: where time zones came from</span><span lang="zh">一分钟看懂：时区是怎么来的</span></h4><ul>
-    <li><a href="https://commons.wikimedia.org/wiki/File:A_Trip_Down_Market_Street_(1906).webm">Miles Brothers, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Lama_Temple,_Peking,_by_Harold_Stephen_Bucklin,_c._1923-1924,_from_the_Digital_Commonwealth_-_commonwealth_8w32tx991.jpg">Harold Stephen Bucklin, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Spinning_Earth_with_clouds,_atmosphere,_and_night_lights_(SVS5570).webm">NASA Scientific Visualization Studio, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:L%27Arriv%C3%A9e_d%27un_train_en_gare_de_La_Ciotat_(1897)_par_les_fr%C3%A8res_Lumi%C3%A8re.webm">Lumière Brothers, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Shepherd_Gate_clock_2011_2.jpg">Perituss, CC0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:World_Time_Zones_Map(1).png">UnaitxuGV, Heitordp and others, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:%E5%8C%97%E4%BA%AC%E7%94%B5%E6%8A%A5%E5%A4%A7%E6%A5%BC,_2020.jpg">維基小霸王, CC BY-SA 4.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:World.topo.2004-09.png">NASA Goddard Space Flight Center (Reto Stöckli), Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Earth%E2%80%99s_Terminator_Swaying_Throughout_the_Year_(CIRA_2025-03-20_-_terminator_portrait).webm">GOES imagery: CSU/CIRA &amp; NOAA, Public domain</a></li>
-    <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Easy Lemon — Kevin MacLeod (incompetech.com) / Wikimedia Commons / CC BY 3.0</li>
-    </ul></div>
-    <div><h4><span lang="en">Fallacy Debunk: the birthday paradox</span><span lang="zh">谬误拆解：生日悖论</span></h4><ul>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Italy_-_birthday_cake_with_candles_4.jpg">Francesca Cesa Bianchi, Milano, CC BY-SA 3.0 it</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:WallCalendar.jpg">Claudio Elias, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Mathematics_(cryptography)_on_a_blackboard.jpg">David Malone, CC BY 4.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Coin_Toss_(3635981474).jpg">ICMA Photos, CC BY-SA 2.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Sparklers_-_tokyo_-_2020_8_11.webm">Nesnad, CC BY-SA 4.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Optical_illusion_on_the_floor_of_the_Duomo_Firenze_(61458).jpg">Rhododendrites, CC BY-SA 4.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Class_of_South_School,_ca._1900_-_DPLA_-_68e5c7e580743ef0e1a7ba6a11dbe4ac.jpg">unknown author, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Enigma-IMG_0487-black.jpg">Rama, CC BY-SA 2.0 fr</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:TooManyPigeons.jpg">BenFrantzDale, McKay, CC BY-SA 3.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Italy_-_birthday_cake_with_candles_5.jpg">Francesca Cesa Bianchi, Milano, CC BY-SA 3.0 it</a></li>
-    <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Half Mystery — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
-    </ul></div>
-    <div><h4><span lang="en">History Film: Emperor Huizong of Song</span><span lang="zh">胶片冷知识：宋徽宗</span></h4><ul>
-    <li><a href="https://commons.wikimedia.org/wiki/File:%E7%91%9E%E9%B9%A4%E5%9B%BE%EF%BC%88%E4%BA%AE%E7%89%88%EF%BC%89.jpg">Emperor Huizong of Song, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:HuizongHui.jpg">Unknown court painter, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Songhuizong4.jpg">Emperor Huizong of Song, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Songhuizong.jpg">Zhao Ji, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:%E8%B5%B5%E4%BD%B6%E8%8A%99%E8%93%89%E9%94%A6%E9%B8%A1%E5%9B%BE%E8%BD%B4.png">Emperor Huizong of Song, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Songhuizong5.jpg">Emperor Huizong of Song, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Wang_Ximeng._A_Thousand_Li_of_Rivers_and_Mountains._(Complete,_51,3x1191,5_cm)._1113._Palace_museum,_Beijing.jpg">Cai Jing (蔡京) colophon, Wang Ximeng scroll, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Songhuizong6.jpg">Emperor Huizong of Song, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Along_the_River_During_the_Qingming_Festival_(detail_of_original).jpg">Zhang Zeduan, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:%E7%8E%89%E7%8E%B2%E7%8F%91.jpg">钉钉, CC BY-SA 4.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E6%9D%BE%E5%8D%95%E8%86%80%E6%93%92%E6%96%B9%E8%85%8A.jpg">Qing dynasty Wuqiang New Year print, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Bianjing_city_gate.JPG">Zhang Zeduan, Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg">NASA Goddard Space Flight Center (Blue Marble), Public domain</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Songhuizong_cropped_%E8%B5%B5%E4%BD%B6%E5%90%AC%E7%90%B4%E5%9B%BE%E8%BD%B4.jpg">Emperor Huizong of Song, Public domain</a></li>
-    <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Shenyang — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
-    </ul></div>
+<div class="film-credits"><h4><span lang="en">Quick Science: why an octopus has three hearts</span><span lang="zh">冷知识科普：章鱼为什么有三颗心</span></h4><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Pulpo_com%C3%BAn_(Octopus_vulgaris),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_33.jpg">Diego Delso, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Octopus_Vulgaris_-_Poulpe_commun.webm">Ericsfr, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Red_Blood_Cell.jpg">Arek Socha, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Octopus_in_aquarium.jpg">Vincent Niochet, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Sealife-Munich-Octopus.ogv">MartinThoma, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Anatomie_Oktopus.webm">ZDF/Terra X/N. Bergenthal/O. Roetz/WENDEVARGA/Michel Cren Pietsch, CC BY 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_Merculiano.jpg">Comingio Merculiano (1845-1915) in Jatta Giuseppe (1860-1903), Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Krake_(Octopus_vulgaris)_im_Roten_Meer._%C3%84gypten._%D0%9E%D1%81%D1%8C%D0%BC%D0%B8%D0%BD%D0%BE%D0%B3_%D0%B2_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%BC_%D0%BC%D0%BE%D1%80%D0%B5_DSCF1712.webm">Kora27, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_-_5919.ogg">Amada44, CC BY-SA 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Octopus_aquarius_Milano.jpg">Bramfab, CC BY-SA 4.0</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Doobly Doo — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">Quick Science: why honey never spoils</span><span lang="zh">冷知识科普：蜂蜜为什么放不坏</span></h4><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Les_Pyramides,_1897.webm">Alexandre Promio, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Fresh_honeycomb_dripping_honey_India.jpg">Vraj Acharya, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Queen_honey_bee_laying_eggs.webm">Ask a Biologist, CC BY-SA 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Honey_bees_fanning_(1).webm">BorekT, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Methicillin-Resistant_Staphylococcus_Aureus_(MRSA)_Bacteria_colorized_scanning_electron_micrograph_-_22.jpg">NIAID, CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Dipper_stick_and_honey_in_a_jar.jpg">Shixart1985, CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Orange_juice_in_the_glass_flask.jpg">Shixart1985, CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Western_Honey_Bee_(Apis_mellifera)_in_snapdragon.webm">Tlee6552, CC BY 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Honey_Bottle.jpg">JJ Harrison, CC BY-SA 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Newborn_baby_feet_(Unsplash).jpg">Janko Ferlič, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Gathering_Honey,_Tomb_of_Rekhmire_MET_30.4.88_EGDP013036.jpg">Nina M. Davies (facsimile) / The Metropolitan Museum of Art / CC0</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Doobly Doo — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">Rankings: the five largest planets</span><span lang="zh">排行盘点：太阳系最大的五颗行星</span></h4><ul>
+<li><a href="https://images.nasa.gov/details/GSFC_20180313_Jupiter_m12878_GreatRedSpot">NASA&#x27;s Goddard Space Flight Center (David Ladd) / images.nasa.gov / Public domain</a></li>
+<li><a href="https://images.nasa.gov/details/GSFC_20180927_EPIC_m13056_Products">NASA&#x27;s Goddard Space Flight Center / DSCOVR EPIC camera / images.nasa.gov / Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Neptune_Full.jpg">NASA, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Exploring_Planet_Uranus_Resource_Page_(SVS20390_-_Shot4_4k_mp4).webm">NASA&#x27;s Scientific Visualization Studio (Walt Feimer, Jenny McElligott, Kim Dongjae, Aaron E. Lepsch), Public domain</a></li>
+<li><a href="https://images.nasa.gov/details/PIA06193">NASA/JPL/Space Science Institute (Cassini, PIA06193) / images.nasa.gov / Public domain</a></li>
+<li><a href="https://images.nasa.gov/details/GSFC_20190808_HST_m13279_Jupiter">NASA&#x27;s Goddard Space Flight Center (Hubble: NASA, ESA, A. Simon, M.H. Wong) / images.nasa.gov / Public domain</a></li>
+<li><a href="https://images.nasa.gov/details/GSFC_20160212_SDO_m12144_Year6">NASA&#x27;s Goddard Space Flight Center / SDO (Scott Wiessinger, Tom Bridgman) / images.nasa.gov / Public domain</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Voice Over Under — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">Rankings: fruits ranked by vitamin C</span><span lang="zh">排行盘点：水果维C从夯到拉</span></h4><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Mercat_de_la_boqueria.2.jpg">Bautsch, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Orange-Fruit-Pieces.jpg">Evan-Amos, CC BY-SA 3.0（抠图）</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Red_Apple.jpg">Abhijit Tembhekar from Mumbai, India, CC BY 2.0（抠图）</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg">Luc Viatour, CC BY-SA 2.5（抠图）</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Banana_bunch.jpeg">NW Indian Language Institute, CC BY 3.0（抠图）</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg">Ivar Leidus, CC BY-SA 4.0（抠图）</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg">Ivar Leidus, CC BY-SA 4.0（抠图）</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Psidium_guajava,_deursnit_van_vrug,_Pretoria,_a.jpg">JMK, CC BY-SA 4.0（抠图）</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Strawberries_by_Mikani.webm">Mikani, CC BY-SA 4.0</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Voice Over Under — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">One-Minute Brief: where time zones came from</span><span lang="zh">一分钟看懂：时区是怎么来的</span></h4><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:A_Trip_Down_Market_Street_(1906).webm">Miles Brothers, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Lama_Temple,_Peking,_by_Harold_Stephen_Bucklin,_c._1923-1924,_from_the_Digital_Commonwealth_-_commonwealth_8w32tx991.jpg">Harold Stephen Bucklin, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Spinning_Earth_with_clouds,_atmosphere,_and_night_lights_(SVS5570).webm">NASA Scientific Visualization Studio, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:L%27Arriv%C3%A9e_d%27un_train_en_gare_de_La_Ciotat_(1897)_par_les_fr%C3%A8res_Lumi%C3%A8re.webm">Lumière Brothers, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Shepherd_Gate_clock_2011_2.jpg">Perituss, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:World_Time_Zones_Map(1).png">UnaitxuGV, Heitordp and others, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:%E5%8C%97%E4%BA%AC%E7%94%B5%E6%8A%A5%E5%A4%A7%E6%A5%BC,_2020.jpg">維基小霸王, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:World.topo.2004-09.png">NASA Goddard Space Flight Center (Reto Stöckli), Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Earth%E2%80%99s_Terminator_Swaying_Throughout_the_Year_(CIRA_2025-03-20_-_terminator_portrait).webm">GOES imagery: CSU/CIRA &amp; NOAA, Public domain</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Easy Lemon — Kevin MacLeod (incompetech.com) / Wikimedia Commons / CC BY 3.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">One-Minute Brief: why February has 28 days</span><span lang="zh">一分钟看懂：二月为什么只有28天</span></h4><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_f%C3%A9vrier.jpg">Limbourg brothers, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Landschaftsschutzgebiet_Volkspark_Rehberge_lub_2026-01-03_snowing.webm">Lukas Beck, CC BY 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Numa_Pompilio_(detalle_del_cuadro).jpg">Poniol, CC BY-SA 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Fasti_annales,_calendario_numano,_pannello_maggiore_dei_Fasti_Antiates,_84-55_a.C._Palazzo_Massimo_alle_Terme_-FG2.jpg">Fabrizio Garrisi, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Ricostruzione_di_un_colombario_romano_con_pezzi_del_I-II_secolo_dc.jpg">Sailko, CC BY 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Julius_Caesar_MET_DP-12755-001.jpg">Andrea Ferrucci (The Met), CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Inter-grav.jpg">Gregory XIII (papal bull Inter gravissimas, 1582), Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Kalenderblad_februari_1900,_RP-P-1969-259.jpg">Theo Nieuwenhuis (Rijksmuseum), CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Temple_of_Saturn,_Roman_Forum_(31458167257).jpg">Sonse, CC BY 2.0</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Easy Lemon — Kevin MacLeod (incompetech.com) / Wikimedia Commons / CC BY 3.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">Tech Decoded: why AI runs on graphics cards</span><span lang="zh">硬核科技拆解：AI 为什么离不开显卡</span></h4><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:B-Rolls_NVIDIA_GeForce_RTX_5090_FE_(by_ZMASLO)_5nj1qLazPlk.webm">ZMASLO, CC BY 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Zen2_Matisse_Ryzen_7nm_Core_Die_shot.jpg">Fritzchens Fritz from Berlin, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:NVIDIA@16nm@Pascal@GP104@GeForce_GTX_1070@A_TAIWAN_1617A1_PA3R12.00P_GP104-200-A1_Stack-DSC02484-DSC02510_-_ZS-DMap_(29111683364).jpg">Fritzchens Fritz from Berlin, CC0</a></li>
+<li>public domain (own work: drawn by code for this film, no outside material)</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:NVIDIA_RTX_4090_Founders_Edition_-_Nahaufnahme_(ZMASLO).png">ZMASLO, CC BY 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:NVIDIA@40nm@Fermi@GF110@GeForce_GTX_580@UA10B338_1041A1_N2Y540.000_GF110-375-A1_DSC04152_(27576804994).jpg">Fritzchens Fritz from Berlin, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Summit_supercomputer_(31430045337).jpg">Oak Ridge National Laboratory, CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Leafcutter_Ants_video.webm">gails_pictures (Flickr), CC BY 2.0</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Brain Dance — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">Tech Decoded: how a QR code works</span><span lang="zh">硬核科技拆解：二维码是怎么工作的</span></h4><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:HK_%E9%87%91%E9%90%98%E6%B8%AF%E9%90%B5%E7%AB%99_Admiralty_MTR_Station_big_QR_Code_wall_April_2021_SS2_01.jpg">CWMBOA WLAIMEU 336, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Denso_903.jpg">Ocdp, CC0</a></li>
+<li>public domain (own work: drawn by code for this film, no outside material)</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Passengers_exit_or_enter_Wuhan_Metro_system_by_QR_code_(3).jpg">Painjet, CC BY-SA 4.0</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Brain Dance — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">History Stories: Zheng He&#x27;s voyages</span><span lang="zh">人文历史解说：郑和下西洋</span></h4><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:2022-08-06,_Pacific_Ocean_sunset_(Ocean_Shores,_Washington),_01.webm">Steven Pavlov, CC BY 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:%E3%80%8A%E9%84%AD%E5%92%8C%E6%AD%B8%E4%BE%86%E3%80%8B%E3%80%82_%E8%97%9D%E8%A1%93%E5%AE%B6%E5%BC%97%E6%8B%89%E5%9F%BA%E7%B1%B3%E7%88%BE%C2%B7%E7%A7%91%E7%B4%A2%E5%A4%AB_2018.jpg">Vladimir Kosov, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Zheng-He-7th-expedition-map.svg">Vmenkov（底图 Historicair）, CC BY 1.0（改色裁切）</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_04.ogv">Mostafameraji, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Zheng_He%27s_Treasure_Ship_3.jpg">Photograph by Mike Peel (www.mikepeel.net)., CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Zheng_He_Treasure_Ship_Model_(15829289311).jpg">Gary Todd, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Cheng_Ho_Fleet.JPG">O.Mustafin, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Las_tres_carabelas.jpg">M. Díaz (El Centenario, 1892), Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Uganda-Giraffe_(Giraffa_camelopardalis_rothschildi),_mit_unterschiedlicher_Fleckenzeichnung_im_Lake_Mburo_Nationalpark_in_Uganda.webm">flowcomm (Flickr), CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Tribute_Giraffe_with_Attendant_cropped.jpg">Shen Du (沈度), Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:%E9%83%91%E5%92%8C%E5%A2%93.jpg">Zhou Guanhuai, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Zeitraffer_vom_Sonnenuntergang_%C3%BCber_dem_Meer_(Juli_2024).webm">Cure3013, CC BY-SA 4.0</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">History Stories: the Mogao Caves</span><span lang="zh">人文历史解说：敦煌莫高窟</span></h4><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Caves_(23603212609).jpg">Laika ac from UK, CC BY-SA 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Caves_(23675391910).jpg">Laika ac from UK, CC BY-SA 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Caves_(23888547351).jpg">Laika ac from UK, CC BY-SA 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Bodhisattva._Northern_Wei._Mogao_cave_435.jpg">Ismoon, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Cave_220_Tang_Dynasty_emperor_and_officials_%E8%8E%AB%E9%AB%98%E7%AA%9F220%E7%AA%9F%E4%B8%9C%E5%A3%81%E9%97%A8%E5%8C%97_%E5%88%9D%E5%94%90%E5%90%9B%E8%87%A3%E5%B8%9D%E7%8E%8B.jpg">Unknown author, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Cave_465,_bow_harp.jpg">unknown Yuan Dynasty artist, 1271–1368, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Grotta_nr_275.JPG">Bairuilong, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Western_Wei_Dynasty_in_Feitian,_Cave_285,_konghou_player.jpg">unknown artist, circa 535-557 A.D, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Wang_Yuanlu.jpg">Aurel Stein[1], Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Paul_Pelliot_examining_manuscripts_in_Cave_17_at_Mogao_Caves_in_1908.jpg">Charles Nouette (1869-1910), Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Jingangjing.jpg">Diamond Sutra (868), British Library, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Caves_(23344276603).jpg">Laika ac from UK, CC BY-SA 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Mogao_Caves,_cave_159_musicians.jpg">Unknown painter, Mid-Tang Dynasty, Public domain</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">History Stories: Apollo 11</span><span lang="zh">人文历史解说：阿波罗11号</span></h4><ul>
+<li><a href="https://images.nasa.gov/details/KSC_69-71212-sRGB">NASA / Marshall Space Flight Center (Apollo 11 launch, transfer from 70mm) / Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Launch_of_the_Saturn_V_with_Apollo_11_(48300001196).jpg">Cygni_18, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Apollo_11_rollout_(KSC-69PC-0234).jpg">NASA/KSC, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Apollo_11_Crew.jpg">NASA, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Apollo_11_Lunar_Lander_-_5927_NASA.jpg">Neil Armstrong, Public domain</a></li>
+<li><a href="https://images.nasa.gov/details/Apollo_11_moonwalk_montage_720p">NASA (Apollo 11 moonwalk montage) / Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Apollo_11_bootprint.jpg">NASA / Buzz Aldrin, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Astronaut_Edwin_Aldrin_descends_the_Lunar_Module_ladder,_AS11-40-5868_(21037483754).jpg">Neil A. Armstrong, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:AS11-40-5875_-_Apollo_11_-_Apollo_11_Mission_image_-_Astronaut_Edwin_Aldrin_salutes_the_U.S._flag_that_has_been_placed_on_the_moon_-_NARA_-_16685052.jpg">Unknown author Unknown author or not provided, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Apollo_11_lunar_module.jpg">Michael Collins, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg">Neil Armstrong, Public domain</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">Fallacy Debunk: the birthday paradox</span><span lang="zh">谬误拆解：23 个人里，有人同一天生日？</span></h4><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Italy_-_birthday_cake_with_candles_4.jpg">Francesca Cesa Bianchi, Milano, CC BY-SA 3.0 it</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:WallCalendar.jpg">Claudio Elias, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Mathematics_(cryptography)_on_a_blackboard.jpg">David Malone, CC BY 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Coin_Toss_(3635981474).jpg">ICMA Photos, CC BY-SA 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Sparklers_-_tokyo_-_2020_8_11.webm">Nesnad, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Optical_illusion_on_the_floor_of_the_Duomo_Firenze_(61458).jpg">Rhododendrites, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Class_of_South_School,_ca._1900_-_DPLA_-_68e5c7e580743ef0e1a7ba6a11dbe4ac.jpg">unknown author, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Enigma-IMG_0487-black.jpg">Rama, CC BY-SA 2.0 fr</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:TooManyPigeons.jpg">BenFrantzDale, McKay, CC BY-SA 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Italy_-_birthday_cake_with_candles_5.jpg">Francesca Cesa Bianchi, Milano, CC BY-SA 3.0 it</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Half Mystery — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">Fallacy Debunk: why 0.999… equals 1</span><span lang="zh">谬误拆解：0.999… 为什么等于 1</span></h4><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Mandelbrot_set_zoom_4K.webm">Monaneko, CC BY 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_Google_Art_Project.jpg">Edvard Munch, The Scream, 1893, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Animation_Domino-Effekt_4500p60_20220914.webm">PantheraLeo1359531, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Balance_scale_MET_DP318014.jpg">Henry N. Hooper and Company, O.P. Drake (The Met), CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:The_Conjurer,_ca._1502.jpg">Hieronymus Bosch (workshop), The Conjurer, c. 1502, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:%27Adam%27s_Creation_Sistine_Chapel_ceiling%27_by_Michelangelo_JBU33cut.jpg">Michelangelo, The Creation of Adam, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Formulas_on_an_old_blackboard_(Unsplash).jpg">Roman Mager roman_lazygeek, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Brunsviga_calculator,_Grimme,_Natalis_-_Ridai_Museum_of_Modern_Science,_Tokyo_-_DSC07600.JPG">Daderot, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Old_San_Juan_-_Narrow_House.jpg">P. Hughes, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:La_piedra_de_los_doce_%C3%A1ngulos,_en_calle_Hatun_Rumiyoc,_Cuzco_01.jpg">Rodolfo pimentel, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Portretbuste_van_Zeno_van_Elea_Paradigmata_graphices_variorum_artificum_(serietitel),_RP-P-1907-4495.jpg">Jan de Bisschop, portrait bust of Zeno of Elea (Rijksmuseum), CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:African_spurred_tortoise_in_the_Hong_Kong_Zoological_and_Botanical_Gardens_01.webm">RG72, CC BY-SA 4.0</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Half Mystery — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">History Film: Emperor Huizong of Song</span><span lang="zh">胶片冷知识：宋徽宗的冷知识</span></h4><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:%E7%91%9E%E9%B9%A4%E5%9B%BE%EF%BC%88%E4%BA%AE%E7%89%88%EF%BC%89.jpg">Emperor Huizong of Song, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:HuizongHui.jpg">Unknown court painter, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Songhuizong4.jpg">Emperor Huizong of Song, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Songhuizong.jpg">Zhao Ji, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:%E8%B5%B5%E4%BD%B6%E8%8A%99%E8%93%89%E9%94%A6%E9%B8%A1%E5%9B%BE%E8%BD%B4.png">Emperor Huizong of Song, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Songhuizong5.jpg">Emperor Huizong of Song, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Wang_Ximeng._A_Thousand_Li_of_Rivers_and_Mountains._(Complete,_51,3x1191,5_cm)._1113._Palace_museum,_Beijing.jpg">Cai Jing (蔡京) colophon, Wang Ximeng scroll, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Songhuizong6.jpg">Emperor Huizong of Song, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Along_the_River_During_the_Qingming_Festival_(detail_of_original).jpg">Zhang Zeduan, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:%E7%8E%89%E7%8E%B2%E7%8F%91.jpg">钉钉, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E6%9D%BE%E5%8D%95%E8%86%80%E6%93%92%E6%96%B9%E8%85%8A.jpg">Qing dynasty Wuqiang New Year print, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Bianjing_city_gate.JPG">Zhang Zeduan, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg">NASA Goddard Space Flight Center (Blue Marble), Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Songhuizong_cropped_%E8%B5%B5%E4%BD%B6%E5%90%AC%E7%90%B4%E5%9B%BE%E8%BD%B4.jpg">Emperor Huizong of Song, Public domain</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Shenyang — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">History Film: Su Dongpo</span><span lang="zh">胶片冷知识：苏东坡的冷知识</span></h4><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Zhao_Mengfu,_Former_Ode_on_the_Red_Cliff_and_Portrait_of_Su_Dongpo,_National_Palace_Museum.jpg">Zhao Mengfu, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:The_Chinese_Poet_Su_Shi,_anonymous_Korean,_c._16th_-_17th_century,_Honolulu_Museum_of_Art,_2006.254.jpg">Anonymous Unknown author, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Letter_to_Filial_Gentleman_Guo_Tingping,_by_Su_Shi_(decorated_paper).jpg">Su Shi 蘇軾 (1037–1101), Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Portrait_du_po%C3%A8te_et_calligraphe_chinois_Su_Dongpo,_Japon,_fin_du_XIXe_si%C3%A8cle.jpg">Zythème, CC BY 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg">NASA Goddard Space Flight Center (Blue Marble), Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Yu_zhi_Geng_zhi_tu_-_(Qing_sheng_zu_Xuan_ye_ti_shi)_%3B_Jiao_Bing_zhen_hui_-_btv1b10545722c_(028_of_132).jpg">Jiao Bingzhen, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:%E6%B9%96%E5%8C%97%E9%BB%84%E5%86%88%E4%B8%9C%E5%9D%A1%E8%B5%A4%E5%A3%81.jpg">Walter Grassroot, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:%E5%8C%97%E5%AE%8B%E8%98%87%E6%9D%B1%E5%9D%A1%E6%9B%B8%E9%BB%83%E5%B7%9E%E5%AF%92%E9%A3%9F%E8%A9%A9_%E5%8D%B7.jpg">國立故宮博物院, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Su_shi-calligraphy.jpg">Su Shi, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:%E5%8C%97%E5%AE%8B%E8%98%87%E6%9D%B1%E5%9D%A1%E6%9B%B8%E9%BB%83%E5%B7%9E%E5%AF%92%E9%A3%9F%E8%A9%A9_%E5%8D%B7.png">Su Shi, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:LangTingXu_3rd_1_before_Restration.JPG">copyist after Wang Xizhi, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:%E5%94%90%E9%A1%8F%E7%9C%9F%E5%8D%BF%E7%A5%AD%E5%A7%AA%E6%96%87%E7%A8%BF_%E5%8D%B7.png">Yan Zhenqing, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E5%B5%A9_%E8%A5%BF%E6%B9%96%E5%9B%BE%E5%8D%B7.jpg">Li Song, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:West_Lake_DJI_0613_(2).jpg">David290, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Su_Causeway_near_West_Lake,_looking_towards_north_20120529_1.jpg">DXR, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Anonymous_-_Bird_on_a_Lychee_Branch_-_13.100.107_-_Metropolitan_Museum_of_Art.jpg">anonymous, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Yamamoto_Baiitsu_-_Red_Cliff_-_2013.29.779_-_Minneapolis_Institute_of_Art.jpg">Yamamoto Baiitsu, Public domain</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Shenyang — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">Study Notes: the forgetting curve</span><span lang="zh">手账知识笔记：艾宾浩斯遗忘曲线</span></h4><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Ebbinghaus2.jpg">Unknown author, Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Waltham_pocket_watch.webm">JayCubby, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Studying_for_a_Biochemistry_exam_-_Flickr_-_brewbooks.jpg">brewbooks from near Seattle, USA, CC BY-SA 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Aerra%27s_Films_of_the_Ordinary_IX_--_Dixon_Ticonderoga_Eraser.webm">Aerra Carnicom, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Tarjetas_para_aprender_vocabulario.jpg">Amoline2000, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Person_writing_in_a_notebook_while_sitting_at_a_desk.jpg">Shixart1985, CC BY 2.0</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Study And Relax — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">Study Notes: the Pomodoro technique</span><span lang="zh">手账知识笔记：番茄工作法</span></h4><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Hands-coffee-smartphone-technology_(23698591814).jpg">www.Pixel.la Free Stock Photos, CC0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm">Furkan Akkurt, CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Paperlist.jpg">Glenn Carstens-Peters, CC0</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Study And Relax — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">Sound effects in every film</span><span lang="zh">所有示例片中的音效</span></h4><ul><li>Almitory (OpenGameArt), CC0</li><li>cori (PDSounds), public domain</li><li>Kenney (kenney.nl), CC0</li><li>PWL (OpenGameArt), CC0</li><li>spt3125 (Freesound), CC0</li></ul></div>
+<div class="film-credits"><h4><span lang="en">This page</span><span lang="zh">本页</span></h4><ul><li><span lang="en">Headings set in a subset of </span><span lang="zh">标题字体取自 </span><a href="https://github.com/atelier-anchor/smiley-sans">Smiley Sans (得意黑)</a>, atelierAnchor, SIL OFL 1.1</li><li><span lang="en">The opening reel is cut from the films above, with </span><span lang="zh">片头混剪剪自上面的示例片，配乐 </span>Voice Over Under — Kevin MacLeod (incompetech.com), CC BY 4.0</li></ul></div>
     </div>
-    <p><span lang="en">All pictures and clips are from Wikimedia Commons or NASA and are used under the licence shown; the music is free to use with credit. Each is also credited inside its video.</span><span lang="zh">所有图片和视频片段均来自 Wikimedia Commons 或 NASA，按所示许可使用，配乐可免费使用并署名；出处也都标注在视频里。</span></p>
+    <p><span lang="en">Pictures and clips are from Wikimedia Commons and NASA and are used under the licence shown; the music is free to use with credit. Each film also credits them in its own last frames and description.</span><span lang="zh">图片和视频片段来自 Wikimedia Commons 和 NASA，按所示许可使用；配乐可免费使用并署名。每条示例片的发布说明里也都列有出处。</span></p>
+<!--/CREDITS-->
   </details>
   <p><span lang="en">Recast only footage you own or have permission to use. ViralFactory does not remove watermarks, logos or platform marks from footage.</span><span lang="zh">请只对你拥有或已获授权的视频换角。ViralFactory 不去除视频里的水印、台标或平台标识。</span></p>
-  <p><a href="https://github.com/HaojingChen/ViralFactory">GitHub</a> <span class="sep" aria-hidden="true"></span> <a href="https://github.com/HaojingChen/ViralFactory/blob/main/LICENSE"><span lang="en">MIT License</span><span lang="zh">MIT 协议</span></a> <span class="sep" aria-hidden="true"></span> © 2026 ViralFactory</p>
+  <p class="links"><a href="https://github.com/HaojingChen/ViralFactory">GitHub</a><a href="https://github.com/HaojingChen/ViralFactory/blob/main/LICENSE"><span lang="en">MIT licence</span><span lang="zh">MIT 协议</span></a><span>© 2026 ViralFactory</span></p>
+  </div>
 </footer>
 
 <script src="app.js"></script>

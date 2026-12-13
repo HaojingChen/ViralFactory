@@ -25,7 +25,9 @@ Starting points:
 | a script | keep their words; only split it into lines |
 | a topic or a question | write the script (below), show it, and wait for a yes before the voice |
 | a recording of their own voice (audio, or a video whose sound is it) | `vf.py new PROJECT --skill … --recording FILE`: their voice becomes the narration, heard into one shot per sentence (each with its `span`, seconds in the recording). Fix what was misheard in each `line` (homophones: 乌台失案 → 乌台诗案; it is the subtitle), keep the spans, then choose layouts and pictures as usual. To join two shots, join their lines and give the first the range of both spans. Needs the study environment |
+| their own pictures and clips (photos from a trip, a product, screen recordings, a clip they filmed), with or without a topic | `vf.py new PROJECT --skill … [--topic …] --media FILES_OR_FOLDERS` (or `vf.py mine PROJECT FILES` later): copied to `media/mine/`, numbered in `"mine"`, one sheet `media/mine/sheet.jpg`. Look at the sheet first and build the film around them (section 3b); with no topic, the pictures are the topic |
 | a reference video of this kind | watch it; pick the closest `style`, set its colours in `theme`, copy its rhythm (seconds per shot) and layouts, not its words |
+| a finished film, wanted in another shape (a landscape version of a portrait one, or the reverse) | `vf.py reframe PROJECT NEW_PROJECT --ratio 16:9`, then `vf.py make NEW_PROJECT` (section 4) |
 
 ## 1. The script
 
@@ -263,6 +265,33 @@ If nothing fits after two or three queries, make one with the image model (say s
 credit: "AI 生成") or ask the user for theirs. A picture of a real event or person must be
 real, not generated.
 
+## 3b. The user's own pictures and clips
+
+When the user gives pictures or clips of their own, they are the film's best material: they show
+the real thing, and nobody else has them. `vf.py new … --media FILES_OR_FOLDERS` (a folder gives the
+files in it, by name) or `vf.py mine PROJECT FILES` copies them into `media/mine/` (a phone photo
+turned upright; a picture over 3840 px, a clip over 2560 px or one the browser cannot play made
+lighter), lists them in explainer.json `"mine"` (`n`, `file`, `kind`, `w`, `h`, `name`; a clip also
+`seconds`, `poster`, `sound`) and makes one sheet, `media/mine/sheet.jpg`: pictures numbered, six to
+a row; each clip on a row of its own, a few moments across it labelled `N @12s`.
+
+1. **Look at the sheet** (and at any picture you need closer) before writing. Note what each one
+   shows, where its subject is, and whether it is upright or wide. The facts come from them: do not
+   write what the pictures do not show or the user did not say.
+2. **Write around them.** With a topic, give the user's pictures the shots they fit; with none,
+   find the story the pictures tell and make that the topic, in the skill's way of telling it. Use
+   every one that serves the film, in an order that tells it; leave out a blurred or repeated one and
+   say so.
+3. **Put them in.** `vf.py pick PROJECT s03=mine:2 s05=mine:4@12.5 s07.2=mine:1`: number 2 as shot
+   s03's picture, clip 4 from 12.5 s (it plays from its start without `@`), picture 1 as the 2nd item
+   of s07 (a clip in an item becomes a still of it). The user's own need no credit line. Any shot
+   whose layout shows a picture can take one; `search` is not needed.
+4. **Frame them.** An upright picture in a landscape film, or a wide one in a portrait film, is
+   cropped hard when it fills the frame: give it a framed layout (`split`, `headline`, `number`,
+   `grid`) or set `focus` on its subject. Clips play muted under the voice.
+5. **Fill the rest** with searched pictures (section 3) only where the user's do not cover a line.
+   `vf.py status` lists the user's pictures and clips no shot shows yet.
+
 ## 4. Build, look, deliver
 
 ```
@@ -282,6 +311,13 @@ The voice runs where the TTS environment is (`vf.py setup --install --tts` makes
 runs with 4 threads (VF_FFMPEG_THREADS): ffmpeg's default of about 1.5 per core spends its time
 in the kernel on a busy shared machine (measured: 100 times slower). A rebuild deletes shot
 renders that neither project.json nor the editor's undo history points at.
+
+**Another shape.** `vf.py reframe PROJECT NEW_PROJECT --ratio 16:9` (or 9:16, 1:1, 3:4, 4:3) copies
+the film (lines, voice, pictures, clips, music, look) into a new project at the new size; `vf.py make
+NEW_PROJECT` draws every shot again for it and says nothing again (the voice is reused). Then look at
+a frame of every shot: a title broken with `\n` for a narrow frame, or a `focus` set for a tall crop,
+may want changing in the new one. A skill written for one shape (its `ratios`) may need its look
+adjusted for the other.
 
 ## 5. Changes from the editor
 

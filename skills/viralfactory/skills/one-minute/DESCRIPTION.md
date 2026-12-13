@@ -12,6 +12,7 @@
 
 ![二月为什么只有28天](examples/february.jpg)
 ![时区是怎么来的](examples/timezones.jpg)
+![时区是怎么来的（横屏）](examples/timezones-wide.jpg)
 
 ## 如何使用
 

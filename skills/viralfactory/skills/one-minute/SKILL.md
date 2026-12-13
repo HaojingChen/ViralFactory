@@ -103,3 +103,4 @@ Finished scripts made with this skill: follow their rhythm and layouts, not thei
 
 - `examples/february.json` — 二月为什么只有28天 (9 shots)
 - `examples/timezones.json` — 时区是怎么来的 (9 shots)
+- `examples/timezones-wide.json` — 时区是怎么来的（横屏） (9 shots)

@@ -11,6 +11,7 @@
 ## 效果展示
 
 ![太阳系最大的五颗行星](examples/planets.jpg)
+![太阳系最大的五颗行星（横屏）](examples/planets-wide.jpg)
 ![水果维C从夯到拉](examples/vitamin-c.jpg)
 
 ## 如何使用

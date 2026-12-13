@@ -12,6 +12,7 @@
 
 ![敦煌莫高窟](examples/dunhuang.jpg)
 ![郑和下西洋](examples/zhenghe.jpg)
+![阿波罗11号（横屏，用自己的素材）](examples/apollo11.jpg)
 
 ## 如何使用
 

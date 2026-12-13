@@ -106,4 +106,5 @@ Rules:
 Finished scripts made with this skill: follow their rhythm and layouts, not their words.
 
 - `examples/planets.json` — 太阳系最大的五颗行星 (8 shots)
+- `examples/planets-wide.json` — 太阳系最大的五颗行星（横屏） (8 shots)
 - `examples/vitamin-c.json` — 水果维C从夯到拉 (9 shots)

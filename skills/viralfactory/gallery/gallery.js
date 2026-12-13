@@ -310,6 +310,8 @@ function renderDetail(view, t) {
 
 const MIC = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
 const REC_EXT = /\.(mp3|m4a|wav|aac|flac|ogg|opus|mp4|mov|m4v|webm|mkv)$/i;
+const MINE_EXT = /\.(jpe?g|png|webp|gif|bmp|tiff?|heic|heif|avif|mp4|mov|m4v|webm|mkv)$/i;
+const PICS = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="12" rx="2"/><circle cx="8" cy="9.5" r="1.6"/><path d="M3.5 15.5l4.2-3.7 3 2.6 2.3-1.9 3.5 3"/><path d="M20 8v11a2 2 0 0 1-2 2H7"/></svg>';
 
 function renderMake(form, t) {
   const ex = t.explainer || {};
@@ -366,6 +368,52 @@ function renderMake(form, t) {
   for (const ev of ['dragleave', 'drop']) recDrop.addEventListener(ev, () => recDrop.classList.remove('over'));
   recDrop.addEventListener('drop', (e) => { e.preventDefault(); takeRec(e.dataTransfer.files[0]); });
 
+  // the user's own pictures and clips: used in the shots first, searched pictures fill the rest
+  const mine = [];            // {upload, kind, name, thumb, duration} in the order given
+  let mineBusy = 0;
+  const mineInput = h('input', { type: 'file', name: 'media', multiple: true, accept: 'image/*,video/*,.heic,.heif,.mkv' });
+  const mineSay = h('span', { class: 'drop-say', html: '<b>把图片和视频拖到这里</b>，或者点一下选文件' });
+  const mineDrop = h('label', { class: 'drop drop-sm' }, mineInput, h('span', { html: PICS }), mineSay,
+    h('small', {}, '可以多选。会优先用在镜头里，不够的再找图'));
+  const mineGrid = h('ul', { class: 'mine-grid', 'aria-label': '已放进来的图片和视频' });
+  const mineField = h('div', { class: 'field' }, h('span', {}, '我的图片和视频（可选）'), mineDrop, mineGrid);
+  function mineShow() {
+    mineGrid.replaceChildren(...mine.map((m, i) => h('li', { class: `mine-item${m.upload ? '' : ' wait'}`, title: m.name },
+      m.thumb ? h('img', { src: m.thumb, alt: '' }) : h('span', { class: 'mine-ph' }),
+      m.kind === 'video' && m.duration ? h('small', {}, mmss(m.duration)) : null,
+      h('button', { type: 'button', class: 'mine-x', 'aria-label': `去掉 ${m.name}`, onclick: () => { mine.splice(i, 1); mineShow(); } }, '×'))));
+    mineGrid.hidden = !mine.length;
+  }
+  async function takeMine(files) {
+    err.textContent = '';
+    for (const file of [...files]) {
+      if (!MINE_EXT.test(file.name)) { err.textContent = `${file.name} 不是图片或视频。`; continue; }
+      if (mine.length >= 40) { err.textContent = '一次最多 40 个图片和视频。'; break; }
+      const m = { name: file.name, kind: /^video\//.test(file.type) || /\.(mp4|mov|m4v|webm|mkv)$/i.test(file.name) ? 'video' : 'image' };
+      mine.push(m); mineShow();
+      mineBusy++;
+      mineSay.textContent = `正在上传 ${file.name}…`;
+      try {
+        const r = await fetch(`/api/create/media?name=${encodeURIComponent(file.name)}`, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: file });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.error || `上传失败（${r.status}）`);
+        Object.assign(m, d);
+      } catch (e) {
+        err.textContent = e.message;
+        const k = mine.indexOf(m); if (k >= 0) mine.splice(k, 1);
+      } finally {
+        mineBusy--;
+        mineShow();
+      }
+    }
+    mineSay.innerHTML = '<b>把图片和视频拖到这里</b>，或者点一下选文件';
+  }
+  mineInput.addEventListener('change', () => { const fs = [...mineInput.files]; mineInput.value = ''; takeMine(fs); });
+  for (const ev of ['dragenter', 'dragover']) mineDrop.addEventListener(ev, (e) => { e.preventDefault(); mineDrop.classList.add('over'); });
+  for (const ev of ['dragleave', 'drop']) mineDrop.addEventListener(ev, () => mineDrop.classList.remove('over'));
+  mineDrop.addEventListener('drop', (e) => { e.preventDefault(); takeMine(e.dataTransfer.files); });
+  mineShow();
+
   const kinds = h('div', { class: 'seg kinds', role: 'group', 'aria-label': '从哪里开始' });
   for (const [k, name] of [['topic', '给题目'], ['script', '贴稿子'], ['recording', '用我的录音']]) {
     kinds.append(h('button', { type: 'button', 'aria-pressed': String(k === kind), onclick: (ev) => {
@@ -407,6 +455,7 @@ function renderMake(form, t) {
     kinds,
     textField,
     recField,
+    mineField,
     (t.ratios || []).length > 1 ? h('div', { class: 'field' }, h('span', {}, '画面比例'), segs) : null,
     voiceField,
     go, err,
@@ -416,15 +465,19 @@ function renderMake(form, t) {
     ev.preventDefault();
     err.textContent = '';
     const topic = ta.value.trim();
+    if (mineBusy) { err.textContent = '图片和视频还在上传，等一下。'; return; }
+    const media = mine.filter((m) => m.upload).map((m) => m.upload);
     let body;
     if (kind === 'recording') {
       if (!CAT.recording) { err.textContent = '先装听写环境（方法写在上面）。'; return; }
       if (recBusy) { err.textContent = '录音还在上传。'; return; }
       if (!rec) { err.textContent = '先放一段录音进来。'; recDrop.focus(); return; }
-      body = { skill: t.id, kind, upload: rec.upload, ratio };
+      body = { skill: t.id, kind, upload: rec.upload, ratio, media };
     } else {
-      if (topic.length < 2) { err.textContent = kind === 'script' ? '先把稿子贴进来。' : '先写一个题目，比如框里灰字的例子。'; ta.focus(); return; }
-      body = { skill: t.id, topic, ratio, voice, kind };
+      if (topic.length < 2 && !(kind === 'topic' && media.length)) {
+        err.textContent = kind === 'script' ? '先把稿子贴进来。' : '先写一个题目，或者放几张图片、视频进来。'; ta.focus(); return;
+      }
+      body = { skill: t.id, topic, ratio, voice, kind, media };
     }
     go.disabled = true; go.textContent = kind === 'recording' ? '正在听写录音' : '正在新建作品';
     try {

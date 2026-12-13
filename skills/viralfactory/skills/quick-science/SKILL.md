@@ -104,3 +104,4 @@ Finished scripts made with this skill: follow their rhythm and layouts, not thei
 
 - `examples/honey.json` — 蜂蜜为什么放不坏 (9 shots)
 - `examples/octopus.json` — 章鱼为什么有三颗心 (10 shots)
+- `examples/octopus-wide.json` — 章鱼为什么有三颗心（横屏） (10 shots)

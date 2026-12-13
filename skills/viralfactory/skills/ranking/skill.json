@@ -109,6 +109,56 @@
    "poster": "examples/planets.jpg"
   },
   {
+   "slug": "planets-wide",
+   "title": "太阳系最大的五颗行星（横屏）",
+   "script": "examples/planets-wide.json",
+   "shots": 8,
+   "studio": "ranking--planets-wide",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "太阳系最大的5颗行星，第一名大到能装下1000多个地球。",
+     "layout": "cover"
+    },
+    {
+     "t": 4.23,
+     "text": "第五名，我们的地球，赤道直径12700多公里。",
+     "layout": "rank"
+    },
+    {
+     "t": 8.87,
+     "text": "第四名，海王星，直径大约49500公里，是地球的近4倍。",
+     "layout": "rank"
+    },
+    {
+     "t": 14.63,
+     "text": "第三名，天王星，51000多公里，只比海王星大一点点。",
+     "layout": "rank"
+    },
+    {
+     "t": 19.23,
+     "text": "第二名，土星，12万多公里，还带着一圈漂亮的光环。",
+     "layout": "rank"
+    },
+    {
+     "t": 23.8,
+     "text": "第一名，木星！直径14.3万公里，能装下1300多个地球！",
+     "layout": "rank"
+    },
+    {
+     "t": 31.43,
+     "text": "放在一起比一比，木星有地球的11倍多宽。",
+     "layout": "chart"
+    },
+    {
+     "t": 35.8,
+     "text": "但一个太阳，就能装下130万个地球！",
+     "layout": "cover"
+    }
+   ],
+   "poster": "examples/planets-wide.jpg"
+  },
+  {
    "slug": "vitamin-c",
    "title": "水果维C从夯到拉",
    "script": "examples/vitamin-c.json",
