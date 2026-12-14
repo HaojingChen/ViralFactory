@@ -96,7 +96,7 @@ Rules:
 - subtitles at most 14 characters a line
 - 0.2 s between lines
 - sound effects on (a whoosh into each cut, ticks and pops where things land); the export brings
-  the mix to -14 LUFS with peaks at or under -1 dBTP and marks it 「AI生成」
+  the mix to -14 LUFS with peaks at or under -1 dBTP and marks it 「ViralFactory」
 
 ## Examples
 

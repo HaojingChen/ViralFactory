@@ -104,7 +104,7 @@ Pictures and clips:
   the voice, fading out over the last 1.2 s
 - sound effects on: a whoosh into cuts, a hit when a cover title lands, a pop when a number
   stops, a tick as each grid picture or route stop comes up and a ding at the last stop
-- the export brings the finished mix to -14 LUFS with peaks at or under -1 dBTP, puts 「AI生成」
+- the export brings the finished mix to -14 LUFS with peaks at or under -1 dBTP, puts 「ViralFactory」
   at the top right, and a see-through plate under the subtitles over light or busy pictures
 - subtitles at most 14 characters a line
 - 0.35 s between lines

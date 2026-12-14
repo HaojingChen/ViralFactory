@@ -1037,7 +1037,7 @@ def fit(root: Path, clips: list[Path], skill: str | None = None, mapping: dict |
         X.copy_look_files(Path(s["dir"]), root, None, doc["music"])
     doc["sfx"] = False
     doc.setdefault("look", json.loads(json.dumps(exp.get("look") or {})))
-    # the skill's export settings (a filmed vlog carries no "AI生成" mark: the pictures are the user's own)
+    # the skill's export settings (loudness, the corner mark)
     doc.setdefault("export", json.loads(json.dumps(exp.get("export") or {})))
     doc.setdefault("subtitles", {"on": False})
     doc["subtitles"]["on"] = False

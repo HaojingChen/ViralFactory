@@ -107,7 +107,7 @@ your eyes disagree, the frames win and the disagreement becomes a finding.
 | `agreement.py draft / write / check / show` | The terms from the plan; save them on the user's yes; test one request; print them |
 | `run.py prepare / dry-run / submit / wait / poll / collect / status / settle / reset / locator` | One request per attempt folder, the same steps on every model and service |
 | `assemble.py` | Join the final shots, rebuild the listed dissolves, lay the original sound back |
-| `project.py init / sync / export` | The editable project: `project.json` (segments with their versions, text and audio tracks) from the finished shots; pick up new attempts and redone shots; render it to MP4 (H.264 in TV range, BT.709; -14 LUFS; a small 「AI生成」 on a see-through plate; a plate behind subtitles over light or busy pictures) |
+| `project.py init / sync / export` | The editable project: `project.json` (segments with their versions, text and audio tracks) from the finished shots; pick up new attempts and redone shots; render it to MP4 (H.264 in TV range, BT.709; -14 LUFS; a small 「ViralFactory」 on a see-through plate; a plate behind subtitles over light or busy pictures) |
 | `card.py new / decide / show / list / models` | Decision cards in the editor's chat: check and show one, record a decision given in words, read it back; the video-model choice built from the model cards |
 | `editor.py` | The web editor on `project.json`: script column, storyboard, preview, versions, trim, text, volume, redo marks, export, and a chat with the agent (`.editor/agent.json`) |
 | `voice.py speakers / make / layout` | Voice-over: preset, described or cloned voice (Qwen3-TTS, local), each line cached; `voice/lines.json` (timings) and `voice/narration.wav` |

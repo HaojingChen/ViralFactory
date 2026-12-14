@@ -55,8 +55,7 @@
   },
   "sfx": false,
   "export": {
-   "loudness": -14,
-   "ai_mark": false
+   "loudness": -14
   },
   "music": {
    "src": "media/music/carefree.ogg",

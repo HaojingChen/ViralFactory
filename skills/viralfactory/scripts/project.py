@@ -20,7 +20,7 @@
 
   project.py export PROJECT_DIR [-o OUT.mp4]
         Render project.json to an MP4 at the project's full size (ffmpeg only): H.264 in
-        TV range, tagged BT.709, as phones and platforms expect. A small 「AI生成」 on a
+        TV range, tagged BT.709, as phones and platforms expect. A small 「ViralFactory」 on a
         see-through dark plate goes in the top-right corner and the file's comment says it
         is AI-generated. A subtitle over a light or busy picture gets a see-through rounded
         plate behind it (the picture under it is looked at first; calm dark ones stay bare).
@@ -74,8 +74,8 @@ DEFAULT_FONT = "Noto Sans CJK SC"
 VIDEO_EXT = {".mp4", ".mov", ".m4v", ".webm", ".mkv"}
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp"}
 AUDIO_EXT = {".wav", ".mp3", ".m4a", ".aac", ".flac", ".ogg"}
-AI_MARK = "AI生成"           # drawn small in the top-right corner of every export (project.json "export": {"ai_mark": false})
-AI_MARK_SIZE = 0.022        # its height, a share of the frame's short side
+AI_MARK = "ViralFactory"     # drawn small in the top-right corner of every export (project.json "export": {"ai_mark": false})
+AI_MARK_SIZE = 0.018        # its height, a share of the frame's short side (the plate stays inside the corner layout.html keeps clear)
 AI_MARK_PLATE = 0.42        # the opacity of the dark plate behind it, so it reads on white and cream pages too
 AIGC_COMMENT = "AIGC: AI生成内容 (ViralFactory)"   # the export's metadata, always
 LOUDNESS = -14.0            # LUFS an export lands at (short videos play at about -14); "export": {"loudness": …}
@@ -664,14 +664,15 @@ def rounded_plate(draw: str, color: str, alpha: float, blur: float) -> str:
 
 
 def ai_mark(W: int, H: int, fps) -> tuple[str, int, int]:
-    """The 「AI生成」 mark as a filter source (one frame: white words on a see-through dark plate with rounded
+    """The 「ViralFactory」 mark as a filter source (one frame: white words on a see-through dark plate with rounded
     corners, so it reads on white, cream and bright pages as well as dark ones) and where it goes: the top-right
     corner, clear of the titles (they start at the left) and the picture credits (bottom right)."""
     size = max(12, round(AI_MARK_SIZE * min(W, H)))
     px, py = round(size * 0.5), round(size * 0.26)       # the plate around the words
     blur = max(1.0, size * 0.2)                         # rounds its corners
     m = int(blur * 3) + 1                               # room around the plate for the blur
-    cw, ch = round(size * 4.4) + 2 * (px + m), round(size * 1.6) + 2 * (py + m)
+    est = sum(1.0 if ord(c) > 0x2e7f else 0.62 for c in AI_MARK) + 1.2   # the words' width in ems, generous
+    cw, ch = round(size * est) + 2 * (px + m), round(size * 1.6) + 2 * (py + m)
     ffile = C.font_file(DEFAULT_FONT, True)
     face = (f"fontfile='{C.drawtext_path(str(ffile))}'" if ffile else f"font='{DEFAULT_FONT}\\:style=Bold'")
     # the words right-aligned, so the plate's right and top edges are where the corner wants them

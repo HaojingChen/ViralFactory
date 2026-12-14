@@ -120,7 +120,7 @@ Facts:
 - voice Vivian: 语速偏快，俏皮又自信，像在当众揭穿一个数学魔术; played at 1.14× (keep it); silence around lines cut and pauses inside a line shortened to 0.15 s (trim); the voice is levelled to -13 LUFS
 - music: Half Mystery by Kevin MacLeod (incompetech.com, CC BY 4.0, credited), 19 dB under the voice, fading out over the last 1.2 s
 - sound effects on: the page places them where things land, and a shot's own `sfx` adds the moments inside a drawn clip
-- the export brings the finished mix to -14 LUFS with peaks at or under -1 dBTP (left as mixed when it is already within 0.5 LU), adds 「AI生成」 at the top right, and puts a see-through plate under subtitles over light or busy pictures
+- the export brings the finished mix to -14 LUFS with peaks at or under -1 dBTP (left as mixed when it is already within 0.5 LU), adds 「ViralFactory」 at the top right, and puts a see-through plate under subtitles over light or busy pictures
 - subtitles at most 12 characters a line
 - 0.1 s between lines
 

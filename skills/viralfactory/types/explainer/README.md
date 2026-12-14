@@ -304,10 +304,10 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
   into a shot, as a filmed template's title and sign-off (`vf shoot fit` writes them). Each: `id`, `text`, `from`/`to`
   (the first and last shot it stays over) or `start`/`end` (seconds), `style`: `size` (share of the short side),
   `x`, `y`, `color`, `stroke`, `strokeWidth` (× the usual edge), `shadow`, `bold`, `font`, `box`, `boxColor`, `boxOpacity`.
-- `export` (top level, optional; copied into project.json): every export carries a small 「AI生成」 on a
+- `export` (top level, optional; copied into project.json): every export carries a small 「ViralFactory」 on a
   see-through dark plate in the top-right corner (it reads on white and cream pages too) and an AIGC note in
-  the file's comment, as platforms ask of AI-made videos; leave it on (`"ai_mark": false` takes the mark off
-  the picture, the note stays). The picture is H.264 in TV range, tagged BT.709, as phones and platforms
+  the file's comment, as platforms ask of AI-made videos (`"ai_mark": false` takes the mark off the picture,
+  the note stays). The picture is H.264 in TV range, tagged BT.709, as phones and platforms
   expect. The finished mix is brought to -14 LUFS unless it is within 0.5 LU already with its peaks at or
   under -1 dBTP (`"loudness": -16` another level, `false` the sound as mixed). A subtitle over a light or
   busy picture gets a see-through rounded plate behind it (all of a shot's subtitles alike; calm dark

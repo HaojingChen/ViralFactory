@@ -69,7 +69,7 @@ explainer.json (format and layouts: types/explainer/README.md):
    "sfx": {"on": true, "volume": 1.0},     sound effects on their own track (音效): a whoosh at every cut, a
                                             sound where a shot reveals something; volume scales them all
    "export": {"ai_mark": true, "loudness": -14, "subtitles": {"box": "auto"}},
-                                            copied into project.json: the 「AI生成」 mark, the loudness it lands at,
+                                            copied into project.json: the 「ViralFactory」 mark, the loudness it lands at,
                                             a plate behind subtitles (auto: over a light or busy picture; true; false)
    "shots": [{"id": "s01", "line": "what the voice says", "layout": "cover",
               "kicker": "", "title": "", "number": "", "label": "", "bullets": [],

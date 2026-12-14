@@ -95,7 +95,7 @@ Rules:
   only if it is CC0, public domain or CC BY, with its `credit`
 - sound effects on: a whoosh into each cut, a tick as each item comes up, a pop or a ding when
   the key one lands
-- the export is levelled to -14 LUFS (true peak at most -1 dBTP) and carries 「AI生成」 top right
+- the export is levelled to -14 LUFS (true peak at most -1 dBTP) and carries 「ViralFactory」 top right
 
 ## Examples
 

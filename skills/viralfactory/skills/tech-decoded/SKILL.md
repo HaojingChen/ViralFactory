@@ -123,7 +123,7 @@ Lines and facts:
 - subtitles at most 15 characters a line
 - 0.2 s between lines
 - sound effects on: the page's own (a whoosh into each cut, a hit on `cover` and `headline` titles, a pop when a figure stops) plus each drawn clip's `sfx`
-- the export: 「AI生成」 in the top right, the mix at -14 LUFS (a mix within 0.5 LU of it is left alone) with true peaks at most -1 dBTP, H.264 BT.709
+- the export: 「ViralFactory」 in the top right, the mix at -14 LUFS (a mix within 0.5 LU of it is left alone) with true peaks at most -1 dBTP, H.264 BT.709
 
 ## Examples
 

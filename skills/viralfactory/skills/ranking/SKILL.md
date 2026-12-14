@@ -91,7 +91,7 @@ Rules:
   `source`. No living people.
 - Sound comes by itself: a ding as a rank is shown or a tile lands, a whoosh into each cut, a hit
   on a cover title, music 22 dB under the voice. The export is levelled to about -14 LUFS
-  with 「AI生成」 in the corner; `vf status DIR` lists the credits (the music's CC BY too) for the post.
+  with 「ViralFactory」 in the corner; `vf status DIR` lists the credits (the music's CC BY too) for the post.
 
 ## Look and voice (already set by `vf new`)
 
