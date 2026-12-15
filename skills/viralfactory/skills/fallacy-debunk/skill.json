@@ -123,6 +123,7 @@
    "title": "0.999… 为什么等于 1",
    "script": "examples/point-nine.json",
    "shots": 19,
+   "duration": 53.83,
    "studio": "fallacy-debunk--point-nine",
    "timeline": [
     {
@@ -229,6 +230,7 @@
    "title": "23 个人里，有人同一天生日？",
    "script": "examples/birthday.json",
    "shots": 19,
+   "duration": 49.33,
    "studio": "fallacy-debunk--birthday",
    "timeline": [
     {

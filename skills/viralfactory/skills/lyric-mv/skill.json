@@ -88,6 +88,7 @@
    "title": "每顆星球都在加速離去",
    "script": "examples/every-planet.json",
    "shots": 15,
+   "duration": 80.3,
    "studio": "lyric-mv--planets",
    "timeline": [
     {
@@ -169,6 +170,7 @@
    "title": "Afterglow",
    "script": "examples/afterglow.json",
    "shots": 10,
+   "duration": 55.97,
    "studio": "lyric-mv--afterglow",
    "timeline": [
     {

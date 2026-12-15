@@ -704,6 +704,7 @@
    "title": "周末自己做饭",
    "script": "examples/weekend-cooking.json",
    "shots": 23,
+   "duration": 19.8,
    "studio": "shoot-along--weekend-cooking",
    "poster": "examples/weekend-cooking.jpg",
    "film_url": "https://haojingchen.github.io/ViralFactory/media/films/weekend-cooking.mp4"
@@ -713,6 +714,7 @@
    "title": "一次备好一周的菜",
    "script": "examples/prep-day.json",
    "shots": 23,
+   "duration": 19.8,
    "studio": "shoot-along--prep-day",
    "poster": "examples/prep-day.jpg",
    "film_url": "https://haojingchen.github.io/ViralFactory/media/films/prep-day.mp4"

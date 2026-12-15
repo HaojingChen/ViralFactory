@@ -13,7 +13,7 @@ The runtime is `vf`: `python3 <viralfactory>/scripts/vf.py`, where `<viralfactor
 `viralfactory` skill (installed beside this one, or wherever `$VF_ROOT` points). If it is
 missing, tell the user this skill needs ViralFactory installed; do not imitate it by hand.
 
-1. Start: `vf new DIR --skill what-if` with `--topic "…"` (you write the script) or
+1. Start: `vf new --skill what-if` with `--topic "…"` (you write the script) or
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    16:9. Not installed? Pass this folder's path to `--skill` instead of the id.
 2. Write `DIR/explainer.json` by the rules below and the explainer guide
@@ -97,7 +97,7 @@ Facts:
 - Speculation stays plausible and is told as a story, never as a forecast with fake statistics.
 - No real brand, company or person as the observer or as "你".
 
-**In English** (`vf new DIR --skill what-if --language English …`): the voice, the subtitle lines
+**In English** (`vf new --skill what-if --language English …`): the voice, the subtitle lines
 and the timing switch to English by themselves; the rules above hold, counted in words ("English
 films" in `types/explainer/README.md`): a count of Chinese characters is about two-thirds as many
 English words (a line of 15 characters ≈ 10 words), a title row of 2–8 characters ≈ 1–4 words. Write

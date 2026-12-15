@@ -63,6 +63,7 @@
    "title": "二维码是怎么工作的",
    "script": "examples/qrcode.json",
    "shots": 9,
+   "duration": 46.7,
    "studio": "tech-decoded--qrcode",
    "timeline": [
     {
@@ -119,6 +120,7 @@
    "title": "AI 为什么离不开显卡",
    "script": "examples/gpu.json",
    "shots": 8,
+   "duration": 38.8,
    "studio": "tech-decoded--gpu",
    "timeline": [
     {

@@ -13,7 +13,7 @@ The runtime is `vf`: `python3 <viralfactory>/scripts/vf.py`, where `<viralfactor
 `viralfactory` skill (installed beside this one, or wherever `$VF_ROOT` points). If it is
 missing, tell the user this skill needs ViralFactory installed; do not imitate it by hand.
 
-1. Start: `vf new DIR --skill lyric-mv --song SONG --lyrics LYRICS.txt` (or `--lrc FILE.lrc`)
+1. Start: `vf new --skill lyric-mv --song SONG --lyrics LYRICS.txt` (or `--lrc FILE.lrc`)
    `--title "…" --artist "…"`, and `--start S --end S` for the stretch of the song (seconds). `--ratio` one of
    16:9, 9:16. Not installed? Pass this folder's path to `--skill` instead of the id. It copies the song
    in, measures it (beats; with the study environment, what is sung) and writes one timed `lyric` shot per line.

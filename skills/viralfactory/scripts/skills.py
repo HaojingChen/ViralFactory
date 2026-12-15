@@ -89,6 +89,41 @@ def user_root() -> Path:
     return Path(os.environ.get("VF_HOME") or Path.home() / ".viralfactory") / "skills"
 
 
+def vf_home() -> Path:
+    return Path(os.environ.get("VF_HOME") or Path.home() / ".viralfactory")
+
+
+def studio_root() -> Path:
+    """The user's studio (the web page's folder: examples and works/): the one `vf studio` last served,
+    else $VF_HOME/studio. Videos started without a folder go in its works/, so they show in 我的作品."""
+    try:
+        last = (vf_home() / "studio.txt").read_text(encoding="utf-8").strip()
+        if last and Path(last).is_dir():
+            return Path(last)
+    except OSError:
+        pass
+    return vf_home() / "studio"
+
+
+def remember_studio(d: Path) -> None:
+    try:
+        vf_home().mkdir(parents=True, exist_ok=True)
+        (vf_home() / "studio.txt").write_text(str(d.resolve()) + "\n", encoding="utf-8")
+    except OSError:
+        pass
+
+
+def new_work_dir() -> Path:
+    """A fresh folder in the studio's works/, named like the ones the web page makes."""
+    w = studio_root() / "works"
+    w.mkdir(parents=True, exist_ok=True)
+    base = time.strftime("%Y%m%d-%H%M%S")
+    d, k = w / base, 2
+    while d.exists():
+        d, k = w / f"{base}-{k}", k + 1
+    return d
+
+
 def roots() -> list[tuple[Path, str]]:
     return [(BUILTIN, "built-in"), (user_root(), "yours")]
 
@@ -472,7 +507,7 @@ def skill_md(s: dict, how_to_write: str) -> str:
             "a local TTS voice, real pictures, code-drawn shots and subtitles")
     desc = (f"{s['name']}（ViralFactory 技能）：{s['tagline']}。{s.get('summary', '')} Makes {what}. Use it when the user asks "
             f"for a {s['name']} video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf).").replace('"', "'")
-    steps = (f"""1. Start: `vf new DIR --skill {s['id']} --song SONG --lyrics LYRICS.txt` (or `--lrc FILE.lrc`)
+    steps = (f"""1. Start: `vf new --skill {s['id']} --song SONG --lyrics LYRICS.txt` (or `--lrc FILE.lrc`)
    `--title "…" --artist "…"`, and `--start S --end S` for the stretch of the song (seconds). `--ratio` one of
    {', '.join(ratios)}. Not installed? Pass this folder's path to `--skill` instead of the id. It copies the song
    in, measures it (beats; with the study environment, what is sung) and writes one timed `lyric` shot per line.
@@ -485,7 +520,7 @@ def skill_md(s: dict, how_to_write: str) -> str:
    `vf open DIR` is the editor: preview, change any shot, chat, export again.
 
 Nothing costs money; only picture searches leave the machine, never the song. Show the user the film and the
-timing table when done.""" if song else f"""1. Start: `vf new DIR --skill {s['id']}` with `--topic "…"` (you write the script) or
+timing table when done.""" if song else f"""1. Start: `vf new --skill {s['id']}` with `--topic "…"` (you write the script) or
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    {', '.join(ratios)}. Not installed? Pass this folder's path to `--skill` instead of the id.
 2. Write `DIR/explainer.json` by the rules below and the explainer guide
@@ -497,7 +532,7 @@ timing table when done.""" if song else f"""1. Start: `vf new DIR --skill {s['id
    `vf open DIR` is the editor: preview, change any shot, chat, export again.
 
 Nothing costs money and nothing leaves the machine (the flat icon set is fetched once). Show the
-user the film and the script shot by shot when done.""" if mute else f"""1. Start: `vf new DIR --skill {s['id']}` with `--topic "…"` (you write the script) or
+user the film and the script shot by shot when done.""" if mute else f"""1. Start: `vf new --skill {s['id']}` with `--topic "…"` (you write the script) or
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    {', '.join(ratios)}; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
    `--skill` instead of the id.
@@ -1776,6 +1811,12 @@ def add_example(ref: str, work: Path, slug: str | None = None, video: bool = Tru
     ex_doc["template"] = s["id"]
     (d / "examples" / f"{sl}.json").write_text(json.dumps(ex_doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     ex = {"slug": sl, "title": doc.get("title") or work.name, "script": f"examples/{sl}.json", "shots": len(doc["shots"])}
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(fin)],
+                       capture_output=True, text=True)
+    try:                                     # the page shows it before the film is here (a published copy plays)
+        ex["duration"] = round(float(r.stdout.strip()), 2)
+    except ValueError:
+        pass
     if showcase:
         ex["studio"] = work.name
     tl = timeline_of(work)
@@ -1926,7 +1967,7 @@ def main() -> None:
         s = new_skill(args.id, args.name, args.base, args.tagline, args.summary, args.style, args.speaker, args.ratio,
                       args.made_from, args.instruct, Path(args.look) if args.look else None)
         print(f"draft {s['name']} ({s['id']}) → {s['dir']}\nwrite \"How to write it\" in its SKILL.md; make a trial video "
-              f"with `vf new DIR --skill {s['id']}`, then `skills.py add-example {s['id']} DIR`")
+              f"with `vf new --skill {s['id']}` (it prints the project folder, DIR), then `skills.py add-example {s['id']} DIR`")
         return
     if args.cmd == "look":
         s = set_look(args.ref, Path(args.src))

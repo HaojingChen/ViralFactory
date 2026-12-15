@@ -71,6 +71,7 @@
    "title": "蜂蜜为什么放不坏",
    "script": "examples/honey.json",
    "shots": 9,
+   "duration": 46.27,
    "studio": "quick-science--honey",
    "timeline": [
     {
@@ -127,6 +128,7 @@
    "title": "章鱼为什么有三颗心",
    "script": "examples/octopus.json",
    "shots": 10,
+   "duration": 52.07,
    "studio": "quick-science--octopus",
    "timeline": [
     {
@@ -188,6 +190,7 @@
    "title": "章鱼为什么有三颗心（横屏）",
    "script": "examples/octopus-wide.json",
    "shots": 10,
+   "duration": 52.07,
    "studio": "quick-science--octopus-wide",
    "timeline": [
     {

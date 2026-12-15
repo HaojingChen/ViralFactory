@@ -63,6 +63,7 @@
    "title": "艾宾浩斯遗忘曲线",
    "script": "examples/forgetting-curve.json",
    "shots": 8,
+   "duration": 42.23,
    "studio": "study-notes--forgetting-curve",
    "timeline": [
     {
@@ -114,6 +115,7 @@
    "title": "番茄工作法",
    "script": "examples/pomodoro.json",
    "shots": 8,
+   "duration": 42.07,
    "studio": "study-notes--pomodoro",
    "timeline": [
     {

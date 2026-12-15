@@ -59,6 +59,7 @@
    "title": "敦煌莫高窟",
    "script": "examples/dunhuang.json",
    "shots": 11,
+   "duration": 60.61,
    "studio": "history-story--dunhuang",
    "timeline": [
     {
@@ -125,6 +126,7 @@
    "title": "郑和下西洋",
    "script": "examples/zhenghe.json",
    "shots": 11,
+   "duration": 54.68,
    "studio": "history-story--zhenghe",
    "timeline": [
     {
@@ -191,6 +193,7 @@
    "title": "阿波罗11号（横屏，用自己的素材）",
    "script": "examples/apollo11.json",
    "shots": 11,
+   "duration": 58.65,
    "studio": "history-story--apollo11",
    "timeline": [
     {

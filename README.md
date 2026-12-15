@@ -127,7 +127,7 @@ python3 scripts/vf.py skill pack my-style -o my-style.zip    # give it away
 python3 scripts/vf.py skill install my-style.zip              # on the other side
 ```
 
-**An editor in your browser.** Every video opens with the script on the left, the video in the middle, the agent on the right and the shots along the bottom. Edit a line and its shot follows; swap a picture, trim, reorder; or ask the agent, "use another picture in shot 3". Only what changed is made again.
+**An editor in your browser.** Every video opens with the script on the left, the video in the middle, the agent on the right and the shots along the bottom. Edit a line and its shot follows; swap a picture, trim, reorder; or ask the agent, "use another picture in shot 3". Only what changed is made again. To open it: on the web page (`vf.py studio`, http://localhost:8780) go to 我的作品 and click 在编辑器打开; it opens at http://localhost:8770. Videos your agent makes land in 我的作品 too.
 
 <img src="docs/assets/editor.jpg" alt="The editor: script, video, agent chat and shots" width="100%">
 
@@ -148,7 +148,7 @@ cd ViralFactory && git sparse-checkout set skills/viralfactory && cd skills/vira
 
 python3 scripts/vf.py setup                                  # checks what is there and what is missing
 python3 scripts/vf.py setup --install --tts --agent codex     # the rest, and the skill for Codex (or --agent claude)
-python3 scripts/vf.py studio ~/my-videos                     # the gallery and editor at http://localhost:8780
+python3 scripts/vf.py studio                                # the web page at http://localhost:8780
 ```
 
 On Windows, type `py` instead of `python3`, or use WSL2. If something is missing, `setup` prints the install command for your system. The voice environment is about 2 GB, and each voice model downloads about 4 GB the first time it is used.
@@ -158,6 +158,8 @@ Then ask your agent:
 - *"Make a Quick Science video: why does an octopus have three hearts?"*
 - *"Make a landscape History Stories video from the photos and clips in ~/apollo."*
 - *"Turn this video into a skill: ~/Downloads/liked.mp4"*
+
+What it makes shows up on the web page under 我的作品, where 在编辑器打开 opens the editor.
 
 <sub>Tested on Linux so far. macOS and Windows are supported in the code but have not been run yet; please open an issue if something breaks. Full install notes: [skills/viralfactory/README.md](skills/viralfactory/README.md#install).</sub>
 

@@ -64,6 +64,7 @@
    "title": "二月为什么只有28天",
    "script": "examples/february.json",
    "shots": 9,
+   "duration": 38.91,
    "studio": "one-minute--february",
    "timeline": [
     {
@@ -120,6 +121,7 @@
    "title": "时区是怎么来的",
    "script": "examples/timezones.json",
    "shots": 9,
+   "duration": 41.2,
    "studio": "one-minute--timezones",
    "timeline": [
     {
@@ -176,6 +178,7 @@
    "title": "时区是怎么来的（横屏）",
    "script": "examples/timezones-wide.json",
    "shots": 9,
+   "duration": 41.2,
    "studio": "one-minute--timezones-wide",
    "timeline": [
     {

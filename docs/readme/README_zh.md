@@ -127,7 +127,7 @@ python3 scripts/vf.py skill pack my-style -o my-style.zip    # 打包发出去
 python3 scripts/vf.py skill install my-style.zip              # 对方导入
 ```
 
-**一个浏览器里的编辑器**。每条视频都在编辑器里打开：左边文稿，中间视频，右边 Agent，下面一排分镜。改一句字幕，镜头跟着变；可以换图、剪头尾、调顺序；也可以直接对 Agent 说「第 3 镜换一张图」。只重做改到的部分。
+**一个浏览器里的编辑器**。每条视频都在编辑器里打开：左边文稿，中间视频，右边 Agent，下面一排分镜。改一句字幕，镜头跟着变；可以换图、剪头尾、调顺序；也可以直接对 Agent 说「第 3 镜换一张图」。只重做改到的部分。打开方式：在网页（`vf.py studio`，http://localhost:8780）的「我的作品」里点「在编辑器打开」，编辑器在 http://localhost:8770。Agent 在聊天里做的视频也会出现在「我的作品」里。
 
 <img src="../assets/editor.jpg" alt="编辑器：文稿、视频、Agent 对话和分镜" width="100%">
 
@@ -148,7 +148,7 @@ cd ViralFactory && git sparse-checkout set skills/viralfactory && cd skills/vira
 
 python3 scripts/vf.py setup                                  # 检查已经有什么、还缺什么
 python3 scripts/vf.py setup --install --tts --agent codex     # 装好其余部分，并把技能装进 Codex（或者 --agent claude）
-python3 scripts/vf.py studio ~/my-videos                     # 打开网页 http://localhost:8780
+python3 scripts/vf.py studio                                # 打开网页 http://localhost:8780
 ```
 
 Windows 上把 `python3` 换成 `py`，或者在 WSL2 里运行。缺什么，`setup` 会给出你这个系统的安装命令。配音环境约 2 GB，每个配音模型第一次使用时再下载约 4 GB。
@@ -158,6 +158,8 @@ Windows 上把 `python3` 换成 `py`，或者在 WSL2 里运行。缺什么，`s
 - 「用冷知识科普做一条：章鱼为什么有三颗心？」
 - 「用 ~/apollo 里的照片和视频，做一条横屏的人文历史解说」
 - 「把这条视频做成技能：~/Downloads/liked.mp4」
+
+做好的视频会出现在网页的「我的作品」里，点「在编辑器打开」就能继续改。
 
 <sub>目前只在 Linux 上实测过；macOS 和 Windows 代码已支持，但还没有实际跑过，遇到问题欢迎提 issue。完整安装说明：[skills/viralfactory/README.md](../../skills/viralfactory/README.md#install)。</sub>
 

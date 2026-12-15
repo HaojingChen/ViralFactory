@@ -148,6 +148,7 @@
    "title": "宋徽宗的冷知识",
    "script": "examples/song-huizong.json",
    "shots": 16,
+   "duration": 54.6,
    "studio": "history-film--song-huizong",
    "timeline": [
     {
@@ -239,6 +240,7 @@
    "title": "苏东坡的冷知识",
    "script": "examples/su-dongpo.json",
    "shots": 16,
+   "duration": 54.3,
    "studio": "history-film--su-dongpo",
    "timeline": [
     {

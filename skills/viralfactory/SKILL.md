@@ -16,6 +16,16 @@ format in [skills/README.md](skills/README.md)) that the user keeps, packs into 
 (`vf skill pack`) and gives to someone, who imports it (`vf skill install`: checked; text,
 data, pictures and films only, never code).
 
+**Where a video lives, and where the user edits it.** Start a video with `vf.py new --skill …` and no
+folder: it is made in the user's studio (`~/.viralfactory/studio/works/<date-time>/`, or the studio
+`vf.py studio` last served) and the command prints `project: DIR`; use that DIR for the rest. Then the
+video is in 我的作品 on the web page (`vf.py studio`, http://localhost:8780), and 「在编辑器打开」 there
+opens the editor (http://localhost:8770: script on the left, video in the middle, the agent on the
+right, the shots along the bottom). When the film is done, say so in those words: where to watch it,
+and that 我的作品 → 在编辑器打开 is where they change it. If the web page is not running, start it in
+the background (`vf.py studio`); or open the editor on the project directly (`vf.py open DIR`). Use
+a folder of the user's only when they name one, and then point them to `vf.py open DIR`.
+
 ## Choose the route
 
 | The user wants | Type | Follow |

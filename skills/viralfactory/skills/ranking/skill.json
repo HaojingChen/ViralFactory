@@ -72,6 +72,7 @@
    "title": "太阳系最大的五颗行星",
    "script": "examples/planets.json",
    "shots": 8,
+   "duration": 39.4,
    "studio": "ranking--planets",
    "timeline": [
     {
@@ -123,6 +124,7 @@
    "title": "太阳系最大的五颗行星（横屏）",
    "script": "examples/planets-wide.json",
    "shots": 8,
+   "duration": 39.4,
    "studio": "ranking--planets-wide",
    "timeline": [
     {
@@ -174,6 +176,7 @@
    "title": "水果维C从夯到拉",
    "script": "examples/vitamin-c.json",
    "shots": 9,
+   "duration": 35.4,
    "studio": "ranking--vitamin-c",
    "timeline": [
     {

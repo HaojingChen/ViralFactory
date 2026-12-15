@@ -159,6 +159,22 @@ class Studio:
                       "style": doc.get("style"), "speaker": (doc.get("voice") or {}).get("speaker")}
             if ex:
                 out.append(ex)
+        # a built-in skill's examples whose films are not in this studio (a fresh install: the skill folder has
+        # their posters and scripts; the films play from the published copy, film_url)
+        have = {ex["id"] for ex in out if ex["video"].is_file()}
+        for sk in self.skills():
+            if sk["origin"] != "built-in":
+                continue
+            for e in sk["examples"]:
+                eid = e.get("studio") or f"{sk['id']}~{e['slug']}"
+                if eid in have or not e.get("film_url") or not e.get("poster_path"):
+                    continue
+                out = [x for x in out if x["id"] != eid]
+                out.append({"id": eid, "template": sk["id"], "title": e.get("title", e["slug"]), "video": None,
+                            "remote": e["film_url"], "poster_file": Path(e["poster_path"]),
+                            "poster_url": f"/s/{sk['id']}/{e['poster']}", "duration": e.get("duration"),
+                            "poster_at": 2.0, "note": "", "dir": Path(sk["dir"]), "shots": e.get("shots"),
+                            "timeline": e.get("timeline") or []})
         # a skill of yours carries its own examples (its film, its poster, its script and timeline)
         for sk in self.skills():
             if sk["origin"] == "built-in":
@@ -183,6 +199,23 @@ class Studio:
 
     def ensure(self, ex: dict, meta: dict) -> dict:
         """Duration, size and poster of one example (made once; again when the film changes)."""
+        if ex.get("remote"):           # played from its published copy: the size from its poster
+            pf = ex["poster_file"]
+            st = pf.stat()
+            stamp = f"remote:{st.st_size}:{int(st.st_mtime)}"
+            m = meta.get(ex["id"]) or {}
+            if m.get("stamp") != stamp:
+                r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                                    "-of", "csv=p=0", str(pf)], capture_output=True, text=True)
+                try:
+                    w, h = (int(x) for x in r.stdout.strip().split(",")[:2])
+                except ValueError:
+                    return {}
+                m = {"stamp": stamp, "w": w, "h": h}
+                meta[ex["id"]] = m
+            tl = ex.get("timeline") or []
+            dur = ex.get("duration") or ((tl[-1]["t"] + 3.0) if tl else 0.0)
+            return {**m, "duration": round(float(dur), 2)}
         v = ex["video"]
         if not v.is_file():
             return {}
@@ -272,9 +305,11 @@ class Studio:
                 m = self.ensure(ex, meta)
                 if not m:
                     continue
+                remote = bool(ex.get("remote"))
                 by_t.setdefault(ex["template"], []).append({
                     "id": ex["id"], "title": ex["title"], "note": ex["note"], "shots": ex["shots"],
-                    "video": f"/v/{ex['id']}", "poster": f"/g/posters/{ex['id']}.jpg",
+                    "video": ex["remote"] if remote else f"/v/{ex['id']}",
+                    "poster": ex["poster_url"] if remote else f"/g/posters/{ex['id']}.jpg", "online": remote,
                     "duration": m["duration"], "w": m["w"], "h": m["h"],
                     "pair": f"/g/posters/{ex['id']}-pair.jpg" if m.get("pair") else None,
                     "stack": f"/g/posters/{ex['id']}-stack.jpg" if m.get("stack") else None,
@@ -302,6 +337,8 @@ class Studio:
             if not art:      # a skill shared without films: its first poster
                 pe = next((e for e in t["examples"] if e.get("poster_path")), None)
                 art = f"/s/{t['id']}/{pe['poster']}" if pe else None
+            if not art and (Path(t["dir"]) / "cover.jpg").is_file():     # no examples at all: the skill's cover
+                art = f"/s/{t['id']}/cover.jpg"
             tpls.append({k: v for k, v in t.items() if k not in ("dir", "examples")}
                         | {"examples": ex, "cover": art, "cover_video": film, "mine": t["origin"] != "built-in",
                            "pack_mb": round(self.pack_size(t) / 1e6, 1)})
@@ -341,6 +378,8 @@ def script_of(ex: dict) -> list[dict]:
     """The film shot by shot, for the detail page: when it starts, what is said (or shown), its layout."""
     pj = ex["dir"] / "project.json"
     if not pj.exists():
+        if not ex.get("video"):
+            return []
         pj = ex["video"].parent / "project.json"      # a recast showcase points at its project's film
     try:
         els = json.loads(pj.read_text(encoding="utf-8"))["tracks"]["main"]["elements"]
@@ -1105,7 +1144,8 @@ def prepare(studio: Studio, voices: bool) -> None:
     meta = studio._meta()
     for ex in studio.examples():
         m = studio.ensure(ex, meta)
-        print(f"{ex['id']}: " + (f"{m['duration']} s, {m['w']}x{m['h']}" if m else f"no film yet ({ex['video']})"))
+        where = " (plays online)" if ex.get("remote") else ""
+        print(f"{ex['id']}: " + (f"{m['duration']} s, {m['w']}x{m['h']}{where}" if m else f"no film yet ({ex['video']})"))
     studio._save_meta(meta)
     # the previews a skill package ships (so the first download does not wait, and the page shows its real size)
     listed = {e["studio"] for t in studio.skills() for e in t.get("examples") or [] if e.get("studio")}

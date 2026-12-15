@@ -9,7 +9,7 @@ that makes that kind of video, to keep or to give to someone else).
                                             ffmpeg, Node, a browser, fonts, the voice environment
   vf.py skills [--json]                     the skills, built-in and yours: id, name, type, ratios, voice
   vf.py voices [--json]                     the preset voices
-  vf.py new DIR --skill ID|DIR (--topic TEXT [--title T] | --script FILE | --recording FILE) [--media FILES…]
+  vf.py new [DIR] --skill ID|DIR (--topic TEXT [--title T] | --script FILE | --recording FILE) [--media FILES…]
                 [--ratio 9:16] [--speaker NAME] [--language English]
                                             --language English: an English film (English voice, subtitles cut
                                             between words; the skill's English settings when it has them)
@@ -19,7 +19,8 @@ that makes that kind of video, to keep or to give to someone else).
                                             start a video with a skill (explainer skills; a recast
                                             starts from a reference video, see types/recast/README.md);
                                             --media: the user's own pictures and clips (files or folders),
-                                            with or without a topic
+                                            with or without a topic; without DIR the video goes in the
+                                            studio's works/ (the web page's 我的作品, editor one click away)
   vf.py mine DIR [FILES…]                   the user's own pictures and clips in a project: add more, list
                                             them, one numbered sheet (media/mine/sheet.jpg); pick s03=mine:2
   vf.py reframe DIR NEW_DIR --ratio 16:9    the same film in another shape (landscape, portrait, square):
@@ -46,6 +47,7 @@ Filmed templates (照着拍: the user films, the template edits; scripts/shoot.p
   vf.py shoot study VIDEO -o DIR [--sizes …] a reference's live-action form: camera support and moves, motion,
                                             the music's beats and the cuts on them, text layers
   vf.py studio [STUDIO] [--port 8780]       the gallery: skills with examples, "make one", my works
+                                            (default STUDIO: the last one served, else ~/.viralfactory/studio)
 
   vf.py skill show REF                      a skill's page (REF: an id or a folder)
   vf.py skill check DIR|ID                  what is wrong with a skill folder
@@ -184,6 +186,15 @@ def status(root: Path) -> dict:
     return st
 
 
+def where_to_edit(root: Path) -> str:
+    """How the user opens this video in the editor: from 我的作品 when it is in the studio, else vf open."""
+    works = (K.studio_root() / "works").resolve()
+    if works in root.resolve().parents:
+        return ("edit: on the web page (vf.py studio, http://localhost:8780) it is in 我的作品; "
+                "「在编辑器打开」 opens the editor (http://localhost:8770)")
+    return f"edit: vf.py open {root}  (the editor at http://localhost:8770)"
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -192,7 +203,7 @@ def main() -> None:
     a.add_argument("--agent", action="append", choices=["agents", "claude", "codex"]); a.add_argument("--copy", action="store_true")
     sub.add_parser("skills", aliases=["templates"]).add_argument("--json", action="store_true")
     sub.add_parser("voices").add_argument("--json", action="store_true")
-    a = sub.add_parser("new"); a.add_argument("dir")
+    a = sub.add_parser("new"); a.add_argument("dir", nargs="?", help="the project folder (default: a new one in the studio's works/, shown in 我的作品)")
     a.add_argument("--skill", "--template", dest="skill", required=True, help="a skill id or a skill folder")
     g = a.add_mutually_exclusive_group(); g.add_argument("--topic"); g.add_argument("--script")
     g.add_argument("--recording", help="your own voice (audio or video) as the narration")
@@ -214,7 +225,7 @@ def main() -> None:
     a.add_argument("--only"); a.add_argument("--no-export", action="store_true")
     a = sub.add_parser("status"); a.add_argument("dir"); a.add_argument("--json", action="store_true")
     a = sub.add_parser("open"); a.add_argument("dir"); a.add_argument("--port", default="8770")
-    a = sub.add_parser("studio"); a.add_argument("studio", nargs="?", default=".")
+    a = sub.add_parser("studio"); a.add_argument("studio", nargs="?", help="default: the last studio served, else ~/.viralfactory/studio")
     a.add_argument("--port", default="8780"); a.add_argument("--editor-port", default="8770")
     sk = sub.add_parser("skill").add_subparsers(dest="action", required=True)
     sk.add_parser("show").add_argument("ref")
@@ -313,8 +324,14 @@ def main() -> None:
         if a == "study":
             sys.exit(run("shoot.py", "study", args.video, "-o", args.out, *(["--sizes", args.sizes] if args.sizes else [])))
     if args.cmd == "studio":
-        sys.exit(run("gallery.py", "serve", args.studio, "--port", args.port, "--editor-port", args.editor_port))
+        sd = Path(args.studio).expanduser().resolve() if args.studio else K.studio_root()
+        sd.mkdir(parents=True, exist_ok=True)
+        K.remember_studio(sd)
+        print(f"studio: {sd}  (web page http://localhost:{args.port}; the editor opens on {args.editor_port})", flush=True)
+        sys.exit(run("gallery.py", "serve", str(sd), "--port", args.port, "--editor-port", args.editor_port))
 
+    if args.cmd == "new" and not args.dir:
+        args.dir = str(K.new_work_dir())
     root = Path(args.dir).resolve()
     if args.cmd == "use":
         sys.exit(use(root, args.skill, args.speaker))
@@ -346,6 +363,7 @@ def main() -> None:
                      *(["--title", args.title] if args.title else []), *(["--artist", args.artist] if args.artist else []),
                      *(["--start", args.start] if args.start else []), *(["--end", args.end] if args.end else []))
         if rc == 0:
+            print(f"project: {root}")
             print(f"next: write the script following {Path(t['dir']) / 'SKILL.md'}, then vf.py pictures / pick / make")
         sys.exit(rc)
     if args.cmd == "mine":
@@ -368,6 +386,8 @@ def main() -> None:
         rc = run("explainer.py", "build", str(root), "--jobs", args.jobs, *(["--only", args.only] if args.only else []))
         if rc == 0 and not args.no_export:
             rc = run("project.py", "export", str(root), "-o", str(root / "final.mp4"))
+        if rc == 0:
+            print(where_to_edit(root))
         sys.exit(rc)
     if args.cmd == "status":
         st = status(root)

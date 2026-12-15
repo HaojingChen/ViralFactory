@@ -24,12 +24,12 @@ pictures fit, where a frame can be placed and how the prompt names each input. T
 
 ```bash
 python3 scripts/vf.py skills                                   # what there is
-python3 scripts/vf.py new my-video --skill quick-science --topic "章鱼为什么有三颗心"
+python3 scripts/vf.py new my-video --skill quick-science --topic "章鱼为什么有三颗心"   # no folder: one in the studio's works/
 python3 scripts/vf.py pictures my-video && python3 scripts/vf.py make my-video   # → my-video/final.mp4
 python3 scripts/vf.py skill from-work my-video --id octopus-style --name 章鱼同款
 python3 scripts/vf.py skill pack octopus-style -o octopus-style.zip              # give it away
 python3 scripts/vf.py skill install octopus-style.zip                            # on the other side
-python3 scripts/vf.py studio STUDIO_DIR                                          # the same on a web page
+python3 scripts/vf.py studio                                                    # the same on a web page (~/.viralfactory/studio)
 ```
 
 The skill uses the open [Agent Skills](https://agentskills.io) layout (a `SKILL.md` with
@@ -73,10 +73,13 @@ macOS, a copy on Windows or with `--copy`).
 **3. Make something**:
 
 ```bash
-python3 scripts/vf.py studio ~/my-videos      # the web page: http://localhost:8780 (the editor opens on 8770)
+python3 scripts/vf.py studio      # the web page: http://localhost:8780 (the editor opens on 8770)
 ```
 
-or ask the agent in plain words ("用冷知识科普做一条：章鱼为什么有三颗心").
+or ask the agent in plain words ("用冷知识科普做一条：章鱼为什么有三颗心"). Videos go in the studio
+(`~/.viralfactory/studio`, or the folder you give `vf.py studio`), so whatever the agent makes shows
+up in 我的作品; 「在编辑器打开」 there opens the editor. The skills' example films play from the project
+page until you make your own.
 
 **Codex, in one request** (installs the skill only; run `vf setup` afterwards):
 

@@ -116,6 +116,7 @@
    "title": "假如人类每天少睡1%",
    "script": "examples/sleep.json",
    "shots": 27,
+   "duration": 73.1,
    "studio": "what-if--sleep",
    "timeline": [
     {
@@ -262,6 +263,7 @@
    "title": "假如电池每天进步1%",
    "script": "examples/battery.json",
    "shots": 35,
+   "duration": 97.51,
    "studio": "what-if--battery",
    "timeline": [
     {
