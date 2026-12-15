@@ -52,7 +52,6 @@ ViralFactory gives your coding agent (Codex, Claude Code) a set of **video skill
 
 ## Updates
 
-- **2026-12-15**: Every film now carries a small ViralFactory mark in the corner.
 - **2026-12-13**: New skills: **Lyric MV** (word-by-word lyrics on the beat), **Shoot Along** (a shooting card for your phone, cut to the beat), **What If** (day-by-day flat cartoon stories). Landscape films, your own photos and clips as input, and a skill page for every skill.
 - **2026-12-12**: First release as ViralFactory: the explainer engine, skills, the gallery and the editor.
 
@@ -160,16 +159,7 @@ Then ask your agent:
 
 Give the agent a video you like, a description, or a video you already made. It studies the video, writes a skill, tries it on a new topic and compares the result with the original until they read as one series.
 
-```mermaid
-flowchart LR
-  V(["🎞️ A video you like"]) --> S["<b>Study</b><br/>cuts, pace, colours,<br/>captions, sound"]
-  S --> M["<b>Match</b><br/>layouts, looks, voices<br/>the engine can make"]
-  M --> W["<b>Write</b><br/>the skill"]
-  W --> T["<b>Try</b><br/>a film on a new topic"]
-  T --> C{"<b>Compare</b><br/>with the original"}
-  C -- "differs" --> W
-  C -- "same series" --> K(["📦 Your skill"])
-```
+<img src="docs/assets/readme/make-skill-en.png" alt="A video you like, then Study, Match, Write the skill, Try, Compare with the original; if it differs, back to Write; if it reads as the same series, Your skill: a folder you can share." width="100%">
 
 **What "same series" looks like in numbers.** The What If skill, second round, against the video it was made from:
 
