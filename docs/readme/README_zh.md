@@ -61,6 +61,14 @@ ViralFactory（爆款工厂）给你的编程 Agent（Codex、Claude Code）一�
 
 <table>
 <tr>
+<td valign="top"><a href="../../skills/viralfactory/skills/recast/DESCRIPTION.md"><img src="../assets/readme/skills/recast.webp" alt="真人换角：原片、两个角色和换角后的成片并排" width="100%"></a>
+<h3><a href="../../skills/viralfactory/skills/recast/DESCRIPTION.md">🎭 真人换角</a></h3>
+保留原片的镜头、节奏、运镜和声音，把里面的人换成你的角色。交给它一段视频和每个角色的图，Agent 逐镜排方案，用视频模型生成（自己的显卡或云端都行），再和原片对照检查，观众看得出的问题就重做。花钱之前，会先给你看方案和报价。<a href="../../skills/viralfactory/types/recast/README.md">换角是怎么做出来的</a>。<br><sub>任意比例 · 需要视频模型 · 只用你有权使用的视频</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
 <td width="50%" valign="top"><a href="../../skills/viralfactory/skills/quick-science/DESCRIPTION.md"><img src="../assets/readme/skills/quick-science.webp" alt="冷知识科普示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/quick-science/DESCRIPTION.md">冷知识科普</a></b><br>一个好奇的问题，一分钟内讲明白。<br><sub>竖屏或横屏</sub></td>
 <td width="50%" valign="top"><a href="../../skills/viralfactory/skills/ranking/DESCRIPTION.md"><img src="../assets/readme/skills/ranking.webp" alt="排行盘点示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/ranking/DESCRIPTION.md">排行盘点</a></b><br>TOP 榜和从夯到拉，一个一个揭晓。<br><sub>竖屏或横屏</sub></td>
 </tr>
@@ -85,8 +93,6 @@ ViralFactory（爆款工厂）给你的编程 Agent（Codex、Claude Code）一�
 <td width="50%" valign="top"></td>
 </tr>
 </table>
-
-[**真人换角**](../../skills/viralfactory/skills/recast/DESCRIPTION.md)是第十二个技能：保留原片的镜头、节奏、运镜和声音，把里面的人换成你的角色。它需要视频模型，用自己的显卡或云端都可以；花钱之前，会先给你看一次方案和报价。请只用你拥有或已获授权的视频。[换角是怎么做的](../../skills/viralfactory/types/recast/README.md)。
 
 **你自己的技能**做好后，和这些内置技能放在一起用。见[做自己的技能](#做自己的技能)。
 
