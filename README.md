@@ -161,16 +161,6 @@ Give the agent a video you like, a description, or a video you already made. It 
 
 <img src="docs/assets/readme/make-skill-en.png" alt="A video you like, then Study, Match, Write the skill, Try, Compare with the original; if it differs, back to Write; if it reads as the same series, Your skill: a folder you can share." width="100%">
 
-**What "same series" looks like in numbers.** The What If skill, second round, against the video it was made from:
-
-| Measurement | Original | Ours | Verdict |
-| --- | --- | --- | --- |
-| Seconds per shot | 2.61 | 2.81 | ✅ same |
-| Caption position (height) | 0.913 | 0.913 | ✅ same |
-| Caption size (share of short side) | 0.049 | 0.053 | ✅ same |
-| Characters per caption line | 12 | 13 | ✅ same |
-| Loudness | −5.8 LUFS | −14 LUFS | ↔️ kept different on purpose (platform standard) |
-
 A skill learns the form, not the content: no words, pictures, music, brands or people are copied from the original.
 
 ## FAQ
