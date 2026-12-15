@@ -2,19 +2,59 @@
 
 <a href="https://haojingchen.github.io/ViralFactory/"><img src="docs/assets/banner.jpg" alt="ViralFactory: pick a skill, get a video" width="100%"></a>
 
-**English** | [简体中文](docs/readme/README_zh.md)
+Viral-video skills for your coding agent: a topic in, a finished MP4 out, made on your own computer.<br>
+Saw a video you like? Turn its form into a skill and share it.
 
-[![MIT license](https://img.shields.io/badge/license-MIT-b9722f?style=flat-square)](LICENSE)
-[![Runs on](https://img.shields.io/badge/runs%20on-Linux%20%7C%20macOS%20%7C%20Windows-3b332b?style=flat-square)](#quick-start)
-[![Agents](https://img.shields.io/badge/agents-Codex%20%7C%20Claude%20Code-3b332b?style=flat-square)](#quick-start)
-[![Project page](https://img.shields.io/badge/project%20page-watch%20the%20films-c8963a?style=flat-square)](https://haojingchen.github.io/ViralFactory/)
+<p>
+  <a href="https://haojingchen.github.io/ViralFactory/"><b>Watch the films</b></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#quick-start"><b>Quick start</b></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#skills"><b>Skills</b></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#make-your-own-skill"><b>Make a skill</b></a>
+  &nbsp;&bull;&nbsp;
+  <a href="docs/readme/README_zh.md"><b>简体中文</b></a>
+</p>
+
+<p>
+  <a href="https://github.com/HaojingChen/ViralFactory/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/HaojingChen/ViralFactory?style=flat-square&color=FFD700&logo=github&logoColor=white&label=Stars"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-ff7a45?style=flat-square"></a>
+  <a href="#quick-start"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white"></a>
+  <a href="#quick-start"><img alt="Node.js 18+" src="https://img.shields.io/badge/Node.js-18%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white"></a>
+  <a href="#quick-start"><img alt="ffmpeg" src="https://img.shields.io/badge/ffmpeg-6%2B-007808?style=flat-square&logo=ffmpeg&logoColor=white"></a>
+  <a href="#quick-start"><img alt="Runs in Codex or Claude Code" src="https://img.shields.io/badge/runs%20in-Codex%20%7C%20Claude%20Code-6c5cff?style=flat-square"></a>
+</p>
+
+<p>
+  <a href="https://haojingchen.github.io/ViralFactory/"><img alt="Watch the films" src="https://img.shields.io/badge/Watch%20the%20films-ff3d8b?style=for-the-badge&logo=youtube&logoColor=white"></a>
+  <a href="#make-your-own-skill"><img alt="Make a skill from a video" src="https://img.shields.io/badge/Make%20a%20skill%20from%20a%20video-6c5cff?style=for-the-badge&logo=githubcopilot&logoColor=white"></a>
+</p>
+
+⭐ <em>Help more people find ViralFactory. Star this repo!</em>
 
 </div>
 
-ViralFactory gives your coding agent a set of **video skills**. Pick one, hand it a topic, a script, your own voice or a folder of photos and clips, and the agent writes, finds pictures, narrates and draws every shot on your own computer. You get an MP4 in portrait or landscape, and a project you can keep editing. Like a video you saw somewhere? Turn its form into a skill of your own and share it.
-
 <a href="https://haojingchen.github.io/ViralFactory/"><img src="docs/assets/readme/reel.webp" alt="A cut from the example films: charts, maps, rankings and history stories in portrait and landscape" width="100%"></a>
 <p align="center"><sub>A cut from the example films, all made by the built-in skills and narrated in Chinese. <a href="https://haojingchen.github.io/ViralFactory/">Watch them with sound on the project page.</a></sub></p>
+
+## ViralFactory
+
+ViralFactory gives your coding agent (Codex, Claude Code) a set of **video skills**. Pick one, hand it a topic, a script, your own voice or a folder of photos and clips, and the agent writes, finds pictures, narrates and draws every shot on your own computer. You get an MP4 in portrait or landscape, and a project you can keep editing.
+
+<table>
+<tr>
+<td width="33%" valign="top"><h3>🖥️ Your computer, $0</h3>Explainers are drawn in a headless browser and narrated by a local voice model. No GPU, no account, no fee per video.</td>
+<td width="33%" valign="top"><h3>📦 Skills are data</h3>A skill is a folder of JSON, Markdown and example films. Import someone else's and no code of theirs runs on your machine.</td>
+<td width="33%" valign="top"><h3>📏 Measured, not eyeballed</h3>A skill made from a video is tested against it: twenty-odd measurements of the original and a new film side by side, until they read as one series.</td>
+</tr>
+</table>
+
+## Updates
+
+- **2026-12-15**: Every film now carries a small ViralFactory mark in the corner.
+- **2026-12-13**: New skills: **Lyric MV** (word-by-word lyrics on the beat), **Shoot Along** (a shooting card for your phone, cut to the beat), **What If** (day-by-day flat cartoon stories). Landscape films, your own photos and clips as input, and a skill page for every skill.
+- **2026-12-12**: First release as ViralFactory: the explainer engine, skills, the gallery and the editor.
 
 ## Skills
 
@@ -88,7 +128,14 @@ python3 scripts/vf.py skill install my-style.zip              # on the other sid
 
 ## Quick start
 
-Explainers run on one ordinary Linux, macOS or Windows computer. Install Python 3.10+, ffmpeg 6+, Node.js 18+ and Chrome (or Edge on Windows), then:
+**Let your agent do it.** In Codex or Claude Code, say:
+
+```text
+Install ViralFactory from https://github.com/HaojingChen/ViralFactory following its Quick start,
+then make a Quick Science video: why does an octopus have three hearts?
+```
+
+**Or by hand.** Explainers run on one ordinary Linux, macOS or Windows computer. Install Python 3.10+, ffmpeg 6+, Node.js 18+ and Chrome (or Edge on Windows), then:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/HaojingChen/ViralFactory.git
@@ -111,14 +158,30 @@ Then ask your agent:
 
 ## Make your own skill
 
-Give the agent a video you like, a description, or a video you already made. It works in four steps:
+Give the agent a video you like, a description, or a video you already made. It studies the video, writes a skill, tries it on a new topic and compares the result with the original until they read as one series.
 
-1. **Study.** It measures the cuts, pace, colours and sound, and looks at every shot.
-2. **Match.** It maps them to the layouts, styles and voices it can make, and shows you the plan once.
-3. **Write.** It writes the skill: how to write the script, which layouts to use, the voice and the pace.
-4. **Try.** It makes a test video on a new topic, compares it with the original, and keeps it as the skill's example.
+```mermaid
+flowchart LR
+  V(["🎞️ A video you like"]) --> S["<b>Study</b><br/>cuts, pace, colours,<br/>captions, sound"]
+  S --> M["<b>Match</b><br/>layouts, looks, voices<br/>the engine can make"]
+  M --> W["<b>Write</b><br/>the skill"]
+  W --> T["<b>Try</b><br/>a film on a new topic"]
+  T --> C{"<b>Compare</b><br/>with the original"}
+  C -- "differs" --> W
+  C -- "same series" --> K(["📦 Your skill"])
+```
 
-A skill learns the form, not the content: no words, pictures, brands or people are copied from the original.
+**What "same series" looks like in numbers.** The What If skill, second round, against the video it was made from:
+
+| Measurement | Original | Ours | Verdict |
+| --- | --- | --- | --- |
+| Seconds per shot | 2.61 | 2.81 | ✅ same |
+| Caption position (height) | 0.913 | 0.913 | ✅ same |
+| Caption size (share of short side) | 0.049 | 0.053 | ✅ same |
+| Characters per caption line | 12 | 13 | ✅ same |
+| Loudness | −5.8 LUFS | −14 LUFS | ↔️ kept different on purpose (platform standard) |
+
+A skill learns the form, not the content: no words, pictures, music, brands or people are copied from the original.
 
 ## FAQ
 
@@ -159,3 +222,12 @@ The example films use pictures and clips from Wikimedia Commons and NASA under t
 Recast only footage you own or have permission to use. ViralFactory does not remove watermarks, logos or platform marks: a mark in a clip stays in the result.
 
 [MIT](LICENSE) © 2026 HaojingChen
+
+## ⭐ Star History
+
+<a href="https://www.star-history.com/#HaojingChen/ViralFactory&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=HaojingChen/ViralFactory&type=Date&theme=dark">
+    <img alt="Star history" src="https://api.star-history.com/svg?repos=HaojingChen/ViralFactory&type=Date" width="600">
+  </picture>
+</a>

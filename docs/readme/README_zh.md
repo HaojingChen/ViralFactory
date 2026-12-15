@@ -2,19 +2,59 @@
 
 <a href="https://haojingchen.github.io/ViralFactory/"><img src="../assets/banner.jpg" alt="ViralFactory：挑一个技能，出一条视频" width="100%"></a>
 
-[English](../../README.md) | **简体中文**
+给编程 Agent 用的爆款视频技能库：给一个题目，在你自己的电脑上出一条成片。<br>
+看到喜欢的视频？把它的做法变成技能，分享给别人。
 
-[![MIT 协议](https://img.shields.io/badge/协议-MIT-b9722f?style=flat-square)](../../LICENSE)
-[![系统](https://img.shields.io/badge/系统-Linux%20%7C%20macOS%20%7C%20Windows-3b332b?style=flat-square)](#快速开始)
-[![Agent](https://img.shields.io/badge/Agent-Codex%20%7C%20Claude%20Code-3b332b?style=flat-square)](#快速开始)
-[![项目主页](https://img.shields.io/badge/项目主页-看示例片-c8963a?style=flat-square)](https://haojingchen.github.io/ViralFactory/)
+<p>
+  <a href="https://haojingchen.github.io/ViralFactory/"><b>看示例片</b></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#快速开始"><b>快速开始</b></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#技能"><b>技能</b></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#做自己的技能"><b>做技能</b></a>
+  &nbsp;&bull;&nbsp;
+  <a href="../../README.md"><b>English</b></a>
+</p>
+
+<p>
+  <a href="https://github.com/HaojingChen/ViralFactory/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/HaojingChen/ViralFactory?style=flat-square&color=FFD700&logo=github&logoColor=white&label=Stars"></a>
+  <a href="../../LICENSE"><img alt="MIT 协议" src="https://img.shields.io/badge/协议-MIT-ff7a45?style=flat-square"></a>
+  <a href="#快速开始"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white"></a>
+  <a href="#快速开始"><img alt="Node.js 18+" src="https://img.shields.io/badge/Node.js-18%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white"></a>
+  <a href="#快速开始"><img alt="ffmpeg" src="https://img.shields.io/badge/ffmpeg-6%2B-007808?style=flat-square&logo=ffmpeg&logoColor=white"></a>
+  <a href="#快速开始"><img alt="在 Codex 或 Claude Code 里用" src="https://img.shields.io/badge/Agent-Codex%20%7C%20Claude%20Code-6c5cff?style=flat-square"></a>
+</p>
+
+<p>
+  <a href="https://haojingchen.github.io/ViralFactory/"><img alt="看示例片" src="https://img.shields.io/badge/看示例片-ff3d8b?style=for-the-badge&logo=youtube&logoColor=white"></a>
+  <a href="#做自己的技能"><img alt="从视频做技能" src="https://img.shields.io/badge/从视频做技能-6c5cff?style=for-the-badge&logo=githubcopilot&logoColor=white"></a>
+</p>
+
+⭐ <em>觉得有用的话，点个 Star，让更多人看到 ViralFactory！</em>
 
 </div>
 
-ViralFactory（爆款工厂）给你的编程 Agent 一套**做视频的技能**。选一个技能，交给它一个题目、一份稿子、一段你的录音，或者一文件夹照片和视频，Agent 就在你自己的电脑上写稿、找图、配音，把每个镜头画出来。你拿到的是一条竖屏或横屏的 MP4，外加一个随时能接着改的工程。在别处看到喜欢的视频，也可以把它的做法变成你自己的技能，再分享给别人。
-
 <a href="https://haojingchen.github.io/ViralFactory/"><img src="../assets/readme/reel.webp" alt="示例片混剪：图表、地图、排行和历史故事，竖屏和横屏都有" width="100%"></a>
 <p align="center"><sub>剪自示例片，全部由内置技能做成。<a href="https://haojingchen.github.io/ViralFactory/">到项目主页带声音看完整版。</a></sub></p>
+
+## ViralFactory
+
+ViralFactory（爆款工厂）给你的编程 Agent（Codex、Claude Code）一套**做视频的技能**。选一个技能，交给它一个题目、一份稿子、一段你的录音，或者一文件夹照片和视频，Agent 就在你自己的电脑上写稿、找图、配音，把每个镜头画出来。你拿到的是一条竖屏或横屏的 MP4，外加一个随时能接着改的工程。
+
+<table>
+<tr>
+<td width="33%" valign="top"><h3>🖥️ 本机运行，零成本</h3>讲解类视频在无头浏览器里画、用本地模型配音。不要显卡，不要账号，每条视频不花钱。</td>
+<td width="33%" valign="top"><h3>📦 技能就是数据</h3>一个技能是一个文件夹：JSON、Markdown 和示例片。导入别人的技能，不会在你的电脑上运行他们的任何代码。</td>
+<td width="33%" valign="top"><h3>📏 量出来，不是看出来</h3>从视频做出的技能要和原片对比：二十多项测量，原片和新片并排，直到看起来是同一个系列。</td>
+</tr>
+</table>
+
+## 更新
+
+- **2026-12-15**：所有成片右上角改为一个小小的 ViralFactory 标。
+- **2026-12-13**：新技能：**歌词 MV**（歌词随唱逐字出现，卡在节拍上）、**照着拍**（手机看的拍摄卡，拍完按节拍剪好）、**假如推演**（按天推进的扁平卡通故事）。支持横屏成片、用自己的照片和视频做片子，每个技能都有自己的介绍页。
+- **2026-12-12**：以 ViralFactory 首次发布：讲解类视频引擎、技能体系、技能广场和编辑器。
 
 ## 技能
 
@@ -88,7 +128,14 @@ python3 scripts/vf.py skill install my-style.zip              # 对方导入
 
 ## 快速开始
 
-做讲解视频，一台普通的 Linux、macOS 或 Windows 电脑就够。先装好 Python 3.10+、ffmpeg 6+、Node.js 18+ 和 Chrome（Windows 上用自带的 Edge 也行），然后：
+**让 Agent 帮你装。** 在 Codex 或 Claude Code 里说：
+
+```text
+按 https://github.com/HaojingChen/ViralFactory 的快速开始装好 ViralFactory，
+然后用冷知识科普做一条：章鱼为什么有三颗心？
+```
+
+**或者自己装。** 做讲解视频，一台普通的 Linux、macOS 或 Windows 电脑就够。先装好 Python 3.10+、ffmpeg 6+、Node.js 18+ 和 Chrome（Windows 上用自带的 Edge 也行），然后：
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/HaojingChen/ViralFactory.git
@@ -111,14 +158,30 @@ Windows 上把 `python3` 换成 `py`，或者在 WSL2 里运行。缺什么，`s
 
 ## 做自己的技能
 
-交给 Agent 一条喜欢的视频、一段描述，或者一条你已经做好的视频。它分四步：
+交给 Agent 一条喜欢的视频、一段描述，或者一条你已经做好的视频。它拆解这条视频、写成技能，换一个题目试做，再和原片对比，直到看起来是同一个系列。
 
-1. **拆解**：测出剪辑点、节奏、配色和声音，逐镜看画面。
-2. **对应**：对应到能做的版式、风格和音色，给你看一次方案。
-3. **写技能**：写清楚稿子怎么写、用哪些版式、什么音色和节奏。
-4. **试做**：换一个题目试做一条，和原片对比，留作这个技能的示例。
+```mermaid
+flowchart LR
+  V(["🎞️ 一条喜欢的视频"]) --> S["<b>拆解</b><br/>剪辑点、节奏、配色<br/>字幕、声音"]
+  S --> M["<b>对应</b><br/>引擎能做的<br/>版式、风格、音色"]
+  M --> W["<b>写技能</b>"]
+  W --> T["<b>试做</b><br/>换一个题目出一条"]
+  T --> C{"<b>对比</b><br/>和原片"}
+  C -- "不一致" --> W
+  C -- "同一系列" --> K(["📦 你的技能"])
+```
 
-技能只学形式，不搬原片的文字、图片、品牌和人。
+**“同一个系列”用数字说话**。假如推演技能第二轮，和它参考的原片对比：
+
+| 测量项 | 原片 | 我们 | 判定 |
+| --- | --- | --- | --- |
+| 每镜秒数 | 2.61 | 2.81 | ✅ 一致 |
+| 字幕位置（高度） | 0.913 | 0.913 | ✅ 一致 |
+| 字幕字号（占短边） | 0.049 | 0.053 | ✅ 一致 |
+| 每行字数 | 12 | 13 | ✅ 一致 |
+| 响度 | −5.8 LUFS | −14 LUFS | ↔️ 有意不同（按平台标准） |
+
+技能只学形式，不搬原片的文字、图片、音乐、品牌和人。
 
 ## 常见问题
 
@@ -159,3 +222,12 @@ Windows 上把 `python3` 换成 `py`，或者在 WSL2 里运行。缺什么，`s
 请只对你拥有或已获授权的视频换角。ViralFactory 不去除水印、台标或平台标识：原片里有的，成片里也会有。
 
 [MIT](../../LICENSE) © 2026 HaojingChen
+
+## ⭐ Star 趋势
+
+<a href="https://www.star-history.com/#HaojingChen/ViralFactory&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=HaojingChen/ViralFactory&type=Date&theme=dark">
+    <img alt="Star 趋势" src="https://api.star-history.com/svg?repos=HaojingChen/ViralFactory&type=Date" width="600">
+  </picture>
+</a>
