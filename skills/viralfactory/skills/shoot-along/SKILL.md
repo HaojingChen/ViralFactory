@@ -61,6 +61,9 @@ user, put their clips on the right shots and check the result.
   label, a stranger, a black frame): move it with a map line `s08 = 3@2.5`. Do not slow clips below 0.8× or
   speed them past 1.5× by hand; refilm instead.
 
+**In English**: set `"language": "English"` in explainer.json after `vf shoot fit` (no voice; the words
+laid over the film, `texts`, in English, a few words each, at most 5).
+
 ## Look and sound (already set by `vf shoot fit`)
 
 - the footage full frame, no shade over it, a light warm grade (`look.picture.warm` 0.5), hard cuts only

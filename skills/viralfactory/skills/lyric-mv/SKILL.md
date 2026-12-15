@@ -109,6 +109,10 @@ of a few lines (the line should be fully in while it is still being sung, and go
 What to avoid: lyrics that are not the song's; words on screen before they are sung or after the next line
 starts; three big words in one line; a white, busy picture under white words; a film that ends mid-word.
 
+**In English**: an English song needs no switch: its sung words are timed and set as they are (Latin
+words in the look's `script` and `caps` fonts). Set `"language": "English"` only so the shots' own text
+(an intro card's `label`) follows English defaults.
+
 ## Look and voice (already set by `vf new`)
 
 - its own look (`explainer.look` in skill.json), from style `pop`; background solid #3c394c; fonts title brush, body serif, number serif; accent #f4a6c9

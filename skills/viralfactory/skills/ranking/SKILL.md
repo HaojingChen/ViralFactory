@@ -93,6 +93,16 @@ Rules:
   on a cover title, music 22 dB under the voice. The export is levelled to about -14 LUFS
   with 「ViralFactory」 in the corner; `vf status DIR` lists the credits (the music's CC BY too) for the post.
 
+**In English** (`vf new DIR --skill ranking --language English …`): the voice, the subtitle lines
+and the timing switch to English by themselves; the rules above hold, counted in words ("English
+films" in `types/explainer/README.md`): a count of Chinese characters is about two-thirds as many
+English words (a line of 15 characters ≈ 10 words), a title row of 2–8 characters ≈ 1–4 words. Write
+plain spoken English, numbers in digits as they should be shown (500 million, 1,300, 3.9%), units as
+words (kilometers, not km); `kicker`, `title`, `label` and item names in English too. Say rank,
+name, figure: "Number 4: Neptune, about 49,500 kilometers across, nearly 4 times as wide as Earth."
+`kicker` "TOP 5", payoff `kicker` "Bonus"; a tier board's rows default to S A B C D (give `tiers`
+for others, the same on every tier shot). Voice Ryan (skill.json `languages.English`).
+
 ## Look and voice (already set by `vf new`)
 
 - style `bold` (撞色)

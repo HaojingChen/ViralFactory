@@ -27,6 +27,11 @@ data, pictures and films only, never code).
 | To share or import a skill | packages | [skills/README.md](skills/README.md) |
 | To get a computer ready, or a tool is missing | setup | `python3 scripts/vf.py setup` (below) |
 
+**English videos.** Chinese is the default. For an English one, start it with `vf.py new … --language English`
+(explainer.json `"language": "English"`): an English voice, subtitles cut between words, English reading speed and
+page defaults; write the script in English by the rules of [types/explainer/README.md](types/explainer/README.md)
+section 1b and the skill's own "In English" note.
+
 Continuing a job: a folder with `explainer.json` is an explainer (its `"template"` is the
 skill's id: read that skill's SKILL.md first; when it has `"making"`, follow MAKING.md); a
 folder with `viralfactory.json` is a recast. A request that is neither (lip-sync only, a

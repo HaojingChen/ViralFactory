@@ -88,6 +88,15 @@ Rules:
   writes what its recogniser heard next to each line (`voice/cache/*.times.json`, "text"); a
   wrong word there (三颗心 → 三颗星) means: say it another way.
 
+**In English** (`vf new DIR --skill quick-science --language English …`): the voice, the subtitle
+lines and the timing switch to English by themselves; the rules above hold, counted in words
+("English films" in `types/explainer/README.md`): a count of Chinese characters is about two-thirds
+as many English words (a line of 15 characters ≈ 10 words), a title row of 2–8 characters ≈ 1–4
+words. Write plain spoken English, numbers in digits as they should be shown (500 million, 1,300,
+3.9%), units as words (kilometers, not km); `kicker`, `title`, `label` and item names in English
+too. Hook: "An octopus has\n**three hearts**" (`kicker` "Fun fact"); payoff in one sentence ("Blue
+blood\n**needs** three hearts"). Voice Aiden (skill.json `languages.English`).
+
 ## Look and voice (already set by `vf new`)
 
 - style `pop` (波普)

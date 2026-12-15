@@ -196,7 +196,7 @@ Windows 上把 `python3` 换成 `py`，或者在 WSL2 里运行。缺什么，`s
 <details>
 <summary><b>能做英文视频吗？</b></summary>
 <br>
-内置技能都是为中文视频写的。配音模型也会说英文，但英文技能还没有做和测试过。
+能。开始时加 `--language English`（或在 `explainer.json` 里写 `"language": "English"`），用英文写脚本，配音、字幕和时间轴就会换成英文。默认仍是中文。
 </details>
 
 <details>

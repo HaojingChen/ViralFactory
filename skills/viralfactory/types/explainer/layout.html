@@ -172,6 +172,11 @@
 (() => {
   const D = window.__DATA__ || { w: 1080, h: 1920, style: 'pop', shot: { layout: 'cover', title: '示例 **标题**', duration: 3 } };
   const LK = D.look || {};
+  // an English film (explainer.json "language"): the page is English, so the browser breaks lines between words, picks
+  // Latin glyphs from each look's fonts (every bundled font has them; a letter one lacks falls to the next in its
+  // stack) and the page's own words default to English
+  const EN = D.lang === 'en';
+  if (EN) document.documentElement.lang = 'en';
   const CW = D.w, CH = D.h;                     // the whole frame
   // a look's window: the layouts draw inside it, the look's background and decorations around it
   const WN = LK.window ? { x: Math.round((+LK.window.x || 0) * CW), y: Math.round((+LK.window.y || 0) * CH),
@@ -195,7 +200,7 @@
       enter: 'slide', shade: 'light', top: 150,
       decor(stage, el) {
         const bar = el('div', 'abs', { left: 0, right: 0, top: 0, height: px(150), background: 'var(--accent)', zIndex: 5 });
-        el('div', 'abs', { left: px(56), top: px(42), fontSize: px(52), fontWeight: 900, color: '#fff', letterSpacing: '.06em', zIndex: 6 }, esc(D.brand || '每日快报'));
+        el('div', 'abs', { left: px(56), top: px(42), fontSize: px(52), fontWeight: 900, color: '#fff', letterSpacing: '.06em', zIndex: 6 }, esc(D.brand || (EN ? 'Daily Brief' : '每日快报')));
         // the date low in the bar, clear of the 「AI生成」 plate the export puts in the corner above it
         el('div', 'abs', { right: px(56), top: px(88), fontSize: px(34), fontWeight: 700, color: 'rgba(255,255,255,.9)', zIndex: 6 }, esc(D.date || ''));
         const live = el('div', 'abs', { left: 0, top: px(150), height: px(8), background: '#111318', zIndex: 5 });
@@ -591,7 +596,7 @@
         if (ch === '\n') { box.append(document.createElement('br')); continue; }
         const sp = document.createElement(hi ? 'mark' : 'span'); sp.textContent = ch; box.append(sp); parts.push(sp); }
     });
-    const by = S.label ? el('div', 'body muted t', { left: px(80), right: px(80), fontSize: px(portrait ? 46 : wide ? 44 : 40), fontWeight: 400 }, '—— ' + esc(String(S.label).replace(/^[—–\-\s]+/, ''))) : null;
+    const by = S.label ? el('div', 'body muted t', { left: px(80), right: px(80), fontSize: px(portrait ? 46 : wide ? 44 : 40), fontWeight: 400 }, (EN ? '— ' : '—— ') + esc(String(S.label).replace(/^[—–\-\s]+/, ''))) : null;
     const span = Math.min(dur * 0.6, parts.length * 0.06);
     return (tt) => { if (bd) bd(tt);
       { const y1 = stackTop(170 * u + box.offsetHeight + (by ? 40 * u + by.offsetHeight : 0)); q.style.top = `${y1}px`; box.style.top = `${y1 + 170 * u}px`; }
@@ -892,7 +897,7 @@
   // tier: a tier board (夯 … 拉, or S … D); the item at `active` (default the last) lands this shot,
   // the ones before it are already on the board
   L.tier = () => {
-    const names = S.tiers || ['夯', '顶级', '人上人', 'NPC', '拉完了'];
+    const names = S.tiers || (EN ? ['S', 'A', 'B', 'C', 'D'] : ['夯', '顶级', '人上人', 'NPC', '拉完了']);   // explainer.py EN_TIERS
     const COLORS = ['#ff5a4e', '#ff9b3d', '#ffd84a', '#f4efd9', '#cfd6dc', '#b9c7f0', '#c9b6f2'];
     const items = S.items || [], act = S.active != null ? +S.active : items.length - 1;
     const t = S.title ? el('div', 'title t', { left: px(64), right: px(64), top: `${top0 + (portrait ? 110 : 40) * u}px`, fontSize: px(S.size || 64) }, mark(S.title)) : null;

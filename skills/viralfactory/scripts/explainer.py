@@ -4,12 +4,14 @@ code-drawn layout over a picture, subtitles on top. Built from PROJECT/explainer
 
   explainer.py new PROJECT_DIR [--skill ID|DIR] [--topic TEXT] [--script SCRIPT.txt]
                               [--recording FILE] [--ratio 9:16|16:9|1:1|3:4] [--size WxH] [--speaker Serena]
+                              [--language English]
                                          a starting explainer.json (the skill's style, voice and
                                          ratio; one shot per sentence of the script) and an empty
                                          project.json so the editor can open at once. --recording:
                                          the user's own voice (audio or video) is the narration,
                                          heard into one shot per sentence (needs the study environment).
                                          --media FILES/FOLDERS: the user's own pictures and clips
+                                         --language English: an English film (below)
   explainer.py reframe PROJECT_DIR NEW_DIR --ratio 16:9
                                          the same film in another shape (lines, voice, pictures, clips,
                                          music, look copied; every shot drawn again, nothing re-voiced)
@@ -54,6 +56,10 @@ explainer.json (format and layouts: types/explainer/README.md):
    "style": "pop" | "news" | "paper" | "neon" | "bold" | "minimal",
    "theme": {"accent": "#ff5a1f"},          optional: override the style's colours (bg, fg, accent, accent2)
    "brand": "每日快报", "date": "3月8日",    shown by the news style's header (no date unless set)
+   "language": "English",                   optional, the film's language: "Chinese" (default) or "English": an English
+                                            voice (Aiden unless voice.speaker says), subtitles cut between words
+                                            (max_chars 26, spaces counted), shown as written; reading speed 14 letters
+                                            a second without a voice; items found by whole words; Latin type
    "voice": {"mode": "preset", "speaker": "Serena", "instruct": "", "language": "Chinese"},
                                             "off": true: no voice; the subtitles carry the script over
                                             the music, each line up for as long as it takes to read
@@ -406,6 +412,61 @@ DEFAULT = {"canvas": {"w": 1080, "h": 1920, "fps": 30}, "style": "pop", "theme":
            "subtitles": {"on": True, "max_chars": 14}, "sfx": {"on": True, "volume": 1.0}}
 VOICE_LOUDNESS = -14   # LUFS the voice is levelled to when voice.loudness is not given (short videos play at about -14)
 
+# The film's language: explainer.json "language", "Chinese" (the default) or "English". It sets the voice's language, how
+# subtitles are cut (Chinese by characters; English by words, never inside one), how long a line stays up without a
+# voice, how items are found in a line, and the page's defaults (fonts, the news header, a tier board's rows).
+LANGUAGES = {"chinese": "Chinese", "zh": "Chinese", "english": "English", "en": "English"}
+EN_SPEAKER = "Aiden"    # an English film's voice when the skill gives none in English (Ryan and Aiden are native English)
+EN_MAX_CHARS = 26       # an English subtitle line: at most this many characters, spaces counted (about as wide as 14 Chinese)
+EN_READ_CPS = 14        # no voice: letters and digits read a second in English (Chinese: 5.5 characters)
+EN_TIERS = ["S", "A", "B", "C", "D"]   # an English tier board's rows when the shot names none (layout.html: the same)
+EN_DEFAULT = {"voice": {"speaker": EN_SPEAKER, "language": "English"}, "subtitles": {"max_chars": EN_MAX_CHARS}}
+
+
+def language(doc: dict) -> str:
+    """The film's language: "Chinese" (default) or "English" (explainer.json "language"; "zh" and "en" too); an
+    unknown one as given (check says so)."""
+    v = doc.get("language")
+    return LANGUAGES.get(str(v).strip().lower(), str(v)) if v else "Chinese"
+
+
+def english(doc: dict) -> bool:
+    return language(doc) == "English"
+
+
+def defaults(en: bool = False) -> dict:
+    """A new explainer.json's settings (DEFAULT), with an English voice and subtitle lines for an English film."""
+    d = json.loads(json.dumps(DEFAULT))
+    for k, v in EN_DEFAULT.items() if en else ():
+        d[k].update(v)
+    return d
+
+
+def skill_explainer(tpl: dict, en: bool = False) -> dict:
+    """A skill's explainer settings (skill.json "explainer") for a new film. Chinese: as written. English: the skill's
+    `languages.English` settings over them when it has some (its voice, `instruct` in English, subtitle lines), and
+    whatever was tuned for Chinese made English: an English voice (the skill's speaker if a native English one, else
+    EN_SPEAKER; a preset voice's Chinese `instruct` left out; its natural pace, as a `rate` set for Chinese speech would
+    rush it), subtitle lines of English length, English reading speed."""
+    exp = json.loads(json.dumps(tpl.get("explainer") or {}))
+    own = (exp.pop("languages", None) or {}).get("English") or {}
+    if not en:
+        return exp
+    v = exp.get("voice") or {}
+    if v and v.get("mode", "preset") == "preset":
+        native = {name for name, _, lang in V.SPEAKERS if lang == "English"}
+        v = {**{k: x for k, x in v.items() if k not in ("speaker", "instruct")},
+             "speaker": v["speaker"] if v.get("speaker") in native else EN_SPEAKER}
+    if v:
+        v = {**{k: x for k, x in v.items() if k not in ("read_cps", "rate")}, "language": "English"}
+        exp["voice"] = v
+    if isinstance(exp.get("subtitles"), dict):
+        exp["subtitles"].pop("max_chars", None)
+    for k, x in own.items():
+        exp[k] = {**exp[k], **x} if isinstance(exp.get(k), dict) and isinstance(x, dict) else x
+    exp["language"] = "English"
+    return exp
+
 
 def load(root: Path) -> dict:
     f = root / "explainer.json"
@@ -413,6 +474,8 @@ def load(root: Path) -> dict:
         sys.exit(f"error: {f} not found (explainer.py new makes one)")
     doc = json.loads(f.read_text(encoding="utf-8"))
     for k, v in DEFAULT.items():
+        if english(doc) and k in EN_DEFAULT:      # an English film: an English voice and subtitle lines unless it says otherwise
+            v = {**v, **EN_DEFAULT[k]}
         if isinstance(v, dict):
             given = {"on": False} if doc.get(k) is False and "on" in v else doc.get(k) or {}   # "sfx": false is off
             doc[k] = {**v, **given}
@@ -425,8 +488,10 @@ def save(root: Path, doc: dict) -> None:
     P.write_json(root / "explainer.json", doc)
 
 
-def split_sentences(text: str) -> list[str]:
-    parts = re.split(r"(?<=[。！？!?；;…])\s*|\n+", text.strip())
+def split_sentences(text: str, en: bool = False) -> list[str]:
+    """A script as its sentences. English (en): at . ! ? ; … followed by a space, so 3.9 and 1,300 stay whole."""
+    pat = r"(?<=[。！？；…])\s*|(?<=[.!?;…])\s+|\n+" if en else r"(?<=[。！？!?；;…])\s*|\n+"
+    parts = re.split(pat, text.strip())
     return [p.strip() for p in parts if p and p.strip()]
 
 
@@ -442,6 +507,11 @@ def check(root: Path, doc: dict) -> list[str]:
     if doc.get("style", "pop") not in STYLES:
         probs.append(f"style must be one of {', '.join(STYLES)}")
     probs += look_problems(doc.get("look"), root)
+    if language(doc) not in ("Chinese", "English"):
+        probs.append('language must be "Chinese" (the default) or "English"')
+    vlang = (doc.get("voice") or {}).get("language")
+    if english(doc) and vlang and vlang != "English" and (doc.get("voice") or {}).get("mode") != "recording":
+        probs.append(f'voice.language is {vlang!r} but the film is in English: give "English" (or leave it out)')
     rate = (doc.get("voice") or {}).get("rate")
     if rate is not None and not (isinstance(rate, (int, float)) and not isinstance(rate, bool) and 0.7 <= rate <= 1.5):
         probs.append("voice.rate must be a number from 0.7 to 1.5 (1.15 = 15% faster)")
@@ -510,7 +580,7 @@ def check(root: Path, doc: dict) -> list[str]:
         if n > MOST_ITEMS.get(lay, n):
             probs.append(f"{w}: at most {MOST_ITEMS[lay]} items fit")
         if lay == "tier":
-            names = s.get("tiers") or ["夯", "顶级", "人上人", "NPC", "拉完了"]
+            names = s.get("tiers") or (EN_TIERS if english(doc) else ["夯", "顶级", "人上人", "NPC", "拉完了"])
             for it in s.get("items") or []:
                 tv = it.get("tier")
                 if not (isinstance(tv, int) and 0 <= tv < len(names) or tv in names):
@@ -545,10 +615,21 @@ def check(root: Path, doc: dict) -> list[str]:
             said = re.sub(r"\*\*", "", spoken(s.get("line", "")))
             probs += [f"{w}: show {k!r} is not in its line" for k in show if k not in said]
         title = re.sub(r"\*\*", "", str(s.get("title", "")))
-        longest = max((len(x) for x in title.split("\n")), default=0)
         limit = 10 if lay in ("cover", "split") else 14
-        if doc["canvas"]["h"] >= doc["canvas"]["w"] and longest > limit * 2:
-            probs.append(f"{w}: title line of {longest} characters is too long for a portrait frame; break it with \\n")
+        if english(doc):
+            # English rows wrap between words by themselves: what does not fit is a title that is a sentence, or one
+            # word too long for a row of the big type (about as wide as `limit` Chinese characters)
+            words = title.split()
+            longest = max(words, key=text_em, default="")
+            if doc["canvas"]["h"] >= doc["canvas"]["w"] and text_em(title.replace("\n", " ")) > limit * 2:
+                probs.append(f"{w}: a title of {len(words)} words is too long for a portrait frame; keep it to a few "
+                             "words (the line says the rest)")
+            elif lay in ("cover", "split", "keyword") and text_em(longest) > limit * 1.1:
+                probs.append(f"{w}: the word {longest!r} is too long for a row of the title; say it in shorter words")
+        else:
+            longest = max((len(x) for x in title.split("\n")), default=0)
+            if doc["canvas"]["h"] >= doc["canvas"]["w"] and longest > limit * 2:
+                probs.append(f"{w}: title line of {longest} characters is too long for a portrait frame; break it with \\n")
     return probs
 
 
@@ -735,11 +816,12 @@ def music_of(doc: dict) -> dict:
 
 
 def read_time(doc: dict, line: str) -> float:
-    """How long a line stays up without a voice: its characters at voice.read_cps a second (default 5.5), plus
-    0.4 s, at least voice.read_min (1.6)."""
+    """How long a line stays up without a voice: its characters at voice.read_cps a second (default 5.5; in English
+    its letters and digits, default 14: about 170 words a minute), plus 0.4 s, at least voice.read_min (1.6)."""
     v = doc.get("voice") or {}
     n = len(re.sub(r"\W", "", re.sub(r"\*\*", "", spoken(line))))
-    return round(max(float(v.get("read_min", 1.6)), n / float(v.get("read_cps", 5.5)) + 0.4), 3)
+    cps = float(v.get("read_cps", EN_READ_CPS if english(doc) else 5.5))
+    return round(max(float(v.get("read_min", 1.6)), n / cps + 0.4), 3)
 
 
 def voice(root: Path, doc: dict, via: str | None) -> None:
@@ -854,20 +936,27 @@ def said_form(text: str, show: dict | None = None) -> tuple[str, list[int]]:
     return "".join(c for c, _ in kept), [i for _, i in kept]
 
 
-def reveal_keys(thing) -> list[str]:
+# words that name nothing on their own in an English line: an item is not named by "the" or "of" in its label
+EN_SMALL = set("a an the of to in on at by for from with and or but is are was its it this that as".split())
+
+
+def reveal_keys(thing, en: bool = False) -> list[str]:
     """The words an item may be named by in its line (in said_form): its label and its text, whole and cut at
     punctuation and spaces, the numbers of two or more digits in them, and its value. A one-character label counts
-    whole; other keys need two characters, and a unit or measure word alone (分钟, 天) is none."""
+    whole; other keys need two characters, and a unit or measure word alone (分钟, 天) is none; in English (en) nor
+    a small word alone (the, of)."""
     it = thing if isinstance(thing, dict) else {"label": thing}
     keys: list[str] = []
     for f in ("label", "text"):
         raw = re.sub(r"\*\*", "", str(it.get(f) or ""))
+        if en:      # 143,000 is one number, as the line is heard
+            raw = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", raw)
         pieces = [said_form(p)[0] for p in re.split(r"[^\w.]+", raw)]
         # whole, unless that runs two numbers together (1/2, 12:14)
         parts = ([] if re.search(r"\d[^\w.]+\d", raw) else [said_form(raw)[0]]) + pieces
         parts += [d for p in pieces for d in re.findall(r"\d{2,}", p)]
         for k, p in enumerate(parts):
-            if p and p not in keys and not CN.MEASURE.fullmatch(p) and (
+            if p and p not in keys and not CN.MEASURE.fullmatch(p) and not (en and p in EN_SMALL) and (
                     len(p) >= 2 or (k == 0 and f == "label" and re.fullmatch("[㐀-鿿]", p))):
                 keys.append(p)
     v = it.get("value")
@@ -878,23 +967,25 @@ def reveal_keys(thing) -> list[str]:
     return keys
 
 
-def named_spans(things: list, form: str) -> list[list[tuple[int, int]]]:
+def named_spans(things: list, form: str, en: bool = False) -> list[list[tuple[int, int]]]:
     """Every place in a line (in said_form) where each item is named by one of its reveal_keys, (start, end)."""
     out = []
     for th in things:
         spans = set()
-        for key in reveal_keys(th):
+        for key in reveal_keys(th, en):
             pat = (r"(?<!\d)" if key[0].isdigit() else "") + re.escape(key) + (r"(?!\d)" if key[-1].isdigit() else "")
             spans.update((m.start(), m.end()) for m in re.finditer(pat, form))
         out.append(sorted(spans))
     return out
 
 
-def reveal_pick(opts: list, own: list, gap: float, last: float) -> list:
+def reveal_pick(opts: list, own: list, gap: float, last: float, worth=None) -> list:
     """Which naming each item comes up at, of opts[i] = [(seconds, start, end)] (None: not named; spread later).
     own[i]: the item's own `at`, kept. In the line's order, each named after the one before, and with room for the
     items around it (`gap` apart from the shot's start, the last by `last`, give or take REVEAL_SLACK); as much named,
-    by as long words, as can be (a word counts up to four characters); of equal choices the earliest."""
+    by as long words, as can be (a word counts up to four characters; `worth(start, end)` counts otherwise); of equal
+    choices the earliest."""
+    worth = worth or (lambda a, b: min(4, b - a))
     states = {(-gap, -1, 0): (0, 0.0, [])}     # (when the last one came up, which, where its name ends): the best so far
     for i, opt in enumerate(opts):
         new: dict = {}
@@ -911,7 +1002,7 @@ def reveal_pick(opts: list, own: list, gap: float, last: float) -> list:
             put((tp, ip, pos), (sc, early, ch + [None]))
             for t, a, b in opt:
                 if a >= pos and t >= room - REVEAL_SLACK:
-                    put((max(t, room), i, b), (sc + min(4, b - a), early - t, ch + [(t, a, b)]))
+                    put((max(t, room), i, b), (sc + worth(a, b), early - t, ch + [(t, a, b)]))
         states = new
     done = [v for (tp, ip, _), v in states.items() if tp + gap * (len(opts) - 1 - ip) <= last + REVEAL_SLACK]
     return max(done, key=lambda v: v[:2])[2] if done else [None] * len(opts)
@@ -941,9 +1032,16 @@ def reveal_times(doc: dict, s: dict, dur: float, heard: dict | None = None) -> l
         core = [0]                      # how many word characters (char_times) come before each place of the line
         for c in line:
             core.append(core[-1] + bool(re.match(r"\w", c)))
-        opts = [[(min(last, max(0.0, times[core[src[a]]] - REVEAL_LEAD)), a, b) for a, b in spans if core[src[a]] < len(times)]
-                for spans in named_spans(things, form)]
-        for i, got in enumerate(reveal_pick(opts, t, tight, last)):
+        en, worth = english(doc), None
+        if en:      # English: an item is named by whole words (Earth, Earths, Earth's; not the earth in earthquake),
+            # and a name of two words or more counts more than one of one (gill hearts over hearts)
+            edge = lambda a, b: ((src[a] == 0 or not line[src[a] - 1].isalnum())
+                                 and re.match(r"(?:['’]?s|es)?(?![^\W_])", line[src[b - 1] + 1:]) is not None)
+            worth = lambda a, b: min(4, 2 + 2 * bool(re.search(r"\s", line[src[a]:src[b - 1] + 1])))
+        opts = [[(min(last, max(0.0, times[core[src[a]]] - REVEAL_LEAD)), a, b) for a, b in spans if core[src[a]] < len(times)
+                 and (not en or edge(a, b))]
+                for spans in named_spans(things, form, en)]
+        for i, got in enumerate(reveal_pick(opts, t, tight, last, worth)):
             if got:
                 t[i] = got[0]
     if s.get("layout") == "number" and t[0] is None:
@@ -1115,6 +1213,8 @@ def shot_data(root: Path, doc: dict, s: dict, dur: float, heard: dict | None = N
             shot["hud_from"] = hud_from
     data = {"w": doc["canvas"]["w"], "h": doc["canvas"]["h"], "style": base_style(doc), "theme": doc.get("theme") or {},
             "brand": doc.get("brand", ""), "date": doc.get("date", ""), "count": len(doc["shots"]), "shot": shot}
+    if english(doc):
+        data["lang"] = "en"           # the page sets English: Latin type first, English defaults
     look = resolved_look(root, doc)
     if look:
         data["look"] = look
@@ -1999,6 +2099,93 @@ def chunks(text: str, n: int, fit: float | None = None) -> list[str]:
     return [bare(c) for c in out if bare(c)]
 
 
+# English subtitles are cut between words, never inside one: at punctuation first, then into about equal lines whose
+# cuts avoid leaving these at a line's end (they bind to the word after them: of / the water) …
+EN_NO_END = set("a an the of to in on at by for from with into onto about over under than as and or but nor if "
+                "my your his her its our their this these those every each no not very more most much many some any "
+                "who whose which where is are was were be been has have had can could will would just only".split())
+# … and prefer them at a line's start (a new clause: …three hearts / because its blood is blue)
+EN_CUT_BEFORE = set("and but or so because which who that when while where if though although until since unless "
+                    "than whose instead then".split())
+EN_PIECES = re.compile(r"(?<=[,.!?;:…])\s+|(?<=—)\s*|\s*[|｜]\s*")   # where a line may break: after punctuation and a
+# space (3.9 and 1,300 stay whole), after a dash, at the writer's |
+
+
+def latin_em(s: str) -> float:
+    """How wide a line of English is, in font sizes, closer than text_em (measured on the subtitle font, Noto Sans CJK
+    SC Bold: about 0.49 a character on average, a space 0.23)."""
+    return sum(1.0 if ord(c) > 0x2E7F else 0.23 if c == " " else 0.36 if c in "iljtfr.,:;'’!|()" else 0.9 if c in "mwMW"
+               else 0.68 if c.isupper() else 0.59 for c in s)
+
+
+def chunks_en(text: str, n: int, fit: float | None = None) -> list[str]:
+    """English subtitle pieces of at most about n characters (spaces counted), cut at punctuation where possible,
+    else between words into lines of about equal length (a number stays with the word after it: 500 million, 3 hearts);
+    with `fit` (sub_fit), never wider than fits across the frame, but never inside a word."""
+    text = re.sub(r"\*\*", "", text).strip()
+    fits = lambda s: fit is None or latin_em(s) <= fit
+    final = re.compile(r"[.!?…]['’\"”)]*$")             # a sentence ends here: the next one starts its own line
+
+    def split(words: list[str]) -> list[str]:
+        """words in k lines of about equal length (k as few as fit), each cut at the best word gap."""
+        whole = " ".join(words)
+        best = None
+        for k in range(max(2, -(-len(whole) // n)), len(words) + 1):
+            target = len(whole) / k
+            # cost[j][i]: the best way to put words[:i] in j lines
+            cost = [[(math.inf, [])] * (len(words) + 1) for _ in range(k + 1)]
+            cost[0][0] = (0.0, [])
+            for j in range(1, k + 1):
+                for i in range(j, len(words) + 1):
+                    for a in range(j - 1, i):
+                        if cost[j - 1][a][0] == math.inf:
+                            continue
+                        ln = " ".join(words[a:i])
+                        if i - a > 1 and not fits(ln):
+                            continue
+                        c = (len(ln) - target) ** 2 / max(4.0, target) + max(0, len(ln) - n) * 4
+                        if i < len(words):           # what this cut leaves at the end of the line and the start of the next
+                            last, nxt = words[i - 1].lower().strip("“\"'("), words[i].lower().strip("“\"'(")
+                            c += 6 * (last in EN_NO_END) + 8 * bool(re.fullmatch(r"[\d.,]+%?", last) and not
+                                                                     re.fullmatch(r"[\d.,]+%?", nxt)) - 3 * (nxt in EN_CUT_BEFORE)
+                        got = cost[j - 1][a][0] + c
+                        if got < cost[j][i][0]:
+                            cost[j][i] = (got, cost[j - 1][a][1] + [" ".join(words[a:i])])
+            c, lines = cost[k][len(words)]
+            if c < math.inf:
+                best = lines
+                break
+        return best or words
+
+    out: list[str] = []
+    for p in [x.strip() for x in EN_PIECES.split(text) if x and x.strip()]:
+        lines = [p] if len(p) <= n + 2 and fits(p) or " " not in p else split(p.split())
+        for q in lines:
+            if out and len(out[-1]) + 1 + len(q) <= n and fits(out[-1] + " " + q) and not final.search(out[-1]):
+                out[-1] += " " + q
+            else:
+                out.append(q)
+    # a word alone (143,000 kilometers / across, / big enough…) reads badly: join it to a neighbour when that is still
+    # a little line; one closed by a comma, to the line before it (its clause)
+    bare = lambda c: re.sub(r"[,.;:—]+$", "", c).strip()
+    k = 0
+    while len(out) > 1 and k < len(out):
+        if len(out[k].split()) == 1:
+            cands = []
+            if k > 0 and not final.search(out[k - 1]):
+                cands.append((len(out[k - 1]) + 1 + len(out[k]), k - 1))
+            if k + 1 < len(out) and not final.search(out[k]) and not re.search(r"[,;:—]$", out[k]):
+                cands.append((len(out[k]) + 1 + len(out[k + 1]), k + 1))
+            cands = [(m, j) for m, j in cands if m <= n + 6 and fits(out[j] + " " + out[k] if j < k else out[k] + " " + out[j])]
+            if cands:
+                _, j = min(cands)
+                out[j] = out[j] + " " + out[k] if j < k else out[k] + " " + out[j]
+                del out[k]
+                continue
+        k += 1
+    return [bare(c) for c in out if bare(c)]
+
+
 def times_file(f: Path) -> tuple[Path, Path]:
     """(where a line's speech times are kept, the audio they are heard from): the line as the timeline plays it, but
     before the one gain that levels the whole voice (voice.py gained: <audio>-g+3.wav), so that its shot can be
@@ -2089,7 +2276,7 @@ def shown(doc: dict, s: dict, parts: list[str]) -> list[str]:
     二〇〇〇年 → 2000年, 百分之五十点七 → 50.7%; `subtitles.digits` false: as said), and the shot's own `show`
     pieces exactly as written. Each piece is still cut and timed by the line as said."""
     show = s.get("show") if isinstance(s.get("show"), dict) else None
-    digits = doc["subtitles"].get("digits", True) is not False
+    digits = doc["subtitles"].get("digits", True) is not False and not english(doc)   # English is written with its digits
     if not (digits or show):
         return parts
     return CN.display_pieces(re.sub(r"\*\*", "", spoken(s["line"])), parts, show, digits)
@@ -2106,7 +2293,7 @@ def shown_line(doc: dict, s: dict) -> str:
 def subtitle_elements(doc: dict, s: dict, start: float, a: dict | None, heard: dict | None = None) -> list[dict]:
     if not a or not doc["subtitles"].get("on", True) or s.get("subtitles") is False or s.get("layout") == "lyric":
         return []     # a lyric shot sets its words itself
-    parts = chunks(s["line"], int(doc["subtitles"].get("max_chars", 14)), sub_fit(doc))
+    parts = (chunks_en if english(doc) else chunks)(s["line"], int(doc["subtitles"].get("max_chars", 14)), sub_fit(doc))
     if not parts:
         return []
     weights = [max(1, len(re.sub(r"\W", "", p))) for p in parts]
@@ -2878,12 +3065,15 @@ def recording_problems(root: Path, doc: dict) -> list[str]:
     return probs
 
 
-def recording_lines(tr: dict, soft_at: int = 10, most: int = 24) -> list[dict]:
+def recording_lines(tr: dict, soft_at: int = 10, most: int = 24, en: bool = False) -> list[dict]:
     """A recording's words as lines of a shot each, [{"line", "span": [start, end]}]: a line ends at a full
     stop (when it has 4+ characters; a shorter one joins the next), at a comma once it has soft_at+, or, past
-    `most` with no punctuation, at its longest pause. Cuts fall in the silence between lines."""
+    `most` with no punctuation, at its longest pause. Cuts fall in the silence between lines. English (en): counted
+    in letters, about three times as many (a word is heard in pieces, " oct" "op" "us"; a full stop ends a line too)."""
+    if en:
+        soft_at, most = soft_at * 3, most * 3
     size = lambda ts: len(re.sub(r"\W", "", "".join(t for t, _ in ts)))
-    ends, soft = "。！？!?…", "，、；：,;:"
+    ends, soft = "。！？!?…" + ("." if en else ""), "，、；：,;:"
     groups, cur = [], []
     for tok, t in tr["tokens"]:
         cur.append((tok, t))
@@ -2911,10 +3101,12 @@ def recording_lines(tr: dict, soft_at: int = 10, most: int = 24) -> list[dict]:
         cuts.append(round(hole[0] if hole else max(min(a + 0.15, b - 0.04), b - 0.08), 3))
     end = min(tr["duration"], max(e for _, e in tr["stretches"]) + 0.25)
     edges = [0.0] + cuts + [round(end, 3)]
-    return [{"line": "".join(x for x, _ in g).strip(), "span": [edges[k], edges[k + 1]]} for k, g in enumerate(groups)]
+    text = lambda g: re.sub(r"\s+", " ", re.sub(r"\s+(?=[,.!?;:])", "", "".join(x for x, _ in g))).strip()
+    return [{"line": text(g) if en else "".join(x for x, _ in g).strip(), "span": [edges[k], edges[k + 1]]}
+            for k, g in enumerate(groups)]
 
 
-def from_recording(root: Path, rec: Path) -> tuple[str, list[dict]]:
+def from_recording(root: Path, rec: Path, en: bool = False) -> tuple[str, list[dict]]:
     """The user's recording copied into the project (media/voice/rec-<hash>.<ext>) and heard, as lines of a shot each."""
     if not rec.is_file():
         sys.exit(f"error: {rec} not found")
@@ -2934,7 +3126,7 @@ def from_recording(root: Path, rec: Path) -> tuple[str, list[dict]]:
     r = subprocess.run([str(py), str(TRANSCRIBE), str(dst), str(tj)], capture_output=True, text=True)
     if r.returncode != 0 or not tj.exists():
         sys.exit(f"error: could not hear the recording: {(r.stderr.strip().splitlines() or ['?'])[-1][:300]}")
-    lines = recording_lines(json.loads(tj.read_text(encoding="utf-8")))
+    lines = recording_lines(json.loads(tj.read_text(encoding="utf-8")), en=en)
     if not lines:
         sys.exit("error: no speech heard in the recording")
     return str(dst.relative_to(root)), lines
@@ -2942,17 +3134,23 @@ def from_recording(root: Path, rec: Path) -> tuple[str, list[dict]]:
 
 def new(root: Path, script: Path | None, size: str | None, speaker: str | None, skill: str | None = None,
         topic: str | None = None, ratio: str | None = None, title: str | None = None, recording: Path | None = None,
-        media: list[Path] | None = None) -> None:
+        media: list[Path] | None = None, lang: str | None = None) -> None:
     f = root / "explainer.json"
     if f.exists():
         sys.exit(f"error: {f} exists")
+    lang = LANGUAGES.get(str(lang).strip().lower()) if lang else "Chinese"
+    if not lang:
+        sys.exit('error: --language must be Chinese or English')
+    en = lang == "English"
     root.mkdir(parents=True, exist_ok=True)
-    doc = json.loads(json.dumps(DEFAULT))
+    doc = defaults(en)
+    if en:
+        doc["language"] = "English"
     tpl = load_skill(skill) if skill else None
     if tpl:
         if tpl.get("type", "explainer") != "explainer":
             sys.exit(f"error: skill {skill!r} makes {tpl.get('type')} videos, not explainers")
-        for k, v in (tpl.get("explainer") or {}).items():
+        for k, v in skill_explainer(tpl, en).items():
             doc[k] = {**doc[k], **v} if isinstance(doc.get(k), dict) and isinstance(v, dict) else json.loads(json.dumps(v))
         copy_look_files(Path(tpl["dir"]), root, doc.get("look"), doc.get("music"))
         doc["template"] = tpl["id"]          # the skill's id (the key keeps its old name)
@@ -2965,13 +3163,15 @@ def new(root: Path, script: Path | None, size: str | None, speaker: str | None, 
         w, h = (int(x) for x in (size or "1080x1920").lower().split("x"))
     spans = []
     if recording:
-        src, heard = from_recording(root, recording)
+        src, heard = from_recording(root, recording, en)
         lines, spans = [x["line"] for x in heard], [x["span"] for x in heard]
         doc["voice"] = {"mode": "recording", "src": src, "loudness": (doc.get("voice") or {}).get("loudness", -14)}
         doc["gap"] = 0            # the speaker's own pauses are inside the spans
     else:
-        lines = split_sentences(script.read_text(encoding="utf-8")) if script else []
-    doc.update(schema=SCHEMA, title=title or (lines[0][:20] if lines else (topic or root.name)[:20]))
+        lines = split_sentences(script.read_text(encoding="utf-8"), en) if script else []
+    first = lines[0] if lines else (topic or root.name)
+    # a title from the first line: 20 characters, or in English its words up to about 40 characters
+    doc.update(schema=SCHEMA, title=title or (re.sub(r"\s+\S*$", "", first[:41]) if en and len(first) > 40 else first[:20]))
     if topic:
         doc["request"] = topic
     doc["canvas"].update(w=w, h=h)
@@ -3040,16 +3240,17 @@ def use(root: Path, skill: str, speaker: str | None = None) -> None:
     tpl = load_skill(skill)
     if tpl.get("type", "explainer") != "explainer":
         sys.exit(f"error: skill {skill!r} makes {tpl.get('type')} videos, not explainers")
-    exp = tpl.get("explainer") or {}
+    en = english(doc)
+    exp, base = skill_explainer(tpl, en), defaults(en)    # an English film stays English: the skill's English settings
     recorded = (doc.get("voice") or {}).get("mode") == "recording"
     for k in ("style", "brand", "theme", "voice", "gap", "subtitles", "look", "sfx"):
         if recorded and k in ("voice", "gap"):     # the user's own voice stays
             continue
         if k in exp:
             v = json.loads(json.dumps(exp[k]))
-            doc[k] = {**DEFAULT[k], **v} if isinstance(DEFAULT.get(k), dict) and isinstance(v, dict) else v
-        elif k in DEFAULT:
-            doc[k] = json.loads(json.dumps(DEFAULT[k]))
+            doc[k] = {**base[k], **v} if isinstance(base.get(k), dict) and isinstance(v, dict) else v
+        elif k in base:
+            doc[k] = json.loads(json.dumps(base[k]))
         else:
             doc.pop(k, None)
     if exp.get("music"):   # the skill's music under the voice; a project's own music stays when the skill has none
@@ -3072,6 +3273,7 @@ def main():
     a.add_argument("--size", help="WxH, e.g. 1080x1920"); a.add_argument("--speaker")
     a.add_argument("--recording", help="the user's own voice (audio or video): the narration, heard into lines")
     a.add_argument("--media", nargs="+", help="the user's own pictures and clips (files or folders): media/mine/")
+    a.add_argument("--language", help="the film's language: Chinese (default) or English")
     a = sub.add_parser("mine"); a.add_argument("project_dir"); a.add_argument("files", nargs="*")
     a = sub.add_parser("reframe"); a.add_argument("project_dir"); a.add_argument("to_dir"); a.add_argument("--ratio", required=True)
     sub.add_parser("skills", aliases=["templates"])
@@ -3101,7 +3303,7 @@ def main():
             sys.exit("error: give --script, --topic, --recording, --media, --skill or --title")
         new(root, Path(args.script) if args.script else None, args.size, args.speaker, args.skill, args.topic,
             args.ratio, args.title, Path(args.recording).resolve() if args.recording else None,
-            [Path(x).resolve() for x in args.media or []])
+            [Path(x).resolve() for x in args.media or []], args.language)
         return
     if args.cmd == "use":
         use(root, args.skill, args.speaker)

@@ -94,6 +94,15 @@ Pictures and clips:
   shot's `credit` (`vf pick` writes both; it shows small at the bottom right). Say when you
   changed a picture ("（改色裁切）"). Never anything without a free licence.
 
+**In English** (`vf new DIR --skill history-story --language English …`): the voice, the subtitle
+lines and the timing switch to English by themselves; the rules above hold, counted in words
+("English films" in `types/explainer/README.md`): a count of Chinese characters is about two-thirds
+as many English words (a line of 15 characters ≈ 10 words), a title row of 2–8 characters ≈ 1–4
+words. Write plain spoken English, numbers in digits as they should be shown (500 million, 1,300,
+3.9%), units as words (kilometers, not km); `kicker`, `title`, `label` and item names in English
+too. A `kicker` dates or places a shot ("1908, Pelliot in the Library Cave"); names in their usual
+English spelling (Zheng He, Dunhuang).
+
 ## Look and voice (already set by `vf new`)
 
 - style `cinema` (电影感): near-black, letterbox bars, film grain, serif type, gold accent

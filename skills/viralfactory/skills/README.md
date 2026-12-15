@@ -35,7 +35,8 @@ in the gallery, or under the id you give with `--as`.
     ratios      ["9:16", "16:9"]           the first is the default
     minute      {"minutes": [3, 5], "cost": "本地运行，免费"}   minutes to voice and render one
                 minute of film on this machine (the agent's writing and pictures come on top)
-    explainer   {"style", "theme", "voice", "subtitles", "gap"}   copied into a new explainer.json
+    explainer   {"style", "theme", "voice", "subtitles", "gap"}   copied into a new explainer.json;
+                "languages": {"English": {"voice": {…}, …}} what changes for an English film (vf new --language English)
     accent      a colour for the gallery card when there is no poster
     examples    [{"slug", "title", "shots", "script": "examples/<slug>.json",
                   "poster": "examples/<slug>.jpg", "video": "examples/<slug>.mp4" (optional),

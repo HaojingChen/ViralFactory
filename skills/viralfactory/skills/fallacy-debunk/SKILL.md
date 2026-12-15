@@ -114,6 +114,15 @@ Facts:
   zero, a conditional probability). Say "严格来说" where a step is only informally true.
 - No made-up history or quotes. A named mathematician or a date needs a source you are sure of.
 
+**In English** (`vf new DIR --skill fallacy-debunk --language English …`): the voice, the subtitle
+lines and the timing switch to English by themselves; the rules above hold, counted in words
+("English films" in `types/explainer/README.md`): a count of Chinese characters is about two-thirds
+as many English words (a line of 15 characters ≈ 10 words), a title row of 2–8 characters ≈ 1–4
+words. Write plain spoken English, numbers in digits as they should be shown (500 million, 1,300,
+3.9%), units as words (kilometers, not km); `kicker`, `title`, `label` and item names in English
+too. The claim as a short question or exclamation ("0.999… = 1?"); a `kicker` names what follows
+("1/3 as a decimal:").
+
 ## Look and voice (already set by `vf new`)
 
 - its own look (`explainer.look` in skill.json), from style `pop`; background crumple #0b0c0e; fonts title block, number block; accent #e3242b ('.' and '%' come from Noto, since the block font's are tiny)

@@ -97,6 +97,15 @@ Facts:
 - Speculation stays plausible and is told as a story, never as a forecast with fake statistics.
 - No real brand, company or person as the observer or as "你".
 
+**In English** (`vf new DIR --skill what-if --language English …`): the voice, the subtitle lines
+and the timing switch to English by themselves; the rules above hold, counted in words ("English
+films" in `types/explainer/README.md`): a count of Chinese characters is about two-thirds as many
+English words (a line of 15 characters ≈ 10 words), a title row of 2–8 characters ≈ 1–4 words. Write
+plain spoken English, numbers in digits as they should be shown (500 million, 1,300, 3.9%), units as
+words (kilometers, not km); `kicker`, `title`, `label` and item names in English too. No voice: a
+line stays up as long as it takes to read, 14 letters a second plus 0.4 s (at least 1.6 s), so keep
+lines to 5–14 words, numbers in digits; the premise as "What if you slept\n**1% less** every day?".
+
 ## Look and voice (already set by `vf new`)
 
 - its own look (`explainer.look` in skill.json), from style `pop`; background solid #ece9e2; fonts title sans, body sans, number sans; accent #d9485f

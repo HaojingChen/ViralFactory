@@ -115,6 +115,15 @@ Lines and facts:
 - Titles 2–12 characters a row, `\n` between rows, one or two words marked `**…**` (they
   turn into the cyan-to-pink gradient); a figure on screen keeps its comma (27,648).
 
+**In English** (`vf new DIR --skill tech-decoded --language English …`): the voice, the subtitle
+lines and the timing switch to English by themselves; the rules above hold, counted in words
+("English films" in `types/explainer/README.md`): a count of Chinese characters is about two-thirds
+as many English words (a line of 15 characters ≈ 10 words), a title row of 2–8 characters ≈ 1–4
+words. Write plain spoken English, numbers in digits as they should be shown (500 million, 1,300,
+3.9%), units as words (kilometers, not km); `kicker`, `title`, `label` and item names in English
+too. Kickers as `1994 · Japan`, `2012 · AlexNet`; spell out an acronym the first time it is said if
+the voice might read it as a word.
+
 ## Look and voice (already set by `vf new`)
 
 - style `neon` (霓虹)

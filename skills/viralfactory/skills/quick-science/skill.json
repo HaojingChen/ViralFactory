@@ -53,6 +53,15 @@
     "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700013",
     "license": "CC BY 4.0"
    }
+  },
+  "languages": {
+   "English": {
+    "voice": {
+     "speaker": "Aiden",
+     "instruct": "Slightly quick, curious and delighted, like telling a friend about a fun discovery",
+     "rate": 1.05
+    }
+   }
   }
  },
  "accent": "#ffc83d",

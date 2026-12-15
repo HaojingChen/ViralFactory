@@ -196,7 +196,7 @@ Each skill lists the shapes it is designed for: 9:16 for phones, 16:9 for everyt
 <details>
 <summary><b>Can it make English videos?</b></summary>
 <br>
-The built-in skills are written for Chinese videos. The voice model also speaks English, but English skills have not been made or tested yet.
+Yes. Start a video with `--language English` (or set `"language": "English"` in `explainer.json`) and write the script in English: the voice, subtitles and timing switch to English. Chinese stays the default.
 </details>
 
 <details>

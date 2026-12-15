@@ -54,6 +54,15 @@
     "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600001",
     "license": "CC BY 4.0"
    }
+  },
+  "languages": {
+   "English": {
+    "voice": {
+     "speaker": "Ryan",
+     "instruct": "Energetic and upbeat, like hosting a countdown show; land each reveal with emphasis",
+     "rate": 1.1
+    }
+   }
   }
  },
  "accent": "#ff3d7f",

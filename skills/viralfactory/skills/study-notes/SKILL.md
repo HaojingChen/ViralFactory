@@ -90,6 +90,14 @@ Rules:
 - Before handing over, look at a frame of every shot: each item up when it is named, nothing
   cut at an edge, subtitles clear of titles and labels, no stretch where nothing moves.
 
+**In English** (`vf new DIR --skill study-notes --language English …`): the voice, the subtitle
+lines and the timing switch to English by themselves; the rules above hold, counted in words
+("English films" in `types/explainer/README.md`): a count of Chinese characters is about two-thirds
+as many English words (a line of 15 characters ≈ 10 words), a title row of 2–8 characters ≈ 1–4
+words. Write plain spoken English, numbers in digits as they should be shown (500 million, 1,300,
+3.9%), units as words (kilometers, not km); `kicker`, `title`, `label` and item names in English
+too. Titles of 1–4 words a row, the word to remember in `**…**`.
+
 ## Look and voice (already set by `vf new`)
 
 - style `paper` (手账): dotted paper, 霞鹜文楷, highlighter marks, pictures as taped polaroids

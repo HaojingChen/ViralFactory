@@ -10,7 +10,9 @@ that makes that kind of video, to keep or to give to someone else).
   vf.py skills [--json]                     the skills, built-in and yours: id, name, type, ratios, voice
   vf.py voices [--json]                     the preset voices
   vf.py new DIR --skill ID|DIR (--topic TEXT [--title T] | --script FILE | --recording FILE) [--media FILES…]
-                [--ratio 9:16] [--speaker NAME]
+                [--ratio 9:16] [--speaker NAME] [--language English]
+                                            --language English: an English film (English voice, subtitles cut
+                                            between words; the skill's English settings when it has them)
   vf.py new DIR --skill lyric-mv --song FILE (--lyrics FILE | --lrc FILE) [--title T --artist A] [--start S --end S]
                                             a lyric video of the user's song: timed shots, one per sung line
                                             (lyrics.py; check them with lyrics.py DIR --check)
@@ -196,6 +198,7 @@ def main() -> None:
     g.add_argument("--recording", help="your own voice (audio or video) as the narration")
     a.add_argument("--media", nargs="+", help="your own pictures and clips (files or folders) for the shots")
     a.add_argument("--title"); a.add_argument("--ratio"); a.add_argument("--speaker")
+    a.add_argument("--language", help="the film's language: Chinese (default) or English")
     a.add_argument("--song", help="a lyric video: the user's song (then --lyrics FILE or --lrc FILE; lyrics.py)")
     a.add_argument("--lyrics"); a.add_argument("--lrc"); a.add_argument("--artist")
     a.add_argument("--start", help="seconds of the song where the film starts"); a.add_argument("--end")
@@ -335,6 +338,7 @@ def main() -> None:
         if args.media:
             cmd += ["--media", *[str(Path(x).resolve()) for x in args.media]]
         cmd += (["--ratio", args.ratio] if args.ratio else []) + (["--speaker", args.speaker] if args.speaker else [])
+        cmd += ["--language", args.language] if args.language else []
         rc = run("explainer.py", *cmd)
         if rc == 0 and args.song:      # a lyric video: the song and its lyrics into timed shots
             rc = run("lyrics.py", str(root), "--song", str(Path(args.song).resolve()),
