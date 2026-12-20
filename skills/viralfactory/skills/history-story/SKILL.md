@@ -17,7 +17,9 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    9:16, 16:9; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
    `--skill` instead of the id.
-2. Write `DIR/explainer.json` by the rules below and the explainer guide
+2. With `--topic`, outline the story first in `DIR/story.md` by `<viralfactory>/references/story.md`
+   (the question, what pushes back, the ladder, the turns, the ending) and pass its ten checks. Then
+   write `DIR/explainer.json` by the rules below and the explainer guide
    (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
    words on screen and a picture search. Facts must be right.
 3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
@@ -32,6 +34,12 @@ script shot by shot when done.
 A documentary-style story: a place, a person or an event, told with real old pictures, period
 art, maps and a few moving clips under a deep narrator. About a minute: 10–12 lines, 50–65
 seconds. Tone: calm, vivid, respectful; history over legend.
+
+**The story** (`<viralfactory>/references/story.md`): open on the most dramatic moment (a sealed door
+opened after 900 years, a fleet of 200 ships leaving port), then go back; a person who wants
+something and what stands in the way; a decision and its cost; one turn the viewer did not know
+(what was lost, who took it, what it led to); the ending is what it changed, and one human detail
+that calls back the opening picture.
 
 Every shot shows a picture or a clip; no shot is words on the bare dark page. The layouts:
 - `photo` (most shots): a full-screen picture with a short `title` (2–8 characters a row, one

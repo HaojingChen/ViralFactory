@@ -37,6 +37,11 @@ a folder of the user's only when they name one, and then point them to `vf.py op
 | To share or import a skill | packages | [skills/README.md](skills/README.md) |
 | To get a computer ready, or a tool is missing | setup | `python3 scripts/vf.py setup` (below) |
 
+**A script you write is a story first.** From a topic, outline it in the project's `story.md` by
+[references/story.md](references/story.md) (the question, what pushes back, how it climbs, where it turns, how it
+ends) and run its ten checks before writing the lines: a hit is watched for its story, a list of true facts is not.
+The user's own script, recording, lyrics or clips stay as they gave them.
+
 **English videos.** Chinese is the default. For an English one, start it with `vf.py new … --language English`
 (explainer.json `"language": "English"`): an English voice, subtitles cut between words, English reading speed and
 page defaults; write the script in English by the rules of [types/explainer/README.md](types/explainer/README.md)

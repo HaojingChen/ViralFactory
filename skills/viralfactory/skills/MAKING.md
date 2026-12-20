@@ -23,8 +23,12 @@ command line: `vf new DIR --skill <closest> --topic "<trial topic>"`, reference 
 A skill takes the reference's look (background, palette, type, how titles and subtitles are set,
 frames and bands, how things come in), its rhythm (seconds per shot, characters a second, line
 length), its beats (the hook, where numbers, lists and pictures fall, the ending) and the voice's
-manner, and it is written for any topic. It never takes the reference's script, pictures, logo,
-brand, presenter, handle, watermark or music. No frame, crop or texture cut from the reference goes
+manner, and it is written for any topic. Above all it takes the reference's **story engine**:
+why people watch it to the end (the question it opens, what pushes back, how the stakes climb,
+where it turns, how it ends; [references/story.md](../references/story.md)), as a pattern any
+topic can fill. A skill that copies the look and loses the story makes films that look right and
+that nobody finishes. It never takes the reference's plot, premise or characters, and never its
+script, pictures, logo, brand, presenter, handle, watermark or music. No frame, crop or texture cut from the reference goes
 into the skill or the trial: a background or decoration picture is drawn by the look itself
 (`background.kind`: crumple, paper, grid, gradient, …), found under a free licence
 (`vf pictures`, Wikimedia / Pexels, credited), or made: drawn by a short script, or traced from a
@@ -37,12 +41,12 @@ reference's own. The study stays in the project.
 | step | what | tools | about |
 |---|---|---|---|
 | 1 | study the reference | `vf skill study` | 1 min per minute of video |
-| 2 | notes: the recipe in words | you | |
+| 2 | notes: the recipe in words, and why it is a hit (the story engine) | you | |
 | 3 | decide what it is | you | |
 | 4 | draft the look in the project, three stills | `explainer.json`, `explainer.py still` | |
 | 5 | one card: what you found, the draft beside the reference | `card.py new` | then wait |
 | 6 | write the skill | `vf skill new … --look DIR` | |
-| 7 | the trial, compared until it reads as the same series | `vf use`, `vf make`, `vf skill compare`, `vf skill look` | 2–4 rounds |
+| 7 | the trial: its story outlined and checked, then compared until it reads as the same series | `story.md`, `vf use`, `vf make`, `vf skill compare`, `vf skill look` | 2–4 rounds |
 | 8 | finish and tell the user | `vf skill add-example`, `vf skill check` | |
 
 Say in a sentence when you start a step that takes more than a minute.
@@ -74,6 +78,15 @@ the notes.
 Write `DIR/reference/study/notes.md` with exactly these sections:
 
 - **What it is**: one line (e.g. "数学冷知识，黑色皱纸底，白线手绘图解，一镜一个推理步骤").
+- **Story engine**: why this video is a hit, in the terms of [references/story.md](../references/story.md),
+  each with the shots and times it happens at: the question the hook opens (and where it is
+  answered); what pushes back (an opponent, a clock, a lock, a wrong intuition) and how the viewer
+  sees it; the 主角 and how they change; the ladder, rung by rung, with the scale of each (a shop →
+  a county → the earth → another star); the low point; every turn, with the shot that plants it and
+  the shot that pays it off; the running gag and its steps; the ending and what it calls back; the
+  one-breath retell. Then, in two or three lines, the engine as a pattern any topic can fill
+  ("一个不可能的规则 + 一个带倒计时的对手；规则先看似没用，再被规则自己反转；尺度从小店爬到星系").
+  This is the most important section: the look makes the skill recognisable, this makes it watched.
 - **Beats**: the arc as 3–7 beats. For each: its time span, what happens for the viewer (hook,
   set-up, proof, twist, pay-off, call to action), which shots, the words-on-screen pattern
   ("问题本身做标题", "一个数字", "公式逐步写出"), and the layout(s) of ours that carry it
@@ -91,7 +104,9 @@ Write `DIR/reference/study/notes.md` with exactly these sections:
 - **What we cannot do**: anything the reference has that our layouts cannot make, and what
   stands in for it (e.g. "手绘角色动画 → 用照片和图标代替").
 
-**Done when** every section is filled and every shot of `timeline.md` belongs to a beat.
+**Done when** every section is filled, every shot of `timeline.md` belongs to a beat, and the
+story engine names at least the question, what pushes back, the turns and the ending (a reference
+without one of them: say so; the skill can still add it).
 
 ## 3. Decide what it is, and say so
 
@@ -161,6 +176,7 @@ Before making the skill and the trial, one card (format: [references/cards.md](.
    "items": [{"label": "类型", "value": "口播讲解：字幕 + 手绘图解"},
              {"label": "节奏", "value": "21 个镜头，开头每镜不到 1 秒，讲解每镜 10 秒以上；每秒 5 个字"},
              {"label": "结构", "value": "反常识结论开场 → 逐步推导 → 揭穿漏洞 → 一句总结"},
+             {"label": "为什么爆", "value": "先让你信了一个错的结论，推导看起来天衣无缝，最后一步翻盘：观众会想转给朋友考考他"},
              {"label": "画面", "value": "黑色皱纸底、白色粗斜体标题带阴影、底部白字字幕"}]},
   {"id": "plan", "type": "options", "title": "技能",
    "items": [{"id": "name", "label": "名字", "kind": "text", "value": "黑板推理"},
@@ -186,7 +202,12 @@ project. It lands in the user's skills (`$VF_HOME/skills/ID`). Then:
 - `skill.json`: `summary` (what it makes, for what topics), `tags`, `input.hint` (a topic that
   fits), `gap`, `accent` (set from the look's accent).
 - `SKILL.md` "How to write it", from notes.md, for the kind of video, never the reference's
-  topic. Delete the `vf:write-me` lines. Write: what the video does for the viewer; the beats, each
+  topic. Delete the `vf:write-me` lines. Open it with **The story**: the story engine of notes.md
+  as a pattern for any topic (what pushes back in this kind, how the ladder climbs, where the low
+  point and the turns fall, how it ends, what the running gag is), the rule that the script starts
+  as `DIR/story.md` by `<viralfactory>/references/story.md` and passes its ten checks, and three to
+  six topics or premises that leave room to climb (wild, not tame: 假如月亮每天远离地球1公里 rather
+  than 假如手机每天便宜1元). Then write: what the video does for the viewer; the beats, each
   with its layouts and its words-on-screen pattern; how many lines, how long a line, characters a
   second; the hook and the ending as patterns; the tone; what must be true (facts, numbers with
   sources); what to avoid. The built-in skills are the model: short, concrete, about any topic.
@@ -194,7 +215,8 @@ project. It lands in the user's skills (`$VF_HOME/skills/ID`). Then:
 ## 7. The trial, compared until it reads as the same series
 
     vf use DIR --skill ID          # the project takes the skill's look and voice
-    # the whole trial script in DIR/explainer.json, by the new SKILL.md
+    # DIR/story.md first (references/story.md), checked; then the whole trial script in
+    # DIR/explainer.json, by the new SKILL.md
     vf pictures DIR; vf pick DIR s01=2 …; vf make DIR
     vf skill compare DIR/reference/<file> DIR -o DIR/reference/compare-1
 
@@ -238,7 +260,14 @@ needed them:
 
     vf skill look ID --from DIR
 
-**Done when** all three hold:
+Read the trial's lines from start to end as a viewer would, before any look tuning, and hold them
+beside the story engine of notes.md: as many rungs, a turn as sharp, an ending as good. A tame
+script (a list of consequences of the same size, nothing pushing back, no turn) is rewritten
+before the look is tuned: no look saves it.
+
+**Done when** all four hold:
+- the trial's `story.md` and its lines pass the ten checks of references/story.md, and the story
+  climbs and turns at least as much as the reference's;
 - every look row of `compare.md` (colours, texture, subtitles, title size, picture kind, window)
   is same or close, or the difference is deliberate and written in notes.md;
 - seconds per shot is within 30%, characters a second within 15% and loudness within 3 dB of the
@@ -255,7 +284,8 @@ Four rounds without getting there: stop, and tell the user what is still differe
 
 Write `DESCRIPTION.md` for people (能做什么 / 效果展示 / 如何使用 / 注意事项: how long a minute takes,
 that it is free and local, what it cannot do) and delete its `vf:description-template` line.
-Tell the user, in a few lines: what the skill makes, the trial (片长, shots), the last
+Tell the user, in a few lines: what the skill makes, the story engine it learned (in a sentence), the trial (片长,
+shots, and its one-breath retell), the last
 `compare-01.jpg` (reference left, trial right), what was left out from the reference, the credits
 the trial owes (`vf status DIR` lists them), and that it is in 技能 marked 我的, where 下载技能包
 gives it to someone else.

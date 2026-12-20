@@ -17,7 +17,9 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    9:16, 16:9; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
    `--skill` instead of the id.
-2. Write `DIR/explainer.json` by the rules below and the explainer guide
+2. With `--topic`, outline the story first in `DIR/story.md` by `<viralfactory>/references/story.md`
+   (the question, what pushes back, the ladder, the turns, the ending) and pass its ten checks. Then
+   write `DIR/explainer.json` by the rules below and the explainer guide
    (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
    words on screen and a picture search. Facts must be right.
 3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
@@ -33,6 +35,10 @@ script shot by shot when done.
 
 A news-bulletin explainer: one question, the history or the rule behind it, in 35–45
 seconds. Tone: crisp and neutral, like an anchor; dates and names exact.
+
+**The story** (`<viralfactory>/references/story.md`): the question everyone is asking; the hidden
+turning point behind it, told as a moment (a date, a decision, who and why); one fact that turns the
+obvious reading; the ending is what it means for "你", in one line.
 
 Set `brand` (the bar's name; default 一分钟看懂, or the user's column name) in explainer.json.
 Set `date` (e.g. 3月8日) only when the film is news of that day; without it the bar shows none.

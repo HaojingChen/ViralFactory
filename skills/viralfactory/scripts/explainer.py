@@ -3132,6 +3132,19 @@ def from_recording(root: Path, rec: Path, en: bool = False) -> tuple[str, list[d
     return str(dst.relative_to(root)), lines
 
 
+def wants_story(doc: dict, tpl: dict | None = None) -> bool:
+    """A script the agent writes from a topic starts as a story outline (references/story.md); not a recording, and
+    not a skill that takes a song or the user's clips instead of a topic."""
+    if not doc.get("request") or (doc.get("voice") or {}).get("mode") == "recording":
+        return False
+    if tpl is None and doc.get("template"):
+        try:
+            tpl = load_skill(doc["template"])
+        except SystemExit:
+            tpl = None
+    return "topic" in (((tpl or {}).get("input") or {}).get("accepts") or ["topic"])
+
+
 def new(root: Path, script: Path | None, size: str | None, speaker: str | None, skill: str | None = None,
         topic: str | None = None, ratio: str | None = None, title: str | None = None, recording: Path | None = None,
         media: list[Path] | None = None, lang: str | None = None) -> None:
@@ -3189,7 +3202,10 @@ def new(root: Path, script: Path | None, size: str | None, speaker: str | None, 
     what = f"{len(lines)} shots" if lines else "no shots yet"
     print(f"{f}: {what}" + (f", skill {tpl['id']} (follow {Path(tpl['dir']) / 'SKILL.md'})" if tpl else "")
           + ("; the voice is the recording: fix what was misheard in each line (keep its span), then choose each "
-             "shot's layout, text and picture" if recording else "; now write the lines and choose each shot's layout, text and picture")
+             "shot's layout, text and picture" if recording else (
+                 f"; first outline the story in {root / 'story.md'} ({HERE.parent / 'references' / 'story.md'}: the question, "
+                 "what pushes back, the ladder, the turns, the ending), then write the lines from it" if not lines and wants_story(doc, tpl)
+                 else "; now write the lines and choose each shot's layout, text and picture"))
           + ("; the user's pictures and clips come first: build the shots around them" if doc.get("mine") else ""))
 
 
@@ -3343,6 +3359,9 @@ def main():
         sys.exit("error:\n  " + "\n  ".join(probs))
     if args.cmd == "check":
         print(f"{len(doc['shots'])} shots, fine")
+        if not (root / "story.md").is_file() and wants_story(doc):
+            print(f"note: no story.md: a script you write starts as a story outline ({HERE.parent / 'references' / 'story.md'}); "
+                  "write it, run its ten checks on the lines, and rewrite what fails")
         return
     only = set(args.only.split(",")) if getattr(args, "only", None) else None
     if args.cmd == "voice":

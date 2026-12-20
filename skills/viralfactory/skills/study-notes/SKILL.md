@@ -17,7 +17,9 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    9:16, 3:4; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
    `--skill` instead of the id.
-2. Write `DIR/explainer.json` by the rules below and the explainer guide
+2. With `--topic`, outline the story first in `DIR/story.md` by `<viralfactory>/references/story.md`
+   (the question, what pushes back, the ladder, the turns, the ending) and pass its ten checks. Then
+   write `DIR/explainer.json` by the rules below and the explainer guide
    (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
    words on screen and a picture search. Facts must be right.
 3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
@@ -35,6 +37,11 @@ script shot by shot when done.
 A warm, notebook-like explainer of one method or one piece of knowledge, ending with
 something the viewer can do today. Tone: gentle, encouraging, second person (你), like a
 senior student sharing her notes. 8–10 lines, about 180–230 characters: 40–50 seconds.
+
+**The story** (`<viralfactory>/references/story.md`): the pain first, sharp enough that the viewer
+nods; the wrong fix everyone tries (what pushes back); where the real answer came from, as a small
+story of a discovery; the turn: it is easier than they thought; the ending keeps the hook's promise
+with one thing to try today.
 
 Structure (one line a shot):
 1. Hook (1 line): a pain the viewer knows, as a question ("为什么昨天背的单词，今天就忘了一大半？").

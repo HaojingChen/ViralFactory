@@ -17,7 +17,9 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    9:16, 16:9; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
    `--skill` instead of the id.
-2. Write `DIR/explainer.json` by the rules below and the explainer guide
+2. With `--topic`, outline the story first in `DIR/story.md` by `<viralfactory>/references/story.md`
+   (the question, what pushes back, the ladder, the turns, the ending) and pass its ten checks. Then
+   write `DIR/explainer.json` by the rules below and the explainer guide
    (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
    words on screen and a picture search. Facts must be right.
 3. Pictures: `vf pictures DIR` (add `--videos` for clips), look at `DIR/media/search/sheet.jpg`,
@@ -38,6 +40,12 @@ Open up one piece of technology and show how it works: real hardware on screen, 
 mechanism drawn so the viewer watches it happen. The examples run 39–47 seconds in 8–9 lines.
 Tone: confident and fast, geeky but plain. Explain each term in the line that uses it, and
 use one everyday analogy that the ending comes back to.
+
+**The story** (`<viralfactory>/references/story.md`): a magic trick, explained. The hook is the feat
+that sounds impossible ("撕掉三成，照样能扫"); then the obvious guess and why it is wrong; the
+mechanism as a chase, each step solving the problem the last one left; the turn: the trick is
+simpler or stranger than anyone expected; the ending comes back to the analogy and to the viewer's
+own hand ("你每扫一次码，它都在偷偷纠错").
 
 Structure (8–12 lines, one line a shot):
 

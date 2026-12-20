@@ -17,7 +17,9 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    9:16; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
    `--skill` instead of the id.
-2. Write `DIR/explainer.json` by the rules below and the explainer guide
+2. With `--topic`, outline the story first in `DIR/story.md` by `<viralfactory>/references/story.md`
+   (the question, what pushes back, the ladder, the turns, the ending) and pass its ten checks. Then
+   write `DIR/explainer.json` by the rules below and the explainer guide
    (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
    words on screen and a picture search. Facts must be right.
 3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
@@ -35,6 +37,11 @@ each shown with its proof (a painting, a piece of writing, a seal, a map), and a
 lands on one spoken line: what later ages said of the person, or their own words about their
 life. 50–60 seconds; calm, even and warm, never shouting. It fits emperors, poets, painters,
 inventors, an old object or a city.
+
+**The story** (`<viralfactory>/references/story.md`): the question in big letters is one a friend would
+ask back ("一个皇帝，怎么能把国家玩没了？"); each surprising fact climbs over the last (a hobby → an
+obsession → a lost empire); one fact turns how the viewer saw the person; the closing line (what
+later ages said, or their own words) answers the question and calls back the first picture.
 
 Everything sits in the film frame (wood, film bands, the picture window, the black subtitle band,
 the ink landscape at the bottom), and every layout draws inside the window. Layouts:

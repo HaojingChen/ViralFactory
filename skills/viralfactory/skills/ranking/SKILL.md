@@ -17,7 +17,9 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    9:16, 16:9; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
    `--skill` instead of the id.
-2. Write `DIR/explainer.json` by the rules below and the explainer guide
+2. With `--topic`, outline the story first in `DIR/story.md` by `<viralfactory>/references/story.md`
+   (the question, what pushes back, the ladder, the turns, the ending) and pass its ten checks. Then
+   write `DIR/explainer.json` by the rules below and the explainer guide
    (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
    words on screen and a picture search. Facts must be right.
 3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
@@ -32,6 +34,11 @@ script shot by shot when done.
 A ranking by one measurable standard, revealed one entry at a time: 8–10 lines (one line a
 shot), 35–45 seconds. Fast and punchy, like a countdown show: the voice is played at 1.24× with
 its pauses cut, so keep lines to 10–30 characters and say each entry's figure in its own line.
+
+**The story** (`<viralfactory>/references/story.md`): a countdown in which each entry outdoes the last
+and the viewer keeps guessing No. 1; one entry breaks the pattern (the smallest is the deadliest);
+No. 1 is beyond the guess; the payoff puts the viewer, or the earth, on the same scale ("而地球，
+连榜都上不了").
 
 Use only these layouts: `cover`, `photo`, `rank`, `tier`, `chart`, `split`. Leave `theme` empty:
 in `bold` every shot takes the next bright page colour, and a fixed `bg` or `accent` turns every

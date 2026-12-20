@@ -52,6 +52,7 @@ ViralFactory gives your coding agent (Codex, Claude Code) a set of **video skill
 
 ## Updates
 
+- **2026-12-21**: Every skill that writes its own script now outlines a **story** first (a question, an opponent or a clock, an escalation, a low point, a planted twist, an ending) and checks it before writing a line; making a skill learns *why* the reference is a hit. New What If example: *If people shrank 1% every day* (假如人类每天缩小1%).
 - **2026-12-13**: New skills: **Lyric MV** (word-by-word lyrics on the beat), **Shoot Along** (a shooting card for your phone, cut to the beat), **What If** (day-by-day flat cartoon stories). Landscape films, your own photos and clips as input, and a skill page for every skill.
 - **2026-12-12**: First release as ViralFactory: the explainer engine, skills, the gallery and the editor.
 

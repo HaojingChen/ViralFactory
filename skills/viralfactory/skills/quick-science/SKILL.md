@@ -17,7 +17,9 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    9:16, 16:9; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
    `--skill` instead of the id.
-2. Write `DIR/explainer.json` by the rules below and the explainer guide
+2. With `--topic`, outline the story first in `DIR/story.md` by `<viralfactory>/references/story.md`
+   (the question, what pushes back, the ladder, the turns, the ending) and pass its ten checks. Then
+   write `DIR/explainer.json` by the rules below and the explainer guide
    (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
    words on screen and a picture search. Facts must be right.
 3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
@@ -32,6 +34,13 @@ script shot by shot when done.
 
 One surprising question, answered in 45–55 seconds with real pictures, moving clips and one or
 two numbers. Tone: curious, a little playful, never sloppy with facts.
+
+**The story** (`<viralfactory>/references/story.md`): a mystery in under a minute. The hook is a
+claim that sounds wrong; soon after, the answer the viewer would guess and why it fails (that wrong
+guess is what pushes back); the why climbs from the thing itself to something much bigger (one bee →
+the hive → a jar sealed in a tomb for 3,000 years); one line turns it, set up earlier; the ending puts
+it in the viewer's own hand, bigger than they thought. Every line is a picture and a reaction, never
+a textbook sentence.
 
 Structure (9–11 lines, one line a shot):
 

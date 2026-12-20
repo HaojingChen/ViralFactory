@@ -17,7 +17,9 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    16:9; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
    `--skill` instead of the id.
-2. Write `DIR/explainer.json` by the rules below and the explainer guide
+2. With `--topic`, outline the story first in `DIR/story.md` by `<viralfactory>/references/story.md`
+   (the question, what pushes back, the ladder, the turns, the ending) and pass its ten checks. Then
+   write `DIR/explainer.json` by the rules below and the explainer guide
    (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
    words on screen and a picture search. Facts must be right.
 3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
@@ -32,6 +34,11 @@ script shot by shot when done.
 A claim that looks true but is wrong (or looks wrong but is true), worked out on screen step
 by step, then the catch shown plainly. 45–55 seconds, fast and cocky, like exposing a magic
 trick. Math and logic first: 0.999…=1, 1=2 的"证明", 蒙提霍尔三门问题, 生日悖论, 芝诺悖论, 赌徒谬误.
+
+**The story** (`<viralfactory>/references/story.md`): the trap first, so convincing that the viewer
+falls in (their own intuition is what pushes back); the working as a chase where every step looks
+airtight; the low point, "看起来，数学坏了"; the catch is the turn, shown plainly; the ending is why
+so many fall for it, or where the same trap hides in daily life.
 
 Big bold italic words and formulas in white, almost always over something that moves: a clip,
 a drifting picture, or a clip drawn in code. Use only these layouts:

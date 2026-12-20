@@ -31,6 +31,9 @@ Starting points:
 
 ## 1. The script
 
+- From a topic, the script starts as a story outline in `story.md` ([references/story.md](../../references/story.md)):
+  the question the hook opens, what pushes back, the ladder, the turns, the ending; then the lines, checked against
+  its ten checks. Facts stay right; what is built from them is told to be watched to the end.
 - One line = one shot = one breath: 8–30 Chinese characters. Split longer sentences.
 - The first line is the hook (a question, a surprising number, a claim); the last line a
   call to action or a one-line takeaway. About 3.5–4.5 characters a second when read: a

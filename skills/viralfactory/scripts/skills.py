@@ -238,8 +238,13 @@ def check(d: Path) -> tuple[list[str], list[str]]:
             errs.append("SKILL.md: front matter needs name and description")
         elif fm["name"] != f"vf-{sid}":
             warns.append(f"SKILL.md name is {fm['name']!r}; vf-{sid} keeps it apart from other skills")
-        if WRITE_ME in md.read_text(encoding="utf-8"):
+        mdt = md.read_text(encoding="utf-8")
+        if WRITE_ME in mdt:
             warns.append("SKILL.md \"How to write it\" is still the draft (write it, then remove the vf:write-me line)")
+        accepts = (s.get("input") or {}).get("accepts") or []
+        if s.get("type", "explainer") == "explainer" and "topic" in accepts and "story.md" not in mdt:
+            warns.append("SKILL.md has no story part: open \"How to write it\" with **The story** (the story engine, "
+                         "references/story.md) and have step 2 outline DIR/story.md first")
     desc = d / "DESCRIPTION.md"
     if not desc.is_file():
         warns.append("no DESCRIPTION.md: people only see the one-line tagline")
@@ -523,7 +528,9 @@ Nothing costs money; only picture searches leave the machine, never the song. Sh
 timing table when done.""" if song else f"""1. Start: `vf new --skill {s['id']}` with `--topic "…"` (you write the script) or
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    {', '.join(ratios)}. Not installed? Pass this folder's path to `--skill` instead of the id.
-2. Write `DIR/explainer.json` by the rules below and the explainer guide
+2. With `--topic`, outline the story first in `DIR/story.md` by `<viralfactory>/references/story.md`
+   (the question, what pushes back, the ladder, the turns, the ending) and pass its ten checks. Then
+   write `DIR/explainer.json` by the rules below and the explainer guide
    (`<viralfactory>/types/explainer/README.md`, "Scenes"): one shot per subtitle line, its
    scene (set, people, props, tags) or layout, the counter. Facts must be right.
 3. Check it: `python3 <viralfactory>/scripts/explainer.py check DIR`, and look at a few shots:
@@ -536,7 +543,9 @@ user the film and the script shot by shot when done.""" if mute else f"""1. Star
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    {', '.join(ratios)}; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
    `--skill` instead of the id.
-2. Write `DIR/explainer.json` by the rules below and the explainer guide
+2. With `--topic`, outline the story first in `DIR/story.md` by `<viralfactory>/references/story.md`
+   (the question, what pushes back, the ladder, the turns, the ending) and pass its ten checks. Then
+   write `DIR/explainer.json` by the rules below and the explainer guide
    (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
    words on screen and a picture search. Facts must be right.
 3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
@@ -1679,8 +1688,9 @@ def new_skill(sid: str, name: str, base: str | None = None, tagline: str = "", s
          "explainer": exp, "accent": (exp.get("theme") or {}).get("accent") or (b or {}).get("accent") or "#888888",
          "parent": (b or {}).get("id"), "made_from": made_from, "examples": []}
     inherited = rules_of(b)
-    how = (f"{WRITE_ME}\n(Draft. Write here how to make this kind of video, for any topic: the arc, how many lines,\n"
-           "which layout carries which beat, the tone, the fact rules. Then delete these two lines.)")
+    how = (f"{WRITE_ME}\n(Draft. Write here how to make this kind of video, for any topic. Start with **The story**: the\n"
+           "story engine of the reference (notes.md) as a pattern any topic can fill, by references/story.md. Then the arc,\n"
+           "how many lines, which layout carries which beat, the tone, the fact rules. Then delete these lines.)")
     if inherited:
         how += f"\n\nStarting point, the rules of 「{b['name']}」:\n\n{inherited}"
     d = user_root() / sid

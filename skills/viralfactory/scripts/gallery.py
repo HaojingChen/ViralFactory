@@ -464,6 +464,8 @@ class Editor:
 
 def first_message(t: dict, topic: str, ratio: str, speaker: str, root: Path, kind: str, rec: dict | None = None,
                   mine: list | None = None) -> str:
+    # a script the agent writes starts as a story outline (references/story.md); not for a skill that takes a song or clips
+    story = kind not in ("script", "recording") and "topic" in ((t.get("input") or {}).get("accepts") or ["topic"])
     if kind == "recording":
         what = (f"用户上传了自己的录音「{rec['name']}」（{rec['duration']:.0f} 秒），旁白就用这段录音，不配音。"
                 f"录音已听写成 {rec['lines']} 句、一句一个镜头，写在 explainer.json 里（每镜的 span 是这句在录音里的起止秒数）。\n"
@@ -474,11 +476,12 @@ def first_message(t: dict, topic: str, ratio: str, speaker: str, root: Path, kin
         what = "用户给了现成的稿子（script.txt，已按句分进 explainer.json）：一字不改，只分镜、选版式、找图。"
         doing = "分镜、配音、找图、出片"
     elif topic:
-        what = f"题目：{topic}\n先按技能的写法写稿。"
-        doing = "写稿、配音、找图、出片"
+        what = f"题目：{topic}\n" + ("先写故事大纲，再按技能的写法写稿。" if story else "先按技能的写法写稿。")
+        doing = "写故事大纲、写稿、配音、找图、出片" if story else "写稿、配音、找图、出片"
     else:
-        what = "用户没写题目，只给了自己的图片和视频：先看素材，定一个适合这个技能的题目，再按技能的写法写稿。"
-        doing = "定题、写稿、配音、补图、出片"
+        what = ("用户没写题目，只给了自己的图片和视频：先看素材，定一个适合这个技能的题目，"
+                + ("写故事大纲，" if story else "") + "再按技能的写法写稿。")
+        doing = "定题、写故事大纲、写稿、配音、补图、出片" if story else "定题、写稿、配音、补图、出片"
     if mine:
         pics = sum(1 for m in mine if m["kind"] == "image")
         what += (f"\n用户附上了自己的 {pics} 张图片、{len(mine) - pics} 段视频（已放进 media/mine/，编号见 explainer.json 的 mine，"
@@ -490,7 +493,10 @@ def first_message(t: dict, topic: str, ratio: str, speaker: str, root: Path, kin
     return (f"用「{t['name']}」技能做一条视频。\n{what}\n比例 {ratio}，{voice}。\n\n"
             f"先读 {Path(t['dir']) / 'SKILL.md'}（这个技能的写法）和 {SKILL / 'types' / 'explainer' / 'README.md'}，"
             f"然后在 {root} 里{doing}（explainer.json 已建好）。"
-            "事实要准确，图片用真实来源并按许可署名。做完告诉我片长和每镜内容。")
+            + (f"故事大纲写在 {root / 'story.md'}，按 {SKILL / 'references' / 'story.md'}：开头抛出的问题、对手或倒计时、"
+               "一路升级、低谷、提前埋好的反转、呼应开头的结局；过完十条检查再写台词，平淡的就重写。"
+               if story else "")
+            + "事实要准确，图片用真实来源并按许可署名。做完告诉我片长、一句话转述和每镜内容。")
 
 
 def new_work_dir(studio: Studio) -> Path:
@@ -844,7 +850,8 @@ def make_message(kind: str, root: Path, m: dict) -> str:
     return (head + f"试做题目：{topic}\n\n先读 {guide}。{steps}出一张「确认技能方案」卡片后停下，等用户确认。"
             f"确认后写技能（vf skill new），在这个项目（{root}）里试做一条（vf use、写稿、找图、vf make），"
             "加为示例（vf skill add-example），写好 DESCRIPTION.md，最后用几句话告诉用户结果。"
-            "只学形式（画面、节奏、结构、音色的感觉），不搬原片的文字、图片、品牌和人。")
+            "只学形式（画面、节奏、结构、音色的感觉），更要学它为什么爆（故事引擎：问题、对手、升级、反转、结局），"
+            "不搬原片的剧情、文字、图片、品牌和人。")
 
 
 def make_session(studio: Studio, editor: Editor, body: dict, agent_cmd: list | None) -> dict:
