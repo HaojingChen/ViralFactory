@@ -17,9 +17,11 @@
 
 ## 效果展示
 
+点海报可以有声播放示例片。
+
 <table>
 <tr>
-<td align="center" valign="top"><img src="examples/chip-price.jpg" height="200" alt="为什么芯片这么贵"><br><sub>为什么芯片这么贵</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/chip-price.mp4"><img src="examples/chip-price.jpg" height="200" alt="为什么芯片这么贵"></a><br><sub>为什么芯片这么贵</sub></td>
 </tr>
 </table>
 

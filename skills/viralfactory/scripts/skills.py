@@ -287,6 +287,10 @@ def check(d: Path) -> tuple[list[str], list[str]]:
                     errs.append(f"example {e.get('title', '?')}: no {e[k]}")
         if e.get("film_url") and not str(e["film_url"]).startswith("https://"):
             warns.append(f"example {e.get('title', '?')}: film_url should be an https:// address")
+        elif (e.get("film_url") and e.get("poster") and desc.is_file()
+              and html.escape(e["film_url"]) not in desc.read_text(encoding="utf-8")):
+            warns.append(f"example {e.get('title', '?')}: its poster in DESCRIPTION.md does not open its film_url; "
+                         "write the 效果展示 section again (add-example does it)")
     if not s.get("examples"):
         warns.append("no examples: an agent writes better with one finished script to follow")
     total, n = 0, 0

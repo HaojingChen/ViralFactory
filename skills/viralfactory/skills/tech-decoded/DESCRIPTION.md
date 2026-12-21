@@ -16,7 +16,7 @@
 
 <table>
 <tr>
-<td align="center" valign="top"><img src="examples/qrcode-tear.jpg" height="200" alt="撕掉三成，二维码照样能扫"><br><sub>撕掉三成，二维码照样能扫</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/qrcode-tear.mp4"><img src="examples/qrcode-tear.jpg" height="200" alt="撕掉三成，二维码照样能扫"></a><br><sub>撕掉三成，二维码照样能扫</sub></td>
 <td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/gpu.mp4"><img src="examples/gpu.jpg" height="200" alt="AI 为什么离不开显卡"></a><br><sub>AI 为什么离不开显卡</sub></td>
 </tr>
 </table>

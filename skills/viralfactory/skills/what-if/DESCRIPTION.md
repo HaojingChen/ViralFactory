@@ -16,7 +16,7 @@
 
 <table>
 <tr>
-<td align="center" valign="top"><img src="examples/shrink-tall.jpg" height="200" alt="假如人类每天缩小1%（竖屏配音版）"><br><sub>假如人类每天缩小1%（竖屏配音版）</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/shrink-tall.mp4"><img src="examples/shrink-tall.jpg" height="200" alt="假如人类每天缩小1%（竖屏配音版）"></a><br><sub>假如人类每天缩小1%（竖屏配音版）</sub></td>
 <td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/shrink.mp4"><img src="examples/shrink.jpg" height="200" alt="假如人类每天缩小1%"></a><br><sub>假如人类每天缩小1%</sub></td>
 <td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/sleep.mp4"><img src="examples/sleep.jpg" height="200" alt="假如人类每天少睡1%"></a><br><sub>假如人类每天少睡1%</sub></td>
 <td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/battery.mp4"><img src="examples/battery.jpg" height="200" alt="假如电池每天进步1%"></a><br><sub>假如电池每天进步1%</sub></td>
