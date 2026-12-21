@@ -87,7 +87,7 @@ ViralFactory（爆款工厂）给你的编程 Agent（Codex、Claude Code）一�
 <td width="50%" valign="top"><a href="../../skills/viralfactory/skills/study-notes/DESCRIPTION.md"><img src="../assets/readme/skills/study-notes.webp" alt="手账知识笔记示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/study-notes/DESCRIPTION.md">手账知识笔记</a></b><br>像翻一页手账，把方法讲得好懂又好记。<br><sub>竖屏或 3:4</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/what-if/DESCRIPTION.md"><img src="../assets/readme/skills/what-if.webp" alt="假如推演示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/what-if/DESCRIPTION.md">假如推演</a></b><br>一个“假如”的设定，按天推演下去，扁平动画讲完一个世界的变化。没有配音，字幕配音乐。<br><sub>横屏</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/what-if/DESCRIPTION.md"><img src="../assets/readme/skills/what-if.webp" alt="假如推演示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/what-if/DESCRIPTION.md">假如推演</a></b><br>一个“假如”的设定，推成一场天马行空的冒险：有对手、有倒计时、从你的房间一路升级到太空，最后反转。扁平动画，没有配音，字幕配音乐。<br><sub>横屏</sub></td>
 <td width="50%" valign="top"><a href="../../skills/viralfactory/skills/lyric-mv/DESCRIPTION.md"><img src="../assets/readme/skills/lyric-mv.webp" alt="歌词MV示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/lyric-mv/DESCRIPTION.md">歌词MV</a></b><br>你的歌和歌词，做成逐字跟唱、大小混排的动态歌词 MV。整首歌就是声音。<br><sub>横屏或竖屏</sub></td>
 </tr>
 <tr>
@@ -129,9 +129,9 @@ python3 scripts/vf.py skill pack my-style -o my-style.zip    # 打包发出去
 python3 scripts/vf.py skill install my-style.zip              # 对方导入
 ```
 
-**一个浏览器里的编辑器**。每条视频都在编辑器里打开：左边文稿，中间视频，右边 Agent，下面一排分镜。改一句字幕，镜头跟着变；可以换图、剪头尾、调顺序；也可以直接对 Agent 说「第 3 镜换一张图」。只重做改到的部分。打开方式：在网页（`vf.py studio`，http://localhost:8780）的「我的作品」里点「在编辑器打开」，编辑器在 http://localhost:8770。Agent 在聊天里做的视频也会出现在「我的作品」里。
+**一个浏览器里的编辑器**。每条视频都在编辑器里打开：左边文稿，中间视频，右边 Agent，下面一排分镜。开始制作前，Agent 先在对话里给一份**创作规划**（见下图）：每一镜的画面预览、台词和说明，可以直接改台词、删镜并镜、要求换图，点「开始制作」才开工，之后边渲染边出画面。改一句字幕，镜头跟着变；可以换图、剪头尾、调顺序；也可以直接对 Agent 说「第 3 镜换一张图」。只重做改到的部分。打开方式：在网页（`vf.py studio`，http://localhost:8780）的「我的作品」里点「在编辑器打开」，编辑器在 http://localhost:8770。Agent 在聊天里做的视频也会出现在「我的作品」里。
 
-<img src="../assets/editor.jpg" alt="编辑器：文稿、视频、Agent 对话和分镜" width="100%">
+<img src="../assets/editor.jpg" alt="编辑器：右边 Agent 对话里是创作规划，每一镜有画面预览、台词和说明，下方是「要改」和「开始制作」" width="100%">
 
 ## 快速开始
 
