@@ -25,7 +25,16 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
 3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
    Clips: `vf pictures DIR --videos --only s03,s05`, look at the sheet, pick the same way.
    Draw the clips that no search finds (see "How to write it").
-4. Make it: `vf make DIR` → `DIR/final.mp4` (voice, render, subtitles, export; a few minutes).
+   Then look at each pick in its shot (`python3 <viralfactory>/scripts/explainer.py still DIR sNN`) and
+   record a verdict: `vf review DIR s01=ok s03=cut:0.4,0.3 s05=alt:2 s07=search:"…"` (fits / frame it on
+   its subject / another candidate / search again with these words); `vf plan` waits for every pick's verdict.
+4. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
+   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/` and a 创作规划 card
+   in the editor's chat. Show the user the storyboard (outside the editor, the sheets' paths) and end your
+   turn: make nothing before their yes (the card's 开始制作, or yes in words, recorded with `card.py decide`).
+   On 要改, change what they asked and plan again. On 按修改重出规划 (their edits on the shots), run
+   `vf apply-plan DIR`, give the changed shots their briefs and pictures, and plan again.
+5. Make it: `vf make DIR` → `DIR/final.mp4` (voice, render, subtitles, export; a few minutes).
    `vf open DIR` is the editor: preview, change any shot, chat, export again. Look at a frame
    of every shot before you hand it over (the checks at the end of "How to write it").
 

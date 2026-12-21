@@ -13,6 +13,8 @@ card.py decide <project> <id> --action confirm --values '{...}' --note '...'
 card.py show <project> [<id>]       the card and its decision
 card.py models <project> [--strategy S] [--seconds N]
                                     the video-model choice as a card item (see below)
+card.py ask <project> --question Q --option A --option B [--option …] [--why TEXT] [--no-free]
+                                    one question, answered with a click (see below); end your turn
 ```
 
 `new` refuses a card with a missing picture, a shot that is not in `shots.json`, or a
@@ -69,13 +71,32 @@ comes with a note saying what to change: change it and make a new card.
 | `choices` | rows with a picture, `label`, `text` | set each to one of `options` (on the section or the item) |
 | `options` | `toggle` (true/false), `select` (one of `options`), `text` | change them |
 | `gallery` | pictures with captions; a click opens one full size | look |
+| `storyboard` | the plan's shots: still, `label` (number and time), `text` (the line), `brief`; long boards fold | look; with `"edit": true`, per shot: change the line, delete it, merge it with the next, ask for another picture (the value is `{"s05": {"line": "…"}, "s07": {"drop": true}, "s09": {"merge": true}, "s12": {"picture": "要夜景"}}`, only the changed shots) |
 | `facts` | label and value rows (what is sent where, cost) | read |
 | `text` | a paragraph | read |
+| `ask` | one question's answers (`options`: `id`, `label`, `text`), and a box to write another unless `free` is false | click one, which sends it (card.py ask makes it) |
 
 Keep it to what the user decides or must see before saying yes; the likeness page goes
 first in a gallery. Write every label in the user's language. Pictures are paths in the
 project (or absolute paths, which are copied in). Values the user does not touch keep the
 `value` you set, so set the one you recommend.
+
+## Asking one question
+
+When you need one answer before you can go on — no topic, which of two directions, the ratio or the voice
+when the user has not said — ask it as a card with answers to click, not as a paragraph:
+
+```
+card.py ask DIR --question "这条片子先做成什么比例？" \
+    --option "竖屏 9:16 | 手机上看，抖音、小红书" --option "横屏 16:9 | 电脑上看，B 站、YouTube" \
+    --why "两种都能做，先定一种，另一种之后一键改。"
+```
+
+One question per card, 2 to 6 answers, the one you would pick first; `label | text` puts a short line under an
+answer. The user clicks an answer, or writes their own in the box under them (`--no-free` takes the box away);
+either way it arrives as their next chat message, `[卡片 <id>「question」· 回答]` and then the answer in words.
+A newer question replaces one still open. Ask only what you cannot decide yourself; when the user handed it all
+over (你定、直接做), ask nothing. Outside the editor, ask the same question in one line with numbered answers.
 
 ## The video model
 
@@ -102,3 +123,21 @@ show a new card. Any other item whose change invalidates the plan can carry `rep
 
 Select options may carry `text` (a line under the label) and `disabled`. A select with
 more than three options, or with any `text` or `disabled`, is shown as a list.
+
+## The creation plan
+
+`vf.py plan DIR` (explainer.py plan) writes the card for an explainer film itself: kind `film-plan`, titled
+创作规划, with the story (from story.md), the facts (length, shots, size, sound) and a `storyboard` of every
+shot, actions 开始制作 / 按修改重出规划 / 要改. `vf.py make` refuses until the newest one is confirmed.
+
+The storyboard is editable (not for a recording or a song: their words are fixed). An action with `"edits": true`
+(按修改重出规划) is offered only once the board has edits, and 开始制作 is held back while it has some; a decision
+made with edits gets status `changes`, the edits in `decision.edits` (one per changed shot: `section`, `id`, `label`,
+and any of `line` with the `old` one, `drop`, `merge`, `picture`) and, when it was 开始制作, `"held": true`; the message lists them shot by
+shot (第 5 镜 台词「…」改成「…」, 删掉, 和下一镜合并, 画面要改：…) and says what to run. `vf.py apply-plan DIR [CARD]`
+writes them into explainer.json: new lines (a changed line drops its `show` marks), deleted shots, merges (the
+lines joined, the first shot's picture and layout kept, silent durations added), and each picture request as the
+shot's `picture_note`, which `vf.py plan` waits on until a new pick or the agent clears it. It marks the card
+`applied` and refuses a card already applied or one made for an older plan (`--force` anyway). `vf.py make` and
+`vf.py plan` refuse while a card's edits are not applied; the changed lines make the old yes stale, so the next
+`vf.py plan` gives a new card for a new yes.

@@ -28,6 +28,9 @@ code-drawn layout over a picture, subtitles on top. Built from PROJECT/explainer
                                          and the shot's `credit` (non-public-domain) filled in;
                                          s03=mine:2 (or mine:2@12.5, a clip from 12.5 s) puts the
                                          user's own picture or clip number 2 there (no credit)
+  explainer.py review PROJECT_DIR s03=ok s05=cut:0.3,0.4[,1.2] s07=alt:2 s09=search:WORDS
+                                         a verdict on each picture picked from a search, after looking at
+                                         it in its shot; plan waits for them (alone: lists the picks)
   explainer.py mine PROJECT_DIR [FILES or FOLDERS...]
                                          the user's own pictures and clips: copied to media/mine/,
                                          numbered in "mine", one sheet media/mine/sheet.jpg to look at
@@ -38,13 +41,21 @@ code-drawn layout over a picture, subtitles on top. Built from PROJECT/explainer
   explainer.py music PROJECT_DIR --pick N
                                          use candidate N under the voice: copied to media/music/,
                                          `music.src`, `credit` and `source` set (`under` kept)
-  explainer.py check PROJECT_DIR         every shot has what its layout needs
+  explainer.py check PROJECT_DIR         every shot has what its layout needs, and the skill's own checks
+                                         (skill.json "checks": shots, line length, story.md, briefs)
   explainer.py voice PROJECT_DIR [--via PREFIX]
                                          synthesize the lines (voice.py), cached per line
   explainer.py render PROJECT_DIR [--only s01,s02] [--jobs 2]
                                          draw each shot to fit its line, with its voice
   explainer.py still PROJECT_DIR SHOT [--at S]
                                          one frame of a shot as a JPG, to look at
+  explainer.py plan PROJECT_DIR          the creation plan: a still per shot, storyboard sheets, a card
+                                         (waits for check, the skill's checks and the picture verdicts)
+  explainer.py apply-plan PROJECT_DIR [CARD] [--force]
+                                         the user's edits on the plan card into explainer.json
+  explainer.py qa PROJECT_DIR [--only s01,s02]
+                                         measure the text of drawn shots (cut, out of frame, under the
+                                         subtitles, covered, overlapping) into render/qa.json
   explainer.py build PROJECT_DIR [--via PREFIX]
                                          check, voice, render, then write project.json; a shot
                                          is drawn as soon as its line is voiced, and gets its
@@ -631,6 +642,91 @@ def check(root: Path, doc: dict) -> list[str]:
             if doc["canvas"]["h"] >= doc["canvas"]["w"] and longest > limit * 2:
                 probs.append(f"{w}: title line of {longest} characters is too long for a portrait frame; break it with \\n")
     return probs
+
+
+# ---------------------------------------------------------------- the skill's own checks (skill.json "checks")
+# A skill states the shape of a good script of its kind: how many shots, how long a line (in characters as said:
+# a line under the least is merged with a neighbour, one over the most is split in two; the last line, an ending
+# beat, may be short), whether the story is outlined in story.md first and whether every shot has its `brief`.
+# `vf plan` shows no card while one fails; `explainer.py check` reports them. Shots and the story count only for a
+# script you write from a topic (a user's own script keeps its sentences); line lengths not for a recording, a song
+# or an English film (its words wrap by themselves).
+
+CHECK_KEYS = {"shots": "a range [least, most]", "line_chars": "a range [least, most]", "story": "true or false",
+              "brief": "true or false"}
+
+
+def checks_problems(checks) -> list[str]:
+    """What is wrong with a skill's `checks` block itself (skills.py check)."""
+    if checks is None:
+        return []
+    if not isinstance(checks, dict):
+        return ['checks must be an object: {"shots": [least, most], "line_chars": [least, most], "story": true, "brief": true}']
+    out = []
+    for k, v in checks.items():
+        if k not in CHECK_KEYS:
+            out.append(f"checks.{k}: not a check (one of {', '.join(CHECK_KEYS)})")
+        elif k in ("shots", "line_chars"):
+            if not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, int) and not isinstance(x, bool) and x >= 1 for x in v)
+                    and v[0] <= v[1]):
+                out.append(f"checks.{k}: {CHECK_KEYS[k]} of whole numbers from 1, the least first")
+        elif not isinstance(v, bool):
+            out.append(f"checks.{k}: {CHECK_KEYS[k]}")
+    return out
+
+
+def line_chars(line) -> int:
+    """A line's length for the skill's checks: its characters as said (no punctuation, spaces or **marks**)."""
+    return len(re.sub(r"\W", "", re.sub(r"\*\*", "", spoken(line or ""))))
+
+
+def shape_problems(doc: dict, checks: dict, wrote: bool = True) -> list[str]:
+    """The script against a skill's shape checks (shots, line_chars), each with what to do. `wrote`: the script was
+    written from a topic (a user's own script keeps its number of sentences)."""
+    probs = []
+    shots = doc.get("shots") or []
+    rng = checks.get("shots")
+    if rng and wrote and not rng[0] <= len(shots) <= rng[1]:
+        probs.append(f"{len(shots)} shots; this kind of film has {rng[0]}–{rng[1]}: "
+                     + ("merge or cut lines that repeat a beat" if len(shots) > rng[1]
+                        else "the story needs more of its beats (the structure in the skill's SKILL.md): add lines"))
+    rng = checks.get("line_chars")
+    if rng and not english(doc) and (doc.get("voice") or {}).get("mode") != "recording" and not song_of(doc):
+        lined = [s for s in shots if str(s.get("line", "")).strip()]
+        for k, s in enumerate(lined):
+            n = line_chars(s["line"])
+            if n > rng[1]:
+                probs.append(f"shot {s.get('id')}: its line has {n} characters, more than {rng[1]}: split it into two shots "
+                             "at a natural pause")
+            elif n < rng[0] and k < len(lined) - 1:
+                probs.append(f"shot {s.get('id')}: its line has {n} characters, fewer than {rng[0]}: merge it with the shot "
+                             "before or after (only the last line may be this short)")
+    return probs
+
+
+def skill_problems(root: Path, doc: dict, skill: dict | None = None) -> list[str]:
+    """What the project's skill checks (skill.json "checks") find: its shape, the story outline, the briefs."""
+    sk = skill
+    if sk is None and doc.get("template"):
+        try:
+            sk = load_skill(doc["template"])
+        except SystemExit:
+            sk = None
+    checks = (sk or {}).get("checks")
+    if not isinstance(checks, dict) or checks_problems(checks):
+        return []
+    wrote = wants_story(doc, sk)
+    probs = shape_problems(doc, checks, wrote)
+    story = root / "story.md"
+    if checks.get("story") and wrote and not (story.is_file() and story.read_text(encoding="utf-8").strip()):
+        probs.append(f"no story.md: outline the story first ({HERE.parent / 'references' / 'story.md'}), run its ten "
+                     "checks on the lines and rewrite what fails")
+    if checks.get("brief"):
+        bare = [str(s.get("id")) for s in doc.get("shots") or [] if not str(s.get("brief", "")).strip()]
+        if bare:
+            probs.append(f"{len(bare)} shots have no brief ({', '.join(bare[:10])}{' …' if len(bare) > 10 else ''}): give each "
+                         "one plain sentence in the user's language, what is on screen and what happens")
+    return [f"skill {sk.get('id')}: {p}" for p in probs]
 
 
 # ---------------------------------------------------------------- voice
@@ -1341,13 +1437,15 @@ def draw(root: Path, doc: dict, s: dict, dur: float, heard: dict | None = None) 
         dfile.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         W, H, fps = doc["canvas"]["w"], doc["canvas"]["h"], int(doc["canvas"].get("fps", 30))
         r = subprocess.run(["node", str(RENDER), str(LAYOUT), str(part), "--data", str(dfile), "--duration", f"{dur}",
-                            "--width", str(W), "--height", str(H), "--fps", str(fps)], capture_output=True, text=True)
+                            "--width", str(W), "--height", str(H), "--fps", str(fps),
+                            "--qa", str(qa_raw(rdir, s["id"], vkey))], capture_output=True, text=True)
     finally:
         dfile.unlink(missing_ok=True)
         if frames:
             shutil.rmtree(frames, ignore_errors=True)
     if r.returncode != 0:
         part.unlink(missing_ok=True)
+        qa_raw(rdir, s["id"], vkey).unlink(missing_ok=True)
         raise RuntimeError(f"shot {s['id']}: render failed: {r.stderr.strip()[-400:]}")
     info = json.loads(r.stdout.strip().splitlines()[-1])
     if info.get("errors"):
@@ -1423,7 +1521,7 @@ def resounded(root: Path, doc: dict, s: dict, audio: dict) -> bool:
     return not (rdir / f"{s['id']}-{key}.mp4").exists() and pictures_of(rdir, s["id"], vkey) is not None
 
 
-def render(root: Path, doc: dict, only: set[str] | None, jobs: int) -> dict:
+def render(root: Path, doc: dict, only: set[str] | None, jobs: int, live: "Live | None" = None) -> dict:
     audio = line_audio(root)
     shots = [s for s in doc["shots"] if not only or s["id"] in only]
     if only:    # the others too when only their sound is new, so the voice keeps one loudness across the cuts
@@ -1439,6 +1537,8 @@ def render(root: Path, doc: dict, only: set[str] | None, jobs: int) -> dict:
             sid, rel, new = f.result()
             done[sid] = rel
             made += new
+            if live:
+                live.done(sid, rel)
             if new:
                 print(f"  {sid}: {rel}")
     print(f"{len(shots)} shots, {made} rendered, {len(shots) - made} unchanged")
@@ -1446,6 +1546,10 @@ def render(root: Path, doc: dict, only: set[str] | None, jobs: int) -> dict:
     cur = json.loads(idx.read_text(encoding="utf-8")) if idx.exists() else {}
     cur.update(done)
     P.write_json(idx, cur)
+    try:
+        print(qa_summary(qa_collect(root, doc)))
+    except (OSError, ValueError, KeyError) as e:      # the check of the text never stops a film
+        print(f"qa: not measured ({e})")
     return dissolves(root, doc, cur, jobs)
 
 
@@ -1476,7 +1580,20 @@ def early_duration(root: Path, doc: dict, s: dict, v: dict) -> float | None:
 def build(root: Path, doc: dict, via: str | None, only: set[str] | None, jobs: int) -> dict:
     """Voice and pictures at once: a shot's pictures are drawn as soon as its line is voiced (they need its length,
     and when each word is said: speech_times on the line before levelling); when every line is in, the voice is
-    levelled and each shot gets its sound (a second each)."""
+    levelled and each shot gets its sound (a second each). While it runs, a film not made before is on the editor's
+    timeline from the start (Live)."""
+    live = Live(root, doc)
+    live.start()
+    try:
+        return _build(root, doc, via, only, jobs, live)
+    except BaseException:
+        live.stopped = True       # the timeline says so, with what was finished
+        raise
+    finally:
+        live.close()
+
+
+def _build(root: Path, doc: dict, via: str | None, only: set[str] | None, jobs: int, live: "Live") -> dict:
     note_finished(root, doc)
     cfg = voice_cfg(root, doc)
     v, speaking = cfg["voice"], bool(cfg["lines"])
@@ -1506,7 +1623,9 @@ def build(root: Path, doc: dict, via: str | None, only: set[str] | None, jobs: i
                 said = {s["id"]: said_wav(root, s, v) for s, _ in ready}
                 heard = speech_times(root, {sid: {"file": str(f.relative_to(root))} for sid, f in said.items() if f}, note=False)
                 for s, dur in ready:
+                    live.voiced(s["id"], dur, heard.get(s["id"]))
                     futs.append(ex.submit(draw, root, doc, s, dur, heard.get(s["id"])))
+                    futs[-1].add_done_callback(lambda f, sid=s["id"]: f.exception() or live.drawn(sid, f.result()[0]))
             if finished or failed:
                 break
             time.sleep(1)
@@ -1522,7 +1641,223 @@ def build(root: Path, doc: dict, via: str | None, only: set[str] | None, jobs: i
         V.layout(root)
     if drawn:
         print(f"{drawn} shots drawn while the voice was made")
-    return render(root, doc, only, jobs)
+    return render(root, doc, only, jobs, live)
+
+
+# ---------------------------------------------------------------- the film while it is made
+
+def live_ok(root: Path) -> bool:
+    """Whether project.json may show the film being made: there is none yet, it has no shots (new made it empty), or
+    it is a live one. A film made before (and maybe edited since) is never touched."""
+    try:
+        cur = json.loads((root / "project.json").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return True
+    except (OSError, ValueError):
+        return False
+    return bool(cur.get("live")) or not ((cur.get("tracks") or {}).get("main") or {}).get("elements")
+
+
+class Live:
+    """The film as it is being made, in project.json, so the editor has the whole film to watch from the user's yes
+    on: each shot first its plan still (plan/<id>.jpg; else its picture, else a blank) for its estimated length with
+    the subtitles of its line; its real length once the line is voiced; its pictures once drawn; the finished shot
+    once it has its sound. The editor reloads each new revision by itself. The file is marked "live" (the editor
+    keeps the user from editing it, vf status does not count it as made) until write_project writes the real one,
+    which keeps nothing of it. Never stops the making: a write that fails is noted and skipped."""
+
+    EVERY = 1.5     # seconds at least between two writes (the editor looks every 1.5 s while the agent works)
+
+    def __init__(self, root: Path, doc: dict):
+        self.root, self.doc = root, doc
+        self.on = bool(doc.get("shots")) and live_ok(root)
+        self.state: dict[str, dict] = {s["id"]: {} for s in doc.get("shots", [])}
+        self.stills: dict[str, dict] = {}
+        self.lock, self.wlock = threading.Lock(), threading.Lock()
+        self.timer, self.last, self.dirty, self.fresh, self.stopped = None, 0.0, False, None, False
+        self.pool = cf.ThreadPoolExecutor(max_workers=2) if self.on else None
+
+    def start(self) -> None:
+        if self.on:
+            self.dirty = True
+            self.flush()
+
+    def voiced(self, sid: str, dur: float, heard: dict | None = None) -> None:
+        """The shot's length is known (its line is voiced, or it needs no voice)."""
+        if self.on and sid in self.state:
+            with self.lock:
+                self.state[sid].update(dur=dur, heard=heard)
+            self.touch()
+
+    def drawn(self, sid: str, path: Path) -> None:
+        """Its pictures are drawn (render/<id>-<key>.video.mp4, no sound yet)."""
+        self._add(sid, "draft", Path(path))
+
+    def done(self, sid: str, rel: str) -> None:
+        """It is finished, pictures and sound (render/<id>-<key>.mp4)."""
+        self._add(sid, "done", self.root / rel)
+
+    def _add(self, sid: str, stage: str, f: Path) -> None:
+        if self.on and sid in self.state:
+            try:
+                self.pool.submit(self._prepare, sid, stage, f)
+            except RuntimeError:     # closed
+                pass
+
+    def _prepare(self, sid: str, stage: str, f: Path) -> None:
+        """The editor's small copies first (the same write_project makes), then the timeline points at the file."""
+        n = next(i for i, s in enumerate(self.doc["shots"], 1) if s["id"] == sid)
+        try:
+            rel = str(f.relative_to(self.root))
+            if stage == "done":
+                mid, entry = f"{sid}.render", P.describe(self.root, rel, f"第 {n} 镜", shot=sid, variant="render",
+                                                         fingerprint=P.fingerprint(f))
+            else:
+                mid, entry = f"{sid}.draft", P.describe(self.root, rel, f"第 {n} 镜 · 画面", variant="draft",
+                                                        fingerprint=P.fingerprint(f))
+            P.make_preview(self.root, mid, entry)
+        except (SystemExit, Exception):     # a draft gone as its sound went on, say: the finished shot follows
+            return
+        with self.lock:
+            self.state[sid][stage] = (mid, entry)
+        self.touch()
+
+    def touch(self) -> None:
+        with self.lock:
+            self.dirty = True
+            if self.timer is not None or not self.on:
+                return
+            self.timer = threading.Timer(max(0.0, self.EVERY - (time.time() - self.last)), self.flush)
+            self.timer.daemon = True
+            self.timer.start()
+
+    def flush(self) -> None:
+        with self.wlock:
+            with self.lock:
+                self.timer = None
+                if not (self.on and self.dirty):
+                    return
+                self.dirty = False
+                state = {k: dict(v) for k, v in self.state.items()}
+            try:
+                self.on = self._write(state)
+            except Exception as e:      # noqa: BLE001  the preview is a courtesy: never stop the making
+                print(f"note: the editor's timeline was not updated: {e}", file=sys.stderr)
+            self.last = time.time()
+
+    def close(self) -> None:
+        """Wait for the copies being made, write what is new, and stop (before write_project)."""
+        if self.pool:
+            self.pool.shutdown(wait=True)
+        with self.lock:
+            if self.timer is not None:
+                self.timer.cancel()
+                self.timer = None
+            self.dirty = self.dirty or self.stopped
+        self.flush()
+        self.on = False
+
+    def still(self, s: dict, n: int) -> dict:
+        """The picture that stands for a shot not drawn yet: its plan still, else its own picture, else a blank."""
+        if s["id"] in self.stills:
+            return self.stills[s["id"]]
+        root, W, H = self.root, self.doc["canvas"]["w"], self.doc["canvas"]["h"]
+        f = root / PLAN_DIR / f"{s['id']}.jpg"
+        entry = None
+        if f.is_file():
+            entry = {"path": str(f.relative_to(root)), "kind": "image", "label": f"第 {n} 镜 · 分镜预览", "width": W,
+                     "height": H, "variant": "plan", "fingerprint": P.fingerprint(f)}
+        else:
+            pic = next((p for p in shot_images(s) if (root / p).is_file()
+                        and Path(p).suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")), None)
+            try:
+                entry = P.describe(root, pic, f"第 {n} 镜 · 配图", variant="plan") if pic else None
+            except (SystemExit, Exception):
+                entry = None
+        if entry is None:
+            blank = root / P.EDITOR_DIR / "live" / f"blank-{W}x{H}.jpg"
+            if not blank.exists():
+                blank.parent.mkdir(parents=True, exist_ok=True)
+                P.ffmpeg("-f", "lavfi", "-i", f"color=c=0x24262c:s={W}x{H}", "-frames:v", "1", str(blank))
+            entry = {"path": str(blank.relative_to(root)), "kind": "image", "label": f"第 {n} 镜 · 还没有画面",
+                     "width": W, "height": H, "variant": "plan"}
+        self.stills[s["id"]] = entry
+        return entry
+
+    def _write(self, state: dict) -> bool:
+        """project.json from the state; False when a made film is there instead (then it stops)."""
+        root, doc = self.root, self.doc
+        audio = line_audio(root)
+        media, elements, subs, spans, t = {}, [], [], {}, 0.0
+        made = drawn = 0
+        for n, s in enumerate(doc["shots"], 1):
+            sid, st = s["id"], state.get(s["id"], {})
+            line = spoken(s.get("line", ""))
+            if st.get("done"):
+                (mid, entry), status = st["done"], "done"
+                dur = round(entry["duration"], 4)
+                made += 1
+            elif st.get("draft"):
+                (mid, entry), status = st["draft"], "generating"
+                dur = round(st.get("dur") or entry["duration"], 4)
+                drawn += 1
+            else:
+                mid, entry = f"{sid}.plan", self.still(s, n)
+                status = "generating" if st.get("dur") else "pending"
+                dur = round(st.get("dur") or est_seconds(doc, s), 4)
+            media[mid] = entry
+            elements.append({"id": sid, "type": "video", "name": f"第 {n} 镜", "mediaId": mid, "startTime": round(t, 4),
+                             "duration": dur, "trimStart": 0.0, "trimEnd": 0.0, "volume": 1.0,
+                             "origin": {"shot": sid, "type": "explainer", "layout": s.get("layout", "photo"),
+                                        "summary": shown_line(doc, s) or s.get("title", ""), "line": shown_line(doc, s),
+                                        "search": s.get("search", ""), "image": s.get("image", "")},
+                             "versions": [mid], "status": status, "redo": None})
+            said = audio.get(sid)
+            if silent(doc):
+                a = shot_timing(doc, s, {})[1]
+            elif status == "done" and said and said["text"].strip() == line.strip():
+                a = said
+            else:
+                a = {"duration": max(0.3, dur - float(s.get("pause_after", doc.get("gap", 0.3))))} if line.strip() else None
+            subs += subtitle_elements(doc, s, t, a, st.get("heard"))
+            spans[sid] = (t, t + dur)
+            t += dur
+        layers = text_layer_elements(doc, spans, t) if doc.get("texts") else []
+        with P.project_lock(root):
+            try:
+                old = json.loads((root / "project.json").read_text(encoding="utf-8"))
+            except FileNotFoundError:
+                old = None
+            if old is not None and not (old.get("live") or not old["tracks"]["main"]["elements"]):
+                return False      # a made film is there now
+            if self.fresh is None:    # write_project then starts project.json as it would have
+                self.fresh = old is None or bool((old.get("live") or {}).get("fresh"))
+            doc_p = {k: v for k, v in (old or {"schema": P.SCHEMA, "revision": 0}).items() if k not in ("media", "tracks", "live")}
+            doc_p.update({
+                "name": doc.get("title") or root.name, "type": "explainer",
+                "settings": {"fps": str(doc["canvas"].get("fps", 30)), "width": doc["canvas"]["w"], "height": doc["canvas"]["h"],
+                             "background": "#000000", "font": doc["subtitles"].get("font", P.DEFAULT_FONT)},
+                "live": {"shots": len(elements), "done": made, "drawn": drawn, "fresh": self.fresh,
+                         **({"stopped": True} if self.stopped else {})},
+                "media": media,
+                "tracks": {"main": {"id": "main", "name": "主视频", "type": "video", "muted": False, "hidden": False, "elements": elements},
+                           "overlay": [{"id": "text-1", "name": "字幕", "type": "text", "hidden": False, "elements": subs + layers}],
+                           "audio": []}})
+            P.commit_project(root, doc_p, "live")
+        return True
+
+
+def live_start(root: Path) -> bool:
+    """The plan's stills on the editor's timeline right on the user's yes (the editor calls it on 开始制作; build then
+    carries it on). False when there is a made film already, or nothing to show."""
+    doc = load(root)
+    if plan_state(root, doc) != "confirmed":
+        return False
+    live = Live(root, doc)
+    ok = live.on
+    live.start()
+    live.close()
+    return ok
 
 
 # ---------------------------------------------------------------- dissolves
@@ -1956,21 +2291,32 @@ def sfx_track(root: Path, doc: dict, placed: list, total: float, old_tracks: lis
     return {mid: m for mid, m in media.items() if mid in used}, keep, len(els)
 
 
+def still_data(root: Path, doc: dict, s: dict, at: float | None, frames_dir: Path) -> tuple[dict, float, Path | None]:
+    """What one still of a shot needs: the page data, the moment, and the clip's frames folder (to remove after)."""
+    sid = s["id"]
+    if song_of(doc) or str(s.get("line", "")).strip() and (line_audio(root) or silent(doc)):
+        dur, a = shot_timing(doc, s, line_audio(root))
+    else:
+        dur, a = float(s.get("duration", 3)), None
+    data = shot_data(root, doc, s, dur, speech_times(root, {sid: a}, note=False).get(sid) if a and a.get("file") else None)
+    t = at if at is not None else min(dur - 0.05, max(1.5, dur * 0.6))
+    frames = None
+    if s.get("video"):
+        frames = frames_dir / f"still-{sid}.frames"
+        data["shot"]["frames"] = clip_frames(root, doc, s, dur, frames, at=t)
+    return data, t, frames
+
+
 def still(root: Path, doc: dict, sid: str, at: float | None) -> Path:
     s = next((x for x in doc["shots"] if x["id"] == sid), None)
     if not s:
         sys.exit(f"error: no shot {sid}")
-    dur, a = shot_timing(doc, s, line_audio(root)) if song_of(doc) or str(s.get("line", "")).strip() and (line_audio(root) or silent(doc)) \
-        else (float(s.get("duration", 3)), None)
-    data = shot_data(root, doc, s, dur, speech_times(root, {sid: a}, note=False).get(sid) if a and a.get("file") else None)
     rdir = root / "render"
     rdir.mkdir(exist_ok=True)
     dfile, out = rdir / f"still-{sid}.json", rdir / f"still-{sid}.jpg"
-    t = at if at is not None else min(dur - 0.05, max(1.5, dur * 0.6))
-    frames = rdir / f"still-{sid}.frames" if s.get("video") else None
+    frames = None
     try:
-        if frames:
-            data["shot"]["frames"] = clip_frames(root, doc, s, dur, frames, at=t)
+        data, t, frames = still_data(root, doc, s, at, rdir)
         dfile.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         r = subprocess.run(["node", str(RENDER), str(LAYOUT), "--data", str(dfile), "--still", f"{t}", "--jpg", str(out),
                             "--width", str(doc["canvas"]["w"]), "--height", str(doc["canvas"]["h"])], capture_output=True, text=True)
@@ -1980,6 +2326,527 @@ def still(root: Path, doc: dict, sid: str, at: float | None) -> Path:
     if r.returncode != 0:
         sys.exit(f"error: {r.stderr.strip()[-400:]}")
     return out
+
+
+# ---------------------------------------------------------------- QA: the words on screen, measured in the page
+# While a shot is drawn (and for the plan's stills) the renderer measures every piece of text on the page as the shot
+# settles (its last frame; a plan still at its own moment): where it is, whether the box it sits in cuts it, whether a
+# picture or a filled box covers it, whether it runs into another text (render.cjs qaMeasure; reading only, the frames
+# stay the same). render/<id>-<pictures key>.qa.json keeps that per drawing; here it is judged against the frame and against
+# where the subtitles will go, into render/qa.json: per shot, what is wrong, with the text and where.
+
+QA_FILE = "qa.json"
+QA_KINDS = {"cut": "cut off", "frame": "out of the frame", "subtitles": "under the subtitles", "covered": "covered",
+            "overlap": "runs into other text"}
+
+
+def qa_raw(rdir: Path, sid: str, vkey: str) -> Path:
+    return rdir / f"{sid}-{vkey}.qa.json"
+
+
+def qa_subtitle_box(doc: dict, s: dict) -> tuple[float, float, float, float] | None:
+    """Where the shot's subtitles will be drawn (x0, y0, x1, y1 in the frame's pixels), None when it has none."""
+    if not doc["subtitles"].get("on", True) or s.get("subtitles") is False or s.get("layout") == "lyric" \
+            or not str(s.get("line", "")).strip():
+        return None
+    w, h = doc["canvas"]["w"], doc["canvas"]["h"]
+    st = sub_style(doc)
+    fs = float(st.get("fontSize") or 60) * h / 1080
+    x, y = float(st.get("x", 0.5)) * w, float(st.get("y", 0.8)) * h
+    longest = max((text_em(p) for p in chunks(s["line"], int(doc["subtitles"].get("max_chars", 14)), sub_fit(doc))), default=0) \
+        if not english(doc) else int(doc["subtitles"].get("max_chars", 14)) * 0.56
+    half = min(0.46 * w, max(2.0, longest) * fs / 2 + 0.3 * fs)
+    return (x - half, y - 0.72 * fs, x + half, y + 0.72 * fs)
+
+
+def qa_findings(doc: dict, s: dict, raw: dict) -> list[dict]:
+    """What a viewer would notice in the text of one shot, from the page's measurements."""
+    w, h = doc["canvas"]["w"], doc["canvas"]["h"]
+    sub = qa_subtitle_box(doc, s)
+    found: dict = {}
+    # what the shot settles into counts (its last moment): text passing over another while it moves in is no fault
+    for m in (raw.get("moments") or [])[-1:]:
+        for x in m.get("texts") or []:
+            if re.search(r"\bcredit\b", x.get("cls", "")):
+                continue            # the picture's credit line sits small at the bottom on purpose
+            b, text = x["box"], x.get("text", "")
+
+            def add(kind, what):
+                found.setdefault((kind, text), {"shot": s["id"], "kind": kind, "text": text, "what": what, "at": m.get("t"),
+                                                "where": [round(b[0] / w, 3), round(b[1] / h, 3), round(b[2] / w, 3), round(b[3] / h, 3)]})
+            if x.get("cut"):
+                c = x["cut"]
+                add("cut", f"「{text}」 is cut off at its {'/'.join(c['sides'])} by the box it is in ({c['by']}, {c['px']} px)")
+            out = {"left": -b[0], "top": -b[1], "right": b[2] - w, "bottom": b[3] - h}
+            # a hair of a letter at the edge as the shot pushes in is not noticed: a fifth of the text's height is
+            off = [k for k, v in out.items() if v > max(3.0, 0.2 * (b[3] - b[1]))]
+            if off:
+                add("frame", f"「{text}」 runs out of the frame at the {'/'.join(off)} ({round(max(out[k] for k in off))} px)")
+            if sub:
+                iw = min(b[2], sub[2]) - max(b[0], sub[0])
+                ih = min(b[3], sub[3]) - max(b[1], sub[1])
+                if iw > 0 and ih > max(4.0, 0.25 * min(b[3] - b[1], sub[3] - sub[1])):
+                    add("subtitles", f"「{text}」 is where the subtitles go (from {sub[1] / h:.0%} of the height down): they will cover it")
+            if x.get("covered"):
+                add("covered", f"「{text}」 is covered by {x['covered']['by']} drawn over it")
+            for o in x.get("over") or []:
+                add("overlap", f"「{text}」 runs into 「{o['text']}」")
+    return list(found.values())
+
+
+def qa_collect(root: Path, doc: dict) -> dict:
+    """render/qa.json from the measurements of the shots' current drawings."""
+    rdir = root / "render"
+    idx = json.loads((rdir / "index.json").read_text(encoding="utf-8")) if (rdir / "index.json").exists() else {}
+    shots, unmeasured = {}, []
+    for s in doc["shots"]:
+        raw = None
+        rel = idx.get(s["id"])
+        try:
+            vkey = json.loads((root / rel).with_suffix(".json").read_text(encoding="utf-8")).get("_pictures") if rel else None
+            raw = json.loads(qa_raw(rdir, s["id"], vkey).read_text(encoding="utf-8")) if vkey else None
+        except (OSError, ValueError):
+            raw = None
+        if raw is None:
+            unmeasured.append(s["id"])
+            continue
+        got = qa_findings(doc, s, raw)
+        if got:
+            shots[s["id"]] = got
+    rep = {"checked": len(doc["shots"]) - len(unmeasured), "flagged": list(shots), "shots": shots,
+           "unmeasured": unmeasured, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    rdir.mkdir(exist_ok=True)
+    P.write_json(rdir / QA_FILE, rep)
+    return rep
+
+
+def qa_summary(rep: dict, what: str = "render/qa.json", again: str = "re-render just those (vf make DIR --only {ids})") -> str:
+    """A few lines for the agent: the flagged shots, what is wrong with each, what to do."""
+    if not rep.get("flagged"):
+        tail = f"; {len(rep['unmeasured'])} drawn before the check ({', '.join(rep['unmeasured'][:6])}"
+        tail += " …" if len(rep["unmeasured"]) > 6 else ""
+        return f"qa: the text of {rep['checked']} shots is clear" + (tail + "; explainer.py qa DIR measures them)"
+                                                                      if rep.get("unmeasured") else "")
+    lines = [f"qa: {len(rep['flagged'])} of {rep['checked']} shots have text a viewer would notice ({what}):"]
+    for sid in rep["flagged"][:12]:
+        fs = rep["shots"][sid]
+        lines.append(f"  {sid}: " + "; ".join(f["what"] for f in fs[:3]) + (f" (+{len(fs) - 3})" if len(fs) > 3 else ""))
+    if len(rep["flagged"]) > 12:
+        lines.append(f"  … and {len(rep['flagged']) - 12} more")
+    lines.append(f"  fix the words (shorter) or the layout, then {again.format(ids=','.join(rep['flagged'][:12]))}; "
+                 "look at a still of each before handing over")
+    return "\n".join(lines)
+
+
+def qa_measure(root: Path, doc: dict, only: set[str] | None = None) -> dict:
+    """Measure the text of shots already drawn without drawing them again (their last frame, as a render does), for
+    films made before the check; then render/qa.json."""
+    rdir = root / "render"
+    idx = json.loads((rdir / "index.json").read_text(encoding="utf-8")) if (rdir / "index.json").exists() else {}
+    jobs, framed, parts = [], [], {}
+    W, H, fps = doc["canvas"]["w"], doc["canvas"]["h"], int(doc["canvas"].get("fps", 30))
+    try:
+        for s in doc["shots"]:
+            if only and s["id"] not in only or not idx.get(s["id"]):
+                continue
+            try:    # the page data the shot was drawn from, as its finished file notes it
+                data = json.loads((root / idx[s["id"]]).with_suffix(".json").read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            vkey = data.pop("_pictures", None)
+            if not vkey or not only and qa_raw(rdir, s["id"], vkey).exists():
+                continue
+            dur = float(data["shot"]["duration"])
+            n = max(1, round(dur * fps))
+            for k, i in enumerate([n - 1]):          # the last frame, as a render measures it
+                t, d = i / fps, data
+                if s.get("video"):
+                    fr = rdir / f"qa-{s['id']}-{k}.frames"
+                    framed.append(fr)
+                    try:
+                        got = clip_frames(root, doc, s, dur, fr, at=t)
+                    except RuntimeError:     # a clip that holds its last frame ends before the shot: any frame
+                        got = clip_frames(root, doc, s, dur, fr, at=0)      # places the words the same
+                        got["first"] = int(t * fps)
+                    d = {**data, "shot": {**data["shot"], "frames": got}}
+                part = rdir / f"qa-{s['id']}-{k}.json"
+                parts.setdefault((s["id"], vkey), []).append(part)
+                jobs.append({"page": str(LAYOUT), "data": d, "t": t, "qa": str(part)})
+        if jobs:
+            lst = rdir / "qa-list.json"
+            lst.write_text(json.dumps(jobs, ensure_ascii=False), encoding="utf-8")
+            r = subprocess.run(["node", str(RENDER), "--batch", str(lst), "--width", str(W), "--height", str(H)],
+                               capture_output=True, text=True)
+            lst.unlink(missing_ok=True)
+            if r.returncode != 0:
+                sys.exit(f"error: the text was not measured: {r.stderr.strip()[-400:]}")
+            for (sid, vkey), fs in parts.items():
+                moments = [m for f in fs if f.exists() for m in json.loads(f.read_text(encoding="utf-8"))["moments"]]
+                qa_raw(rdir, sid, vkey).write_text(json.dumps({"moments": moments}), encoding="utf-8")
+    finally:
+        for f in [p for fs in parts.values() for p in fs]:
+            f.unlink(missing_ok=True)
+        for f in framed:
+            shutil.rmtree(f, ignore_errors=True)
+    return qa_collect(root, doc)
+
+
+# ---------------------------------------------------------------- the plan: a storyboard to say yes to
+
+PLAN_DIR = "plan"
+SPEAK_CPS = 4.6        # Chinese characters a second the voice reads, about (English: EN_SPEAK_CPS letters)
+EN_SPEAK_CPS = 14
+
+
+def est_seconds(doc: dict, s: dict) -> float:
+    """How long a shot will last, before the voice is made (the made voice decides it later)."""
+    if song_of(doc):
+        t0, t1 = song_spans(doc).get(s["id"], (0.0, float(s.get("duration", 3))))
+        return max(SONG_MIN, t1 - t0)
+    line = spoken(s.get("line", ""))
+    if not line.strip():
+        return float(s.get("duration", 3))
+    if silent(doc):
+        return float(s["duration"]) if s.get("duration") else read_time(doc, line)
+    if s.get("span"):          # the user's recording: its own seconds
+        a, b = s["span"]
+        return max(0.5, float(b) - float(a))
+    n = len(re.sub(r"\W", "", re.sub(r"\*\*", "", line)))
+    return n / (EN_SPEAK_CPS if english(doc) else SPEAK_CPS) + float(s.get("pause_after", doc.get("gap", 0.3)))
+
+
+SET_ZH = {"plain": "空白", "room": "房间", "shop": "商店", "office": "办公室", "lab": "实验室", "city": "城市",
+          "street": "街道", "field": "田野", "sea": "海边", "night": "夜晚", "sunset": "黄昏", "space": "太空", "control": "控制室"}
+LAYOUT_ZH = {"cover": "封面", "photo": "整幅图片", "number": "大数字", "quote": "引语", "split": "左右对照", "headline": "标题",
+             "rank": "排名", "keyword": "关键词", "qa": "问答", "list": "清单", "timeline": "时间线", "lyric": "歌词",
+             "chart": "图表", "compare": "对比", "line": "曲线", "steps": "步骤", "route": "路线图"}
+
+
+def shot_brief(s: dict) -> str:
+    """What the shot shows, in a few words: the writer's `brief`, else read off the shot."""
+    if str(s.get("brief", "")).strip():
+        return str(s["brief"]).strip()
+    texts = [str(s[k]) for k in ("title", "text", "number", "label", "sub", "caption", "quote", "big")
+             if isinstance(s.get(k), (str, int, float)) and str(s.get(k)).strip()]
+    texts += [str(t.get("text")) for t in s.get("tags") or [] if isinstance(t, dict) and t.get("text")]
+    texts += [str(it.get("text") or it.get("label") or it.get("name")) for it in s.get("items") or []
+              if isinstance(it, dict) and (it.get("text") or it.get("label") or it.get("name"))]
+    lay = s.get("layout", "photo")
+    parts = [f"{SET_ZH.get(s.get('set'), '')}场景" if lay == "scene" else LAYOUT_ZH.get(lay, f"版式 {lay}")]
+    if s.get("people"):
+        parts.append(f"{len(s['people'])} 个人物")
+    if s.get("props"):
+        parts.append(f"{len(s['props'])} 个道具图标")
+    if s.get("video"):
+        parts.append("视频素材")
+    elif s.get("image"):
+        parts.append("配图")
+    if texts:
+        parts.append("画面文字 " + "、".join(re.sub(r"\*\*|\|", "", x) for x in texts[:4]))
+    return "；".join(parts)
+
+
+def story_bits(root: Path) -> dict:
+    """The logline and the retell from story.md, when there is one."""
+    f = root / "story.md"
+    if not f.is_file():
+        return {}
+    out = {}
+    for line in f.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\s*\*\*(一句话|一句转述|问题)\*\*\s*[:：]\s*(.+)", line)
+        if m:
+            out[m.group(1)] = m.group(2).strip()
+    return out
+
+
+def mmss(t: float) -> str:
+    return f"{int(t // 60)}:{int(round(t)) % 60:02d}" if t < 3600 else f"{t / 60:.0f} 分钟"
+
+
+def _plan_sound(doc: dict) -> str:
+    v = doc.get("voice") or {}
+    if song_of(doc):
+        return "用户的歌，歌词随唱出现"
+    if v.get("mode") == "recording":
+        return "用户自己的录音"
+    if v.get("off") is True:
+        music = (doc.get("music") or {}).get("credit") or "音乐"
+        return f"没有配音，字幕讲故事；配乐 {music.split(' — ')[0]}"
+    return f"本地配音（{v.get('speaker') or v.get('voice') or '默认音色'}）加字幕"
+
+
+def _sheet_html(doc: dict, title: str, head: list[str], cells: list[dict], page: int, pages: int) -> str:
+    """One page of the storyboard: a header and a grid of shots, each with its time, line and what it shows."""
+    w, h = doc["canvas"]["w"], doc["canvas"]["h"]
+    cols = 4 if w >= h else 6
+    esc = lambda x: (str(x).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))  # noqa: E731
+    items = "\n".join(
+        f'<figure><img src="{esc(c["img"])}" style="aspect-ratio:{w}/{h}"><figcaption>'
+        f'<b>{c["n"]:02d}</b><span class="t">{c["t"]}</span><p class="l">{esc(c["line"]) or "（无台词）"}</p>'
+        f'<p class="b">{esc(c["brief"])}</p></figcaption></figure>' for c in cells)
+    heads = "".join(f"<p>{esc(x)}</p>" for x in head) if page == 1 else ""
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
+body {{ margin:0; padding:36px 40px 44px; width:1680px; box-sizing:border-box; background:#f4f2ee; color:#22242c;
+  font-family:"Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif; }}
+header {{ display:flex; align-items:baseline; gap:18px; border-bottom:2px solid #22242c; padding-bottom:12px; margin-bottom:6px; }}
+h1 {{ font-size:34px; margin:0; font-weight:800; }}
+header span {{ color:#6b6d76; font-size:18px; }}
+.head p {{ margin:6px 0; font-size:19px; line-height:1.5; max-width:1500px; }}
+.grid {{ display:grid; grid-template-columns:repeat({cols},1fr); gap:22px 18px; margin-top:20px; }}
+figure {{ margin:0; }}
+img {{ width:100%; display:block; border-radius:8px; object-fit:cover; box-shadow:0 1px 0 rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.08); }}
+figcaption {{ margin-top:8px; font-size:16px; line-height:1.45; }}
+figcaption b {{ font-size:17px; margin-right:8px; }}
+.t {{ color:#6b6d76; font-variant-numeric:tabular-nums; }}
+.l {{ margin:3px 0 0; font-weight:600; }}
+.b {{ margin:3px 0 0; color:#5d606b; font-size:14.5px; }}
+</style></head><body>
+<header><h1>{esc(title)}</h1><span>创作规划 · 分镜预览{f" · 第 {page}/{pages} 页" if pages > 1 else ""}</span></header>
+<div class="head">{heads}</div>
+<div class="grid">{items}</div>
+</body></html>"""
+
+
+def plan(root: Path, doc: dict) -> dict:
+    """The storyboard to show before making: one still per shot (plan/sNN.jpg), the sheets (plan/storyboard-N.jpg),
+    plan.md, and a decision card (kind "film-plan") in the editor's chat. `vf make` waits for its yes."""
+    import card as CARD
+    need = [k for k, _, _ in picture_slots(doc)]
+    if need:
+        sys.exit(f"error: pick pictures first ({', '.join(need[:8])}{' …' if len(need) > 8 else ''}): "
+                 "vf pictures DIR, then vf pick DIR s01=2 …")
+    pdir = root / PLAN_DIR
+    if pdir.exists():
+        for f in list(pdir.glob("*.jpg")) + list(pdir.glob("*.html")) + list(pdir.glob("*.json")) + list(pdir.glob("*.md")):
+            f.unlink()
+    pdir.mkdir(exist_ok=True)
+    w, h = doc["canvas"]["w"], doc["canvas"]["h"]
+    jobs, framed, cells, t = [], [], [], 0.0
+    try:
+        for n, s in enumerate(doc["shots"], 1):
+            data, at, frames = still_data(root, doc, s, None, pdir)
+            if frames:
+                framed.append(frames)
+            img = pdir / f"{s['id']}.jpg"
+            jobs.append({"page": str(LAYOUT), "data": data, "t": at, "jpg": str(img), "qa": str(pdir / f"{s['id']}.qa.json")})
+            d = est_seconds(doc, s)
+            cells.append({"n": n, "id": s["id"], "img": img.as_uri(), "t": mmss(t), "seconds": round(d, 1),
+                          "line": re.sub(r"\*\*|\|", "", spoken(s.get("line", ""))).strip(), "brief": shot_brief(s)})
+            t += d
+        bits = story_bits(root)
+        req = doc.get("request")
+        title = doc.get("title") or (req if isinstance(req, str) else (req or {}).get("topic")) or root.name
+        head = [f"{k}：{bits[k]}" for k in ("一句话", "一句转述") if bits.get(k)]
+        head.append(f"片长约 {mmss(t)}，{len(cells)} 个镜头，{w}×{h}；{_plan_sound(doc)}。")
+        per = (4 if w >= h else 6) * 5
+        pages = [cells[i:i + per] for i in range(0, len(cells), per)] or [[]]
+        sheets = []
+        for k, chunk in enumerate(pages, 1):
+            html_f = pdir / f"storyboard-{k}.html"
+            html_f.write_text(_sheet_html(doc, title, head, chunk, k, len(pages)), encoding="utf-8")
+            sheets.append(pdir / f"storyboard-{k}.jpg")
+            jobs.append({"page": str(html_f), "jpg": str(sheets[-1]), "width": 1680, "height": 900, "full": True})
+        lst = pdir / "stills.json"
+        lst.write_text(json.dumps(jobs, ensure_ascii=False), encoding="utf-8")
+        for attempt in (1, 2):      # a busy machine can make the browser time out once
+            r = subprocess.run(["node", str(RENDER), "--batch", str(lst), "--width", str(w), "--height", str(h)],
+                               capture_output=True, text=True)
+            if r.returncode == 0:
+                break
+        if r.returncode != 0:
+            sys.exit(f"error: the stills were not drawn: {r.stderr.strip().removeprefix('error: ')[-400:]}")
+    finally:
+        for f in framed:
+            shutil.rmtree(f, ignore_errors=True)
+    for f in list(pdir.glob("*.html")) + [pdir / "stills.json"]:
+        f.unlink(missing_ok=True)
+    qa = {"checked": 0, "flagged": [], "shots": {}, "unmeasured": [], "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    for s in doc["shots"]:      # the text of each still, as a render measures it (QA)
+        f = pdir / f"{s['id']}.qa.json"
+        try:
+            got = qa_findings(doc, s, json.loads(f.read_text(encoding="utf-8")))
+            qa["checked"] += 1
+        except (OSError, ValueError):
+            qa["unmeasured"].append(s["id"])
+            continue
+        finally:
+            f.unlink(missing_ok=True)
+        if got:
+            qa["flagged"].append(s["id"])
+            qa["shots"][s["id"]] = got
+    P.write_json(pdir / QA_FILE, qa)
+    md = [f"# {title} · 创作规划", ""] + [f"- {x}" for x in head] + ["", "| 镜 | 时间 | 台词 | 画面 |", "|---|---|---|---|"]
+    md += [f"| {c['n']:02d} | {c['t']} | {c['line'].replace('|', '/') or '（无台词）'} | {c['brief'].replace('|', '/')} |" for c in cells]
+    (pdir / "plan.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    editable = (doc.get("voice") or {}).get("mode") != "recording" and not song_of(doc)   # their words stay theirs
+    card = {"kind": "film-plan", "planHash": plan_hash(doc), "title": "创作规划", "intro": "开始制作前，先看一眼故事和每个镜头。满意就点「开始制作」。"
+            + ("每个镜头都可以直接改台词、删掉、和下一镜合并，或者给画面留一句话（比如：换一张图，要夜景），改完点「按修改重出规划」；" if editable else "")
+            + "别的要改，点「要改」写下来（比如：结局再反转一次）。",
+            "sections": ([{"id": "story", "type": "text", "title": "故事", "text": "\n".join(head[:-1])}] if len(head) > 1 else [])
+            + [{"id": "facts", "type": "facts", "title": "这条片子",
+                "items": [{"label": "题目", "value": title},
+                          {"label": "片长", "value": f"约 {mmss(t)}，{len(cells)} 个镜头"},
+                          {"label": "画面", "value": f"{w}×{h}"},
+                          {"label": "声音", "value": _plan_sound(doc)},
+                          {"label": "制作", "value": "本机渲染，不花钱；确认后开始，需要几分钟到十几分钟"}]},
+               {"id": "board", "type": "storyboard", "title": "分镜预览", "edit": editable,
+                "items": [{"id": c["id"], "image": str(Path(PLAN_DIR) / f"{c['id']}.jpg"),
+                           "label": f"{c['n']:02d} · {c['t']}", "text": c["line"], "brief": c["brief"]} for c in cells]}],
+            "actions": [{"id": "confirm", "label": "开始制作", "primary": True}]
+            + ([{"id": "replan", "label": "按修改重出规划", "edits": True}] if editable else [])
+            + [{"id": "change", "label": "要改", "note": True}]}
+    try:
+        made = CARD.new(root, card)
+    except CARD.CardError as e:
+        sys.exit(f"error: {e}")
+    return {"card": made["id"], "sheets": [str(x) for x in sheets], "plan": str(pdir / "plan.md"),
+            "shots": len(cells), "seconds": round(t, 1), "qa": qa}
+
+
+def plan_hash(doc: dict) -> str:
+    """What the user says yes to: the shots and their lines, in order (a changed line needs a new yes)."""
+    rows = [[s.get("id"), re.sub(r"\s+", "", spoken(s.get("line", "")))] for s in doc.get("shots", [])]
+    return hashlib.sha1(json.dumps(rows, ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
+
+
+def plan_state(root: Path, doc: dict | None = None) -> str:
+    """The newest plan card's state: none, open, confirmed, changes; with the doc, also stale (confirmed, but the
+    shots or lines changed since: an old yes does not start a new film)."""
+    import card as CARD
+    cards = [c for c in CARD.all_cards(root) if c.get("kind") == "film-plan" and c.get("status") != "superseded"]
+    if not cards:
+        return "none"
+    st = cards[-1]["status"]
+    if st == "confirmed" and doc is not None and cards[-1].get("planHash") not in (None, plan_hash(doc)):
+        return "stale"
+    return st
+
+
+# ---------------------------------------------------------------- the user's edits on the plan card
+# On the plan card the user can change a shot's line, delete a shot, merge it with the next and leave a note for its
+# picture. They come back in the decision ("edits"); apply-plan writes the lines, deletions and merges into
+# explainer.json (a merge joins the lines and keeps the first shot's picture and layout) and leaves each picture note
+# on its shot as `picture_note` for the agent; the next `vf plan` makes a new card. A start with edits on the card
+# does not start the old plan (card.py holds it as a change).
+
+def pending_edits(root: Path) -> dict | None:
+    """The newest plan card when the user's edits on it are not in explainer.json yet."""
+    import card as CARD
+    cards = [c for c in CARD.all_cards(root) if c.get("kind") == "film-plan" and c.get("status") != "superseded"]
+    c = cards[-1] if cards else None
+    return c if c and (c.get("decision") or {}).get("edits") and not c.get("applied") else None
+
+
+def join_lines(a: str, b: str, en: bool = False) -> str:
+    a, b = str(a or "").rstrip(), str(b or "").strip()
+    if not a or not b:
+        return a or b
+    if en:
+        return f"{a} {b}"
+    return a + b if a[-1] in "，。！？；：、…,.!?;:—”’」』）)" else f"{a}，{b}"
+
+
+def apply_plan(root: Path, doc: dict, cid: str | None = None, force: bool = False) -> None:
+    import card as CARD
+    cards = [c for c in CARD.all_cards(root) if c.get("kind") == "film-plan"]
+    card = next((c for c in cards if c["id"] == cid), None) if cid else next((c for c in reversed(cards) if c.get("decision")), None)
+    if not card:
+        sys.exit(f"error: no plan card {cid}" if cid else "error: no plan card the user has answered")
+    d = card.get("decision") or {}
+    edits = d.get("edits") or []
+    if not d:
+        sys.exit(f"error: card {card['id']} still waits for the user")
+    if not edits:
+        sys.exit(f"error: card {card['id']} has no edits on its shots" + (f" (the user's note: {d['note']})" if d.get("note") else ""))
+    if card.get("applied") and not force:
+        sys.exit(f"error: the edits of card {card['id']} are in explainer.json already ({card['applied'].get('at')}); "
+                 "run vf plan DIR for a new card")
+    if card.get("planHash") and card["planHash"] != plan_hash(doc) and not force:
+        sys.exit(f"error: the shots or lines changed after card {card['id']} was made; its edits may no longer fit. Look at "
+                 f"them (card.py show DIR {card['id']}) and make them by hand, or --force")
+    shots, en = doc["shots"], english(doc)
+    ids = [s["id"] for s in shots]
+    if missing := [e["id"] for e in edits if e["id"] not in ids]:
+        sys.exit(f"error: no shot {', '.join(missing)} in explainer.json any more")
+    E = {e["id"]: e for e in edits}
+    done = []
+    for s in shots:                        # the lines first, so a merge joins the new words
+        e = E.get(s["id"]) or {}
+        if "line" in e and not e.get("drop"):
+            s["line"] = e["line"]
+            if isinstance(s.get("show"), dict):
+                said = re.sub(r"\*\*", "", spoken(s["line"]))
+                s["show"] = {k: v for k, v in s["show"].items() if k in said}
+                if not s["show"]:
+                    s.pop("show")
+            done.append(f"{s['id']}: line → {e['line']}")
+    out, into, i = [], {}, 0
+    while i < len(shots):
+        s = shots[i]
+        if (E.get(s["id"]) or {}).get("drop"):
+            done.append(f"{s['id']}: deleted")
+            i += 1
+            continue
+        j = i
+        while (E.get(shots[j]["id"]) or {}).get("merge") and j + 1 < len(shots) and not (E.get(shots[j + 1]["id"]) or {}).get("drop"):
+            nxt = shots[j + 1]
+            s["line"] = join_lines(s.get("line", ""), nxt.get("line", ""), en)
+            if s.get("duration") and nxt.get("duration"):
+                s["duration"] = round(float(s["duration"]) + float(nxt["duration"]), 2)
+            if "pause_after" in nxt:
+                s["pause_after"] = nxt["pause_after"]
+            else:
+                s.pop("pause_after", None)
+            if isinstance(nxt.get("show"), dict):
+                s["show"] = {**(s.get("show") or {}), **nxt["show"]}
+            into[nxt["id"]] = s["id"]
+            done.append(f"{s['id']}+{nxt['id']}: merged into {s['id']} (its picture and layout)")
+            j += 1
+        out.append(s)
+        i = j + 1
+    notes = []
+    for e in edits:
+        if e.get("picture") and not e.get("drop"):
+            s = next(x for x in out if x["id"] == into.get(e["id"], e["id"]))
+            s["picture_note"] = join_lines(s.get("picture_note", ""), e["picture"], en) if s.get("picture_note") else e["picture"]
+            s.pop("review", None)
+            notes.append(f"{s['id']}: {e['picture']}")
+    if not out:
+        sys.exit("error: the edits delete every shot; nothing written")
+    before = len(shots)
+    doc["shots"] = out
+    refresh_credits(doc)
+    save(root, doc)
+    card["applied"] = {"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "shots": [before, len(out)], "hash": plan_hash(doc)}
+    CARD.save(root, card)
+    print(f"card {card['id']}: {len(done)} changes written into explainer.json ({before} → {len(out)} shots)")
+    for x in done:
+        print(f"  {x}")
+    if notes:
+        print("picture notes (on the shots as picture_note): find what the user asked for, by searching again "
+              "(set `search`, vf pictures DIR --only …, vf pick, vf review) or by changing what the shot draws, then "
+              "delete its picture_note:")
+        for x in notes:
+            print(f"  {x}")
+    print("next: give the changed and merged shots a fitting `brief` (and title or layout if the words changed), "
+          "explainer.py check DIR, then vf plan DIR for a new card; make nothing before the user's yes on it")
+
+
+def plan_problems(root: Path, doc: dict) -> list[str]:
+    """What stops a plan card besides check(): the user's unapplied edits, the skill's own checks, picked pictures
+    without a verdict, picture notes not dealt with."""
+    probs = []
+    if c := pending_edits(root):
+        probs.append(f"the user's edits on plan card {c['id']} are not in explainer.json yet: vf apply-plan DIR {c['id']}")
+    probs += skill_problems(root, doc)
+    if left := unreviewed(doc):
+        probs.append(f"{len(left)} picked pictures have no verdict ({', '.join(left[:10])}{' …' if len(left) > 10 else ''}): "
+                     f"look at each in its shot (explainer.py still DIR sNN), then vf review DIR KEY=VERDICT … ({REVIEW_HOW})")
+    notes = [f"{s['id']} ({s['picture_note']})" for s in doc.get("shots") or [] if str(s.get("picture_note", "")).strip()]
+    if notes:
+        probs.append("the user asked for other pictures on the plan: " + "; ".join(notes[:8])
+                     + ": pick one that fits (vf pick clears the note) or change what the shot draws and delete its picture_note")
+    return probs
 
 
 # ---------------------------------------------------------------- subtitles and project.json
@@ -2382,6 +3249,9 @@ def write_project(root: Path, doc: dict, rendered: dict, jobs: int = 3) -> Path:
     out = root / "project.json"
     with P.project_lock(root):
         old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
+        if old and old.get("live"):     # the film while it was made (Live): nothing of it is kept
+            old = None if old["live"].get("fresh") else {**{k: v for k, v in old.items() if k != "live"}, "media": {},
+                                                         "tracks": {"main": {"elements": []}, "overlay": [], "audio": []}}
         if old:
             # keep what the user added or rewrote
             o_sub = {e["id"]: e for tr in old["tracks"].get("overlay", []) for e in tr.get("elements", []) if e.get("auto") in ("subtitle", "layer")}
@@ -2464,6 +3334,16 @@ def prune_renders(root: Path) -> int:
     for f in (root / "render").glob("*.frames"):     # a clip's frames, left by a build that stopped
         if f.is_dir() and f.stat().st_mtime < old:
             shutil.rmtree(f, ignore_errors=True)
+    drawn = set()       # the text measured for drawings no finished shot uses any more (QA)
+    for j in (root / "render").glob("*.json"):
+        if re.fullmatch(r"[\w-]+-[0-9a-f]{12}\.json", j.name):
+            try:
+                drawn.add(f"{j.name.rsplit('-', 1)[0]}-{json.loads(j.read_text(encoding='utf-8')).get('_pictures')}")
+            except (OSError, ValueError):
+                pass
+    for f in (root / "render").glob("*.qa.json"):
+        if f.name[:-len(".qa.json")] not in drawn and f.stat().st_mtime < old:
+            f.unlink(missing_ok=True)
     return gone
 
 
@@ -2607,9 +3487,110 @@ def pick(root: Path, doc: dict, picks: list[str]) -> None:
             obj.pop("video", None)
         obj["image"] = str(dest.relative_to(root))
         obj["source"] = {"page": item.get("page"), "license": item.get("license"), "credit": item["credit"]["text"]}
-        print(f"{key} ← {src.name}  ({item['credit']['text']})")
+        print(f"{key} ← {src.name}  ({item['credit']['text']})" + ("  (needs its verdict: vf review)" if item.get("page") else ""))
+    for key, shot in [(k, slots[k][1]) for k, _ in chosen] + [(g[0], g[2]) for g in mine]:
+        if "." not in key and shot.pop("picture_note", None):     # the user's note on the plan asked for this one
+            print(f"  {key}: the user's picture note is answered")
     refresh_credits(doc)
     save(root, doc)
+
+
+# ---------------------------------------------------------------- the review of each picked picture
+# A picture picked from a search is looked at before the plan, at full size in its shot (`explainer.py still`), and
+# gets a verdict: ok; cut:X,Y[,Z] (right picture, framed on X,Y, shares of it, zoomed Z times: sets `focus` and
+# `zoom`); alt:N (candidate N of the same search instead; it then needs its own verdict); search:WORDS (none fits:
+# the slot searches again with these words). The verdict holds for that picture (its source page): a new pick needs a
+# new one. `vf plan` waits while a picked picture has none; the user's own pictures need none.
+
+REVIEW_HOW = "ok | cut:X,Y[,ZOOM] | alt:N | search:WORDS"
+
+
+def searched_picks(doc: dict) -> list[tuple[str, dict]]:
+    """(key, object) of every picture picked from a search: the ones that need a look."""
+    return [(k, o) for k, o, _s in picture_slots(doc, all_=True)
+            if o.get("image") and (o.get("source") or {}).get("page") and (o.get("source") or {}).get("license") != OWN]
+
+
+def reviewed(obj: dict) -> bool:
+    r = obj.get("review") or {}
+    return r.get("verdict") in ("ok", "cut") and r.get("page") == (obj.get("source") or {}).get("page")
+
+
+def unreviewed(doc: dict) -> list[str]:
+    return [k for k, o in searched_picks(doc) if not reviewed(o)]
+
+
+def review(root: Path, doc: dict, verdicts: list[str]) -> None:
+    """Record a verdict per picked picture (see above); with none, list the picks and their verdicts."""
+    picks = dict(searched_picks(doc))
+    if not verdicts:
+        if not picks:
+            print("no pictures picked from a search: nothing to review")
+        for k, o in picks.items():
+            r = o.get("review") or {}
+            print(f"{k:7} {o['image']:28} {r.get('verdict') if reviewed(o) else 'needs a verdict'}")
+        if unreviewed(doc):
+            print(f"look at each one in its shot (explainer.py still DIR sNN), then: vf review DIR KEY=VERDICT … ({REVIEW_HOW})")
+        return
+    bad, plan_, alts = [], [], []
+    for v in verdicts:
+        key, _, what = v.partition("=")
+        kind, _, arg = what.partition(":")
+        if key not in picks:
+            bad.append(f"{v!r}: {key} is not a picture picked from a search ({', '.join(picks) or 'none'})")
+        elif kind == "ok" and not arg:
+            plan_.append((key, "ok", None))
+        elif kind == "cut":
+            nums = [x.strip() for x in arg.split(",") if x.strip()]
+            try:
+                f = [float(x) for x in nums]
+            except ValueError:
+                f = []
+            if len(f) not in (2, 3) or not all(0 <= x <= 1 for x in f[:2]) or len(f) == 3 and not 1 <= f[2] <= 4:
+                bad.append(f"{v!r}: cut:X,Y[,ZOOM] — where the subject is (shares of the picture, 0–1; 0,0 its top left) "
+                           "and how much closer (1–4)")
+            elif len(f) == 3 and "." in key:
+                bad.append(f"{v!r}: an item's picture takes cut:X,Y (a zoom is for a shot's own picture)")
+            else:
+                plan_.append((key, "cut", f))
+        elif kind == "alt" and arg.isdigit():
+            alts.append(f"{key}={arg}")
+            plan_.append((key, "alt", int(arg)))
+        elif kind == "search" and arg.strip():
+            plan_.append((key, "search", arg.strip()))
+        else:
+            bad.append(f"{v!r}: give KEY={REVIEW_HOW.replace(' | ', ' or KEY=')}")
+    if bad:
+        sys.exit("error: nothing recorded:\n  " + "\n  ".join(bad))
+    if alts:     # pick checks them all first and changes nothing when one is wrong
+        pick(root, doc, alts)
+        picks = dict(searched_picks(doc))
+    stamp = time.strftime("%Y-%m-%dT%H:%M:%S")
+    for key, kind, arg in plan_:
+        o = picks[key]
+        page = (o.get("source") or {}).get("page")
+        if kind in ("ok", "cut"):
+            if kind == "cut":
+                o["focus"] = [round(arg[0], 3), round(arg[1], 3)]
+                if len(arg) == 3:
+                    o["zoom"] = round(arg[2], 2)
+            o["review"] = {"verdict": kind, "page": page, "at": stamp}
+            print(f"{key}: {kind}" + (f" (focus {o['focus']}{', zoom ' + str(o['zoom']) if len(arg) == 3 else ''})" if kind == "cut" else ""))
+        elif kind == "alt":
+            o.pop("review", None)
+            print(f"{key}: now candidate {arg}; look at it in its shot and give it a verdict")
+        else:
+            for k in ("image", "video", "video_start", "source", "focus", "zoom"):
+                o.pop(k, None)
+            o["search"] = arg
+            o["review"] = {"verdict": "search", "page": page, "words": arg, "at": stamp}
+            print(f"{key}: searches again for {arg!r}: vf pictures DIR --only {key}, then pick and review it")
+    refresh_credits(doc)
+    save(root, doc)
+    left = unreviewed(doc)
+    need = [k for k, _, _ in picture_slots(doc)]
+    print(f"{len(picks) - len(left)} of {len(picks)} picked pictures have their verdict"
+          + (f"; still to look at: {', '.join(left)}" if left else "") + (f"; to search again: {', '.join(need)}" if need else ""))
 
 
 # ---------------------------------------------------------------- the user's own pictures and clips
@@ -3145,6 +4126,16 @@ def wants_story(doc: dict, tpl: dict | None = None) -> bool:
     return "topic" in (((tpl or {}).get("input") or {}).get("accepts") or ["topic"])
 
 
+def wants_plan(doc: dict) -> bool:
+    """A film is planned (vf plan) and the user says yes before it is made; not one cut from the user's own
+    filmed clips (shoot-along: its shooting card was the plan)."""
+    try:
+        tpl = load_skill(doc["template"]) if doc.get("template") else None
+    except SystemExit:
+        tpl = None
+    return "clips" not in (((tpl or {}).get("input") or {}).get("accepts") or [])
+
+
 def new(root: Path, script: Path | None, size: str | None, speaker: str | None, skill: str | None = None,
         topic: str | None = None, ratio: str | None = None, title: str | None = None, recording: Path | None = None,
         media: list[Path] | None = None, lang: str | None = None) -> None:
@@ -3300,7 +4291,7 @@ def main():
     a = sub.add_parser("pick"); a.add_argument("project_dir"); a.add_argument("picks", nargs="+")
     a = sub.add_parser("music"); a.add_argument("project_dir"); a.add_argument("query", nargs="?")
     a.add_argument("--n", type=int, default=6); a.add_argument("--pick", type=int)
-    for c in ("check", "voice", "render", "build", "still"):
+    for c in ("check", "voice", "render", "build", "still", "plan"):
         b = sub.add_parser(c); b.add_argument("project_dir")
         if c in ("voice", "build"):
             b.add_argument("--via")
@@ -3308,6 +4299,12 @@ def main():
             b.add_argument("--only"); b.add_argument("--jobs", type=int, default=2)
         if c == "still":
             b.add_argument("shot"); b.add_argument("--at", type=float)
+    a = sub.add_parser("qa", help="measure the text of the shots drawn before the check (render/qa.json)")
+    a.add_argument("project_dir"); a.add_argument("--only", help="measure these shots again")
+    a = sub.add_parser("apply-plan", help="write the user's edits on the plan card into explainer.json")
+    a.add_argument("project_dir"); a.add_argument("card", nargs="?"); a.add_argument("--force", action="store_true")
+    a = sub.add_parser("review", help="a verdict per picked picture: s03=ok s05=alt:2 s07=search:WORDS s09=cut:0.3,0.4")
+    a.add_argument("project_dir"); a.add_argument("verdicts", nargs="*")
     args = p.parse_args()
     if args.cmd in ("skills", "templates"):
         for t in K.all_skills():
@@ -3352,13 +4349,44 @@ def main():
     if args.cmd == "still":
         print(still(root, doc, args.shot, args.at))
         return
+    if args.cmd == "qa":
+        print(qa_summary(qa_measure(root, doc, set(args.only.split(",")) if args.only else None)))
+        return
+    if args.cmd == "apply-plan":
+        apply_plan(root, doc, args.card, args.force)
+        return
+    if args.cmd == "review":
+        review(root, doc, args.verdicts)
+        return
     probs = check(root, doc)
     if args.cmd == "voice":      # the voice needs only the lines
         probs = [p for p in probs if p in ("no shots", "every shot needs a unique id") or "no line" in p]
+    if args.cmd == "check":      # the skill's own checks (skill.json "checks") too: vf plan refuses on them
+        probs += skill_problems(root, doc)
+    if args.cmd == "plan":       # no card while the skill's checks fail, a picked picture has no verdict, or the
+        probs += plan_problems(root, doc)       # user's edits on the last card are not in yet
     if probs:
         sys.exit("error:\n  " + "\n  ".join(probs))
+    if args.cmd == "plan":
+        r = plan(root, doc)
+        print(f"plan: {r['shots']} shots, about {mmss(r['seconds'])}; card {r['card']} is in the editor's chat")
+        if r["qa"]["flagged"]:
+            print(qa_summary(r["qa"], f"{PLAN_DIR}/{QA_FILE}", "plan again (vf plan DIR); the stills of {ids} show them"))
+        bare = [s["id"] for s in doc["shots"] if not str(s.get("brief", "")).strip()]
+        if bare:
+            print(f"note: {len(bare)} shots have no `brief`, so the plan reads what they show off the shot; give each shot "
+                  "a `brief` (one plain sentence in the user's language: what is on screen and what happens) and plan again")
+        print("  storyboard: " + "  ".join(r["sheets"]))
+        print(f"  shot list: {r['plan']}")
+        print("Show the user the storyboard (the sheets, or the card in the editor) and end your turn. On their yes "
+              f"(the card's 开始制作, or yes in words: card.py decide {root} {r['card']} --action confirm --note '…'), "
+              "run vf make. On 要改: change explainer.json and run plan again.")
+        return
     if args.cmd == "check":
         print(f"{len(doc['shots'])} shots, fine")
+        for p in plan_problems(root, doc):
+            if not p.startswith("skill "):
+                print(f"note: before the plan: {p}")
         if not (root / "story.md").is_file() and wants_story(doc):
             print(f"note: no story.md: a script you write starts as a story outline ({HERE.parent / 'references' / 'story.md'}); "
                   "write it, run its ten checks on the lines, and rewrite what fails")

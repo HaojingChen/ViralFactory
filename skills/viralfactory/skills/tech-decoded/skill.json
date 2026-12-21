@@ -22,6 +22,18 @@
   "9:16",
   "16:9"
  ],
+ "checks": {
+  "shots": [
+   7,
+   13
+  ],
+  "line_chars": [
+   10,
+   36
+  ],
+  "story": true,
+  "brief": true
+ },
  "minute": {
   "minutes": [
    4,

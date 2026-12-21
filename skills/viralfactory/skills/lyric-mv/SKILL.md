@@ -22,7 +22,12 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    "Lyric videos"): its key words (`**…**`), `form`, `label`, picture, clip or backdrop.
 4. Check it: `python3 <viralfactory>/scripts/explainer.py check DIR`, and look at a few shots:
    `python3 <viralfactory>/scripts/explainer.py still DIR s05 --at 3` (a JPG in `DIR/render/`).
-5. Make it: `vf make DIR` → `DIR/final.mp4` (render, the song, export; a few minutes).
+5. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
+   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/` and a 创作规划 card
+   in the editor's chat. Show the user the storyboard (outside the editor, the sheets' paths) and end your
+   turn: make nothing before their yes (the card's 开始制作, or yes in words, recorded with `card.py decide`).
+   On 要改, change what they asked and plan again.
+6. Make it: `vf make DIR` → `DIR/final.mp4` (render, the song, export; a few minutes).
    `vf open DIR` is the editor: preview, change any shot, chat, export again.
 
 Nothing costs money; only picture searches leave the machine, never the song. Show the user the film and the

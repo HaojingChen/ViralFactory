@@ -463,3 +463,16 @@ dialog.play video { max-height: 86vh; }
 .mine-x { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; font-size: 15px; line-height: 22px; cursor: pointer; }
 .mine-x:hover, .mine-x:focus-visible { background: var(--rec); }
 @media (prefers-reduced-motion: reduce) { .mine-item.wait::after { animation: none; } }
+
+/* 你定，直接做: a switch on the make form (gallery.js renderMake) */
+.handoff { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: var(--r-ctl); background: var(--panel); cursor: pointer; }
+.handoff-sw { position: relative; flex: none; width: 38px; height: 22px; margin-top: 2px; border-radius: 999px; background: var(--rule); transition: background .15s; }
+.handoff-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .15s; }
+.handoff input:checked + .handoff-sw { background: var(--ink); }
+.handoff input:checked + .handoff-sw::after { transform: translateX(16px); }
+.handoff input:focus-visible + .handoff-sw { outline: 3px solid var(--ink); outline-offset: 2px; }
+.handoff:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.handoff-say { display: grid; gap: 2px; }
+.handoff-say b { font-weight: 600; font-size: 15px; }
+.handoff-say small { color: var(--ink-3); font-size: 12.5px; line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) { .handoff-sw, .handoff-sw::after { transition: none; } }

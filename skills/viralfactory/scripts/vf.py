@@ -28,9 +28,21 @@ that makes that kind of video, to keep or to give to someone else).
   vf.py pictures DIR [--n 6] [--only s03,s05.2] [--provider auto|pexels|wikimedia] [--videos]
   vf.py pick DIR s01=3 s05.2=1 s07=mine:2   search and choose pictures (explainer.py pictures / pick);
                                             mine:N is the user's own picture or clip N (mine:N@S: from S s)
+  vf.py review DIR s03=ok s05=cut:0.3,0.4 s07=alt:2 s09=search:"night city"
+                                            a verdict on every picked picture, after looking at its shot;
+                                            plan waits for them (alone: the picks and their verdicts)
   vf.py music DIR QUERY [--n 6]             music under a free licence; then vf.py music DIR --pick N
-  vf.py make DIR [--jobs 3] [--only s02,s05] [--no-export]
+  vf.py plan DIR                            the creation plan to show the user before making: a still of
+                                            every shot (DIR/plan/), storyboard sheets, plan.md, and a card
+                                            in the editor's chat; make waits for the user's yes on it.
+                                            It waits itself for the skill's checks and the picture verdicts
+  vf.py apply-plan DIR [CARD] [--force]     the user's edits on the plan card (lines, deleted and merged
+                                            shots, picture notes) into explainer.json; then plan again
+  vf.py make DIR [--jobs 3] [--only s02,s05] [--no-export] [--yes]
                                             check, voice, render, write project.json, export final.mp4
+                                            (needs the plan confirmed; --yes: the user asked to skip it);
+                                            prints the text found cut, covered or out of frame (render/qa.json)
+  vf.py qa DIR [--only s02,s05]             measure the text of shots drawn before that check
   vf.py status DIR [--json]                 where a project stands and what is missing
   vf.py open DIR [--port 8770]              the editor for one project (preview, change shots, chat)
 
@@ -152,7 +164,8 @@ def status(root: Path) -> dict:
         st["credits"] = X.credits(doc)  # for the post's description
         try:
             proj = json.loads((root / "project.json").read_text(encoding="utf-8"))
-            st["built_shots"] = len(proj["tracks"]["main"]["elements"])
+            # while it is made, the timeline holds every shot (the plan's stills first): only the finished count
+            st["built_shots"] = proj["live"]["done"] if proj.get("live") else len(proj["tracks"]["main"]["elements"])
         except (OSError, ValueError, KeyError):
             st["built_shots"] = 0
         if not shots:
@@ -160,11 +173,41 @@ def status(root: Path) -> dict:
         elif st["need_pictures"]:
             st["state"], st["next"] = "writing", f"vf.py pictures {root} then vf.py pick"
         elif st["problems"]:
-            st["state"], st["next"] = "writing", "fix the problems listed, then vf.py make"
+            st["state"], st["next"] = "writing", "fix the problems listed, then vf.py plan"
         elif st["built_shots"] < len(shots):
-            st["state"], st["next"] = "ready to make", f"vf.py make {root}"
+            st["plan"] = X.plan_state(root, doc) if X.wants_plan(doc) else "not needed"
+            if st["plan"] not in ("confirmed", "not needed", "open"):
+                # what vf plan refuses on: the user's edits not in yet, the skill's checks, pictures without a verdict
+                st["before_plan"] = X.plan_problems(root, doc)
+            if X.pending_edits(root):
+                st["state"], st["next"] = "writing", (f"the user edited shots on the plan card: vf.py apply-plan {root}, then "
+                                                      f"vf.py plan {root} again")
+            elif st.get("before_plan"):
+                st["state"], st["next"] = "writing", f"fix what stops the plan (listed under before plan), then vf.py plan {root}"
+            elif st["plan"] in ("confirmed", "not needed"):
+                st["state"], st["next"] = "ready to make", f"vf.py make {root}"
+            elif st["plan"] == "open":
+                st["state"], st["next"] = "waiting for the user", "the plan card waits for the user's yes; then vf.py make"
+            elif st["plan"] == "changes":
+                st["state"], st["next"] = "writing", f"change what the user asked on the plan card, then vf.py plan {root} again"
+            elif st["plan"] == "stale":
+                st["state"], st["next"] = "writing", f"the lines changed after the user's yes: vf.py plan {root} again"
+            else:
+                st["state"], st["next"] = "ready to plan", f"vf.py plan {root}, show the user the storyboard, wait for their yes"
         else:
             st["state"], st["next"] = "made", f"vf.py open {root} to look and change"
+            if X.pending_edits(root):     # the user edited the plan card after the film was made
+                st["state"], st["next"] = "writing", (f"the user edited shots on the plan card: vf.py apply-plan {root}, then "
+                                                      f"vf.py plan {root} again")
+        try:    # the text of every shot as the render measured it (explainer.py QA)
+            qa = json.loads((root / "render" / X.QA_FILE).read_text(encoding="utf-8"))
+            st["qa"] = {"flagged": qa.get("flagged") or [], "unmeasured": qa.get("unmeasured") or [],
+                        "shots": {k: [f["what"] for f in v] for k, v in (qa.get("shots") or {}).items()}}
+            if st["qa"]["flagged"] and st["state"] == "made":
+                st["next"] = (f"fix the text the check flagged (shorter words or another layout), then vf.py make {root} --only "
+                              f"{','.join(st['qa']['flagged'])}; look at those shots before handing the film over")
+        except (OSError, ValueError):
+            pass
     elif (root / "viralfactory.json").is_file() or (root / "shots.json").is_file():
         st.update(type="recast", state="recast project",
                   next="follow the recast stages in types/recast/README.md (plan, confirm, generate, assemble)")
@@ -219,10 +262,18 @@ def main() -> None:
     a.add_argument("--only"); a.add_argument("--provider", default="auto")
     a.add_argument("--videos", action="store_true", help="moving clips for a shot's own picture")
     a = sub.add_parser("pick"); a.add_argument("dir"); a.add_argument("picks", nargs="+")
+    a = sub.add_parser("review", help="a verdict per picked picture: s03=ok s05=alt:2 s07=search:WORDS s09=cut:0.3,0.4")
+    a.add_argument("dir"); a.add_argument("verdicts", nargs="*")
+    a = sub.add_parser("apply-plan", help="the user's edits on the plan card into explainer.json")
+    a.add_argument("dir"); a.add_argument("card", nargs="?"); a.add_argument("--force", action="store_true")
+    a = sub.add_parser("qa", help="measure the text of shots drawn before the check (render/qa.json)")
+    a.add_argument("dir"); a.add_argument("--only")
     a = sub.add_parser("music"); a.add_argument("dir"); a.add_argument("query", nargs="?")
     a.add_argument("--n", default="6"); a.add_argument("--pick")
+    sub.add_parser("plan", help="the storyboard to show the user before making: a still per shot, the sheets, a card").add_argument("dir")
     a = sub.add_parser("make"); a.add_argument("dir"); a.add_argument("--jobs", default="3")
     a.add_argument("--only"); a.add_argument("--no-export", action="store_true")
+    a.add_argument("--yes", action="store_true", help="make without a confirmed plan: only when the user asked to skip it (你定 / 不用问我 / 直接做)")
     a = sub.add_parser("status"); a.add_argument("dir"); a.add_argument("--json", action="store_true")
     a = sub.add_parser("open"); a.add_argument("dir"); a.add_argument("--port", default="8770")
     a = sub.add_parser("studio"); a.add_argument("studio", nargs="?", help="default: the last studio served, else ~/.viralfactory/studio")
@@ -378,7 +429,29 @@ def main() -> None:
     if args.cmd == "music":
         sys.exit(run("explainer.py", "music", str(root), *([args.query] if args.query else []), "--n", args.n,
                      *(["--pick", args.pick] if args.pick else [])))
+    if args.cmd == "review":
+        sys.exit(run("explainer.py", "review", str(root), *args.verdicts))
+    if args.cmd == "apply-plan":
+        sys.exit(run("explainer.py", "apply-plan", str(root), *([args.card] if args.card else []), *(["--force"] if args.force else [])))
+    if args.cmd == "qa":
+        sys.exit(run("explainer.py", "qa", str(root), *(["--only", args.only] if args.only else [])))
+    if args.cmd == "plan":
+        sys.exit(run("explainer.py", "plan", str(root)))
     if args.cmd == "make":
+        if (root / "explainer.json").is_file() and not (args.yes or args.only or (root / "final.mp4").is_file()) \
+                and X.wants_plan(X.load(root)):
+            st = X.plan_state(root, X.load(root))
+            if st != "confirmed":
+                sys.exit({"none": f"error: no plan yet. Run `vf.py plan {root}`, show the user the storyboard and wait for "
+                                  "their yes (`--yes` only if the user asked to skip the plan)",
+                          "open": "error: the plan is waiting for the user's yes (the card in the editor, or yes in words: "
+                                  "card.py decide DIR ID --action confirm)",
+                          "changes": (f"error: the user edited shots on the plan card: `vf.py apply-plan {root}`, then `vf.py plan "
+                                      f"{root}` again and wait for a new yes") if X.pending_edits(root) else
+                                     f"error: the user asked for changes on the plan: make them, then `vf.py plan {root}` again",
+                          "stale": f"error: the shots or lines changed after the user's yes: `vf.py plan {root}` again and wait "
+                                   "for a new yes"}
+                         .get(st, f"error: the plan is {st}"))
         vo = (json.loads((root / "explainer.json").read_text(encoding="utf-8")).get("voice") or {}) if (root / "explainer.json").exists() else {}
         recorded = vo.get("mode") == "recording" or vo.get("off") is True     # the user's own voice, or none at all
         if not recorded and not (os.environ.get("VF_TTS_PYTHON") or os.environ.get("VF_TTS_CMD") or V.default_tts_python().is_file()):
@@ -386,6 +459,11 @@ def main() -> None:
         rc = run("explainer.py", "build", str(root), "--jobs", args.jobs, *(["--only", args.only] if args.only else []))
         if rc == 0 and not args.no_export:
             rc = run("project.py", "export", str(root), "-o", str(root / "final.mp4"))
+        if rc == 0 and (root / "render" / X.QA_FILE).is_file():
+            try:     # the words on screen, as the render measured them: what to fix before handing over
+                print(X.qa_summary(json.loads((root / "render" / X.QA_FILE).read_text(encoding="utf-8"))).replace("DIR", str(root)))
+            except (OSError, ValueError, KeyError):
+                pass
         if rc == 0:
             print(where_to_edit(root))
         sys.exit(rc)
@@ -400,6 +478,12 @@ def main() -> None:
         for k in ("need_pictures", "problems"):
             if st.get(k):
                 print(f"  {k.replace('_', ' ')}: {', '.join(st[k])}")
+        if st.get("before_plan"):
+            print("  before plan:\n    " + "\n    ".join(st["before_plan"]))
+        if (st.get("qa") or {}).get("flagged"):
+            print(f"  text to fix ({len(st['qa']['flagged'])} shots, render/qa.json):")
+            for sid in st["qa"]["flagged"]:
+                print(f"    {sid}: " + "; ".join(st["qa"]["shots"].get(sid, [])[:3]))
         if st.get("mine"):
             left = st["mine_unused"]
             print(f"  the user's pictures and clips: {st['mine']}" + (f"; not in a shot yet: {', '.join(map(str, left))}"

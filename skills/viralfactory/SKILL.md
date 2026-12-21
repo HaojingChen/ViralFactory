@@ -42,6 +42,27 @@ a folder of the user's only when they name one, and then point them to `vf.py op
 ends) and run its ten checks before writing the lines: a hit is watched for its story, a list of true facts is not.
 The user's own script, recording, lyrics or clips stay as they gave them.
 
+**Show the plan before making.** When the lines and pictures are set, give each shot a `brief` and run
+`vf.py plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/` and a 创作规划 card (the story, the
+length, the sound, every shot with its line and what it shows). Show it to the user and end your turn; make the
+film only after their yes. From the yes on, the editor holds the whole film as the plan's stills and replaces each
+shot as it is made: tell the user they can watch it fill in. `vf.py make` refuses until the plan is confirmed, and again when the lines changed
+after it (plan again). When the user hands it all over (你定、不用问我、直接做), do not wait: `vf.py make --yes`,
+then tell them what you decided. A film cut from the user's own filmed clips needs no plan: its shooting card was one.
+
+**What the plan checks, and the user's edits.** `vf.py plan` shows no card while something is open, and says what:
+the skill's own checks (how many shots, how long a line, story.md, a `brief` on every shot: skill.json `checks`),
+and a verdict for every picture picked from a search (look at each pick in its shot, then `vf.py review DIR s01=ok
+s03=cut:0.4,0.3 s05=alt:2 s07=search:"night city"`). On the card the user can change a line, delete a shot, merge
+it with the next or ask for another picture, and send 「按修改重出规划」: run `vf.py apply-plan DIR` (it writes the
+lines, deletes and merges into explainer.json and leaves each picture request on its shot as `picture_note`),
+fix the briefs and pictures of those shots, and `vf.py plan DIR` again for a new card.
+
+**Check the words on screen after making.** Making measures every shot's text (cut off, out of the frame, under the
+subtitles, covered, running into other text) into `DIR/render/qa.json`; `vf.py make` prints it and `vf.py status`
+lists the shots. Fix each (shorter words or another layout), `vf.py make DIR --only s03,s07`, and look at a still of
+each before handing the film over.
+
 **English videos.** Chinese is the default. For an English one, start it with `vf.py new … --language English`
 (explainer.json `"language": "English"`): an English voice, subtitles cut between words, English reading speed and
 page defaults; write the script in English by the rules of [types/explainer/README.md](types/explainer/README.md)
@@ -101,7 +122,11 @@ plain sentence.
 Assume the user is not technical. Talk about their video, its shots, its voice, progress
 and cost. Keep commands, paths and tool names out of messages unless the user asks or must
 act on them. Decide what you can see for yourself; ask only about facts you cannot infer,
-and put those questions in one confirmation (a card when the user is in the editor). Never
+and put those questions in one confirmation (a card when the user is in the editor). When you
+cannot start without one answer (no topic, which direction, the ratio or the voice not chosen),
+ask it as one question with answers to click, not a paragraph: `card.py ask DIR --question …
+--option … --option …` ([references/cards.md](references/cards.md#asking-one-question)), one
+question at a time, and end your turn; the answer comes back as the user's next message. Never
 spend money, upload the user's files or use a GPU outside the machine's scheduler without
 that confirmation. Before calling anything done, look at the frames you are describing.
 
@@ -114,7 +139,7 @@ your eyes disagree, the frames win and the disagreement becomes a finding.
 
 | Script | Use |
 | --- | --- |
-| `vf.py setup / skills / voices / new / mine / pictures / pick / make / reframe / status / open / studio / skill …` | One command over the others, for people and agents (`--json` on the read commands): `setup` checks and prepares this computer (Linux, macOS, Windows); list skills and voices, start with a skill (from a topic, a script, a recording, the user's own pictures and clips), find pictures, make the film, the same film in another shape, see where a project stands and what is next, open the editor or the gallery; `skill show / check / pack / install / from-work` for the second output |
+| `vf.py setup / skills / voices / new / mine / pictures / pick / review / plan / apply-plan / make / qa / reframe / status / open / studio / skill …` | One command over the others, for people and agents (`--json` on the read commands): `setup` checks and prepares this computer (Linux, macOS, Windows); list skills and voices, start with a skill (from a topic, a script, a recording, the user's own pictures and clips), find pictures and record a verdict on each pick, show the plan and write the user's edits on it back, make the film and measure its words on screen, the same film in another shape, see where a project stands and what is next, open the editor or the gallery; `skill show / check / pack / install / from-work` for the second output |
 | `skills.py list / show / check / pack / install / from-work` | Skills: list built-in and yours, check a folder, pack one .zip to share, install a package (refuses anything but text, data, pictures and films), turn a finished explainer into a skill |
 | `init_project.py` | New project: layout, inputs, project-local scripts and cards, run log, doctor |
 | `doctor.py` | Python, Pillow, numpy, ffmpeg, and whether each channel's key is set (never prints one) |
@@ -128,11 +153,11 @@ your eyes disagree, the frames win and the disagreement becomes a finding.
 | `run.py prepare / dry-run / submit / wait / poll / collect / status / settle / reset / locator` | One request per attempt folder, the same steps on every model and service |
 | `assemble.py` | Join the final shots, rebuild the listed dissolves, lay the original sound back |
 | `project.py init / sync / export` | The editable project: `project.json` (segments with their versions, text and audio tracks) from the finished shots; pick up new attempts and redone shots; render it to MP4 (H.264 in TV range, BT.709; -14 LUFS; a small 「ViralFactory」 on a see-through plate; a plate behind subtitles over light or busy pictures) |
-| `card.py new / decide / show / list / models` | Decision cards in the editor's chat: check and show one, record a decision given in words, read it back; the video-model choice built from the model cards |
+| `card.py new / decide / show / list / models / ask` | Decision cards in the editor's chat: check and show one, record a decision given in words, read it back; the video-model choice built from the model cards; one question with answers to click |
 | `editor.py` | The web editor on `project.json`: script column, storyboard, preview, versions, trim, text, volume, redo marks, export, and a chat with the agent (`.editor/agent.json`) |
 | `voice.py speakers / make / layout` | Voice-over: preset, described or cloned voice (Qwen3-TTS, local), each line cached; `voice/lines.json` (timings) and `voice/narration.wav` |
 | `search_media.py images / videos / providers` | Stock pictures and clips (Pexels with a key in PEXELS_API_KEY_FILE; pictures also from Wikimedia Commons, no key), downloaded with their credit and license, and a numbered sheet to look at before picking |
-| `explainer.py new / skills / mine / reframe / check / pictures / pick / voice / render / still / build` | The explainer type: start with a skill (`--skill ID|DIR`; `--media` the user's own pictures and clips), search and pick pictures for every slot at once (`s03=mine:2` puts the user's own), then from `explainer.json` to rendered shots with their voice (a drawn chart, curve, list, steps, route or timeline brings each item up as the voice names it) and a `project.json` with subtitles and sound effects |
+| `explainer.py new / skills / mine / reframe / check / pictures / pick / review / voice / render / still / plan / apply-plan / qa / build` | The explainer type: start with a skill (`--skill ID|DIR`; `--media` the user's own pictures and clips), search and pick pictures for every slot at once (`s03=mine:2` puts the user's own), then from `explainer.json` to rendered shots with their voice (a drawn chart, curve, list, steps, route or timeline brings each item up as the voice names it) and a `project.json` with subtitles and sound effects |
 | `cn_digits.py PROJECT` | The explainer's subtitles show numbers as digits (一九〇〇年 → 1900年, 百分之五十点七 → 50.7%) while the voice says them: every line whose subtitle changes, and the numerals kept as words; `--test` checks the rules |
 | `gallery.py prepare / serve` | The gallery: skills by category with their example films, "用这个技能做视频" → a new project open in the editor with the agent started; download a skill as a package, import one, download a work's MP4, turn a work into a skill |
 | `check_project.py prep / final` | Files, frame counts, the plan, prompts against inputs, the agreement, review verdicts; exit 1 on any FAIL |

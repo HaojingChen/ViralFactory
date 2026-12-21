@@ -229,6 +229,29 @@ def check(d: Path) -> tuple[list[str], list[str]]:
             errs += [f"skill.json explainer.{p}" for p in X.music_problems(d, mus)]
             if not mus.get("credit") and X.needs_credit({"license": (mus.get("source") or {}).get("license") or "cc by"}):
                 warns.append("skill.json explainer.music has no credit: a CC BY piece must be credited")
+        # the skill's own checks (vf plan refuses a card while they fail): the block itself, then its examples' shape
+        sys.path.insert(0, str(HERE))
+        import explainer as X   # noqa: E402
+        chk = s.get("checks")
+        bad = X.checks_problems(chk)
+        errs += [f"skill.json {p}" for p in bad]
+        if chk is None and "topic" in ((s.get("input") or {}).get("accepts") or []):
+            warns.append('skill.json has no checks: state the shape of a good script of this kind, e.g. "checks": '
+                         '{"shots": [8, 12], "line_chars": [10, 36], "story": true, "brief": true} (skills/README.md)')
+        elif isinstance(chk, dict) and not bad:
+            for e in s.get("examples") or []:
+                p = (d / e["script"]).resolve() if e.get("script") else None
+                if not p or not p.is_file() or d.resolve() not in p.parents:
+                    continue
+                try:
+                    ex = json.loads(p.read_text(encoding="utf-8"))
+                    ex.setdefault("subtitles", {})
+                except ValueError:
+                    errs.append(f"example {e.get('title', '?')}: {e['script']} is not JSON")
+                    continue
+                if e.get("checks") is False:      # an older example kept for its look, made before these rules
+                    continue
+                errs += [f"example {e.get('slug') or e.get('title', '?')} fails the skill's checks: {x}" for x in X.shape_problems(ex, chk)]
     md = d / "SKILL.md"
     if not md.is_file():
         errs.append("no SKILL.md (the agent's instructions)")
@@ -521,7 +544,12 @@ def skill_md(s: dict, how_to_write: str) -> str:
    "Lyric videos"): its key words (`**…**`), `form`, `label`, picture, clip or backdrop.
 4. Check it: `python3 <viralfactory>/scripts/explainer.py check DIR`, and look at a few shots:
    `python3 <viralfactory>/scripts/explainer.py still DIR s05 --at 3` (a JPG in `DIR/render/`).
-5. Make it: `vf make DIR` → `DIR/final.mp4` (render, the song, export; a few minutes).
+5. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
+   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/` and a 创作规划 card
+   in the editor's chat. Show the user the storyboard (outside the editor, the sheets' paths) and end your
+   turn: make nothing before their yes (the card's 开始制作, or yes in words, recorded with `card.py decide`).
+   On 要改, change what they asked and plan again.
+6. Make it: `vf make DIR` → `DIR/final.mp4` (render, the song, export; a few minutes).
    `vf open DIR` is the editor: preview, change any shot, chat, export again.
 
 Nothing costs money; only picture searches leave the machine, never the song. Show the user the film and the
@@ -535,7 +563,13 @@ timing table when done.""" if song else f"""1. Start: `vf new --skill {s['id']}`
    scene (set, people, props, tags) or layout, the counter. Facts must be right.
 3. Check it: `python3 <viralfactory>/scripts/explainer.py check DIR`, and look at a few shots:
    `python3 <viralfactory>/scripts/explainer.py still DIR s05` (a JPG in `DIR/render/`).
-4. Make it: `vf make DIR` → `DIR/final.mp4` (render, subtitles, music, export; a few minutes).
+4. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
+   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/` and a 创作规划 card
+   in the editor's chat. Show the user the storyboard (outside the editor, the sheets' paths) and end your
+   turn: make nothing before their yes (the card's 开始制作, or yes in words, recorded with `card.py decide`).
+   On 要改, change what they asked and plan again. On 按修改重出规划 (their edits on the shots), run
+   `vf apply-plan DIR`, give the changed shots their briefs and pictures, and plan again.
+5. Make it: `vf make DIR` → `DIR/final.mp4` (render, subtitles, music, export; a few minutes).
    `vf open DIR` is the editor: preview, change any shot, chat, export again.
 
 Nothing costs money and nothing leaves the machine (the flat icon set is fetched once). Show the
@@ -549,7 +583,16 @@ user the film and the script shot by shot when done.""" if mute else f"""1. Star
    (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
    words on screen and a picture search. Facts must be right.
 3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
-4. Make it: `vf make DIR` → `DIR/final.mp4` (voice, render, subtitles, export; a few minutes).
+   Then look at each pick in its shot (`python3 <viralfactory>/scripts/explainer.py still DIR sNN`) and
+   record a verdict: `vf review DIR s01=ok s03=cut:0.4,0.3 s05=alt:2 s07=search:"…"` (fits / frame it on
+   its subject / another candidate / search again with these words); `vf plan` waits for every pick's verdict.
+4. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
+   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/` and a 创作规划 card
+   in the editor's chat. Show the user the storyboard (outside the editor, the sheets' paths) and end your
+   turn: make nothing before their yes (the card's 开始制作, or yes in words, recorded with `card.py decide`).
+   On 要改, change what they asked and plan again. On 按修改重出规划 (their edits on the shots), run
+   `vf apply-plan DIR`, give the changed shots their briefs and pictures, and plan again.
+5. Make it: `vf make DIR` → `DIR/final.mp4` (voice, render, subtitles, export; a few minutes).
    `vf open DIR` is the editor: preview, change any shot, chat, export again.
 
 Nothing costs money; only picture searches leave the machine. Show the user the film and the
@@ -735,6 +778,25 @@ def timeline_of(work: Path) -> list[dict]:
     return out
 
 
+def work_checks(doc: dict, parent: dict | None) -> dict:
+    """A skill made from a work checks for its shape: about as many shots (a third either way) and lines about as long
+    as the work's (a quarter either way, or the parent's range when it is wider), the parent's story and brief rules."""
+    sys.path.insert(0, str(HERE))
+    import explainer as X   # noqa: E402
+    pc = (parent or {}).get("checks") or {}
+    n = len(doc.get("shots") or [])
+    out = {"shots": [max(1, int(n * 0.67)), max(1, int(n * 0.67), round(n * 1.33 + 0.5))]}
+    lens = [X.line_chars(s["line"]) for s in doc.get("shots") or [] if str(s.get("line", "")).strip()]
+    if lens and not X.english(doc) and (doc.get("voice") or {}).get("mode") != "recording" and not X.song_of(doc):
+        lo, hi = int(min(lens[:-1] or lens) * 0.75), -(-max(lens) * 5 // 4)     # a quarter either way: one film is narrow
+        if pc.get("line_chars"):
+            lo, hi = min(lo, pc["line_chars"][0]), max(hi, pc["line_chars"][1])
+        out["line_chars"] = [max(1, lo), max(1, lo, hi)]
+    out["story"] = pc.get("story", True)
+    out["brief"] = pc.get("brief", True)
+    return out
+
+
 def from_work(work: Path, sid: str, name: str, tagline: str = "", summary: str = "", video: bool = True) -> dict:
     """A new skill (in your skills) that makes videos like this one: its look, voice, ratio and structure."""
     work = work.resolve()
@@ -785,7 +847,7 @@ def from_work(work: Path, sid: str, name: str, tagline: str = "", summary: str =
              "tags": (parent or {}).get("tags", []) + ["我的"], "author": os.environ.get("VF_AUTHOR", "我"),
              "input": (parent or {}).get("input") or {"hint": "写一个题目，或者贴上你的稿子", "accepts": ["topic", "script"]},
              "ratios": ratios, "minute": (parent or {}).get("minute") or {"minutes": [3, 5], "cost": "本地运行，免费"},
-             "explainer": explainer, "accent": (parent or {}).get("accent") or (doc.get("theme") or {}).get("accent") or "#888888",
+             "checks": work_checks(doc, parent), "explainer": explainer, "accent": (parent or {}).get("accent") or (doc.get("theme") or {}).get("accent") or "#888888",
              "parent": (parent or {}).get("id"), "made_from": title, "examples": [ex]}
         (stage / "skill.json").write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         inherited = rules_of(parent)
@@ -1685,6 +1747,7 @@ def new_skill(sid: str, name: str, base: str | None = None, tagline: str = "", s
          "tags": [t for t in (b or {}).get("tags", []) if t != "我的"] + ["我的"], "author": os.environ.get("VF_AUTHOR", "我"),
          "input": (b or {}).get("input") or {"hint": "写一个题目，或者贴上你的稿子", "accepts": ["topic", "script"]},
          "ratios": ratios, "minute": (b or {}).get("minute") or {"minutes": [3, 5], "cost": "本地运行，免费"},
+         **({"checks": json.loads(json.dumps(b["checks"]))} if (b or {}).get("checks") else {}),   # the base's, to adjust
          "explainer": exp, "accent": (exp.get("theme") or {}).get("accent") or (b or {}).get("accent") or "#888888",
          "parent": (b or {}).get("id"), "made_from": made_from, "examples": []}
     inherited = rules_of(b)

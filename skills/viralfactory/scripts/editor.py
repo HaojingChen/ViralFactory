@@ -80,10 +80,35 @@ The person talks to you from the editor's chat panel; they watch the film and ed
   `python3 {skill}/scripts/card.py new {root} card.json`, then end your turn. Their decision comes back
   as a message starting with [卡片 …]; the full decision is in .editor/cards/<id>.json. If they answer
   in words instead, record it with `card.py decide` before acting on it.
-- Answer in the person's language, briefly. Each message starts with the editor's state in brackets.
+- When you need one answer before you can go on (no topic, which direction, which ratio or voice), ask
+  it with answers to click, not a paragraph: `python3 {skill}/scripts/card.py ask {root} --question "…"
+  --option "…" --option "…"` (2 to 6 answers, your pick first; they can also write their own), then end
+  your turn. Their answer comes back as their next message. One question at a time.
+- Answer in the person's language, briefly. Each message starts with the editor's state in brackets:
+  where the playhead is, the shot under it (its id and line) and the shot they selected, so "这里" or
+  "12 秒那张图" means that shot.
 """
 WATCH_EVERY = 4.0
+LIVE_BUSY = "片子正在制作，时间轴会一镜一镜自己更新；做完以后才能修改和导出"
+LIVE_STOPPED = "片子还没做完（制作中途停下了）；让 agent 接着做完，才能修改和导出"
+
+
+def live_busy(doc: dict) -> str | None:
+    """Why the page may not change or export the project: it is the film while it is made (explainer.py Live)."""
+    lv = doc.get("live")
+    return (LIVE_STOPPED if lv.get("stopped") else LIVE_BUSY) if isinstance(lv, dict) else None
 UPLOAD_MAX = 4 * 1024 ** 3
+
+
+def live_start(root: Path) -> None:
+    """On the user's yes to the creation plan: the plan's stills on the timeline at once (explainer.live_start),
+    so there is the whole film to watch before the agent has even started making it."""
+    try:
+        import explainer as X      # only explainer projects have a creation plan
+        if X.live_start(root):
+            print("live: the plan's stills are on the timeline", flush=True)
+    except (SystemExit, Exception) as e:    # noqa: BLE001  a courtesy; the making shows it anyway
+        print(f"live: not shown: {e}", file=sys.stderr, flush=True)
 
 
 class State:
@@ -104,6 +129,8 @@ class State:
         or reconciled), so the page should take it."""
         with self.lock, P.project_lock(self.root):
             cur = P.read_project(self.root)
+            if live_busy(cur):
+                raise Conflict(cur.get("revision", 0), live_busy(cur))
             merged = int(cur.get("revision", 0)) != int(base)
             if merged and not P.only_synced_since(self.root, int(base), cur):
                 raise Conflict(cur.get("revision", 0))
@@ -363,8 +390,9 @@ class Agent:
 
 
 class Conflict(Exception):
-    def __init__(self, revision):
+    def __init__(self, revision, message: str | None = None):
         self.revision = revision
+        self.message = message
 
 
 def make_handler(state: State, agent: Agent):
@@ -522,7 +550,7 @@ def make_handler(state: State, agent: Agent):
                 self.send_json({"revision": saved["revision"], "problems": P.check(saved),
                                 **({"project": saved} if fresh else {})})
             except Conflict as c:
-                self.fail(409, f"the project changed elsewhere (now revision {c.revision}); reload the page")
+                self.fail(409, c.message or f"the project changed elsewhere (now revision {c.revision}); reload the page")
             except (KeyError, ValueError, TypeError) as e:
                 self.fail(400, f"bad request: {e}")
 
@@ -530,6 +558,8 @@ def make_handler(state: State, agent: Agent):
             url = urllib.parse.urlparse(self.path)
             q = urllib.parse.parse_qs(url.query)
             if url.path == "/api/export":
+                if busy := live_busy(state.load()):
+                    return self.fail(409, busy)
                 problems = P.check(P.relayout(state.load()))
                 if problems:
                     return self.fail(400, "; ".join(problems))
@@ -546,10 +576,13 @@ def make_handler(state: State, agent: Agent):
                     return self.fail(e.status, str(e))
                 except (ValueError, TypeError) as e:
                     return self.fail(400, f"bad request: {e}")
+                if card.get("kind") == "film-plan" and card.get("status") == "confirmed":   # not a yes held back by edits
+                    threading.Thread(target=live_start, args=(state.root,), daemon=True).start()
                 try:
                     d = card["decision"]
-                    agent.send(CARD.message(card, state.root), "",
-                               display=f"{d['label']}「{card['title']}」" + (f"：{d['note']}" if d.get("note") else ""))
+                    agent.send(CARD.message(card, state.root), "",      # a question's answer reads as the user's own words
+                               display=CARD.answer(card) if card.get("kind") == "ask" else
+                               f"{d['label']}「{card['title']}」" + (f"：{d['note']}" if d.get("note") else ""))
                 except RuntimeError as e:
                     return self.fail(409, f"决定已保存，但没能发给 agent：{e}")
                 return self.send_json({"card": card})

@@ -364,6 +364,15 @@ layout's picture goes behind its words, a `route`'s is its map), then:
    (CC BY, CC BY-SA…; public domain and CC0 need none; it shows small at the bottom right, over a
    look's bars). Set `focus` if the subject is off-centre. A pick that does not exist changes nothing
    and says which ones do.
+4. **Review every pick in its shot** (`explainer.py still PROJECT s03`, at full size: the subject, the crop,
+   the words over it) and record a verdict for each: `vf.py review PROJECT s03=ok s05=cut:0.3,0.4
+   s07=alt:2 s09=search:"night city skyline"`. `ok`: it fits. `cut:X,Y[,ZOOM]`: the right picture, framed on
+   its subject (X,Y shares of the picture, 0,0 its top left; ZOOM 1–4 for a shot's own picture): sets `focus`
+   and `zoom`. `alt:N`: candidate N of the same search instead (it then needs its own verdict). `search:WORDS`:
+   nothing fits; the slot searches again with these words (`vf.py pictures PROJECT --only s09`, pick, review).
+   A verdict belongs to that picture: a new pick needs a new one. `vf.py review PROJECT` alone lists the picks
+   and their verdicts. `vf.py plan` shows no card while a picture picked from a search has none; the user's own
+   pictures and clips need none.
 
 Single searches by hand: `search_media.py images "<query>" --out media/search/<shot>`.
 
@@ -420,9 +429,50 @@ a row; each clip on a row of its own, a few moments across it labelled `N @12s`.
 explainer.py check PROJECT                    what is missing
 cn_digits.py PROJECT                          the subtitles whose numbers show as digits
 explainer.py still PROJECT s03                one frame to look at (render/still-s03.jpg)
+explainer.py plan PROJECT                     the creation plan: a still per shot, storyboard sheets, a card
+explainer.py apply-plan PROJECT [CARD]        the user's edits on the plan card into explainer.json
 explainer.py build PROJECT [--via PREFIX]     voice + render + project.json
+explainer.py qa PROJECT [--only s03]          measure the words of shots drawn before the check (render/qa.json)
 editor.py PROJECT                             the editable result
 ```
+
+Before building, show the user the plan (`vf.py plan`): every shot as a still with its time, its line and its
+`brief` (one plain sentence a shot may carry: what is on screen and what happens), the story's logline and
+retell from story.md, the length and the sound, as storyboard sheets in `plan/` and a 创作规划 card in the
+editor. Build only after the user's yes; `vf.py make` waits for it.
+
+**What the plan waits for.** `vf.py plan` shows no card, and lists what to fix, while `check` finds a problem,
+the skill's own checks fail (skill.json `checks`: how many shots, how long a line, story.md first, a `brief` on
+every shot; `explainer.py check` reports them too; [skills/README.md](../../skills/README.md)), a picture picked
+from a search has no verdict (section 3, step 4), a shot still carries the user's `picture_note`, or the user's
+edits on the last card are not in yet. A line too long for the skill is split into two shots at a natural pause,
+one too short merged with its neighbour (only the last line, an ending beat, may be short).
+
+**The user edits the plan on the card.** On each shot of the 创作规划 card the user can change the line in place,
+delete the shot, merge it with the next one, or leave a note for its picture (换一张图：要夜景); then
+「按修改重出规划」. The edits come back in the decision's `edits` and in the message, listed shot by shot (开始制作
+with edits on the board starts nothing: it is held as a change). Run `vf.py apply-plan PROJECT`: it writes the
+new lines, deletes and merges into explainer.json (a merge joins the two lines and keeps the first shot's picture
+and layout; a merged silent shot's `duration` is the sum) and puts each picture note on its shot as `picture_note`.
+Then give the changed shots a fitting `brief` (and title, if the words changed), answer each picture note (search
+and pick again, which clears it, or change what the shot draws and delete the note), check, and `vf.py plan` again:
+the old card's yes is gone (the lines changed), and the new card waits for a new one.
+
+**The words on screen are measured.** While a shot is drawn, and for every plan still, the page measures each piece
+of text on the shot's last frame (or the still's moment): cut off by the box it sits in, running out of the frame,
+where the subtitles will go, covered by a picture or a filled box, or running into other text. Reading the page
+changes no pixel and adds well under a second a shot. The findings (shot, kind, the words, where as shares of the
+frame) go to `render/qa.json` (`plan/qa.json` for the plan); `vf.py make` and `vf.py plan` print them, `vf.py
+status` lists the flagged shots. Fix each before handing over: shorter words or another layout, then `vf.py make
+PROJECT --only s03,s07` and a still of each. A film drawn before the check: `vf.py qa PROJECT` measures it without
+drawing it again.
+
+From the yes on, the editor already holds the whole film: each shot its plan still for its estimated length, with
+the subtitles of its line (the "live" project.json: written on the card's 开始制作, then kept up by the build). As
+the voice comes in a shot takes its real length, as its pictures are drawn they replace the still, and as it gets
+its sound it is finished; the editor shows each step by itself. Tell the user they can watch it fill in. While it
+is live the editor takes no edits and no export; the build's last step writes the real project.json, which keeps
+nothing of it. A film made before is never shown this way: a rebuild leaves the timeline as the user left it.
 
 Look at a still of every new layout, style or theme before building everything. After `build`,
 look at a frame of each shot (the editor's strip, or `frames.py board`): text that

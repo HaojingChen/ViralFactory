@@ -22,6 +22,18 @@
  "ratios": [
   "16:9"
  ],
+ "checks": {
+  "shots": [
+   40,
+   70
+  ],
+  "line_chars": [
+   8,
+   22
+  ],
+  "story": true,
+  "brief": true
+ },
  "minute": {
   "minutes": [
    5,
@@ -578,7 +590,8 @@
     }
    ],
    "poster": "examples/sleep.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/sleep.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/sleep.mp4",
+   "checks": false
   },
   {
    "slug": "battery",
@@ -765,7 +778,8 @@
     }
    ],
    "poster": "examples/battery.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/battery.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/battery.mp4",
+   "checks": false
   }
  ]
 }

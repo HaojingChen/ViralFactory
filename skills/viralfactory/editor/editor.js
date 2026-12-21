@@ -78,7 +78,7 @@
   const srcLen = (e) => { const m = M(e.mediaId); return m && m.kind !== 'image' && m.duration ? m.duration : Infinity; };
   const uid = (p) => `${p}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
   const allMedia = () => ({ ...S.uploads, ...S.doc.media });
-  const variantName = (m) => (!m ? '' : m.variant === 'source' ? '原片' : m.variant === 'attempt' ? `尝试 ${(m.attempt || '').split('/').pop()}` : m.variant === 'upload' ? '上传' : m.variant === 'render' ? '' : '换角版');
+  const variantName = (m) => (!m ? '' : m.variant === 'plan' ? '预览图' : m.variant === 'draft' ? '画面草稿' : m.variant === 'source' ? '原片' : m.variant === 'attempt' ? `尝试 ${(m.attempt || '').split('/').pop()}` : m.variant === 'upload' ? '上传' : m.variant === 'render' ? '' : '换角版');
   // wording that depends on the kind of project (project.json "type": recast by default, or explainer)
   const KIND = {
     recast: { hints: '比如："第 5 镜女主的脸不像，重做一下"，"把结尾换成慢动作"，"加一句片头标题"。', redo: '女主的脸不像，伞不见了' },
@@ -232,7 +232,9 @@
       }
     } else { fctx.fillStyle = st.background || '#000'; fctx.fillRect(0, 0, W, H); drew = true; }
     ctx.drawImage(frameBuf, 0, 0);
-    $('stageNote').textContent = !drew ? '加载中…' : making(act) ? `${ST[act.status][0]} · 现在放的是${variantName(M(act.mediaId))}` : '';
+    // while the film is made (explainer.py Live) the timeline is the plan's stills, each replaced as its shot is done
+    const lv = S.doc.live, made = lv ? `${lv.stopped ? '制作停下了' : '正在制作'} · 做好 ${lv.done}/${lv.shots} 镜` : '';
+    $('stageNote').textContent = !drew ? '加载中…' : making(act) ? `${made || ST[act.status][0]} · 现在放的是${variantName(M(act.mediaId))}` : made;
     for (const tr of S.doc.tracks.overlay) {
       if (tr.hidden) continue;
       for (const e of tr.elements) if (S.time >= e.startTime && S.time < e.startTime + e.duration && e.text?.trim()) drawText(e, H / 1080, W, H);
@@ -991,9 +993,12 @@
     const v = {};
     for (const sec of card.sections || []) if (['cast', 'shots', 'choices', 'options'].includes(sec.type)) {
       v[sec.id] = {}; for (const it of sec.items) v[sec.id][it.id] = it.value;
-    }
+    } else if (sec.type === 'storyboard' && sec.edit) v[sec.id] = {};   // the user's edits by shot (card.py board_edits)
     return v;
   }
+  // how many shots the user changed on a card's editable storyboards (a line, deleted, merged, a picture note)
+  const boardEdits = (card, vals) => (card.sections || []).filter((s) => s.type === 'storyboard' && s.edit)
+    .reduce((n, s) => n + Object.values(vals[s.id] || {}).filter((e) => e && Object.keys(e).length).length, 0);
   function lightbox(src, caption = '') {
     const box = h('div', { class: 'fixed inset-0 z-50 flex cursor-zoom-out flex-col items-center justify-center gap-3 bg-black/85 p-8', onclick: () => box.remove() },
       h('img', { src, class: 'max-h-[85vh] max-w-[92vw] rounded-md object-contain' }), caption ? h('p', { class: 'text-sm text-white/80' }, caption) : null);
@@ -1014,7 +1019,8 @@
     const open = card.status === 'open', id = card.id;
     const vals = open ? (C.drafts[id] ||= cardDefaults(card)) : (card.decision?.values || cardDefaults(card));
     const set = (sid, iid, v) => { if (!open) return; vals[sid][iid] = v; rerenderCard(id); };
-    const [stLabel, stCls] = CARD_STATUS[card.status] || [card.status, ''];
+    const ASKED = { open: ['待回答', CARD_STATUS.open[1]], confirmed: ['已回答', CARD_STATUS.confirmed[1]] };   // a one-question card (card.py ask)
+    const [stLabel, stCls] = (card.kind === 'ask' && ASKED[card.status]) || CARD_STATUS[card.status] || [card.status, ''];
     const root = h('div', { 'data-card': id, class: cx('bg-background flex flex-col overflow-hidden rounded-xl border text-sm', open && 'border-primary/40 shadow-[0_0_0_3px_rgba(37,103,236,.08)]') });
     root.append(h('div', { class: 'flex flex-col gap-1.5 border-b px-3.5 py-3' },
       h('div', { class: 'flex items-center gap-2' }, h('span', { class: 'font-medium' }, card.title),
@@ -1024,6 +1030,8 @@
       h('div', { class: 'flex min-w-0 flex-col gap-0.5' }, h('span', { class: 'text-muted-foreground text-xs font-medium' }, sec.title || ''),
         sec.hint ? h('span', { class: 'text-muted-foreground/70 text-[0.7rem]' }, sec.hint) : null),
       right ? h('div', { class: 'ml-auto flex shrink-0 items-center gap-1 text-xs whitespace-nowrap' }, right) : null);
+    const onEdit = [];      // what follows the user's edits on an editable storyboard without drawing the card again
+    const edited = () => onEdit.forEach((f) => f());
     for (const sec of card.sections || []) {
       const box = h('div', { class: 'border-b px-3.5 py-3 last:border-b-0' });
       const v = vals[sec.id] || {};
@@ -1034,6 +1042,28 @@
         ...sec.items.map((it) => h('button', { type: 'button', class: 'group flex cursor-zoom-in flex-col gap-1 text-left', onclick: () => lightbox(fileUrl(it.image), it.caption) },
           h('img', { src: fileUrl(it.image), loading: 'lazy', class: 'bg-muted aspect-video w-full rounded-md object-cover ring-1 ring-black/30 transition group-hover:brightness-110' }),
           it.caption ? h('span', { class: 'text-muted-foreground text-xs leading-snug' }, it.caption) : null))));
+      else if (sec.type === 'ask') {
+        // one question (card.py ask): a click on an answer is the decision, sent as the user's message; or they write one
+        const busy = !!C.data.running, picked = card.decision?.values?.[sec.id] || {};
+        const send = (choice, text) => { C.drafts[id] = { [sec.id]: { choice, text } }; decideCard(card, { id: 'confirm' }); };
+        box.append(h('div', { class: 'flex flex-col overflow-hidden rounded-md border' }, ...(sec.options || []).map((o) => {
+          const on = picked.choice === o.id;
+          return h('button', { type: 'button', disabled: !open || busy,
+            class: cx('flex items-start gap-2.5 border-b px-2.5 py-2 text-left last:border-b-0 disabled:cursor-default', on ? 'bg-primary/10' : open && !busy && 'hover:bg-accent/60', !open && !on && 'opacity-45'),
+            onclick: () => send(o.id, '') },
+            h('span', { class: cx('mt-0.5 size-3.5 shrink-0 rounded-full border-2', on ? 'border-primary bg-primary shadow-[inset_0_0_0_2px_var(--background)]' : 'border-muted-foreground/50') }),
+            h('span', { class: 'flex min-w-0 flex-col gap-0.5' }, h('span', { class: cx('text-[0.82rem]', on && 'font-medium') }, o.label),
+              o.text ? h('span', { class: 'text-muted-foreground text-xs leading-snug' }, o.text) : null));
+        })));
+        if (open && sec.free !== false) {
+          const ta = h('textarea', { rows: 1, placeholder: '都不是？写下你想要的', class: 'bg-accent/40 placeholder:text-muted-foreground w-full resize-none rounded-md border px-2.5 py-1.5 text-[0.82rem] outline-none focus:border-primary/60',
+            oninput: (ev) => { C.note[id] = ev.target.value; },
+            onkeydown: (ev) => { if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); if (!busy && ta.value.trim()) send(null, ta.value.trim()); } } });
+          ta.value = C.note[id] || '';
+          box.append(h('div', { class: 'mt-2 flex items-end gap-2' }, ta, btn('outline', 'sm', { disabled: busy, onclick: () => (ta.value.trim() ? send(null, ta.value.trim()) : toast('先写一下', true)) }, '发送')));
+        } else if (picked.text) box.append(h('p', { class: 'text-foreground/85 mt-2 text-[0.82rem] leading-relaxed' }, `“${picked.text}”`));
+        if (open && busy) box.append(h('p', { class: 'text-muted-foreground mt-2 text-xs' }, 'agent 说完才能点'));
+      }
       else if (sec.type === 'cast') {
         box.append(head(sec));
         for (const it of sec.items) {
@@ -1057,6 +1087,72 @@
           }
           box.append(row);
         }
+      } else if (sec.type === 'storyboard' && sec.edit) {
+        // an editable plan (card.py board_edits): per shot its line in place, 删掉, 和下一镜合并, a note for its picture
+        const all = C.extra[`${id}:${sec.id}:all`], shown = all ? sec.items : sec.items.slice(0, 8);
+        const ed = vals[sec.id] ||= {};
+        const tidy = (iid) => { if (ed[iid] && !Object.keys(ed[iid]).length) delete ed[iid]; };
+        const tog = (iid, k) => { const e = (ed[iid] ||= {}); if (e[k]) delete e[k]; else e[k] = true;
+          if (k === 'drop' && e.drop) { delete e.merge; delete e.line; delete e.picture; } tidy(iid); rerenderCard(id); };
+        const count = h('span', { class: 'text-muted-foreground' });
+        const recount = () => { const n = boardEdits(card, vals); count.textContent = n ? `改了 ${n} 镜 · 共 ${sec.items.length} 镜` : `${sec.items.length} 镜`;
+          count.className = n ? 'text-caution' : 'text-muted-foreground'; };
+        recount(); onEdit.push(recount);
+        box.append(head({ ...sec, hint: open ? '直接改台词；删掉、和下一镜合并、换图在每镜右上角' : sec.hint }, [count]));
+        const chip = (label, on, onclick) => h('button', { type: 'button', class: cx('seg-btn h-5 px-1.5 text-[0.7rem]', on && 'on'), onclick }, label);
+        const mark = (text) => h('span', { class: 'bg-caution/15 text-caution rounded-sm px-1 text-[0.62rem]' }, text);
+        const row = (it) => {
+          const k = sec.items.indexOf(it), e = ed[it.id] || {}, last = k === sec.items.length - 1;
+          const intoPrev = k > 0 && (ed[sec.items[k - 1].id] || {}).merge, pk = `${id}:pic:${it.id}`, picOpen = C.extra[pk] || e.picture;
+          let line;
+          if (open && !e.drop) {
+            line = h('textarea', { rows: 2, class: cx('sb-line bg-accent/40 w-full resize-none rounded-md border px-2 py-1 text-xs leading-snug outline-none focus:border-primary/60', 'line' in e && 'sb-changed'),
+              oninput: (ev) => { const x = (ed[it.id] ||= {}), v = ev.target.value;
+                if (v.trim() === String(it.text || '').trim()) delete x.line; else x.line = v;
+                ev.target.classList.toggle('sb-changed', 'line' in x); tidy(it.id); edited(); } });
+            line.value = e.line ?? it.text ?? '';
+          } else line = h('span', { class: 'sb-line text-foreground/90 text-xs leading-snug' }, e.line ?? it.text ?? '（无台词）');
+          let pic = null;
+          if (picOpen && !e.drop) {
+            if (open) {
+              pic = h('input', { type: 'text', placeholder: '画面要怎么改？比如：换一张图，要夜景', class: 'bg-background placeholder:text-muted-foreground w-full rounded-md border px-2 py-1 text-xs outline-none focus:border-primary/60',
+                oninput: (ev) => { const x = (ed[it.id] ||= {}), v = ev.target.value.trim(); if (v) x.picture = ev.target.value; else delete x.picture; tidy(it.id); edited(); } });
+              pic.value = e.picture || '';
+              if (C.extra[pk] === 'focus') { C.extra[pk] = true; setTimeout(() => pic.focus(), 0); }
+            } else pic = h('span', { class: 'text-caution text-[0.7rem] leading-snug' }, `画面：${e.picture}`);
+          }
+          return h('div', { class: cx('sb-row flex items-start gap-2.5 border-b py-2 last:border-b-0', e.drop && 'sb-drop') },
+            h('button', { type: 'button', class: 'sb-thumb group shrink-0 cursor-zoom-in', onclick: () => lightbox(fileUrl(it.image), `${it.label}　${e.line ?? it.text ?? ''}`) },
+              h('img', { src: fileUrl(it.image), loading: 'lazy', class: 'bg-muted aspect-video w-full rounded-md object-cover ring-1 ring-black/30 transition group-hover:brightness-110' })),
+            h('div', { class: 'flex min-w-0 flex-1 flex-col gap-1' },
+              h('div', { class: 'flex flex-wrap items-center gap-1' },
+                h('span', { class: 'text-muted-foreground mr-1 text-[0.7rem] tabular-nums' }, it.label || it.id),
+                intoPrev && !e.drop ? mark('并入上一镜') : null, e.drop ? mark('删掉') : null, !open && 'line' in e ? mark('改了台词') : null,
+                open ? h('div', { class: 'ml-auto flex shrink-0 items-center gap-1' },
+                  chip(e.drop ? '恢复' : '删掉', !!e.drop, () => tog(it.id, 'drop')),
+                  !last && !e.drop ? chip('合并下一镜', !!e.merge, () => tog(it.id, 'merge')) : null,
+                  !e.drop ? chip('换图', !!picOpen, () => { if (picOpen) { delete (ed[it.id] || {}).picture; tidy(it.id); C.extra[pk] = false; } else C.extra[pk] = 'focus'; rerenderCard(id); }) : null) : null),
+              line,
+              !open && 'line' in e ? h('span', { class: 'text-muted-foreground text-[0.7rem] leading-snug' }, `原来：${it.text || ''}`) : null,
+              it.brief && !e.drop ? h('span', { class: 'text-muted-foreground text-[0.7rem] leading-snug' }, it.brief) : null,
+              pic,
+              e.merge && !e.drop ? h('span', { class: 'text-caution text-[0.7rem]' }, '↓ 和下一镜合成一镜，用这一镜的画面') : null));
+        };
+        box.append(h('div', { class: 'flex flex-col' }, ...shown.map(row)));
+        if (sec.items.length > 8) box.append(h('button', { type: 'button', class: 'seg-btn mt-2 h-6 w-full text-xs',
+          onclick: () => { C.extra[`${id}:${sec.id}:all`] = !all; rerenderCard(id); } }, all ? '收起' : `展开全部 ${sec.items.length} 镜`));
+      } else if (sec.type === 'storyboard') {
+        // the plan's shots: still, number and time, the line, what it shows; long boards open on demand
+        const all = C.extra[`${id}:${sec.id}:all`], shown = all ? sec.items : sec.items.slice(0, 8);
+        box.append(head(sec, [h('span', { class: 'text-muted-foreground' }, `${sec.items.length} 镜`)]));
+        box.append(h('div', { class: 'grid grid-cols-2 gap-3' }, ...shown.map((it) => h('div', { class: 'flex min-w-0 flex-col gap-1' },
+          h('button', { type: 'button', class: 'group cursor-zoom-in', onclick: () => lightbox(fileUrl(it.image), `${it.label}　${it.text || ''}`) },
+            h('img', { src: fileUrl(it.image), loading: 'lazy', class: 'bg-muted aspect-video w-full rounded-md object-cover ring-1 ring-black/30 transition group-hover:brightness-110' })),
+          h('span', { class: 'text-muted-foreground text-[0.7rem] tabular-nums' }, it.label || it.id),
+          it.text ? h('span', { class: 'text-foreground/90 text-xs leading-snug' }, it.text) : null,
+          it.brief ? h('span', { class: 'text-muted-foreground text-[0.7rem] leading-snug' }, it.brief) : null))));
+        if (sec.items.length > 8) box.append(h('button', { type: 'button', class: 'seg-btn mt-2 h-6 w-full text-xs',
+          onclick: () => { C.extra[`${id}:${sec.id}:all`] = !all; rerenderCard(id); } }, all ? '收起' : `展开全部 ${sec.items.length} 镜`));
       } else if (sec.type === 'shots') {
         const opts = sec.options || [], count = {};
         for (const it of sec.items) count[v[it.id]] = (count[v[it.id]] || 0) + 1;
@@ -1119,7 +1215,7 @@
       root.append(box);
     }
     // actions, or what was decided
-    if (open) {
+    if (open && card.kind !== 'ask') {      // a question is answered by its own buttons
       const foot = h('div', { class: 'bg-accent/30 flex flex-col gap-2 border-t px-3.5 py-3' });
       if (C.noteOpen[id]) {
         const ta = h('textarea', { rows: 2, placeholder: '哪里要改？', class: 'bg-background placeholder:text-muted-foreground w-full resize-none rounded-md border px-2.5 py-1.5 text-[0.82rem] outline-none focus:border-primary/60',
@@ -1127,10 +1223,18 @@
         ta.value = C.note[id] || ''; foot.append(ta); setTimeout(() => ta.focus(), 0);
       }
       const busy = !!C.data.running;
-      foot.append(h('div', { class: 'flex items-center justify-end gap-2' },
-        busy ? h('span', { class: 'text-muted-foreground mr-auto text-xs' }, 'agent 说完才能点') : null,
-        ...(card.actions || []).slice().reverse().map((a) => btn(a.primary ? 'primary' : 'outline', 'sm', { disabled: busy,
-          onclick: () => (a.note && !C.noteOpen[id] ? (C.noteOpen[id] = true, rerenderCard(id)) : decideCard(card, a)) }, a.primary ? ic('check') : null, a.label))));
+      // with edits on an editable storyboard, 开始制作 waits: the edits go first (按修改重出规划, an action with `edits`)
+      const board = (card.sections || []).some((x) => x.type === 'storyboard' && x.edit);
+      const hint = h('span', { class: 'text-caution mr-auto text-xs' });
+      const acts = (card.actions || []).slice().reverse().map((a) => [a, btn(a.primary || a.edits ? 'primary' : 'outline', 'sm', { disabled: busy,
+        onclick: () => (a.note && !C.noteOpen[id] ? (C.noteOpen[id] = true, rerenderCard(id)) : decideCard(card, a)) }, a.primary ? ic('check') : null, a.label)]);
+      const gate = () => { const n = board ? boardEdits(card, vals) : 0;
+        for (const [a, b] of acts) { if (a.edits) b.style.display = n ? '' : 'none'; b.disabled = busy || (a.id === 'confirm' && n > 0); }
+        hint.textContent = n && !busy ? `改了 ${n} 镜` : ''; };
+      gate(); onEdit.push(gate);
+      foot.append(h('div', { class: 'flex flex-wrap items-center justify-end gap-2' },
+        busy ? h('span', { class: 'text-muted-foreground mr-auto text-xs' }, 'agent 说完才能点') : hint,
+        ...acts.map(([, b]) => b)));
       root.append(foot);
     } else if (card.decision) {
       const d = card.decision;
@@ -1249,14 +1353,23 @@
     shotChip(e, true);
     const ta = $('chatInput'); ta.placeholder = `${shotLabel(main().elements.indexOf(e))} 哪里要改？比如：${kind().redo}`; ta.focus();
   }
+  // Where the user is, sent with their message as one bracketed line, so "这里换张图" or "12 秒那张" lands on the
+  // right shot: the playhead and the shot under it (id, time, line), the shot or text they selected, the chips.
   function editorContext() {
     const act = activeMain(S.time), els = main().elements;
-    const parts = [`播放头 ${tc(S.time)}，正在看 ${act ? `${shotLabel(els.indexOf(act))}（${act.origin?.shot || act.id}）` : '—'}`];
+    const secs = (t) => `${(Math.round(t * 10) / 10).toFixed(1)} 秒`;
+    const cut = (x, n) => { const l = String(x || '').replace(/\s+/g, ' ').trim(); return l.length > n ? `${l.slice(0, n)}…` : l; };
+    const where = (e) => { const l = cut(e.origin?.line || e.origin?.summary, 28);
+      return `${shotLabel(els.indexOf(e))}（${e.origin?.shot || e.id}，${secs(e.startTime)}–${secs(e.startTime + e.duration)}）${l ? `「${l}」` : ''}`; };
+    const parts = [`播放头 ${secs(S.time)}，在 ${act ? where(act) : '—'}`];
+    const sel = S.sel && find();
+    if (sel && S.sel.kind === 'main') parts.push(sel === act ? '选中的就是这一镜' : `选中 ${where(sel)}`);
+    else if (sel && S.sel.kind === 'text') parts.push(`选中文字「${cut(sel.text, 20)}」（${secs(sel.startTime)}–${secs(sel.startTime + sel.duration)}）`);
     for (const c of C.chips) {
-      if (c.kind === 'shot') { const e = els.find((x) => x.id === c.id); if (e) parts.push(`${c.mark ? '要修改' : '说的是'} ${shotLabel(els.indexOf(e))}（${e.origin?.shot || e.id}，${tc(e.startTime)}–${tc(e.startTime + e.duration)}，当前用 ${e.mediaId}）`); }
+      if (c.kind === 'shot') { const e = els.find((x) => x.id === c.id); if (e && !(e === sel && !c.mark)) parts.push(`${c.mark ? '要修改' : '说的是'} ${where(e)}，当前用 ${e.mediaId}`); }
       else if (c.kind === 'file') parts.push(`附件 ${c.path}`);
     }
-    return parts.join('；');
+    return cut(parts.join('；'), 480);
   }
   async function sendChat() {
     const ta = $('chatInput'), text = ta.value.trim();

@@ -266,7 +266,9 @@ class Studio:
                     state = "making"
                 try:
                     proj = json.loads((d / "project.json").read_text(encoding="utf-8"))
-                    if len(proj["tracks"]["main"]["elements"]) >= len(shots):
+                    if proj.get("live"):          # being made: the timeline shows the plan's stills, shot by shot replaced
+                        state = "making"
+                    elif len(proj["tracks"]["main"]["elements"]) >= len(shots):
                         state = "ready"
                 except (OSError, ValueError, KeyError):
                     pass
@@ -463,7 +465,9 @@ class Editor:
 # ------------------------------------------------------------------ create
 
 def first_message(t: dict, topic: str, ratio: str, speaker: str, root: Path, kind: str, rec: dict | None = None,
-                  mine: list | None = None) -> str:
+                  mine: list | None = None, handoff: bool = False) -> str:
+    """The message that starts the agent on a new work. handoff: the user switched on 你定，直接做 (no plan to wait
+    for, no questions; it says at the end what it decided)."""
     # a script the agent writes starts as a story outline (references/story.md); not for a skill that takes a song or clips
     story = kind not in ("script", "recording") and "topic" in ((t.get("input") or {}).get("accepts") or ["topic"])
     if kind == "recording":
@@ -496,7 +500,17 @@ def first_message(t: dict, topic: str, ratio: str, speaker: str, root: Path, kin
             + (f"故事大纲写在 {root / 'story.md'}，按 {SKILL / 'references' / 'story.md'}：开头抛出的问题、对手或倒计时、"
                "一路升级、低谷、提前埋好的反转、呼应开头的结局；过完十条检查再写台词，平淡的就重写。"
                if story else "")
-            + "事实要准确，图片用真实来源并按许可署名。做完告诉我片长、一句话转述和每镜内容。")
+            + "事实要准确，图片用真实来源并按许可署名。"
+            + (f"我选了「你定，直接做」：所有决定都交给你，不要出创作规划等我确认，也不要问我问题，题目方向、分镜、画面都由你定。"
+               f"台词和图片定好后直接运行 python3 {SKILL / 'scripts' / 'vf.py'} make {root} --yes，一口气做完。"
+               "做完告诉我你替我定了什么（方向、标题、每镜画面的取舍）、片长、一句话转述和每镜内容。"
+               if handoff else
+               f"开始前如果缺一个只有我能回答的问题（比如题目太宽、要选一个方向），用 python3 {SKILL / 'scripts' / 'card.py'} ask {root} "
+               "--question … --option … --option … 出一张选择卡片问我，一次只问一件事，然后停下等我点；能自己定的就自己定，不要问。"
+               f"台词和图片定好后，先给每镜写一句 brief（画面里是什么、发生什么），运行 python3 {SKILL / 'scripts' / 'vf.py'} plan {root}，"
+               "出一份创作规划（每镜一张预览图、台词和说明，对话里会出现「创作规划」卡片），然后停下来等我确认；"
+               "我点「开始制作」或说可以之后才配音、渲染、出片（编辑器里会先放出整条片子的预览图，做好一镜换一镜）。"
+               "做完告诉我片长、一句话转述和每镜内容。"))
 
 
 def new_work_dir(studio: Studio) -> Path:
@@ -530,6 +544,7 @@ def create(studio: Studio, editor: Editor, body: dict, agent_cmd: list | None) -
         raise ValueError("这个技能要上传原视频和照片，还不能在这里直接开始")
     kind = body.get("kind") if body.get("kind") in ("script", "recording") else "topic"
     script = kind == "script"
+    handoff = body.get("handoff") is True      # 你定，直接做: no plan to confirm, no questions
     raw = str(body.get("topic", "")).strip()
     topic = re.sub(r"\s+", " ", raw)
     rec = up = None
@@ -619,11 +634,13 @@ def create(studio: Studio, editor: Editor, body: dict, agent_cmd: list | None) -
         pics = sum(1 for m in have if m["kind"] == "image")
         got = "、".join(x for x in (f"{pics} 张图片" if pics else "", f"{len(have) - pics} 段视频" if len(have) > pics else "") if x)
         shown += f"，附上 {got}"
+    if handoff:
+        shown += "。你定，直接做"
     try:
-        editor.chat(first_message(t, topic, ratio, speaker, root, kind, rec, have), "从技能页新建", display=shown)
+        editor.chat(first_message(t, topic, ratio, speaker, root, kind, rec, have, handoff), "从技能页新建", display=shown)
     except (urllib.error.URLError, OSError):
         sent = False
-    return {"work": root.name, "editor": editor.status(), "sent": sent}
+    return {"work": root.name, "editor": editor.status(), "sent": sent, "handoff": handoff}
 
 
 # ------------------------------------------------------------------ skills: make one from a work, import one

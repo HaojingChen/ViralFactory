@@ -23,7 +23,13 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    scene (set, people, props, tags) or layout, the counter. Facts must be right.
 3. Check it: `python3 <viralfactory>/scripts/explainer.py check DIR`, and look at a few shots:
    `python3 <viralfactory>/scripts/explainer.py still DIR s05` (a JPG in `DIR/render/`).
-4. Make it: `vf make DIR` → `DIR/final.mp4` (render, subtitles, music, export; a few minutes).
+4. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
+   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/` and a 创作规划 card
+   in the editor's chat. Show the user the storyboard (outside the editor, the sheets' paths) and end your
+   turn: make nothing before their yes (the card's 开始制作, or yes in words, recorded with `card.py decide`).
+   On 要改, change what they asked and plan again. On 按修改重出规划 (their edits on the shots), run
+   `vf apply-plan DIR`, give the changed shots their briefs and pictures, and plan again.
+5. Make it: `vf make DIR` → `DIR/final.mp4` (render, subtitles, music, export; a few minutes).
    `vf open DIR` is the editor: preview, change any shot, chat, export again.
 
 Nothing costs money and nothing leaves the machine (the flat icon set is fetched once). Show the

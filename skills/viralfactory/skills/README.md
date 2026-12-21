@@ -13,7 +13,7 @@ like any other skill:
 
     <id>/
       SKILL.md          for the agent: when to use it, the vf steps, how to write this kind of video
-      skill.json        for the machine: name, type, look, voice, ratios, input, examples
+      skill.json        for the machine: name, type, look, voice, ratios, checks, input, examples
       DESCRIPTION.md    for people: 能做什么 / 效果展示 / 如何使用 / 注意事项
       examples/         finished scripts (<slug>.json), their posters (.jpg), films (.mp4) if shipped
 
@@ -33,6 +33,16 @@ in the gallery, or under the id you give with `--as`.
     name, version, type ("explainer" | "recast"), tagline, summary, tags [..], author
     input       {"hint": shown in the box, "accepts": ["topic", "script", "video", "pictures"]}
     ratios      ["9:16", "16:9"]           the first is the default
+    checks      {"shots": [8, 12], "line_chars": [10, 36], "story": true, "brief": true}
+                the shape of a good script of this kind, enforced: `vf plan` shows no creation-plan card
+                while one fails, and lists what to fix; `explainer.py check` reports them. Each is optional:
+                shots     how many shots, for a script written from a topic (a user's own script keeps its own)
+                line_chars  how long a line, in characters as said (no punctuation or spaces); a longer
+                          line is split at a natural pause, a shorter one merged with its neighbour (the
+                          last line may be short). Not for English, a recording or a song
+                story     a story.md outline first (references/story.md), for a script written from a topic
+                brief     a `brief` on every shot (what is on screen and what happens), for the plan card
+                `vf skill check` refuses a block whose examples fail it: fit the values to good scripts
     minute      {"minutes": [3, 5], "cost": "本地运行，免费"}   minutes to voice and render one
                 minute of film on this machine (the agent's writing and pictures come on top)
     explainer   {"style", "theme", "voice", "subtitles", "gap"}   copied into a new explainer.json;

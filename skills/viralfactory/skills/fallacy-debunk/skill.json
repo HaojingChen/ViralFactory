@@ -21,6 +21,18 @@
  "ratios": [
   "16:9"
  ],
+ "checks": {
+  "shots": [
+   15,
+   22
+  ],
+  "line_chars": [
+   6,
+   26
+  ],
+  "story": true,
+  "brief": true
+ },
  "minute": {
   "minutes": [
    4,

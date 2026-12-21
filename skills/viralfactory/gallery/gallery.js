@@ -425,7 +425,7 @@ function renderMake(form, t) {
       textField.hidden = k === 'recording';
       recField.hidden = k !== 'recording';
       voiceField.hidden = k === 'recording';
-      note.textContent = NOTE[k];
+      note.textContent = handoffIn.checked ? HANDOFF : NOTE[k];
       err.textContent = '';
       kinds.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === ev.currentTarget)));
     } }, name));
@@ -449,6 +449,11 @@ function renderMake(form, t) {
   }
   const voiceField = h('div', { class: 'field' }, h('span', {}, '音色'), vlist);
   function pick(id) { voice = id; vlist.querySelectorAll('.voice').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.id === id))); }
+  // 你定，直接做: the user hands every decision over; no plan to confirm, no questions, a word at the end on what was decided
+  const handoffIn = h('input', { type: 'checkbox', class: 'sr', onchange: () => { note.textContent = handoffIn.checked ? HANDOFF : NOTE[kind]; } });
+  const handoff = h('label', { class: 'handoff' }, handoffIn, h('span', { class: 'handoff-sw', 'aria-hidden': 'true' }),
+    h('span', { class: 'handoff-say' }, h('b', {}, '你定，直接做'), h('small', {}, '不出创作规划，也不问我；agent 自己定方向和画面，一口气做完，最后告诉我它替我定了什么')));
+  const HANDOFF = `会新建一个作品，在编辑器（端口 ${CAT.editor.port}）里打开；agent 不停下来问你，直接做完。做的时候编辑器里能看着它一镜一镜出来。`;
   const err = h('p', { class: 'err', role: 'alert' });
   const GO = '用这个技能做视频';
   const go = h('button', { type: 'submit', class: 'go' }, GO);
@@ -460,6 +465,7 @@ function renderMake(form, t) {
     mineField,
     (t.ratios || []).length > 1 ? h('div', { class: 'field' }, h('span', {}, '画面比例'), segs) : null,
     ex.voice?.off ? null : voiceField,
+    handoff,
     go, err,
     note,
   ].filter(Boolean));
@@ -474,12 +480,12 @@ function renderMake(form, t) {
       if (!CAT.recording) { err.textContent = '先装听写环境（方法写在上面）。'; return; }
       if (recBusy) { err.textContent = '录音还在上传。'; return; }
       if (!rec) { err.textContent = '先放一段录音进来。'; recDrop.focus(); return; }
-      body = { skill: t.id, kind, upload: rec.upload, ratio, media };
+      body = { skill: t.id, kind, upload: rec.upload, ratio, media, handoff: handoffIn.checked };
     } else {
       if (topic.length < 2 && !(kind === 'topic' && media.length)) {
         err.textContent = kind === 'script' ? '先把稿子贴进来。' : '先写一个题目，或者放几张图片、视频进来。'; ta.focus(); return;
       }
-      body = { skill: t.id, topic, ratio, voice, kind, media };
+      body = { skill: t.id, topic, ratio, voice, kind, media, handoff: handoffIn.checked };
     }
     go.disabled = true; go.textContent = kind === 'recording' ? '正在听写录音' : '正在新建作品';
     try {
@@ -489,7 +495,7 @@ function renderMake(form, t) {
       await load();
       const url = editorURL(d.editor.port);
       form.replaceChildren(h('div', { class: 'started' },
-        h('h3', {}, '作品已新建，agent 开始做了'),
+        h('h3', {}, d.handoff ? '作品已新建，agent 会自己定、直接做完' : '作品已新建，agent 开始做了'),
         h('p', {}, d.sent ? `在编辑器里能看到它的每一步，镜头做好一个就出现一个。编辑器在端口 ${d.editor.port}，没转发的话先在 VS Code 的端口面板里转发它。`
           : `编辑器已打开，但第一条消息没发出去：在编辑器右边的对话里告诉 agent「按技能开始做」。`),
         h('a', { class: 'open', href: url, target: '_blank', rel: 'noopener' }, '打开编辑器'),

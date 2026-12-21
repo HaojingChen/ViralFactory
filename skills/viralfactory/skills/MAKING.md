@@ -200,7 +200,10 @@ the user answers in words instead, record it (`card.py decide`).
 project. It lands in the user's skills (`$VF_HOME/skills/ID`). Then:
 
 - `skill.json`: `summary` (what it makes, for what topics), `tags`, `input.hint` (a topic that
-  fits), `gap`, `accent` (set from the look's accent).
+  fits), `gap`, `accent` (set from the look's accent), and `checks`, the shape of a good script of this kind
+  ([README.md](README.md#skilljson)): `shots` from the reference's count of shots for its length, `line_chars`
+  from its lines (about 10–30 characters a line is usual; under 8 merge, over 40 split), `story` and `brief`
+  true. `vf skill new` copies the base's; change them to the reference's. `vf plan` holds the card while they fail.
 - `SKILL.md` "How to write it", from notes.md, for the kind of video, never the reference's
   topic. Delete the `vf:write-me` lines. Open it with **The story**: the story engine of notes.md
   as a pattern for any topic (what pushes back in this kind, how the ladder climbs, where the low
@@ -217,7 +220,7 @@ project. It lands in the user's skills (`$VF_HOME/skills/ID`). Then:
     vf use DIR --skill ID          # the project takes the skill's look and voice
     # DIR/story.md first (references/story.md), checked; then the whole trial script in
     # DIR/explainer.json, by the new SKILL.md
-    vf pictures DIR; vf pick DIR s01=2 …; vf make DIR
+    vf pictures DIR; vf pick DIR s01=2 …; vf make DIR --yes   # a trial is yours to judge: no plan card
     vf skill compare DIR/reference/<file> DIR -o DIR/reference/compare-1
 
 `compare-NN.jpg` puts the reference (left) beside the trial (right) at the hook and at the same
@@ -277,10 +280,18 @@ before the look is tuned: no look saves it.
 
 Four rounds without getting there: stop, and tell the user what is still different and why.
 
+**Then the reuse check**, so the skill is a way of making a series and not one film. Take a second
+topic of a different kind and a short script of the user's kind (two or three plain sentences), and
+for each make a project with the new skill up to its plan only (`vf new … --topic` / `--script`, the
+story and lines by SKILL.md, `vf plan DIR`; no voice, no render). The second topic's storyboard must
+read as the same series as the trial (same story engine, same counter, same kinds of shot); the
+script must come through word for word, in as many shots as its sentences need. What fails is a rule
+SKILL.md does not state yet: write it there and check again.
+
 ## 8. Finish
 
     vf skill add-example ID DIR        # the trial becomes the first example (script, poster, film)
-    vf skill check $VF_HOME/skills/ID  # no errors; deal with every warning
+    vf skill check $VF_HOME/skills/ID  # no errors (the examples pass the skill's checks); deal with every warning
 
 Write `DESCRIPTION.md` for people (能做什么 / 效果展示 / 如何使用 / 注意事项: how long a minute takes,
 that it is free and local, what it cannot do) and delete its `vf:description-template` line.

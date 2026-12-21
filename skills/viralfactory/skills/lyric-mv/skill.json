@@ -23,6 +23,9 @@
   "16:9",
   "9:16"
  ],
+ "checks": {
+  "brief": true
+ },
  "minute": {
   "minutes": [
    4,

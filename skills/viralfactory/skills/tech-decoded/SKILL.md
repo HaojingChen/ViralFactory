@@ -24,10 +24,19 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    words on screen and a picture search. Facts must be right.
 3. Pictures: `vf pictures DIR` (add `--videos` for clips), look at `DIR/media/search/sheet.jpg`,
    then `vf pick DIR s01=2 …`.
-4. Drawn clips (below): give their shots a stand-in still for now and run `vf make DIR
+   Then look at each pick in its shot (`python3 <viralfactory>/scripts/explainer.py still DIR sNN`) and
+   record a verdict: `vf review DIR s01=ok s03=cut:0.4,0.3 s05=alt:2 s07=search:"…"` (fits / frame it on
+   its subject / another candidate / search again with these words); `vf plan` waits for every pick's verdict.
+4. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
+   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/` and a 创作规划 card
+   in the editor's chat. Show the user the storyboard (outside the editor, the sheets' paths) and end your
+   turn: make nothing before their yes (the card's 开始制作, or yes in words, recorded with `card.py decide`).
+   On 要改, change what they asked and plan again. On 按修改重出规划 (their edits on the shots), run
+   `vf apply-plan DIR`, give the changed shots their briefs and pictures, and plan again.
+5. Drawn clips (below): give their shots a stand-in still for now and run `vf make DIR
    --no-export` once, so the voice exists and its word times are known; then draw each clip to
    those times and set the shot's `video`, `image` (a poster frame), `source` and `sfx`.
-5. Make it: `vf make DIR` → `DIR/final.mp4` (voice, render, subtitles, export; a few minutes).
+6. Make it: `vf make DIR` → `DIR/final.mp4` (voice, render, subtitles, export; a few minutes).
    `vf open DIR` is the editor: preview, change any shot, chat, export again. Look at a frame
    of every shot before you hand it over.
 
@@ -74,7 +83,7 @@ Drawn clips (most of the mechanism):
   code that still reads. Same look as the page: near-black `#05060b`, cyan `#3cf0ff`, pink
   `#ff3cac`, Noto Sans CJK, a glow on what is lit, the grid faint.
 - Real content only: a QR code that really decodes, sums that are right, counts as published.
-- Time each event to its words. After step 4 the word times of every line are in
+- Time each event to its words. After step 5 the word times of every line are in
   `DIR/voice/cache/*.times.json` (the file `voice/lines.json` names for the line, without its
   `-g…` part; seconds into the line, which starts at the cut). Bring a thing up 0.1–0.4 s
   before its word.
