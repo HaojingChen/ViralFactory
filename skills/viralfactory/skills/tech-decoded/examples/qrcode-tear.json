@@ -1,0 +1,459 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "neon",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Dylan",
+  "language": "Chinese",
+  "instruct": "年轻男声，语速稍快，干脆利落，带一点极客的兴奋",
+  "loudness": -14,
+  "rate": 1.01,
+  "trim": true
+ },
+ "gap": 0.2,
+ "subtitles": {
+  "on": true,
+  "max_chars": 15
+ },
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/brain-dance.mp3",
+  "under": 18,
+  "fade": 1.2,
+  "credit": "Brain Dance — Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "source": {
+   "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300006",
+   "license": "CC BY 4.0"
+  }
+ },
+ "template": "tech-decoded",
+ "schema": "viralfactory/explainer/v1",
+ "title": "撕掉三成，二维码照样能扫",
+ "request": "撕掉三成，二维码照样能扫",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "photo",
+   "beat": "hook",
+   "subtitles": false,
+   "line": "撕掉三成照样扫，挡住一角却废了。",
+   "tone": "开门见山，语气笃定，带一点挑衅",
+   "brief": "左右两张二维码：左边被撕掉一大块（撕掉31%），右边只在一个角贴了小贴纸（只挡3%）；顶上大字：撕掉三成照样扫，挡住一角却废了。扫描线一扫，左边弹出✓照样读出，右边弹出×读不出。",
+   "image": "media/s01-hook2.jpg",
+   "video": "media/s01-hook2.mp4",
+   "source": {
+    "page": "",
+    "license": "public domain (own work: drawn by code for this film, no outside material)",
+    "credit": "",
+    "note": "the film's QR code twice, drawn from frame 0 with the hook as a title: left torn (54 of 172 codewords spoiled, read by OpenCV), right whole but with a grey sticker over the top-right finder pattern (3% of the symbol; OpenCV reads nothing); the ✓ and × come as each is swept"
+   },
+   "sfx": [
+    {
+     "at": 1.12,
+     "kind": "ding"
+    },
+    {
+     "at": 2.5,
+     "kind": "hit"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "layout": "photo",
+   "kicker": "先撕",
+   "title": "右下角\n**整块扯掉**",
+   "line": "先撕：右下角整块扯掉。",
+   "tone": "兴奋，像在变魔术",
+   "brief": "一张完整的二维码，一道粉色裂口沿对角线划开，右下角整块被扯飞出画面。",
+   "image": "media/s02-tear.jpg",
+   "video": "media/s02-tear.mp4",
+   "source": {
+    "page": "",
+    "license": "public domain (own work: drawn by code for this film, no outside material)",
+    "credit": "",
+    "note": "the same code whole; a crack runs along the tear and the corner piece is pulled off and out of frame"
+   },
+   "sfx": [
+    {
+     "at": 1.32,
+     "kind": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "layout": "photo",
+   "beat": "payoff",
+   "kicker": "OpenCV 实测读码",
+   "title": "毁掉**31%**的数据\n一字不差",
+   "line": "一扫，一个字都没少。",
+   "brief": "扫码框套住撕坏的码，扫描线扫过，下方一个字一个字打出读到的内容：撕掉三成，照样能扫！",
+   "image": "media/s03-scan.jpg",
+   "video": "media/s03-scan.mp4",
+   "source": {
+    "page": "",
+    "license": "public domain (own work: drawn by code for this film, no outside material)",
+    "credit": "",
+    "note": "the torn card read: OpenCV's QRCodeDetector reads 撕掉三成，照样能扫！ from it; 54 of the 172 codewords (31%) are spoiled by the tear"
+   },
+   "sfx": [
+    {
+     "at": 0.62,
+     "kind": "ding"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "layout": "split",
+   "kicker": "你的第一反应",
+   "title": "多存几份\n**当备份**？",
+   "line": "你肯定猜：它存了好几份？",
+   "tone": "故意顺着观众的猜测，语气轻松",
+   "brief": "一张码一分为三，三张一模一样的码排成一排，上面打着粉色的问号：存三份？",
+   "image": "media/s04-copies.jpg",
+   "video": "media/s04-copies.mp4",
+   "source": {
+    "page": "",
+    "license": "public domain (own work: drawn by code for this film, no outside material)",
+    "credit": "",
+    "note": "the code split into three identical copies"
+   },
+   "sfx": [
+    {
+     "at": 0.98,
+     "kind": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "layout": "photo",
+   "line": "错，那得印三倍大。",
+   "tone": "干脆，否定",
+   "brief": "三张码上面写着面积×3，一个大红叉划过去，下面写：太占地方。",
+   "image": "media/s05-strike.jpg",
+   "video": "media/s05-strike.mp4",
+   "source": {
+    "page": "",
+    "license": "public domain (own work: drawn by code for this film, no outside material)",
+    "credit": "",
+    "note": "the three copies struck through in red: 面积 ×3"
+   },
+   "sfx": [
+    {
+     "at": 0.11,
+     "kind": "hit"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "layout": "photo",
+   "kicker": "最高档 H 级：112/172 个码字",
+   "title": "**三分之二**\n是备份",
+   "line": "最高档的码，三分之二的格子都是备份。",
+   "tone": "惊讶，加重语气",
+   "brief": "整张码按写入顺序上色：先是青色的数据格，再是一大片粉色的备份格；下面两个标签：数据 60、备份 112。",
+   "image": "media/s06-ecmap.jpg",
+   "video": "media/s06-ecmap.mp4",
+   "source": {
+    "page": "",
+    "license": "public domain (own work: drawn by code for this film, no outside material)",
+    "credit": "",
+    "note": "the code's dark modules coloured by the codewords they belong to, in the order ISO/IEC 18004 places them: 60 data codewords cyan, 112 check codewords pink (version 6-H: 4 blocks of 15 + 28)"
+   },
+   "sfx": [
+    {
+     "at": 0.16,
+     "kind": "tick"
+    },
+    {
+     "at": 2.88,
+     "kind": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "layout": "split",
+   "kicker": "原理：两点定一条线",
+   "title": "多记**两个点**\n错一个也不怕",
+   "line": "多记两个点，错一个也能揪回来。",
+   "tone": "压低一点，像在揭秘",
+   "brief": "网格上一条白线穿过两个青点，又多出两个粉色“备份”点；一个青点变红跳出线外，另外三个亮起白圈，把它拉回线上，弹出“✓ 揪回来了”。",
+   "image": "media/s07-lineall.jpg",
+   "video": "media/s07-lineall.mp4",
+   "source": {
+    "page": "",
+    "license": "public domain (own work: drawn by code for this film, no outside material)",
+    "credit": "",
+    "note": "the Reed-Solomon idea drawn as points on a line: two data points fix it, two check points sit on it; one point goes bad and the other three pull it back"
+   },
+   "sfx": [
+    {
+     "at": 1.25,
+     "kind": "whoosh"
+    },
+    {
+     "at": 2.25,
+     "kind": "ding"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "layout": "photo",
+   "kicker": "为什么只修三成",
+   "title": "修一个\n**花两个**",
+   "line": "可它不知道错在哪，修一个得花俩。",
+   "brief": "112 个粉色小方块两两靠拢、合成一对一对变青；下面写：修一个，用两个；最后弹出：最多修 56 个 ≈ 三成。",
+   "image": "media/s08-half.jpg",
+   "video": "media/s08-half.mp4",
+   "source": {
+    "page": "",
+    "license": "public domain (own work: drawn by code for this film, no outside material)",
+    "credit": "",
+    "note": "the 112 check codewords pair off: an error at an unknown place costs two check codewords to correct (t = (n−k)/2), so 56 at most, 56 of 172 ≈ 33%"
+   },
+   "sfx": [
+    {
+     "at": 1.42,
+     "kind": "whoosh"
+    },
+    {
+     "at": 2.76,
+     "kind": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "layout": "photo",
+   "kicker": "回到开头那一撕",
+   "title": "毁了**54**个\n**撕到头了**",
+   "line": "刚才那一撕，毁了五十四个，到头了！",
+   "tone": "先压低，再一惊",
+   "brief": "开头那张撕坏的码上，被毁掉的码字一个个亮成红色，下面红条涨到 54，离上限 56 只剩一点点。",
+   "image": "media/s09-count.jpg",
+   "video": "media/s09-count.mp4",
+   "source": {
+    "page": "",
+    "license": "public domain (own work: drawn by code for this film, no outside material)",
+    "credit": "",
+    "note": "the 54 codewords spoiled by the tear (a torn module reads dark) lit red on the torn card in turn, against the limit of 56 (14 a block; two of the four blocks are exactly at it)"
+   },
+   "sfx": [
+    {
+     "at": 1.2,
+     "kind": "tick"
+    },
+    {
+     "at": 2.52,
+     "kind": "hit"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "layout": "split",
+   "kicker": "所以敢这么印",
+   "title": "正中间盖掉\n**12%** 面积",
+   "line": "所以商家敢把logo印在正中间。",
+   "brief": "一个粉色的方块图标落进码的正中间，扫码框一锁，弹出“✓ 照样读出”。",
+   "image": "media/s10-logo.jpg",
+   "video": "media/s10-logo.mp4",
+   "source": {
+    "page": "",
+    "license": "public domain (own work: drawn by code for this film, no outside material)",
+    "credit": "",
+    "note": "a drawn logo tile (no real brand) over the middle 35% x 35% of the symbol (12% of it); OpenCV still reads the text"
+   },
+   "sfx": [
+    {
+     "at": 1.44,
+     "kind": "pop"
+    },
+    {
+     "at": 2.52,
+     "kind": "ding"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "layout": "photo",
+   "kicker": "回到开头",
+   "title": "挡一个角\n**为什么就废**？",
+   "line": "那挡一个角，为什么多半就废了？",
+   "tone": "放慢，卖个关子",
+   "pause_after": 0.3,
+   "brief": "一张黄色便利贴从右上方滑进来，正好盖住右上角那个“回”字，下面写：只挡了 3% 的面积。",
+   "image": "media/s11-cover.jpg",
+   "video": "media/s11-cover.mp4",
+   "source": {
+    "page": "",
+    "license": "public domain (own work: drawn by code for this film, no outside material)",
+    "credit": "",
+    "note": "a grey sticker over the top-right finder pattern (7.5 x 7.5 modules, 3% of the symbol); OpenCV reads nothing (tried with each of the three covered)"
+   },
+   "sfx": [
+    {
+     "at": 0.33,
+     "kind": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "layout": "split",
+   "beat": "turn",
+   "kicker": "定位图案",
+   "title": "三只**眼睛**\n定位全靠它",
+   "line": "因为这三个回字，是它的眼睛。",
+   "tone": "揭秘，语气笃定",
+   "brief": "整张码暗下去，只有三个角上的“回”字依次亮成粉色，被方框圈住。",
+   "image": "media/s12-eyes.jpg",
+   "video": "media/s12-eyes.mp4",
+   "source": {
+    "page": "",
+    "license": "public domain (own work: drawn by code for this film, no outside material)",
+    "credit": "",
+    "note": "the three finder patterns lit one after another"
+   },
+   "sfx": [
+    {
+     "at": 0.54,
+     "kind": "tick"
+    },
+    {
+     "at": 0.9,
+     "kind": "tick"
+    },
+    {
+     "at": 1.8,
+     "kind": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "layout": "photo",
+   "kicker": "任何角度都认得出",
+   "title": "先找眼睛\n**再读数据**",
+   "line": "手机先找到三只眼，才知道往哪读。",
+   "brief": "码在空中歪着转来转去，三个角始终被青框锁住，一个粉色的 L 连起它们，标出读的方向。",
+   "image": "media/s13-finder.jpg",
+   "video": "media/s13-finder.mp4",
+   "source": {
+    "page": "",
+    "license": "public domain (own work: drawn by code for this film, no outside material)",
+    "credit": "",
+    "note": "the code turning in 3D; the finders stay locked and the L between them gives the orientation"
+   },
+   "sfx": [
+    {
+     "at": 0.84,
+     "kind": "tick"
+    },
+    {
+     "at": 2.04,
+     "kind": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "layout": "split",
+   "title": "备份**只修数据**\n修不了眼睛",
+   "line": "备份只能修数据，修不了眼睛。",
+   "tone": "干脆，下结论",
+   "brief": "贴纸盖着一个角，粉色的备份格全亮起来又一起变灰，弹出“× 备份也救不回”。",
+   "image": "media/s14-blind.jpg",
+   "video": "media/s14-blind.mp4",
+   "source": {
+    "page": "",
+    "license": "public domain (own work: drawn by code for this film, no outside material)",
+    "credit": "",
+    "note": "with a finder covered, the check codewords light up and go grey"
+   },
+   "sfx": [
+    {
+     "at": 2.1,
+     "kind": "hit"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "layout": "photo",
+   "kicker": "定位 · 读取 · 纠错",
+   "title": "每次扫码\n都在**纠错**",
+   "line": "你每扫一次码，手机都在偷偷纠错。",
+   "tone": "放慢，语气笃定，收尾",
+   "brief": "真实的地铁闸机扫码画面慢慢推近，上方一条白线和四个点（两青两粉）亮起来：手机正在纠错。",
+   "image": "media/s15-photo_line.jpg",
+   "video": "media/s15-photo_line.mp4",
+   "search": "metro QR code",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Passengers_exit_or_enter_Wuhan_Metro_system_by_QR_code_(1).jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Painjet / Wikimedia Commons / CC BY-SA 4.0",
+    "note": "a real photo (credited) pushed in, with the four points and their line drawn over it"
+   },
+   "credit": "Painjet / Wikimedia Commons / CC BY-SA 4.0",
+   "photo_src": "media/s19.jpg",
+   "focus_src": [
+    0.53,
+    0.45
+   ],
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Passengers_exit_or_enter_Wuhan_Metro_system_by_QR_code_(1).jpg",
+    "at": "2026-12-21T19:04:07"
+   },
+   "sfx": [
+    {
+     "at": 2.18,
+     "kind": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "layout": "headline",
+   "beat": "ending",
+   "kicker": "撕掉的能算回来",
+   "title": "扫不出来？\n先看**三只眼**",
+   "label": "挡住的眼睛，备份算不回来",
+   "line": "扫不出来时，先看看那三只眼。",
+   "tone": "轻松，给观众一个小窍门",
+   "pause_after": 0.5,
+   "brief": "一张码的一个“回”字被黄色便利贴挡住，标题：扫不出来？先看三只眼。",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "image": "media/s16-end.jpg",
+   "source": {
+    "page": "",
+    "license": "public domain (own work: drawn by code for this film, no outside material)",
+    "credit": "",
+    "note": "a still of s11's clip"
+   }
+  }
+ ],
+ "look": {
+  "base": "neon",
+  "mark": "color"
+ }
+}

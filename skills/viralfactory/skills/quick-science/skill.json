@@ -86,62 +86,116 @@
  "accent": "#ffc83d",
  "examples": [
   {
-   "slug": "honey",
-   "title": "蜂蜜为什么放不坏",
-   "script": "examples/honey.json",
-   "shots": 9,
-   "duration": 46.27,
-   "studio": "quick-science--honey",
+   "slug": "honey-3000",
+   "title": "3000年前的蜂蜜，现在还能吃吗？",
+   "script": "examples/honey-3000.json",
+   "shots": 20,
+   "duration": 58.97,
+   "studio": "quick-science--honey-3000",
    "timeline": [
     {
      "t": 0.0,
-     "text": "据报道，考古学家在古埃及墓里发现过几千年前的蜂蜜，居然没坏。",
+     "text": "3000年的蜂蜜没坏，你家的却会坏？",
      "layout": "cover"
     },
     {
-     "t": 5.7,
-     "text": "蜂蜜凭什么放不坏？因为它给细菌设了三道防线。",
-     "layout": "steps"
+     "t": 3.07,
+     "text": "据报道，埃及古墓里挖出过蜂蜜罐。",
+     "layout": "headline"
     },
     {
-     "t": 9.87,
-     "text": "第一道：水少。成熟蜂蜜的含水量，通常不到18%。",
-     "layout": "chart"
+     "t": 5.63,
+     "text": "几千年过去，居然还没坏。",
+     "layout": "keyword"
     },
     {
-     "t": 15.13,
-     "text": "蜜蜂会不停扇动翅膀，把花蜜里的水分一点点扇干。",
-     "layout": "split"
-    },
-    {
-     "t": 19.5,
-     "text": "糖这么浓，细菌一掉进去，身体里的水反而被吸走，直接脱水。",
+     "t": 8.1,
+     "text": "但有一种人，一口都不能碰，最后说。",
      "layout": "photo"
     },
     {
-     "t": 26.43,
-     "text": "第二道：酸。蜂蜜的平均酸碱度大约是3.9，和橙汁差不多。",
-     "layout": "compare"
-    },
-    {
-     "t": 32.03,
-     "text": "第三道：蜜蜂加进去的一种酶，会慢慢放出过氧化氢，能杀菌。",
+     "t": 11.53,
+     "text": "你肯定猜：因为它太甜了？",
      "layout": "split"
     },
     {
-     "t": 36.57,
-     "text": "不过要记住两点：一定要密封；一岁以下的宝宝，不能吃蜂蜜。",
-     "layout": "grid"
+     "t": 13.93,
+     "text": "可果汁也甜，放两天就馊了。",
+     "layout": "compare"
     },
     {
-     "t": 41.23,
-     "text": "水少、够酸、还会自己杀菌，难怪几千年都放不坏。",
+     "t": 16.37,
+     "text": "关键是水少：只有17%左右。",
+     "layout": "number"
+    },
+    {
+     "t": 19.17,
+     "text": "那是蜜蜂扇着翅膀，一点点扇干的。",
+     "layout": "split"
+    },
+    {
+     "t": 22.57,
+     "text": "细菌掉进去，身上的水反被吸走。",
+     "layout": "photo"
+    },
+    {
+     "t": 25.6,
+     "text": "它还够酸，跟橙汁差不多。",
+     "layout": "number"
+    },
+    {
+     "t": 28.13,
+     "text": "蜜蜂还加了一种酶，会放出双氧水。",
+     "layout": "split"
+    },
+    {
+     "t": 31.7,
+     "text": "3000年那罐，到底能吃吗？",
+     "layout": "qa"
+    },
+    {
+     "t": 35.0,
+     "text": "蜂蜜最怕的，不是时间，是水。",
+     "layout": "keyword"
+    },
+    {
+     "t": 37.87,
+     "text": "罐子一开，它就偷偷吸空气里的水。",
+     "layout": "split"
+    },
+    {
+     "t": 40.97,
+     "text": "水一多，酵母醒来，开始发酵变酸。",
+     "layout": "photo"
+    },
+    {
+     "t": 43.97,
+     "text": "反倒是结出颗粒，那不是坏了。",
+     "layout": "split"
+    },
+    {
+     "t": 46.77,
+     "text": "古墓那罐，多半是一直没进水，才没坏。",
+     "layout": "headline"
+    },
+    {
+     "t": 50.1,
+     "text": "说好的那种人：一岁以下的宝宝。",
+     "layout": "photo"
+    },
+    {
+     "t": 53.37,
+     "text": "蜂蜜里可能藏着肉毒杆菌的孢子。",
+     "layout": "split"
+    },
+    {
+     "t": 56.2,
+     "text": "你家那罐蜂蜜，盖子拧紧了吗？",
      "layout": "headline"
     }
    ],
-   "poster": "examples/honey.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/honey.mp4",
-   "checks": false
+   "poster": "examples/honey-3000.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/honey-3000.mp4"
   },
   {
    "slug": "octopus",

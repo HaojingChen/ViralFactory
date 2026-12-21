@@ -1,0 +1,529 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "pop",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Vivian",
+  "language": "Chinese",
+  "instruct": "语速稍快，带着好奇和惊喜，像在给朋友讲一个有趣的发现",
+  "loudness": -14,
+  "rate": 1.12,
+  "trim": true
+ },
+ "gap": 0.2,
+ "subtitles": {
+  "on": true,
+  "max_chars": 14
+ },
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/doobly-doo.mp3",
+  "under": 19,
+  "fade": 1.2,
+  "credit": "Doobly Doo — Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "source": {
+   "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700013",
+   "license": "CC BY 4.0"
+  }
+ },
+ "template": "quick-science",
+ "schema": "viralfactory/explainer/v1",
+ "title": "3000年前的蜂蜜，现在还能吃吗？",
+ "request": "3000年前的蜂蜜，现在还能吃吗？",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "cover",
+   "beat": "hook",
+   "kicker": "冷知识",
+   "title": "3000年**没坏**\n你家的却会**坏**？",
+   "subtitles": false,
+   "line": "三千年的蜂蜜没坏，你家的却会坏？",
+   "tone": "神秘又好奇，像在揭一个反差",
+   "zoom": 1.06,
+   "focus": [
+    0.4,
+    0.45
+   ],
+   "search": "honeycomb dripping",
+   "brief": "一只手举着一块正往下淌蜜的蜂巢；大字：3000年没坏，你家的却会坏？",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Fresh_honeycomb_dripping_honey_India.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Vraj Acharya / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Fresh_honeycomb_dripping_honey_India.jpg",
+    "at": "2026-12-21T20:41:57"
+   },
+   "credit": "Vraj Acharya / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s02",
+   "layout": "headline",
+   "kicker": "据报道 · 古埃及",
+   "title": "古墓里\n挖出**蜂蜜罐**",
+   "line": "据报道，埃及古墓里挖出过蜂蜜罐。",
+   "focus": [
+    0.5,
+    1.0
+   ],
+   "zoom": 1.01,
+   "search": "Egyptian tomb burial chamber",
+   "brief": "1906 年刚被打开的一座古埃及墓室老照片（黑白），里面堆着罐子和家具。",
+   "image": "media/s02.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:TT8_burial_chamber_01.jpg",
+    "license": "CC0",
+    "credit": "Francesco Ballerini / Wikimedia Commons / CC0"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:TT8_burial_chamber_01.jpg",
+    "at": "2026-12-21T20:33:47"
+   }
+  },
+  {
+   "id": "s03",
+   "layout": "keyword",
+   "beat": "payoff",
+   "title": "**没坏**",
+   "label": "几千年后，据报道仍未变质",
+   "line": "几千年过去，居然还没坏。",
+   "tone": "惊讶，加重语气",
+   "search": "Egyptian jar lid",
+   "brief": "博物馆里一群带盖的古埃及陶罐，一个大字“没坏”砸下来。",
+   "image": "media/s03.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Jar_with_lid,_baked_clay_-_Museo_Egizio,_Turin_S_13049_p03.jpg",
+    "license": "CC0",
+    "credit": "unknown author / Wikimedia Commons / CC0"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Jar_with_lid,_baked_clay_-_Museo_Egizio,_Turin_S_13049_p03.jpg",
+    "at": "2026-12-21T20:33:47"
+   }
+  },
+  {
+   "id": "s04",
+   "layout": "photo",
+   "kicker": "先剧透一句",
+   "title": "有一种人\n**一口都不能碰**",
+   "line": "但有一种人，一口都不能碰，最后说。",
+   "tone": "压低声音，卖关子",
+   "search": "honey dipper",
+   "brief": "一把勺子插在一罐蜂蜜里，标题：有一种人一口都不能碰。",
+   "image": "media/s04.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Honey_spoon_2.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Fæ / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Honey_spoon_2.jpg",
+    "at": "2026-12-21T20:33:47"
+   },
+   "credit": "Fæ / Wikimedia Commons / CC BY-SA 3.0"
+  },
+  {
+   "id": "s05",
+   "layout": "split",
+   "kicker": "你的第一反应",
+   "title": "因为**太甜**？",
+   "line": "你肯定猜：因为它太甜了？",
+   "tone": "顺着观众的猜测，语气轻松",
+   "search": "honey jar dipper",
+   "brief": "一罐蜂蜜、一根挂着蜜往下滴的蜂蜜棒和一盘小饼，标题：因为太甜？",
+   "image": "media/s05.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg",
+    "license": "Public domain",
+    "credit": "Scott Bauer, USDA ARS / Wikimedia Commons / Public domain"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg",
+    "at": "2026-12-21T20:41:57"
+   }
+  },
+  {
+   "id": "s06",
+   "layout": "compare",
+   "title": "都很**甜**",
+   "line": "可果汁也甜，放两天就馊了。",
+   "tone": "反问，带点得意",
+   "items": [
+    {
+     "label": "蜂蜜",
+     "text": "几千年**不坏**",
+     "search": "honey bottle",
+     "image": "media/s06.1.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Honey_Bottle.jpg",
+      "license": "CC BY-SA 3.0",
+      "credit": "JJ Harrison / Wikimedia Commons / CC BY-SA 3.0"
+     },
+     "review": {
+      "verdict": "ok",
+      "page": "https://commons.wikimedia.org/wiki/File:Honey_Bottle.jpg",
+      "at": "2026-12-21T20:36:03"
+     }
+    },
+    {
+     "label": "果汁",
+     "text": "两天就**馊**",
+     "search": "orange juice glass",
+     "image": "media/s06.2.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Orange_juice_1_edit1.jpg",
+      "license": "Public domain",
+      "credit": "Agency of the United States Department of Agriculture Edited Version by: Arad / Wikimedia Commons / Public domain"
+     },
+     "review": {
+      "verdict": "ok",
+      "page": "https://commons.wikimedia.org/wiki/File:Orange_juice_1_edit1.jpg",
+      "at": "2026-12-21T20:33:47"
+     }
+    }
+   ],
+   "brief": "左右两张卡片：一罐蜂蜜“几千年不坏”，一杯果汁“两天就馊”。",
+   "credit": "JJ Harrison / Wikimedia Commons / CC BY-SA 3.0"
+  },
+  {
+   "id": "s07",
+   "layout": "number",
+   "number": "**17**%",
+   "kicker": "成熟蜂蜜的含水量",
+   "label": "花蜜原本含水常超七成",
+   "line": "关键是水少：只有百分之十七左右。",
+   "tone": "揭晓答案，语气笃定",
+   "search": "honeycomb close up",
+   "brief": "蜂巢上爬满蜜蜂的特写视频（压暗），数字 17% 数上来。",
+   "image": "media/s07.jpg",
+   "video": "media/s07.mp4",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Queen_honey_bee_laying_eggs.webm",
+    "license": "CC BY-SA 3.0",
+    "credit": "Ask a Biologist / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Queen_honey_bee_laying_eggs.webm",
+    "at": "2026-12-21T20:33:47"
+   },
+   "credit": "Ask a Biologist / Wikimedia Commons / CC BY-SA 3.0"
+  },
+  {
+   "id": "s08",
+   "layout": "split",
+   "title": "蜜蜂\n**扇干**水分",
+   "label": "扇到够浓，才封上蜡盖",
+   "line": "那是蜜蜂扇着翅膀，一点点扇干的。",
+   "search": "honey bees fanning",
+   "brief": "一群蜜蜂在巢口振翅扇风的视频。",
+   "image": "media/s08.jpg",
+   "video": "media/s08.webm",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Honey_bees_fanning_(1).webm",
+    "license": "CC BY-SA 4.0",
+    "credit": "BorekT / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Honey_bees_fanning_(1).webm",
+    "at": "2026-12-21T20:33:47"
+   },
+   "credit": "BorekT / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s09",
+   "layout": "photo",
+   "kicker": "渗透压",
+   "title": "细菌反被\n**吸干**",
+   "line": "细菌掉进去，身上的水反被吸走。",
+   "search": "bacteria scanning electron micrograph",
+   "brief": "电子显微镜下一团团细菌，标题：细菌反被吸干。",
+   "image": "media/s09.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Methicillin-Resistant_Staphylococcus_Aureus_(MRSA)_Bacteria_colorized_scanning_electron_micrograph_-_22.jpg",
+    "license": "CC BY 2.0",
+    "credit": "NIAID / Wikimedia Commons / CC BY 2.0"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Methicillin-Resistant_Staphylococcus_Aureus_(MRSA)_Bacteria_colorized_scanning_electron_micrograph_-_22.jpg",
+    "at": "2026-12-21T20:33:47"
+   },
+   "credit": "NIAID / Wikimedia Commons / CC BY 2.0"
+  },
+  {
+   "id": "s10",
+   "layout": "number",
+   "number": "pH **3.9**",
+   "kicker": "蜂蜜平均酸碱度",
+   "line": "它还够酸，跟橙汁差不多。",
+   "tone": "轻快，语速稍快",
+   "search": "orange juice",
+   "brief": "一烧瓶橙汁上，数字 pH 3.9 跳出来。",
+   "image": "media/s10.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Orange_juice_in_the_glass_flask.jpg",
+    "license": "CC BY 2.0",
+    "credit": "Shixart1985 / Wikimedia Commons / CC BY 2.0"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Orange_juice_in_the_glass_flask.jpg",
+    "at": "2026-12-21T20:33:47"
+   },
+   "credit": "Shixart1985 / Wikimedia Commons / CC BY 2.0"
+  },
+  {
+   "id": "s11",
+   "layout": "split",
+   "title": "自带\n**双氧水**",
+   "label": "葡萄糖氧化酶放出过氧化氢",
+   "line": "蜜蜂还加了一种酶，会放出双氧水。",
+   "search": "honey bee flower",
+   "brief": "一只蜜蜂钻进花里采蜜的视频，标题：自带双氧水。",
+   "image": "media/s11.jpg",
+   "video": "media/s11.webm",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Western_Honey_Bee_(Apis_mellifera)_in_snapdragon.webm",
+    "license": "CC BY 4.0",
+    "credit": "Tlee6552 / Wikimedia Commons / CC BY 4.0"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Western_Honey_Bee_(Apis_mellifera)_in_snapdragon.webm",
+    "at": "2026-12-21T20:33:47"
+   },
+   "credit": "Tlee6552 / Wikimedia Commons / CC BY 4.0"
+  },
+  {
+   "id": "s12",
+   "layout": "qa",
+   "title": "三千年那罐\n能吃吗？",
+   "label": "看它进没进过水",
+   "line": "三千年那罐，到底能吃吗？",
+   "tone": "好奇地问，语速稍快",
+   "show": {
+    "三千年": "3000年"
+   },
+   "search": "Egyptian tomb painted",
+   "brief": "彩绘的古埃及帝王墓室，问题：三千年那罐能吃吗？答案弹出：看它进没进过水。",
+   "image": "media/s12.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Burial_chamber_of_tomb_of_Ramses_V_VI_vertical_shot_in_Valley_of_Kings_on_West_Bank_of_Luxor_Egypt.jpg",
+    "license": "CC BY 3.0",
+    "credit": "Tim Adams / Wikimedia Commons / CC BY 3.0"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Burial_chamber_of_tomb_of_Ramses_V_VI_vertical_shot_in_Valley_of_Kings_on_West_Bank_of_Luxor_Egypt.jpg",
+    "at": "2026-12-21T20:33:47"
+   },
+   "credit": "Tim Adams / Wikimedia Commons / CC BY 3.0"
+  },
+  {
+   "id": "s13",
+   "layout": "keyword",
+   "beat": "turn",
+   "title": "**水**",
+   "label": "蜂蜜最怕的东西",
+   "line": "蜂蜜最怕的，不是时间，是水。",
+   "tone": "揭秘，干脆利落，语速快",
+   "search": "water drop macro",
+   "brief": "一滴水落进水面、溅起水花的特写，一个大字“水”。",
+   "image": "media/s13.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Water_Drop_03.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Indrajit Das / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Water_Drop_03.jpg",
+    "at": "2026-12-21T20:33:47"
+   },
+   "credit": "Indrajit Das / Wikimedia Commons / CC BY-SA 3.0"
+  },
+  {
+   "id": "s14",
+   "layout": "split",
+   "title": "它会\n**偷偷吸水**",
+   "label": "蜂蜜会吸收空气里的水分",
+   "line": "罐子一开，它就偷偷吸空气里的水。",
+   "tone": "轻快，语速快",
+   "search": "honey jar stick",
+   "brief": "一罐开着口、插着蜂蜜棒的蜂蜜特写，标题：它会偷偷吸水。",
+   "image": "media/s14.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Jar_and_honey_stick.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Tasmanianbeekeepers / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Jar_and_honey_stick.jpg",
+    "at": "2026-12-21T20:36:03"
+   },
+   "credit": "Tasmanianbeekeepers / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s15",
+   "layout": "photo",
+   "kicker": "耐糖酵母醒了",
+   "title": "开始**发酵**",
+   "line": "水一多，酵母醒来，开始发酵变酸。",
+   "tone": "有点紧张，语速稍快",
+   "search": "yeast cells microscope",
+   "brief": "显微镜下的酵母细胞，标题：开始发酵。",
+   "image": "media/s15.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Baking_yeast_cells_under_40x_microscope_objective.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "~delta / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Baking_yeast_cells_under_40x_microscope_objective.jpg",
+    "at": "2026-12-21T20:33:47"
+   },
+   "credit": "~delta / Wikimedia Commons / CC BY-SA 4.0"
+  },
+  {
+   "id": "s16",
+   "layout": "split",
+   "title": "结晶≠**变质**",
+   "label": "温水泡一泡，就能化开",
+   "line": "反倒是结出颗粒，那不是坏了。",
+   "tone": "轻松，打消顾虑",
+   "search": "crystallized honey",
+   "brief": "一罐蜂蜜里结出了一团团颗粒，标题：结晶不等于变质。",
+   "image": "media/s16.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Cristallizzazione_del_miele_IMG_0371.JPG",
+    "license": "CC BY-SA 3.0",
+    "credit": "Patafisik / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Cristallizzazione_del_miele_IMG_0371.JPG",
+    "at": "2026-12-21T20:33:47"
+   },
+   "credit": "Patafisik / Wikimedia Commons / CC BY-SA 3.0"
+  },
+  {
+   "id": "s17",
+   "layout": "headline",
+   "kicker": "回到那罐古墓蜂蜜",
+   "title": "沙漠古墓\n**没进过水**",
+   "line": "古墓那罐，多半是一直没进水，才没坏。",
+   "focus": [
+    0.5,
+    1.0
+   ],
+   "zoom": 1.01,
+   "video_start": 20,
+   "search": "pyramids 1897",
+   "brief": "1897 年拍的吉萨狮身人面像和金字塔老影像（黑白），标题：沙漠古墓，没进过水。",
+   "image": "media/s17.jpg",
+   "video": "media/s17.webm",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Les_Pyramides,_1897.webm",
+    "license": "Public domain",
+    "credit": "Alexandre Promio / Wikimedia Commons / Public domain"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Les_Pyramides,_1897.webm",
+    "at": "2026-12-21T20:33:47"
+   }
+  },
+  {
+   "id": "s18",
+   "layout": "photo",
+   "beat": "turn",
+   "kicker": "说好的那种人",
+   "title": "**1岁**以下\n一口都不行",
+   "line": "说好的那种人：一岁以下的宝宝。",
+   "tone": "严肃，语速正常",
+   "search": "newborn baby feet",
+   "brief": "一个睡着的新生儿，标题：1岁以下，一口都不行。",
+   "image": "media/s18.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Newborn_baby_sleeps_in_a_basket.jpg",
+    "license": "CC0",
+    "credit": "Elizabeth / Wikimedia Commons / CC0"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Newborn_baby_sleeps_in_a_basket.jpg",
+    "at": "2026-12-21T20:33:47"
+   }
+  },
+  {
+   "id": "s19",
+   "layout": "split",
+   "title": "肉毒杆菌\n**孢子**",
+   "label": "大人肠道挡得住，宝宝的还不行",
+   "line": "蜂蜜里可能藏着肉毒杆菌的孢子。",
+   "tone": "认真，语速稍快，讲清楚",
+   "search": "Clostridium botulinum",
+   "brief": "显微镜下的肉毒杆菌，下面一行：大人肠道挡得住，宝宝的还不行。",
+   "image": "media/s19.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Clostridium_botulinum_01.png",
+    "license": "Public domain",
+    "credit": "Content Providers: CDC / Wikimedia Commons / Public domain"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Clostridium_botulinum_01.png",
+    "at": "2026-12-21T20:33:47"
+   }
+  },
+  {
+   "id": "s20",
+   "layout": "headline",
+   "beat": "ending",
+   "kicker": "不怕老，就怕水",
+   "title": "你家那罐\n盖子**拧紧**了吗？",
+   "line": "你家那罐蜂蜜，盖子拧紧了吗？",
+   "tone": "亲切，笑着问观众",
+   "pause_after": 0.6,
+   "focus": [
+    0.5,
+    1.0
+   ],
+   "zoom": 1.01,
+   "search": "honey jars shelf",
+   "brief": "店里货架上一排盖着盖子的蜂蜜罐，问观众：你家那罐盖子拧紧了吗？",
+   "image": "media/s20.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Honey_jars.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Deerpeter / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Honey_jars.jpg",
+    "at": "2026-12-21T20:33:47"
+   },
+   "credit": "Deerpeter / Wikimedia Commons / CC BY-SA 4.0"
+  }
+ ]
+}

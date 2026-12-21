@@ -151,6 +151,6 @@ lit), `banner` (a chapter card) and `map` (data bubbles on a dark map); see `typ
 
 Finished scripts made with this skill: learn their look, their layouts and how a shot is built, never their words. One marked *older* was made before the opening and pace rules of references/story.md (its first seconds and its pace are slower than they now ask): take only its look.
 
-- `examples/honey.json` — 蜂蜜为什么放不坏 (9 shots) *older*
+- `examples/honey-3000.json` — 3000年前的蜂蜜，现在还能吃吗？ (20 shots)
 - `examples/octopus.json` — 章鱼为什么有三颗心 (10 shots) *older*
 - `examples/octopus-wide.json` — 章鱼为什么有三颗心（横屏） (10 shots) *older*

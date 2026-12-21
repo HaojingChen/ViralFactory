@@ -175,5 +175,5 @@ lit), `banner` (a chapter card) and `map` (data bubbles on a dark map); see `typ
 
 Finished scripts made with this skill: learn their look, their layouts and how a shot is built, never their words. One marked *older* was made before the opening and pace rules of references/story.md (its first seconds and its pace are slower than they now ask): take only its look.
 
-- `examples/qrcode.json` — 二维码是怎么工作的 (9 shots) *older*
+- `examples/qrcode-tear.json` — 撕掉三成，二维码照样能扫 (16 shots)
 - `examples/gpu.json` — AI 为什么离不开显卡 (8 shots) *older*

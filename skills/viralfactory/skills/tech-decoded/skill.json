@@ -78,62 +78,96 @@
  "accent": "#3cf0ff",
  "examples": [
   {
-   "slug": "qrcode",
-   "title": "二维码是怎么工作的",
-   "script": "examples/qrcode.json",
-   "shots": 9,
-   "duration": 46.7,
-   "studio": "tech-decoded--qrcode",
+   "slug": "qrcode-tear",
+   "title": "撕掉三成，二维码照样能扫",
+   "script": "examples/qrcode-tear.json",
+   "shots": 16,
+   "duration": 43.57,
+   "studio": "tech-decoded--qrcode-tear",
    "timeline": [
     {
      "t": 0.0,
-     "text": "你每天扫的二维码，到底是怎么被手机读懂的？",
-     "layout": "cover"
+     "text": "撕掉三成照样扫，挡住一角却废了。",
+     "layout": "photo"
     },
     {
-     "t": 3.47,
-     "text": "1994年，日本电装公司的工程师原昌宏发明了它，最早用来追踪汽车零件。",
+     "t": 3.07,
+     "text": "先撕：右下角整块扯掉。",
+     "layout": "photo"
+    },
+    {
+     "t": 4.93,
+     "text": "一扫，一个字都没少。",
+     "layout": "photo"
+    },
+    {
+     "t": 6.9,
+     "text": "你肯定猜：它存了好几份？",
+     "layout": "split"
+    },
+    {
+     "t": 9.1,
+     "text": "错，那得印三倍大。",
+     "layout": "photo"
+    },
+    {
+     "t": 11.0,
+     "text": "最高档的码，三分之二的格子都是备份。",
+     "layout": "photo"
+    },
+    {
+     "t": 14.53,
+     "text": "多记两个点，错一个也能揪回来。",
+     "layout": "split"
+    },
+    {
+     "t": 17.27,
+     "text": "可它不知道错在哪，修一个得花俩。",
+     "layout": "photo"
+    },
+    {
+     "t": 20.63,
+     "text": "刚才那一撕，毁了54个，到头了！",
+     "layout": "photo"
+    },
+    {
+     "t": 24.1,
+     "text": "所以商家敢把logo印在正中间。",
+     "layout": "split"
+    },
+    {
+     "t": 27.17,
+     "text": "那挡一个角，为什么多半就废了？",
+     "layout": "photo"
+    },
+    {
+     "t": 29.87,
+     "text": "因为这三个回字，是它的眼睛。",
+     "layout": "split"
+    },
+    {
+     "t": 32.37,
+     "text": "手机先找到三只眼，才知道往哪读。",
+     "layout": "photo"
+    },
+    {
+     "t": 35.3,
+     "text": "备份只能修数据，修不了眼睛。",
+     "layout": "split"
+    },
+    {
+     "t": 38.03,
+     "text": "你每扫一次码，手机都在偷偷纠错。",
+     "layout": "photo"
+    },
+    {
+     "t": 40.93,
+     "text": "扫不出来时，先看看那三只眼。",
      "layout": "headline"
-    },
-    {
-     "t": 9.9,
-     "text": "三个角上的大方框叫定位图案，不管你从哪个角度扫，手机都能马上找到它。",
-     "layout": "photo"
-    },
-    {
-     "t": 15.9,
-     "text": "中间的黑白小方块叫模块，黑是1，白是0，信息就写在这里。",
-     "layout": "photo"
-    },
-    {
-     "t": 21.83,
-     "text": "最大的版本有177×177个格子，能装7000多个数字。",
-     "layout": "photo"
-    },
-    {
-     "t": 26.9,
-     "text": "就算被挡住、弄脏了三成，它照样能扫出来。",
-     "layout": "split"
-    },
-    {
-     "t": 30.6,
-     "text": "秘密是里德-所罗门纠错码：多存一份校验数据，丢了一部分也能算回来。",
-     "layout": "split"
-    },
-    {
-     "t": 36.97,
-     "text": "所以扫码就是四步：找定位框，校正角度，读黑白格，纠错解码。",
-     "layout": "photo"
-    },
-    {
-     "t": 43.23,
-     "text": "下次扫码的时候记住，它比你想的聪明得多。",
-     "layout": "photo"
     }
    ],
-   "poster": "examples/qrcode.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/qrcode.mp4",
-   "checks": false
+   "poster": "examples/qrcode-tear.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/qrcode-tear.mp4"
   },
   {
    "slug": "gpu",

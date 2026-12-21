@@ -52,6 +52,7 @@ ViralFactory gives your coding agent (Codex, Claude Code) a set of **video skill
 
 ## Updates
 
+- **2026-12-21**: New examples made under the new opening and pace rules: **Tech Decoded** 「撕掉三成，二维码照样能扫」 and **Quick Science** 「3000年前的蜂蜜，现在还能吃吗？」, each replacing the older film on the same topic.
 - **2026-12-21**: **What If** can now make a portrait cut with a voice for phones; new example: the vertical, voiced 《假如人类每天缩小1%》 (101 s).
 - **2026-12-21**: New example for **Deep Dive**: 《为什么芯片这么贵》 in black-gold. Voices now act each beat of the story (`tone`); saying lines a few at a time (`flow`) is off by default, as tests showed it only slowed the voice.
 - **2026-12-21**: Hits are won in the first three seconds. Every film's first frame is now a finished picture (the cover a feed shows), and the skills check the **opening and the pace** before the plan: a hook of at most 16 characters, the first surprise within 8 seconds, a new picture every 2–3 seconds. The plan shows the first three seconds as they play, and a **fresh viewer** (a second agent that has seen only the storyboard) scores it before you do. New **topic and angle** step: ask for ideas and get titles to pick from.

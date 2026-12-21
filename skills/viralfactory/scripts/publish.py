@@ -378,7 +378,8 @@ def mix_without_music(film: dict, final: Path, out: Path, tmp: Path) -> None:
         chains.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{dur:.6f},"
                       f"asetpts=PTS-STARTPTS{fades},volume={vol:.3f},adelay=delays={round(start * 1000)}:all=1[a{k}]")
         labels.append(f"[a{k}]")
-    chains.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=longest,apad,atrim=0:{total:.6f}[aout]")
+    chains.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=longest,"
+                  f"apad=whole_dur={total:.6f},atrim=0:{total:.6f}[aout]")   # a bare apad before atrim can spin forever (ffmpeg 7.1)
     graph = tmp / "mix.txt"
     graph.write_text(";\n".join(chains), encoding="utf-8")
     wav = tmp / "voice.wav"
