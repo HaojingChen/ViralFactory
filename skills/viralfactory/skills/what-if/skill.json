@@ -20,7 +20,8 @@
   ]
  },
  "ratios": [
-  "16:9"
+  "16:9",
+  "9:16"
  ],
  "checks": {
   "shots": [
@@ -126,6 +127,223 @@
  "parent": null,
  "made_from": "一条“假如……每天进步1%”的扁平 MG 动画推演视频（无配音，字幕加音乐）",
  "examples": [
+  {
+   "slug": "shrink-tall",
+   "title": "假如人类每天缩小1%（竖屏配音版）",
+   "script": "examples/shrink-tall.json",
+   "shots": 41,
+   "duration": 101.6,
+   "studio": "what-if--shrink-tall",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "假如人类每天缩小1%",
+     "layout": "scene"
+    },
+    {
+     "t": 2.27,
+     "text": "楼下的猫，在等人比老鼠还小",
+     "layout": "scene"
+    },
+    {
+     "t": 4.67,
+     "text": "可最后哭着求饶的，是猫",
+     "layout": "scene"
+    },
+    {
+     "t": 6.73,
+     "text": "才一个月，你就矮了44厘米",
+     "layout": "scene"
+    },
+    {
+     "t": 9.1,
+     "text": "你开航模店，最贵的飞机3年没卖出",
+     "layout": "scene"
+    },
+    {
+     "t": 12.03,
+     "text": "大橘每天7点，来门口等你开罐头",
+     "layout": "scene"
+    },
+    {
+     "t": 14.7,
+     "text": "第69天，大橘大得像条狼狗",
+     "layout": "scene"
+    },
+    {
+     "t": 17.37,
+     "text": "第100天，你够不着货架了",
+     "layout": "scene"
+    },
+    {
+     "t": 19.4,
+     "text": "航模店只好关门，你失业了",
+     "layout": "scene"
+    },
+    {
+     "t": 21.73,
+     "text": "大橘7点照常来，这回不是等罐头",
+     "layout": "scene"
+    },
+    {
+     "t": 24.7,
+     "text": "第150天，一辆公交坐1000人",
+     "layout": "scene"
+    },
+    {
+     "t": 27.33,
+     "text": "第200天，一个饺子全家吃3天",
+     "layout": "scene"
+    },
+    {
+     "t": 29.8,
+     "text": "再看大橘，已经像头老虎",
+     "layout": "scene"
+    },
+    {
+     "t": 31.93,
+     "text": "第304天，人比老鼠还小了",
+     "layout": "scene"
+    },
+    {
+     "t": 34.7,
+     "text": "倒计时归零，大橘戴上了王冠",
+     "layout": "scene"
+    },
+    {
+     "t": 37.53,
+     "text": "几亿只猫，接管了大街",
+     "layout": "scene"
+    },
+    {
+     "t": 39.4,
+     "text": "刮一阵风，你就飞过半条街",
+     "layout": "scene"
+    },
+    {
+     "t": 41.43,
+     "text": "一年后，全人类一船就装得下",
+     "layout": "scene"
+    },
+    {
+     "t": 43.97,
+     "text": "你躲在花盆后面，头顶是一张猫脸",
+     "layout": "scene"
+    },
+    {
+     "t": 46.97,
+     "text": "大橘坐在屋顶上：早说了",
+     "layout": "scene"
+    },
+    {
+     "t": 49.57,
+     "text": "趁大橘午睡，你溜去找那架飞机",
+     "layout": "scene"
+    },
+    {
+     "t": 52.37,
+     "text": "第400天，那架飞机起飞了",
+     "layout": "scene"
+    },
+    {
+     "t": 54.5,
+     "text": "一次拉500人，猫跳再高也够不着",
+     "layout": "scene"
+    },
+    {
+     "t": 57.23,
+     "text": "日报第400天，大橘炸毛了",
+     "layout": "scene"
+    },
+    {
+     "t": 59.43,
+     "text": "你的店重新开张，改叫飞飞航空",
+     "layout": "scene"
+    },
+    {
+     "t": 62.0,
+     "text": "降落伞？一张纸巾就够了",
+     "layout": "scene"
+    },
+    {
+     "t": 63.97,
+     "text": "第500天，楼下花园像原始森林",
+     "layout": "scene"
+    },
+    {
+     "t": 66.77,
+     "text": "第600天，一滴雨就有你那么高",
+     "layout": "scene"
+    },
+    {
+     "t": 69.17,
+     "text": "两年后，全人类只剩110公斤",
+     "layout": "number"
+    },
+    {
+     "t": 71.97,
+     "text": "才18只大橘那么重",
+     "layout": "scene"
+    },
+    {
+     "t": 73.67,
+     "text": "送全人类上太空，一张票不到一分钱",
+     "layout": "scene"
+    },
+    {
+     "t": 76.83,
+     "text": "你登上人类号，当上了宇航员",
+     "layout": "scene"
+    },
+    {
+     "t": 79.33,
+     "text": "日报上，大橘吓出一身汗",
+     "layout": "scene"
+    },
+    {
+     "t": 81.73,
+     "text": "猫这才发现：罐头自己打不开",
+     "layout": "scene"
+    },
+    {
+     "t": 84.37,
+     "text": "大橘哭着，发来一封求和信",
+     "layout": "scene"
+    },
+    {
+     "t": 86.53,
+     "text": "人猫和约：猫守大地，人开罐头",
+     "layout": "scene"
+    },
+    {
+     "t": 89.67,
+     "text": "10万个小人，一起拉开一个拉环",
+     "layout": "scene"
+    },
+    {
+     "t": 92.53,
+     "text": "每人分到的地，像一个丹麦那么大",
+     "layout": "scene"
+    },
+    {
+     "t": 95.1,
+     "text": "两年后的早上7点，大橘又来了",
+     "layout": "scene"
+    },
+    {
+     "t": 97.53,
+     "text": "门上挂着新牌子：保安大橘",
+     "layout": "scene"
+    },
+    {
+     "t": 99.67,
+     "text": "这回，它是来站岗的",
+     "layout": "scene"
+    }
+   ],
+   "poster": "examples/shrink-tall.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/shrink-tall.mp4"
+  },
   {
    "slug": "shrink",
    "title": "假如人类每天缩小1%",

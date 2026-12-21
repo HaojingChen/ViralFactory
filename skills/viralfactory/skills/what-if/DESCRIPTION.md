@@ -7,7 +7,7 @@
 ## 能做什么
 
 - 输入：一个“假如”的设定，越敢想越好，比如：假如人类每天缩小 1%？假如重力每天减弱 1%？假如人每天需要的睡眠少 1%？假如月亮消失了？
-- 产出：16:9 横屏动画短片，2–3.5 分钟，讲一个完整的冒险故事：开头抛出一个带悬念的问题，一个对手和一个倒计时，从你的房间一路升级到城市、全人类和太空，中间撞墙，最后被设定本身带出的反转翻盘。全部由代码画成的扁平卡通场景（房间、商店、办公室、城市、太空、控制室……），简笔小人、图标、价签、招牌和“日报”屏幕；左上角的计数器随天数一路跳动；对手（比如楼下的猫）收着“日报”反复登场，反应一次比一次大。没有配音，底部白字黑边字幕讲故事，配欢快的放克音乐和音效。
+- 产出：16:9 横屏动画短片，2–3.5 分钟，讲一个完整的冒险故事：开头抛出一个带悬念的问题，一个对手和一个倒计时，从你的房间一路升级到城市、全人类和太空，中间撞墙，最后被设定本身带出的反转翻盘。全部由代码画成的扁平卡通场景（房间、商店、办公室、城市、太空、控制室……），简笔小人、图标、价签、招牌和“日报”屏幕；左上角的计数器随天数一路跳动；对手（比如楼下的猫）收着“日报”反复登场，反应一次比一次大。没有配音，底部白字黑边字幕讲故事，配欢快的放克音乐和音效。也能做 9:16 竖屏配音版（约 90–110 秒，本地配音，字幕放大，适合手机刷到）。
 - 适合：脑洞推演、反转故事、科技和生活的连锁反应。一句一镜，硬切为主，节奏快。
 
 ## 效果展示
@@ -16,6 +16,7 @@
 
 <table>
 <tr>
+<td align="center" valign="top"><img src="examples/shrink-tall.jpg" height="200" alt="假如人类每天缩小1%（竖屏配音版）"><br><sub>假如人类每天缩小1%（竖屏配音版）</sub></td>
 <td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/shrink.mp4"><img src="examples/shrink.jpg" height="200" alt="假如人类每天缩小1%"></a><br><sub>假如人类每天缩小1%</sub></td>
 <td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/sleep.mp4"><img src="examples/sleep.jpg" height="200" alt="假如人类每天少睡1%"></a><br><sub>假如人类每天少睡1%</sub></td>
 <td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/battery.mp4"><img src="examples/battery.jpg" height="200" alt="假如电池每天进步1%"></a><br><sub>假如电池每天进步1%</sub></td>

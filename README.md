@@ -52,6 +52,7 @@ ViralFactory gives your coding agent (Codex, Claude Code) a set of **video skill
 
 ## Updates
 
+- **2026-12-21**: **What If** can now make a portrait cut with a voice for phones; new example: the vertical, voiced 《假如人类每天缩小1%》 (101 s).
 - **2026-12-21**: New example for **Deep Dive**: 《为什么芯片这么贵》 in black-gold. Voices now act each beat of the story (`tone`); saying lines a few at a time (`flow`) is off by default, as tests showed it only slowed the voice.
 - **2026-12-21**: Hits are won in the first three seconds. Every film's first frame is now a finished picture (the cover a feed shows), and the skills check the **opening and the pace** before the plan: a hook of at most 16 characters, the first surprise within 8 seconds, a new picture every 2–3 seconds. The plan shows the first three seconds as they play, and a **fresh viewer** (a second agent that has seen only the storyboard) scores it before you do. New **topic and angle** step: ask for ideas and get titles to pick from.
 - **2026-12-21**: `vf publish` makes the **post**: 3 cover candidates (3:4 and the video's ratio), 5 titles, a description and hashtags, an SRT subtitle file, and a version without music so you can add a trending track on the platform.
@@ -91,7 +92,7 @@ Keep a clip's shots, timing, camera and sound, and put your own characters in it
 <td width="50%" valign="top"><a href="skills/viralfactory/skills/study-notes/DESCRIPTION.md"><img src="docs/assets/readme/skills/study-notes.webp" alt="Study Notes examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/study-notes/DESCRIPTION.md">Study Notes</a></b><br>A method, explained like a page from a notebook.<br><sub>Portrait or 3:4</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="skills/viralfactory/skills/what-if/DESCRIPTION.md"><img src="docs/assets/readme/skills/what-if.webp" alt="What If examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/what-if/DESCRIPTION.md">What If</a></b><br>One impossible change turned into an adventure: a rival, a countdown, a climb from your room to outer space, and a twist. Flat cartoon scenes; no voice, captions over music.<br><sub>Landscape</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/what-if/DESCRIPTION.md"><img src="docs/assets/readme/skills/what-if.webp" alt="What If examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/what-if/DESCRIPTION.md">What If</a></b><br>One impossible change turned into an adventure: a rival, a countdown, a climb from your room to outer space, and a twist. Flat cartoon scenes; landscape with captions over music, or a portrait cut with a voice.<br><sub>Landscape or portrait</sub></td>
 <td width="50%" valign="top"><a href="skills/viralfactory/skills/lyric-mv/DESCRIPTION.md"><img src="docs/assets/readme/skills/lyric-mv.webp" alt="Lyric MV examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/lyric-mv/DESCRIPTION.md">Lyric MV</a></b><br>Your song and its lyrics, set as moving type that comes in word by word as it is sung. The song is the whole sound.<br><sub>Landscape or portrait</sub></td>
 </tr>
 <tr>

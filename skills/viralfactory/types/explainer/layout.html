@@ -2530,8 +2530,9 @@
     const rows = (Array.isArray(S.hud) ? S.hud : []).map((r) => (Array.isArray(r) ? { label: r[0], value: r[1], color: r[2] } : r))
       .filter((r) => r && r.value != null && String(r.value) !== '');
     if (!rows.length) return null;
-    const HC = ['#ffffff', '#f2c14e', '#b49cff', '#7fd8c8'], k = Math.min(CW, CH);
-    const panel = el('div', 'hud', { position: 'absolute', left: `${0.014 * CW}px`, top: `${0.022 * CH}px`, zIndex: 40, background: 'rgba(30,31,40,.92)',
+    // a tall frame (a phone) gets it 1.3× larger and a little lower, under the platform's own top bar; a wide one as before
+    const HC = ['#ffffff', '#f2c14e', '#b49cff', '#7fd8c8'], tallHud = CH > CW, k = Math.min(CW, CH) * (tallHud ? 1.3 : 1);
+    const panel = el('div', 'hud', { position: 'absolute', left: `${(tallHud ? 0.03 : 0.014) * CW}px`, top: `${(tallHud ? 0.05 : 0.022) * CH}px`, zIndex: 40, background: 'rgba(30,31,40,.92)',
       borderRadius: `${0.008 * k}px`, padding: `${0.008 * k}px ${0.016 * k}px`, display: 'grid', gridTemplateColumns: 'auto auto',
       columnGap: `${0.022 * k}px`, rowGap: `${0.002 * k}px`, alignItems: 'baseline', fontFamily: 'var(--ft)', boxShadow: '0 .2em .6em rgba(0,0,0,.18)' }, null, canvas);
     const from = Array.isArray(S.hud_from) ? S.hud_from : [];

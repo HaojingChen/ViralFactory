@@ -1,0 +1,2188 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "pop",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Dylan",
+  "language": "Chinese",
+  "instruct": "年轻男声，语速偏快，口语化，像在给朋友讲一个离谱又好玩的脑洞，带一点坏笑",
+  "rate": 1.08,
+  "trim": true,
+  "loudness": -14
+ },
+ "gap": 0.1,
+ "subtitles": {
+  "on": true,
+  "max_chars": 13
+ },
+ "sfx": {
+  "on": true,
+  "volume": 0.5
+ },
+ "look": {
+  "name": "扁平动画",
+  "colors": {
+   "bg": "#ece9e2",
+   "fg": "#2a2c38",
+   "accent": "#d9485f",
+   "accent2": "#3aa39a",
+   "muted": "rgba(42,44,56,.68)",
+   "card": "rgba(255,255,255,.65)",
+   "line": "rgba(42,44,56,.18)"
+  },
+  "fonts": {
+   "title": "sans",
+   "body": "sans",
+   "number": "sans"
+  },
+  "title": {
+   "weight": 900,
+   "bar": false
+  },
+  "number": {
+   "color": "#2f7d5b"
+  },
+  "mark": "color",
+  "kicker": "box",
+  "enter": "fade",
+  "transition": "cut",
+  "speed": 1.1,
+  "subtitles": {
+   "y": 0.8,
+   "size": 0.064,
+   "color": "#ffffff",
+   "stroke": "#1b191e",
+   "strokeWidth": 0.9
+  },
+  "background": {
+   "kind": "solid",
+   "color": "#ece9e2"
+  },
+  "base": "pop"
+ },
+ "export": {
+  "loudness": -14,
+  "subtitles": {
+   "box": false
+  }
+ },
+ "music": {
+  "src": "media/music/got-funk.ogg",
+  "under": 18,
+  "fade": 1.5,
+  "credit": "Got Funk — Kevin MacLeod (incompetech.com) / Wikimedia Commons / CC BY 3.0",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Got_Funk_(ISRC_USUAN1200005).mp3",
+   "license": "CC BY 3.0"
+  }
+ },
+ "template": "what-if",
+ "schema": "viralfactory/explainer/v1",
+ "title": "假如人类每天缩小1%",
+ "request": "假如人类每天缩小1%（竖屏配音版）",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "scene",
+   "line": "假如人类每天缩小百分之一",
+   "brief": "标题“假如人类每天缩小1%”；街上一排你，170、85、23、8厘米，最小的那个比旁边的老鼠还矮；一张坏笑的大猫脸从右边滑进来盯着他们，贴纸“304天后 地球归猫”弹出。",
+   "beat": "hook",
+   "set": "city",
+   "title": "假如人类每天\n**缩小 1%**",
+   "title_y": 0.17,
+   "size": 0.1,
+   "tone": "语气神秘，抛出一个离谱的设定，吊人胃口",
+   "props": [
+    {
+     "icon": "cat-with-wry-smile",
+     "x": 0.82,
+     "y": 0.41,
+     "size": 0.3,
+     "rot": -10,
+     "float": false,
+     "to": [
+      0.75,
+      0.43
+     ],
+     "at": 0.0
+    },
+    {
+     "icon": "mouse",
+     "x": 0.64,
+     "y": 0.735,
+     "size": 0.07,
+     "float": false,
+     "at": 0.0
+    }
+   ],
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.12,
+     "size": 0.36,
+     "pose": "wave",
+     "at": 0.0
+    },
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.31,
+     "size": 0.18,
+     "pose": "shrug",
+     "at": 1.1
+    },
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.44,
+     "size": 0.07,
+     "pose": "shrug",
+     "at": 1.5
+    },
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.54,
+     "size": 0.026,
+     "pose": "sad",
+     "at": 0.0
+    }
+   ],
+   "tags": [
+    {
+     "kind": "label",
+     "text": "170厘米",
+     "x": 0.12,
+     "y": 0.36,
+     "size": 0.032,
+     "at": 0.0
+    },
+    {
+     "kind": "label",
+     "text": "85厘米",
+     "x": 0.31,
+     "y": 0.545,
+     "size": 0.032,
+     "at": 1.1
+    },
+    {
+     "kind": "label",
+     "text": "23厘米",
+     "x": 0.44,
+     "y": 0.655,
+     "size": 0.032,
+     "at": 1.5
+    },
+    {
+     "kind": "label",
+     "text": "8厘米",
+     "x": 0.54,
+     "y": 0.69,
+     "size": 0.032,
+     "at": 0.0
+    },
+    {
+     "kind": "sticker",
+     "text": "304天后 地球归猫",
+     "x": 0.68,
+     "y": 0.585,
+     "at": 1.9,
+     "size": 0.042
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 0 天"
+    ],
+    [
+     "你的身高",
+     "170 厘米"
+    ],
+    [
+     "猫的倒计时",
+     "304 天"
+    ]
+   ]
+  },
+  {
+   "id": "s02",
+   "layout": "scene",
+   "line": "楼下的猫，在等人比老鼠还小",
+   "brief": "夜里，一张坏笑的大猫脸占满上半个画面，盯着地上的老鼠和比老鼠还矮的你；圆牌“倒计时 304天”。",
+   "set": "night",
+   "props": [
+    {
+     "icon": "cat-with-wry-smile",
+     "x": 0.5,
+     "y": 0.36,
+     "size": 0.38,
+     "float": false
+    },
+    {
+     "icon": "mouse",
+     "x": 0.4,
+     "y": 0.69,
+     "size": 0.15,
+     "float": false
+    }
+   ],
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.62,
+     "size": 0.06,
+     "pose": "sad"
+    }
+   ],
+   "tags": [
+    {
+     "kind": "badge",
+     "text": "304天",
+     "sub": "倒计时",
+     "x": 0.8,
+     "y": 0.2,
+     "size": 0.05
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "layout": "scene",
+   "line": "可最后哭着求饶的，是猫",
+   "brief": "闪回到结局：一张大哭的猫脸，眼泪往下掉，旁边贴纸“第730天”和一个大问号。",
+   "tone": "压低声音，卖个关子",
+   "set": "sunset",
+   "props": [
+    {
+     "icon": "crying-cat",
+     "x": 0.5,
+     "y": 0.47,
+     "size": 0.4,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "第730天",
+     "x": 0.74,
+     "y": 0.24
+    },
+    {
+     "kind": "big",
+     "text": "？",
+     "x": 0.2,
+     "y": 0.3,
+     "size": 0.12,
+     "color": "#d9485f"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "layout": "scene",
+   "line": "才一个月，你就矮了四十四厘米",
+   "brief": "家里，你站在比你高一大截的身高尺旁，裤腿拖在地上；价签上“170厘米”被划掉，换成“126厘米”。",
+   "beat": "payoff",
+   "tone": "惊讶，加重语气",
+   "set": "room",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.34,
+     "size": 0.31,
+     "pose": "shrug"
+    }
+   ],
+   "props": [
+    {
+     "icon": "straight-ruler",
+     "x": 0.6,
+     "y": 0.52,
+     "size": 0.46,
+     "rot": 45,
+     "float": false
+    },
+    {
+     "icon": "jeans",
+     "x": 0.18,
+     "y": 0.72,
+     "size": 0.09,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "price",
+     "old": "170厘米",
+     "text": "126厘米",
+     "label": "你的身高",
+     "x": 0.73,
+     "y": 0.24,
+     "size": 0.06
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 30 天"
+    ],
+    [
+     "你的身高",
+     "126 厘米"
+    ],
+    [
+     "猫的倒计时",
+     "274 天"
+    ]
+   ]
+  },
+  {
+   "id": "s05",
+   "layout": "scene",
+   "line": "你开航模店，最贵的飞机三年没卖出",
+   "brief": "航模店里，126厘米的你耸耸肩，头顶冒出想法泡泡“想当宇航员…”；柜台上一架大遥控飞机，价签¥2999，贴纸“3年没卖出”。",
+   "tone": "轻快，像介绍一个朋友",
+   "set": "shop",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.2,
+     "size": 0.31,
+     "pose": "shrug",
+     "say": "想当宇航员…",
+     "think": true
+    }
+   ],
+   "props": [
+    {
+     "icon": "small-airplane",
+     "x": 0.66,
+     "y": 0.52,
+     "size": 0.26,
+     "rot": -6,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "tag",
+     "text": "¥2999",
+     "sub": "遥控飞机",
+     "x": 0.76,
+     "y": 0.27,
+     "color": "#d9485f"
+    },
+    {
+     "kind": "sticker",
+     "text": "3年没卖出",
+     "x": 0.74,
+     "y": 0.4
+    },
+    {
+     "kind": "label",
+     "text": "飞飞航模",
+     "x": 0.74,
+     "y": 0.17,
+     "size": 0.045,
+     "color": "#2f7d5b"
+    }
+   ],
+   "show": {
+    "三年": "3年"
+   }
+  },
+  {
+   "id": "s06",
+   "layout": "scene",
+   "line": "大橘每天七点，来门口等你开罐头",
+   "brief": "店门口的街上，你拿着罐头，胖橘猫大橘蹲在脚边等；牌子“大橘 6公斤 小区最胖”，贴纸“每天 07:00”。",
+   "set": "street",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.3,
+     "size": 0.31,
+     "pose": "carry"
+    }
+   ],
+   "props": [
+    {
+     "icon": "cat",
+     "x": 0.6,
+     "y": 0.69,
+     "size": 0.15,
+     "float": false
+    },
+    {
+     "icon": "canned-food",
+     "x": 0.45,
+     "y": 0.6,
+     "size": 0.06,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "tag",
+     "text": "大橘 6公斤",
+     "sub": "小区最胖",
+     "x": 0.68,
+     "y": 0.42,
+     "color": "#e08a3c"
+    },
+    {
+     "kind": "sticker",
+     "text": "每天 07:00",
+     "x": 0.74,
+     "y": 0.22
+    }
+   ],
+   "show": {
+    "七点": "7点"
+   }
+  },
+  {
+   "id": "s07",
+   "layout": "scene",
+   "line": "第六十九天，大橘大得像条狼狗",
+   "brief": "家里，你只剩85厘米，身边的大橘到你腰那么高，像条大狼狗；圆牌“85厘米”，贴纸“≈狼狗”。",
+   "tone": "越说越紧张，语速加快",
+   "set": "room",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.3,
+     "size": 0.34,
+     "pose": "shrug"
+    }
+   ],
+   "props": [
+    {
+     "icon": "cat",
+     "x": 0.64,
+     "y": 0.64,
+     "size": 0.25,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "badge",
+     "text": "85厘米",
+     "sub": "你的身高",
+     "x": 0.26,
+     "y": 0.27,
+     "size": 0.045
+    },
+    {
+     "kind": "sticker",
+     "text": "≈ 狼狗",
+     "x": 0.74,
+     "y": 0.4
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 69 天"
+    ],
+    [
+     "你的身高",
+     "85 厘米"
+    ],
+    [
+     "猫的倒计时",
+     "235 天"
+    ]
+   ]
+  },
+  {
+   "id": "s08",
+   "layout": "scene",
+   "line": "第一百天，你够不着货架了",
+   "brief": "航模店里，62厘米的你只到柜台那么高，举着双手也够不着货架上层的飞机，冒出气泡“够不着…”。",
+   "set": "shop",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.42,
+     "size": 0.15,
+     "pose": "cheer",
+     "say": "够不着…"
+    }
+   ],
+   "props": [
+    {
+     "icon": "small-airplane",
+     "x": 0.42,
+     "y": 0.235,
+     "size": 0.09,
+     "float": false
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 100 天"
+    ],
+    [
+     "你的身高",
+     "62 厘米"
+    ],
+    [
+     "猫的倒计时",
+     "204 天"
+    ]
+   ]
+  },
+  {
+   "id": "s09",
+   "layout": "scene",
+   "line": "航模店只好关门，你失业了",
+   "brief": "夜里，高高的店门关着，门上贴着“暂停营业”，招牌“飞飞航模”被划掉，小小的你垂着头站在门外。",
+   "set": "night",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.66,
+     "size": 0.12,
+     "pose": "sad"
+    }
+   ],
+   "props": [
+    {
+     "icon": "door",
+     "x": 0.36,
+     "y": 0.58,
+     "size": 0.38,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "strike",
+     "text": "飞飞航模",
+     "x": 0.5,
+     "y": 0.22,
+     "size": 0.08
+    },
+    {
+     "kind": "sticker",
+     "text": "暂停营业",
+     "x": 0.36,
+     "y": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "layout": "scene",
+   "line": "大橘七点照常来，这回不是等罐头",
+   "brief": "清早的街上，大橘蹲在门口，比你还高，歪头盯着你；罐头倒在一边没人管，贴纸“07:00”。",
+   "set": "street",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.28,
+     "size": 0.22,
+     "pose": "sad"
+    }
+   ],
+   "props": [
+    {
+     "icon": "cat",
+     "x": 0.62,
+     "y": 0.6,
+     "size": 0.32,
+     "float": false
+    },
+    {
+     "icon": "canned-food",
+     "x": 0.45,
+     "y": 0.735,
+     "size": 0.05,
+     "rot": 80,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "07:00",
+     "x": 0.22,
+     "y": 0.3
+    }
+   ],
+   "show": {
+    "七点": "7点"
+   }
+  },
+  {
+   "id": "s11",
+   "layout": "scene",
+   "line": "第一百五十天，一辆公交坐一千人",
+   "brief": "城市街头，一辆公交车，一长串只有车轮高的小人排队上车；圆牌“一辆公交 1000人”。",
+   "set": "city",
+   "props": [
+    {
+     "icon": "bus",
+     "x": 0.6,
+     "y": 0.6,
+     "size": 0.36,
+     "float": false
+    }
+   ],
+   "people": [
+    {
+     "n": 8,
+     "x0": 0.04,
+     "x1": 0.34,
+     "size": 0.035,
+     "pose": "walk"
+    },
+    {
+     "n": 8,
+     "x0": 0.06,
+     "x1": 0.38,
+     "size": 0.03,
+     "pose": "stand",
+     "y": 0.745
+    },
+    {
+     "n": 6,
+     "x0": 0.08,
+     "x1": 0.3,
+     "size": 0.028,
+     "pose": "walk",
+     "y": 0.73
+    }
+   ],
+   "tags": [
+    {
+     "kind": "badge",
+     "text": "1000人",
+     "sub": "一辆公交",
+     "x": 0.74,
+     "y": 0.27
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 150 天"
+    ],
+    [
+     "你的身高",
+     "37.6 厘米"
+    ],
+    [
+     "猫的倒计时",
+     "154 天"
+    ]
+   ]
+  },
+  {
+   "id": "s12",
+   "layout": "scene",
+   "line": "第二百天，一个饺子全家吃三天",
+   "brief": "家里，一家三口围着地上一个饺子，墙上的日历翻着，贴纸“够吃3天”。",
+   "set": "room",
+   "props": [
+    {
+     "icon": "dumpling",
+     "x": 0.55,
+     "y": 0.69,
+     "size": 0.16,
+     "float": false
+    },
+    {
+     "icon": "tear-off-calendar",
+     "x": 0.74,
+     "y": 0.42,
+     "size": 0.14,
+     "float": false
+    }
+   ],
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.18,
+     "size": 0.3,
+     "pose": "point"
+    },
+    {
+     "k": 2,
+     "hair": "long",
+     "x": 0.33,
+     "size": 0.27,
+     "pose": "cheer"
+    },
+    {
+     "k": 3,
+     "role": "kid",
+     "x": 0.82,
+     "size": 0.18,
+     "pose": "cheer"
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "够吃3天",
+     "x": 0.4,
+     "y": 0.26
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 200 天"
+    ],
+    [
+     "你的身高",
+     "22.8 厘米"
+    ],
+    [
+     "猫的倒计时",
+     "104 天"
+    ]
+   ],
+   "show": {
+    "三天": "3天"
+   }
+  },
+  {
+   "id": "s13",
+   "layout": "scene",
+   "line": "再看大橘，已经像头老虎",
+   "brief": "低机位：大橘的身子占满画面，你只到它的爪子那么高，抬头往上看；地上一串爪印，贴纸“≈老虎”。",
+   "set": "field",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.16,
+     "size": 0.1,
+     "pose": "shrug"
+    }
+   ],
+   "props": [
+    {
+     "icon": "cat",
+     "x": 0.6,
+     "y": 0.47,
+     "size": 0.62,
+     "float": false
+    },
+    {
+     "icon": "paw-prints",
+     "x": 0.3,
+     "y": 0.79,
+     "size": 0.07,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "≈ 老虎",
+     "x": 0.24,
+     "y": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "layout": "scene",
+   "line": "第三百零四天，人比老鼠还小了",
+   "brief": "贴着地面的近景：你和一只老鼠面对面，老鼠比你还长；价签“8厘米”，计数器的倒计时归零。",
+   "tone": "低沉，放慢，大事不妙",
+   "beat": "wall",
+   "set": "field",
+   "transition": "dissolve",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.26,
+     "size": 0.3,
+     "pose": "sad"
+    }
+   ],
+   "props": [
+    {
+     "icon": "mouse",
+     "x": 0.64,
+     "y": 0.6,
+     "size": 0.42,
+     "float": false,
+     "flip": true
+    }
+   ],
+   "tags": [
+    {
+     "kind": "price",
+     "old": "170厘米",
+     "text": "8厘米",
+     "label": "你的身高",
+     "x": 0.62,
+     "y": 0.26
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 304 天"
+    ],
+    [
+     "你的身高",
+     "8.0 厘米"
+    ],
+    [
+     "猫的倒计时",
+     "0 天"
+    ]
+   ]
+  },
+  {
+   "id": "s15",
+   "layout": "scene",
+   "line": "倒计时归零，大橘戴上了王冠",
+   "brief": "监控室屏幕上倒计时数到0天，大橘戴上王冠坏笑，贴纸“地球归猫”。",
+   "set": "control",
+   "screen": {
+    "title": "大橘的计划",
+    "note": "倒计时",
+    "value": "0天",
+    "from": "0",
+    "label": "归零",
+    "curve": false,
+    "y": 0.3,
+    "h": 0.26
+   },
+   "props": [
+    {
+     "icon": "cat-with-wry-smile",
+     "x": 0.28,
+     "y": 0.62,
+     "size": 0.22,
+     "float": false
+    },
+    {
+     "icon": "crown",
+     "x": 0.29,
+     "y": 0.535,
+     "size": 0.1,
+     "rot": -8,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "地球归猫",
+     "x": 0.72,
+     "y": 0.58
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "layout": "scene",
+   "line": "几亿只猫，接管了大街",
+   "brief": "整条街上一排又一排的猫，从近到远望不到头，大字“猫的地盘”。",
+   "set": "street",
+   "props": [
+    {
+     "icon": "cat",
+     "n": 12,
+     "x": 0.5,
+     "y": 0.425,
+     "size": 0.026,
+     "gap": 1.05,
+     "float": false
+    },
+    {
+     "icon": "black-cat",
+     "n": 12,
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.031,
+     "gap": 1.05,
+     "float": false
+    },
+    {
+     "icon": "cat",
+     "n": 12,
+     "x": 0.5,
+     "y": 0.48,
+     "size": 0.037,
+     "gap": 1.05,
+     "float": false
+    },
+    {
+     "icon": "cat",
+     "n": 12,
+     "x": 0.5,
+     "y": 0.515,
+     "size": 0.045,
+     "gap": 1.02,
+     "float": false
+    },
+    {
+     "icon": "black-cat",
+     "n": 10,
+     "x": 0.5,
+     "y": 0.56,
+     "size": 0.056,
+     "gap": 1.02,
+     "float": false
+    },
+    {
+     "icon": "cat",
+     "n": 8,
+     "x": 0.5,
+     "y": 0.615,
+     "size": 0.072,
+     "gap": 1.0,
+     "float": false
+    },
+    {
+     "icon": "cat",
+     "n": 6,
+     "x": 0.5,
+     "y": 0.685,
+     "size": 0.1,
+     "gap": 1.0,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "big",
+     "text": "猫的地盘",
+     "x": 0.5,
+     "y": 0.27,
+     "color": "#d9485f"
+    },
+    {
+     "kind": "badge",
+     "text": "几亿只",
+     "sub": "猫",
+     "x": 0.82,
+     "y": 0.36,
+     "size": 0.04
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "layout": "scene",
+   "line": "刮一阵风，你就飞过半条街",
+   "brief": "城市上空，小小的你张着手被风卷着从左飞到右，几片落叶比你还大，贴纸“呼——”。",
+   "set": "city",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.1,
+     "y": 0.46,
+     "size": 0.07,
+     "pose": "shrug",
+     "to": 0.8
+    }
+   ],
+   "props": [
+    {
+     "icon": "leaf-fluttering-in-wind",
+     "x": 0.08,
+     "y": 0.34,
+     "size": 0.12,
+     "to": [
+      0.6,
+      0.3
+     ]
+    },
+    {
+     "icon": "leaf-fluttering-in-wind",
+     "x": 0.22,
+     "y": 0.54,
+     "size": 0.1,
+     "to": [
+      0.85,
+      0.46
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "呼——",
+     "x": 0.74,
+     "y": 0.22
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "layout": "scene",
+   "line": "一年后，全人类一船就装得下",
+   "brief": "海上一艘货轮，甲板上挤着密密麻麻的小人；牌子“全人类 一共6650吨”。",
+   "set": "sea",
+   "props": [
+    {
+     "icon": "ship",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 0.4
+    }
+   ],
+   "people": [
+    {
+     "n": 8,
+     "x0": 0.3,
+     "x1": 0.7,
+     "y": 0.505,
+     "size": 0.016,
+     "pose": "cheer"
+    },
+    {
+     "n": 8,
+     "x0": 0.32,
+     "x1": 0.68,
+     "y": 0.51,
+     "size": 0.015,
+     "pose": "stand"
+    },
+    {
+     "n": 8,
+     "x0": 0.31,
+     "x1": 0.69,
+     "y": 0.515,
+     "size": 0.014,
+     "pose": "cheer"
+    },
+    {
+     "n": 8,
+     "x0": 0.34,
+     "x1": 0.66,
+     "y": 0.5,
+     "size": 0.015,
+     "pose": "wave"
+    },
+    {
+     "n": 8,
+     "x0": 0.36,
+     "x1": 0.64,
+     "y": 0.47,
+     "size": 0.015,
+     "pose": "cheer"
+    }
+   ],
+   "tags": [
+    {
+     "kind": "tag",
+     "text": "全人类",
+     "sub": "一共6650吨",
+     "x": 0.5,
+     "y": 0.28,
+     "color": "#d9485f"
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 365 天"
+    ],
+    [
+     "你的身高",
+     "4.3 厘米"
+    ],
+    [
+     "全人类体重",
+     "6650 吨"
+    ]
+   ]
+  },
+  {
+   "id": "s19",
+   "layout": "scene",
+   "line": "你躲在花盆后面，头顶是一张猫脸",
+   "brief": "黑夜的阳台：小小的你缩在花盆后面，只露出半个身子，头顶压下来一张生气的大猫脸。",
+   "set": "night",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.6,
+     "size": 0.1,
+     "pose": "sad",
+     "say": "嘘…"
+    }
+   ],
+   "props": [
+    {
+     "icon": "potted-plant",
+     "x": 0.46,
+     "y": 0.6,
+     "size": 0.32,
+     "float": false
+    },
+    {
+     "icon": "pouting-cat",
+     "x": 0.52,
+     "y": 0.27,
+     "size": 0.4,
+     "float": false
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "layout": "scene",
+   "line": "大橘坐在屋顶上：早说了",
+   "brief": "黄昏，戴王冠的大橘蹲在一栋房子的屋顶上，俯视着下面；贴纸“早说了”。",
+   "set": "sunset",
+   "pause_after": 0.45,
+   "props": [
+    {
+     "icon": "house",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 0.36,
+     "float": false
+    },
+    {
+     "icon": "cat",
+     "x": 0.5,
+     "y": 0.39,
+     "size": 0.14,
+     "float": false
+    },
+    {
+     "icon": "crown",
+     "x": 0.455,
+     "y": 0.325,
+     "size": 0.05,
+     "rot": -14,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "早说了",
+     "x": 0.74,
+     "y": 0.24
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "layout": "scene",
+   "line": "趁大橘午睡，你溜去找那架飞机",
+   "brief": "夜里的街边，大橘眯着眼睡着冒zzz，小小的你带着一队邻居踮着脚溜向停着的遥控飞机，贴纸“嘘——”。",
+   "tone": "压低声音，卖个关子，转折",
+   "beat": "turn",
+   "set": "night",
+   "transition": "dissolve",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.06,
+     "size": 0.05,
+     "pose": "walk",
+     "to": 0.3
+    },
+    {
+     "n": 8,
+     "x0": 0.02,
+     "x1": 0.22,
+     "size": 0.04,
+     "pose": "walk"
+    }
+   ],
+   "props": [
+    {
+     "icon": "grinning-cat-with-smiling-eyes",
+     "x": 0.78,
+     "y": 0.4,
+     "size": 0.26,
+     "float": false
+    },
+    {
+     "icon": "zzz",
+     "x": 0.9,
+     "y": 0.24,
+     "size": 0.1
+    },
+    {
+     "icon": "small-airplane",
+     "x": 0.58,
+     "y": 0.68,
+     "size": 0.2,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "嘘——",
+     "x": 0.28,
+     "y": 0.34
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "layout": "scene",
+   "line": "第四百天，那架飞机起飞了",
+   "brief": "黄昏，那架遥控飞机从左下飞向右上，越飞越高，贴纸“起飞！”。",
+   "tone": "兴奋，扬起来",
+   "set": "sunset",
+   "props": [
+    {
+     "icon": "small-airplane",
+     "x": 0.2,
+     "y": 0.62,
+     "size": 0.3,
+     "rot": -20,
+     "to": [
+      0.72,
+      0.3
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "起飞！",
+     "x": 0.3,
+     "y": 0.24
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 400 天"
+    ],
+    [
+     "你的身高",
+     "3.0 厘米"
+    ],
+    [
+     "全人类体重",
+     "2310 吨"
+    ]
+   ]
+  },
+  {
+   "id": "s23",
+   "layout": "scene",
+   "line": "一次拉五百人，猫跳再高也够不着",
+   "brief": "城市上空的飞机，两只猫腾空往上扑，差得远；圆牌“一次 500人”。",
+   "set": "city",
+   "props": [
+    {
+     "icon": "small-airplane",
+     "x": 0.62,
+     "y": 0.2,
+     "size": 0.22,
+     "rot": -6
+    },
+    {
+     "icon": "cat",
+     "x": 0.3,
+     "y": 0.56,
+     "size": 0.22,
+     "rot": -28,
+     "to": [
+      0.33,
+      0.4
+     ],
+     "float": false
+    },
+    {
+     "icon": "black-cat",
+     "x": 0.72,
+     "y": 0.58,
+     "size": 0.2,
+     "rot": 24,
+     "to": [
+      0.7,
+      0.44
+     ],
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "badge",
+     "text": "500人",
+     "sub": "一次",
+     "x": 0.22,
+     "y": 0.27
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "layout": "scene",
+   "line": "日报第四百天，大橘炸毛了",
+   "brief": "监控室，大橘气得炸毛的脸，屏幕“人类身高日报”上身高3厘米，贴纸“下来！”。",
+   "set": "control",
+   "screen": {
+    "title": "人类身高日报",
+    "note": "第 400 天",
+    "value": "3.0厘米",
+    "from": "3.0",
+    "down": true,
+    "y": 0.3,
+    "h": 0.26
+   },
+   "props": [
+    {
+     "icon": "pouting-cat",
+     "x": 0.28,
+     "y": 0.6,
+     "size": 0.26,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "下来！",
+     "x": 0.72,
+     "y": 0.58
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "layout": "scene",
+   "line": "你的店重新开张，改叫飞飞航空",
+   "brief": "店里地上停着那架大飞机，小人们排着长队登机，小小的你在票价牌下欢呼，招牌“飞飞航空”。",
+   "set": "shop",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.12,
+     "size": 0.06,
+     "pose": "cheer"
+    },
+    {
+     "n": 8,
+     "x0": 0.2,
+     "x1": 0.5,
+     "size": 0.045,
+     "pose": "walk"
+    }
+   ],
+   "props": [
+    {
+     "icon": "small-airplane",
+     "x": 0.72,
+     "y": 0.62,
+     "size": 0.34,
+     "rot": -4,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "label",
+     "text": "飞飞航空",
+     "x": 0.7,
+     "y": 0.2,
+     "size": 0.05,
+     "color": "#2f7d5b"
+    },
+    {
+     "kind": "sign",
+     "rows": [
+      [
+       "楼下→公园",
+       "¥0.1"
+      ],
+      [
+       "城东→城西",
+       "¥0.5"
+      ]
+     ],
+     "x": 0.32,
+     "y": 0.36,
+     "size": 0.04
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "layout": "scene",
+   "line": "降落伞？一张纸巾就够了",
+   "brief": "天上一个大降落伞（一张纸巾）飘着，下面吊着一串小人，标签“纸巾”。",
+   "set": "city",
+   "props": [
+    {
+     "icon": "parachute",
+     "x": 0.5,
+     "y": 0.3,
+     "size": 0.3
+    }
+   ],
+   "people": [
+    {
+     "n": 5,
+     "x0": 0.44,
+     "x1": 0.56,
+     "y": 0.47,
+     "size": 0.035,
+     "pose": "cheer"
+    }
+   ],
+   "tags": [
+    {
+     "kind": "label",
+     "text": "纸巾",
+     "x": 0.5,
+     "y": 0.25,
+     "size": 0.05
+    },
+    {
+     "kind": "sticker",
+     "text": "一张纸巾",
+     "x": 0.24,
+     "y": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "layout": "scene",
+   "line": "第五百天，楼下花园像原始森林",
+   "brief": "楼下花园里，四叶草和蘑菇大得像参天大树，小小的你站在树下欢呼；贴纸“世界 ×152”。",
+   "set": "field",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.46,
+     "size": 0.05,
+     "pose": "cheer"
+    }
+   ],
+   "props": [
+    {
+     "icon": "four-leaf-clover",
+     "x": 0.72,
+     "y": 0.47,
+     "size": 0.56,
+     "float": false
+    },
+    {
+     "icon": "mushroom",
+     "x": 0.22,
+     "y": 0.62,
+     "size": 0.32,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "世界 ×152",
+     "x": 0.3,
+     "y": 0.27
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 500 天"
+    ],
+    [
+     "你的身高",
+     "1.1 厘米"
+    ],
+    [
+     "全人类体重",
+     "113 吨"
+    ]
+   ]
+  },
+  {
+   "id": "s28",
+   "layout": "scene",
+   "line": "第六百天，一滴雨就有你那么高",
+   "brief": "雨夜街边贴地的近景：一滴雨水落在你身边，和你一样高，天上一朵下雨的云。",
+   "set": "night",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.3,
+     "size": 0.3,
+     "pose": "shrug"
+    }
+   ],
+   "props": [
+    {
+     "icon": "droplet",
+     "x": 0.68,
+     "y": 0.59,
+     "size": 0.32,
+     "float": false
+    },
+    {
+     "icon": "cloud-with-rain",
+     "x": 0.6,
+     "y": 0.2,
+     "size": 0.2
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 600 天"
+    ],
+    [
+     "你的身高",
+     "0.4 厘米"
+    ],
+    [
+     "全人类体重",
+     "5.6 吨"
+    ]
+   ]
+  },
+  {
+   "id": "s29",
+   "layout": "number",
+   "line": "两年后，全人类只剩一百一十公斤",
+   "brief": "大数字：全人类体重 110公斤，下面一行小字“每人只有0.11厘米高”。",
+   "tone": "惊讶，难以置信",
+   "number": "**110**公斤",
+   "kicker": "全人类体重",
+   "label": "每人只有 0.11 厘米高",
+   "hud": [
+    [
+     "时间",
+     "第 730 天"
+    ],
+    [
+     "你的身高",
+     "0.11 厘米"
+    ],
+    [
+     "全人类体重",
+     "110 公斤"
+    ]
+   ]
+  },
+  {
+   "id": "s30",
+   "layout": "scene",
+   "line": "才十八只大橘那么重",
+   "brief": "画面上整整齐齐三排橘猫，一排6只，一共18只，大字“=18只大橘”。",
+   "set": "plain",
+   "props": [
+    {
+     "icon": "cat",
+     "n": 6,
+     "x": 0.5,
+     "y": 0.42,
+     "size": 0.075,
+     "float": false
+    },
+    {
+     "icon": "cat",
+     "n": 6,
+     "x": 0.5,
+     "y": 0.54,
+     "size": 0.075,
+     "float": false
+    },
+    {
+     "icon": "cat",
+     "n": 6,
+     "x": 0.5,
+     "y": 0.66,
+     "size": 0.075,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "big",
+     "text": "= 18只大橘",
+     "x": 0.5,
+     "y": 0.26,
+     "color": "#e08a3c"
+    }
+   ]
+  },
+  {
+   "id": "s31",
+   "layout": "scene",
+   "line": "送全人类上太空，一张票不到一分钱",
+   "brief": "太空里一枚火箭，价签上“¥300万”被划掉，换成“不到¥0.01”。",
+   "set": "space",
+   "planet": "moon",
+   "props": [
+    {
+     "icon": "rocket",
+     "x": 0.4,
+     "y": 0.58,
+     "size": 0.32,
+     "rot": 20
+    }
+   ],
+   "tags": [
+    {
+     "kind": "price",
+     "old": "¥300万",
+     "text": "不到¥0.01",
+     "label": "太空票价",
+     "x": 0.6,
+     "y": 0.3,
+     "size": 0.06
+    }
+   ]
+  },
+  {
+   "id": "s32",
+   "layout": "scene",
+   "line": "你登上人类号，当上了宇航员",
+   "brief": "地球上立着高高的火箭“人类号”，小小的你朝它走去，头顶的气泡“小时候的梦！”。",
+   "set": "space",
+   "planet": "earth",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.14,
+     "y": 0.653,
+     "size": 0.05,
+     "pose": "walk",
+     "to": 0.32,
+     "say": "小时候的梦！"
+    }
+   ],
+   "props": [
+    {
+     "icon": "rocket",
+     "x": 0.64,
+     "y": 0.42,
+     "size": 0.48,
+     "rot": -45,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "label",
+     "text": "人类号",
+     "x": 0.66,
+     "y": 0.16,
+     "size": 0.05,
+     "color": "#d9485f"
+    }
+   ]
+  },
+  {
+   "id": "s33",
+   "layout": "scene",
+   "line": "日报上，大橘吓出一身汗",
+   "brief": "监控室，大橘吓得瞪圆了眼，脸边挂着汗珠，屏幕上身高0.11厘米，贴纸“他们要走？”。",
+   "set": "control",
+   "pause_after": 0.45,
+   "screen": {
+    "title": "人类身高日报",
+    "note": "第 730 天",
+    "value": "0.11厘米",
+    "from": "0.11",
+    "down": true,
+    "y": 0.3,
+    "h": 0.26
+   },
+   "props": [
+    {
+     "icon": "weary-cat",
+     "x": 0.28,
+     "y": 0.6,
+     "size": 0.26,
+     "float": false
+    },
+    {
+     "icon": "sweat-droplets",
+     "x": 0.42,
+     "y": 0.5,
+     "size": 0.08
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "他们要走？",
+     "x": 0.7,
+     "y": 0.58
+    }
+   ]
+  },
+  {
+   "id": "s34",
+   "layout": "scene",
+   "line": "猫这才发现：罐头自己打不开",
+   "brief": "家里一个巨大的罐头，一大群猫围着它抓来抓去，罐头上全是爪印，贴纸“打不开！”，圆牌“几亿只猫”。",
+   "tone": "憋着笑，讲一个反转",
+   "set": "room",
+   "props": [
+    {
+     "icon": "canned-food",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 0.3,
+     "float": false
+    },
+    {
+     "icon": "paw-prints",
+     "x": 0.48,
+     "y": 0.52,
+     "size": 0.1,
+     "rot": 20,
+     "float": false
+    },
+    {
+     "icon": "black-cat",
+     "n": 6,
+     "x": 0.5,
+     "y": 0.64,
+     "size": 0.08,
+     "gap": 1.15,
+     "float": false
+    },
+    {
+     "icon": "cat",
+     "n": 5,
+     "x": 0.5,
+     "y": 0.71,
+     "size": 0.12,
+     "gap": 1.1,
+     "float": false
+    },
+    {
+     "icon": "cat",
+     "x": 0.18,
+     "y": 0.47,
+     "size": 0.14,
+     "rot": -25,
+     "float": false
+    },
+    {
+     "icon": "cat",
+     "x": 0.82,
+     "y": 0.47,
+     "size": 0.14,
+     "rot": 25,
+     "float": false,
+     "flip": true
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "打不开！",
+     "x": 0.66,
+     "y": 0.27
+    },
+    {
+     "kind": "badge",
+     "text": "几亿只",
+     "sub": "猫",
+     "x": 0.2,
+     "y": 0.27,
+     "size": 0.04
+    }
+   ]
+  },
+  {
+   "id": "s35",
+   "layout": "scene",
+   "line": "大橘哭着，发来一封求和信",
+   "brief": "大橘哭着的脸，旁边飘来一封信，标签“求和信”。",
+   "set": "plain",
+   "props": [
+    {
+     "icon": "crying-cat",
+     "x": 0.34,
+     "y": 0.48,
+     "size": 0.32,
+     "float": false
+    },
+    {
+     "icon": "love-letter",
+     "x": 0.72,
+     "y": 0.42,
+     "size": 0.16,
+     "rot": 10,
+     "to": [
+      0.72,
+      0.36
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "kind": "label",
+     "text": "求和信",
+     "x": 0.72,
+     "y": 0.25,
+     "size": 0.05
+    }
+   ]
+  },
+  {
+   "id": "s36",
+   "layout": "scene",
+   "line": "人猫和约：猫守大地，人开罐头",
+   "brief": "大字“人猫和约”，一个握手，下面的条款牌：猫 守大地，人 开罐头。",
+   "tone": "温和，笃定，开始收尾",
+   "beat": "ending",
+   "set": "plain",
+   "props": [
+    {
+     "icon": "handshake",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 0.2,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "big",
+     "text": "人猫和约",
+     "x": 0.5,
+     "y": 0.24,
+     "color": "#3aa39a"
+    },
+    {
+     "kind": "sign",
+     "rows": [
+      [
+       "猫",
+       "守大地"
+      ],
+      [
+       "人",
+       "开罐头"
+      ]
+     ],
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.05
+    }
+   ]
+  },
+  {
+   "id": "s37",
+   "layout": "scene",
+   "line": "十万个小人，一起拉开一个拉环",
+   "brief": "一个巨大的罐头，罐顶和地上挤满一层又一层芝麻大的小人，一起使劲；圆牌“10万人”，贴纸“1、2、3，拉！”。",
+   "set": "plain",
+   "props": [
+    {
+     "icon": "canned-food",
+     "x": 0.5,
+     "y": 0.53,
+     "size": 0.44,
+     "float": false
+    }
+   ],
+   "people": [
+    {
+     "n": 8,
+     "x0": 0.34,
+     "x1": 0.66,
+     "y": 0.345,
+     "size": 0.018,
+     "pose": "carry"
+    },
+    {
+     "n": 8,
+     "x0": 0.36,
+     "x1": 0.64,
+     "y": 0.34,
+     "size": 0.016,
+     "pose": "cheer"
+    },
+    {
+     "n": 8,
+     "x0": 0.35,
+     "x1": 0.65,
+     "y": 0.35,
+     "size": 0.017,
+     "pose": "carry"
+    },
+    {
+     "n": 8,
+     "x0": 0.03,
+     "x1": 0.28,
+     "y": 0.75,
+     "size": 0.02,
+     "pose": "carry"
+    },
+    {
+     "n": 8,
+     "x0": 0.72,
+     "x1": 0.97,
+     "y": 0.75,
+     "size": 0.02,
+     "pose": "carry"
+    },
+    {
+     "n": 8,
+     "x0": 0.05,
+     "x1": 0.3,
+     "size": 0.02,
+     "pose": "cheer"
+    },
+    {
+     "n": 8,
+     "x0": 0.7,
+     "x1": 0.95,
+     "size": 0.02,
+     "pose": "cheer"
+    },
+    {
+     "n": 8,
+     "x0": 0.06,
+     "x1": 0.94,
+     "size": 0.018,
+     "pose": "carry",
+     "y": 0.775
+    }
+   ],
+   "tags": [
+    {
+     "kind": "sticker",
+     "text": "1、2、3，拉！",
+     "x": 0.64,
+     "y": 0.22
+    },
+    {
+     "kind": "label",
+     "text": "拉环 ↑",
+     "x": 0.5,
+     "y": 0.39,
+     "size": 0.035
+    },
+    {
+     "kind": "badge",
+     "text": "10万人",
+     "sub": "一起拉",
+     "x": 0.2,
+     "y": 0.28,
+     "size": 0.04
+    }
+   ]
+  },
+  {
+   "id": "s38",
+   "layout": "scene",
+   "line": "每人分到的地，像一个丹麦那么大",
+   "brief": "一望无际的草地上只有一栋小房子和小小的你；圆牌“每人一块 ≈丹麦”，标签“4.3万平方公里”。",
+   "set": "field",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.42,
+     "size": 0.04,
+     "pose": "cheer"
+    }
+   ],
+   "props": [
+    {
+     "icon": "house-with-garden",
+     "x": 0.55,
+     "y": 0.75,
+     "size": 0.06,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "badge",
+     "text": "≈丹麦",
+     "sub": "每人一块",
+     "x": 0.5,
+     "y": 0.33,
+     "size": 0.065
+    },
+    {
+     "kind": "label",
+     "text": "4.3万平方公里",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 0.04
+    }
+   ]
+  },
+  {
+   "id": "s39",
+   "layout": "scene",
+   "line": "两年后的早上七点，大橘又来了",
+   "brief": "早上的街上，「飞飞航空」门口，大橘像第一天一样守在门口；门口一个小点，标签“你”，在挥手；贴纸“07:00”。",
+   "set": "street",
+   "transition": "dissolve",
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.3,
+     "size": 0.025,
+     "pose": "wave"
+    }
+   ],
+   "props": [
+    {
+     "icon": "cat",
+     "x": 0.64,
+     "y": 0.6,
+     "size": 0.32,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "label",
+     "text": "飞飞航空",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 0.05,
+     "color": "#2f7d5b"
+    },
+    {
+     "kind": "sticker",
+     "text": "07:00",
+     "x": 0.24,
+     "y": 0.34
+    },
+    {
+     "kind": "label",
+     "text": "你",
+     "x": 0.3,
+     "y": 0.68,
+     "size": 0.03
+    }
+   ],
+   "hud": [
+    [
+     "时间",
+     "第 731 天"
+    ],
+    [
+     "你的身高",
+     "0.11 厘米"
+    ],
+    [
+     "全人类体重",
+     "110 公斤"
+    ]
+   ],
+   "show": {
+    "七点": "7点"
+   }
+  },
+  {
+   "id": "s40",
+   "layout": "scene",
+   "line": "门上挂着新牌子：保安大橘",
+   "brief": "店门上一块新牌子“保安 大橘”，下面旧计划“地球归猫”被红线划掉，大橘坐得笔直。",
+   "set": "plain",
+   "props": [
+    {
+     "icon": "cat",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 0.3,
+     "float": false
+    }
+   ],
+   "tags": [
+    {
+     "kind": "tag",
+     "text": "保安 大橘",
+     "x": 0.5,
+     "y": 0.24,
+     "size": 0.07,
+     "color": "#2f7d5b"
+    },
+    {
+     "kind": "strike",
+     "text": "地球归猫",
+     "x": 0.5,
+     "y": 0.38,
+     "size": 0.07
+    }
+   ]
+  },
+  {
+   "id": "s41",
+   "layout": "scene",
+   "line": "这回，它是来站岗的",
+   "brief": "街上，大橘挺胸站岗；它头顶上一个小点，标签“你”，在挥手。",
+   "tone": "轻轻地，带点笑意，放慢",
+   "set": "street",
+   "props": [
+    {
+     "icon": "cat",
+     "x": 0.5,
+     "y": 0.555,
+     "size": 0.4,
+     "float": false
+    }
+   ],
+   "people": [
+    {
+     "k": 1,
+     "hair": "short",
+     "x": 0.37,
+     "y": 0.452,
+     "size": 0.02,
+     "pose": "wave"
+    }
+   ],
+   "tags": [
+    {
+     "kind": "label",
+     "text": "你",
+     "x": 0.37,
+     "y": 0.4,
+     "size": 0.03
+    }
+   ],
+   "hud": false
+  }
+ ]
+}

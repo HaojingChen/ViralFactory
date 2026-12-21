@@ -1,6 +1,6 @@
 ---
 name: vf-what-if
-description: "假如推演（ViralFactory 技能）：一个“假如”的设定，推成一场天马行空的冒险：有对手、有倒计时、有反转。把一个“假如”的设定推成一个故事：一条规则，加上让它要命的东西（对手、倒计时、连锁反应、一个两难的选择），一路升级到天马行空的尺度，中间撞墙，再被规则本身带出的反转翻盘。开头一秒就抛出赌注，角落里的计数器一直在跳，扁平卡通场景（代码画的房间、商店、城市、太空，简笔小人、图标、价签）讲每一步。没有配音，字幕讲故事，配欢快的放克音乐。适合脑洞推演、反转故事、科技与生活的连锁反应。 Makes a video told in subtitles over music, no voice (16:9, MP4, two to three and a half minutes) from a topic or the user's own script: flat scenes drawn by code, a counter, subtitles and music. Use it when the user asks for a 假如推演 video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf)."
+description: "假如推演（ViralFactory 技能）：一个“假如”的设定，推成一场天马行空的冒险：有对手、有倒计时、有反转。把一个“假如”的设定推成一个故事：一条规则，加上让它要命的东西（对手、倒计时、连锁反应、一个两难的选择），一路升级到天马行空的尺度，中间撞墙，再被规则本身带出的反转翻盘。开头一秒就抛出赌注，角落里的计数器一直在跳，扁平卡通场景（代码画的房间、商店、城市、太空，简笔小人、图标、价签）讲每一步。没有配音，字幕讲故事，配欢快的放克音乐。适合脑洞推演、反转故事、科技与生活的连锁反应。 Makes a video told in subtitles over music, no voice (16:9, MP4, two to three and a half minutes; or a voiced 9:16 cut of about 90–110 seconds for phones) from a topic or the user's own script: flat scenes drawn by code, a counter, subtitles and music. Use it when the user asks for a 假如推演 video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf)."
 ---
 
 # 假如推演 (what-if) — a ViralFactory skill
@@ -15,7 +15,8 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
 
 1. Start: `vf new --skill what-if` with `--topic "…"` (you write the script) or
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
-   16:9. Not installed? Pass this folder's path to `--skill` instead of the id.
+   16:9 (the default: silent, landscape) or 9:16 (a voiced, vertical cut for phones; "A vertical, voiced cut" below).
+   Not installed? Pass this folder's path to `--skill` instead of the id.
 2. With `--topic`, choose the angle first (`<viralfactory>/references/topics.md`; propose a few when the
    topic is broad), then outline the story in `DIR/story.md` by `<viralfactory>/references/story.md` (the
    hook and frame 0, the first payoff by 8 s, what pushes back, the turn, the ending) and pass its checks. Then
@@ -44,6 +45,27 @@ A "假如" adventure told over time: one impossible rule, something at stake wit
 followed through months and years until the world, and whoever was against it, is unrecognisable.
 Flat cartoon scenes drawn by code, a counter in the corner that keeps ticking, no voice: the
 subtitles carry the script over bright funk music. 16:9, 2–3.5 minutes.
+
+**A vertical, voiced cut** (`--ratio 9:16`). Choose it when the film is for a phone feed (抖音, 视频号, 小红书,
+Shorts), when the user asks for 竖屏 or 配音, or for a premise that wants a fast telling: a voice holds a scrolling
+viewer where words alone do not. The story rules below all hold, tighter: 40–45 lines, 90–110 seconds, the
+first payoff by about 5 s. What changes:
+- **Voice on, for this project** (explainer.json `voice`, not the skill): drop `off`, `read_cps` and `read_min`; a
+  preset speaker who can tell a tall tale (Dylan, young and clear; or Vivian), `instruct` for the overall voice
+  ("年轻男声，语速偏快，口语化，像在给朋友讲一个离谱又好玩的脑洞"), `rate` about 1.05–1.1, `trim: true`, `flow` left off
+  (it slows a fast film), and a `tone` at each beat (the hook, the first payoff, the opponent's plan, the climb, the wall, each turn, the
+  ending). Lines are written as said (百分之一, 第三百零四天); the subtitles show digits (`cn_digits.py`).
+  `music.under` about 18 instead of `volume`.
+- **Subtitles for a phone**: `subtitles.max_chars` about 13 and the look's `subtitles` at `y` 0.8, `size` about
+  0.064, so they sit on the drawn floor under the action, clear of the platform's own text at the bottom.
+- **Scenes in portrait** are composed for the tall frame by themselves (floor at 0.76, sets, report screens and
+  text sized for the width, tags kept inside the frame; the counter a little larger and lower). Sizes are still
+  shares of the height: "你" at `size` 0.2–0.42 reads a face on a phone; props 0.1–0.4; keep words away from the
+  top-left counter (y < 0.16) and the subtitle band (y 0.74–0.86).
+- **Each rung its own spectacle shot**, low and close where the premise allows (你 beside a mouse taller than you,
+  a raindrop as tall as you), and every count drawn as a count (几亿只猫: rows of cats; 18只猫: 18 cats).
+- The 16:9 film and the vertical cut are separate projects; a reframed 16:9 film (`vf reframe --ratio 9:16`) is a
+  start, but a vertical cut is written again for its pace, not only redrawn.
 
 The premise must be the user's (or one you propose and they accept). Never reuse a premise, a
 script, characters, an opponent or counters from a video you were shown as a reference.
@@ -176,6 +198,7 @@ lines to 5–14 words, numbers in digits; the premise as "What if you slept\n**1
 
 Finished scripts made with this skill: learn their look, their layouts and how a shot is built, never their words. One marked *older* was made before the opening and pace rules of references/story.md (its first seconds and its pace are slower than they now ask): take only its look.
 
+- `examples/shrink-tall.json` — 假如人类每天缩小1%（竖屏配音版） (41 shots)
 - `examples/shrink.json` — 假如人类每天缩小1% (62 shots) *older*
 - `examples/sleep.json` — 假如人类每天少睡1% (27 shots) *older*
 - `examples/battery.json` — 假如电池每天进步1% (35 shots) *older*

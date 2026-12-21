@@ -2697,7 +2697,8 @@ def story_bits(root: Path) -> dict:
 
 
 def mmss(t: float) -> str:
-    return f"{int(t // 60)}:{int(round(t)) % 60:02d}" if t < 3600 else f"{t / 60:.0f} 分钟"
+    r = int(round(t))      # rounded once: 59.6 s is 1:00, not 0:00
+    return f"{r // 60}:{r % 60:02d}" if t < 3600 else f"{t / 60:.0f} 分钟"
 
 
 def _plan_sound(doc: dict) -> str:
@@ -2824,14 +2825,19 @@ def plan(root: Path, doc: dict, draft: bool = False) -> dict:
             sheets.append(pdir / f"storyboard-{k}.jpg")
             jobs.append({"page": str(html_f), "jpg": str(sheets[-1]), "width": 1680, "height": 900, "full": True})
         lst = pdir / "stills.json"
-        lst.write_text(json.dumps(jobs, ensure_ascii=False), encoding="utf-8")
-        for attempt in (1, 2):      # a busy machine can make the browser time out once
-            r = subprocess.run(["node", str(RENDER), "--batch", str(lst), "--width", str(w), "--height", str(h)],
-                               capture_output=True, text=True)
-            if r.returncode == 0:
-                break
-        if r.returncode != 0:
-            sys.exit(f"error: the stills were not drawn: {r.stderr.strip().removeprefix('error: ')[-400:]}")
+        # the stills first, then the pages made of them (sheets, the opening): a batch draws two at a time, so a page
+        # in the same batch could be shot before the last still it shows was written (a broken picture)
+        for part in ([j for j in jobs if not j.get("full")], [j for j in jobs if j.get("full")]):
+            if not part:
+                continue
+            lst.write_text(json.dumps(part, ensure_ascii=False), encoding="utf-8")
+            for attempt in (1, 2):      # a busy machine can make the browser time out once
+                r = subprocess.run(["node", str(RENDER), "--batch", str(lst), "--width", str(w), "--height", str(h)],
+                                   capture_output=True, text=True)
+                if r.returncode == 0:
+                    break
+            if r.returncode != 0:
+                sys.exit(f"error: the stills were not drawn: {r.stderr.strip().removeprefix('error: ')[-400:]}")
     finally:
         for f in framed:
             shutil.rmtree(f, ignore_errors=True)

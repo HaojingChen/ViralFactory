@@ -52,6 +52,7 @@ ViralFactory（爆款工厂）给你的编程 Agent（Codex、Claude Code）一�
 
 ## 更新
 
+- **2026-12-21**：**假如推演**可以做带配音的竖屏版，适合手机；新增示例片《假如人类每天缩小1%》竖屏配音版（101 秒）。
 - **2026-12-21**：**深度解读**新增示例片《为什么芯片这么贵》（黑金风格）。配音改为按故事节拍给语气（`tone`）；几句连读（`flow`）默认关闭，测试表明它只会让语速变慢。
 - **2026-12-21**：爆款赢在前 3 秒。每条片子的第 0 帧都是完整画面（刷到时看到的封面），出规划前自动检查**开头和节奏**：钩子不超过 16 个字、8 秒内出第一个爆点、每 2–3 秒换一个画面。规划里附上开头 3 秒的连拍，并先让一个只看分镜的**新观众**（另一个 agent）打分。新增**选题和角度**：让它出点子，就给你几个候选标题挑。
 - **2026-12-21**：`vf publish` 一键出**发布包**：3 个封面候选（3:4 和视频比例）、5 个标题、简介和话题、SRT 字幕，以及不带配乐的版本，方便在平台上配热门音乐。
@@ -91,7 +92,7 @@ ViralFactory（爆款工厂）给你的编程 Agent（Codex、Claude Code）一�
 <td width="50%" valign="top"><a href="../../skills/viralfactory/skills/study-notes/DESCRIPTION.md"><img src="../assets/readme/skills/study-notes.webp" alt="手账知识笔记示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/study-notes/DESCRIPTION.md">手账知识笔记</a></b><br>像翻一页手账，把方法讲得好懂又好记。<br><sub>竖屏或 3:4</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/what-if/DESCRIPTION.md"><img src="../assets/readme/skills/what-if.webp" alt="假如推演示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/what-if/DESCRIPTION.md">假如推演</a></b><br>一个“假如”的设定，推成一场天马行空的冒险：有对手、有倒计时、从你的房间一路升级到太空，最后反转。扁平动画，没有配音，字幕配音乐。<br><sub>横屏</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/what-if/DESCRIPTION.md"><img src="../assets/readme/skills/what-if.webp" alt="假如推演示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/what-if/DESCRIPTION.md">假如推演</a></b><br>一个“假如”的设定，推成一场天马行空的冒险：有对手、有倒计时、从你的房间一路升级到太空，最后反转。扁平动画：横屏字幕配音乐，或者竖屏加配音。<br><sub>横屏或竖屏</sub></td>
 <td width="50%" valign="top"><a href="../../skills/viralfactory/skills/lyric-mv/DESCRIPTION.md"><img src="../assets/readme/skills/lyric-mv.webp" alt="歌词MV示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/lyric-mv/DESCRIPTION.md">歌词MV</a></b><br>你的歌和歌词，做成逐字跟唱、大小混排的动态歌词 MV。整首歌就是声音。<br><sub>横屏或竖屏</sub></td>
 </tr>
 <tr>

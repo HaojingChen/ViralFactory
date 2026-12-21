@@ -9,6 +9,11 @@
 
   Fields (types/explainer/README.md, "scene"): set, sign, planet, people, props, tags, screen, title, kicker.
   Places are shares of the frame: x from the left, y from the top; a person's y is where their feet are.
+
+  A tall frame (H > W, a 9:16 film) is composed for itself: the floor higher (0.76, so the subtitles sit on it and the
+  action in the middle of the phone), the furniture and screens of each set laid out for a narrow frame, words sized
+  from 1.25 × the width instead of the height, and tags and bubbles kept inside the frame. A wide frame is drawn
+  exactly as before: every change below is gated on TALL.
 */
 window.VFScene = (C) => {
   const { S, W, H, u, el, sv, esc, prog, ease, back, clamp, dur, idx, kenEase, LK } = C;
@@ -29,6 +34,9 @@ window.VFScene = (C) => {
   let seed = (idx + 1) * 9301 + 49297;
   const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
   const X = (x) => x * W, Y = (y) => y * H, uu = (n) => n * u;
+  const TALL = H > W;                              // a portrait frame (see the top): everything gated on it
+  const TU = TALL ? Math.min(H, W * 1.25) : H;     // what text sizes are shares of
+  const TY = (y) => y * TU;
   const markup = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="sm">$1</span>').replace(/\n/g, '<br>');
   const num = (v, d) => (v == null || v === '' || isNaN(+v) ? d : +v);
 
@@ -36,7 +44,8 @@ window.VFScene = (C) => {
   const DARK = new Set(['space', 'night', 'control']);
   const dark = DARK.has(set);
   // where feet stand: the floor or the ground of the set
-  const GY = num(SC.ground, { space: 0.9, control: 0.9, field: 0.86, sea: 0.86, sunset: 0.88 }[set] || 0.87);
+  const GY = num(SC.ground, TALL ? ({ space: 0.84, control: 0.86, field: 0.78, sea: 0.78, sunset: 0.78 }[set] || 0.76)
+    : ({ space: 0.9, control: 0.9, field: 0.86, sea: 0.86, sunset: 0.88 }[set] || 0.87));
 
   // ---------------------------------------------------------------- the picture, slowly closer
   const box = el('div', 'abs', { inset: 0, overflow: 'hidden' });
@@ -99,28 +108,44 @@ window.VFScene = (C) => {
     plain() { rect(back_, 0, 0, W, H, grad('pl', [[0, P.wall2], [1, P.wall]])); floorBand(GY + 0.02, P.floor, P.floor2); },
     room() {
       rect(back_, 0, 0, W, H, grad('rm', [[0, P.wall2], [1, P.wall]]));
-      const wx = X(0.62), wy = Y(0.16), ww = X(0.26), wh = Y(0.36);
+      const wx = X(TALL ? 0.54 : 0.62), wy = Y(TALL ? 0.2 : 0.16), ww = X(TALL ? 0.38 : 0.26), wh = Y(TALL ? 0.22 : 0.36);
       rect(back_, wx - 10 * u, wy - 10 * u, ww + 20 * u, wh + 20 * u, '#ffffff', 6 * u);
       rect(back_, wx, wy, ww, wh, grad('rmw', [[0, '#bcd9e6'], [1, '#e3eef0']]));
       rect(back_, wx + ww / 2 - 5 * u, wy, 10 * u, wh, '#ffffff');
-      rect(back_, X(0.14), Y(0.22), X(0.13), Y(0.17), '#d7cfbf', 4 * u); rect(back_, X(0.15), Y(0.24), X(0.11), Y(0.13), '#9fb7a6', 2 * u);
+      if (TALL) { rect(back_, X(0.1), Y(0.25), X(0.26), Y(0.12), '#d7cfbf', 4 * u); rect(back_, X(0.12), Y(0.262), X(0.22), Y(0.096), '#9fb7a6', 2 * u); }
+      else { rect(back_, X(0.14), Y(0.22), X(0.13), Y(0.17), '#d7cfbf', 4 * u); rect(back_, X(0.15), Y(0.24), X(0.11), Y(0.13), '#9fb7a6', 2 * u); }
       floorBand(GY + 0.01, P.floor, P.floor2);
     },
     shop() {
       rect(back_, 0, 0, W, H, grad('sh', [[0, P.wall2], [1, P.wall]]));
-      const sy = Y(0.0), sh = Y(0.085);
+      const sy = Y(0.0), sh = TALL ? 150 * u : Y(0.085);
       rect(back_, 0, sy, W, sh, P.green);
       if (S.sign) { const t = sv('text', { x: W / 2, y: sy + sh * 0.68, 'text-anchor': 'middle', fill: '#ffffff', 'font-size': sh * 0.55,
         'font-weight': 900, 'letter-spacing': `${0.2}em` }, back_); t.textContent = S.sign; t.style.fontFamily = 'var(--ft)'; }
-      [0.3, 0.46, 0.62].forEach((y) => shelfRow(X(0.06), X(0.94), Y(y)));
+      const cy = TALL ? GY - 0.13 : 0.7;      // the counter's top
+      (TALL ? [0.27, 0.37, 0.47, 0.57] : [0.3, 0.46, 0.62]).forEach((y) => shelfRow(X(0.06), X(0.94), Y(y)));
       floorBand(GY + 0.01, P.floor, P.floor2);
-      rect(back_, X(0.06), Y(0.7), X(0.88), Y(GY + 0.01 - 0.7), '#f3efe7', 8 * u, { stroke: '#d8d0c2', 'stroke-width': 3 * u });
-      rect(back_, X(0.06), Y(0.7), X(0.88), 12 * u, '#b9ad99', 4 * u);
+      rect(back_, X(0.06), Y(cy), X(0.88), Y(GY + 0.01 - cy), '#f3efe7', 8 * u, { stroke: '#d8d0c2', 'stroke-width': 3 * u });
+      rect(back_, X(0.06), Y(cy), X(0.88), 12 * u, '#b9ad99', 4 * u);
     },
     office() {
       rect(back_, 0, 0, W, H, grad('of', [[0, '#eef1f3'], [1, '#dfe4e8']]));
       floorBand(GY + 0.01, '#cfd3d6', '#bfc5ca');
-      for (let i = 0; i < 3; i++) {
+      if (TALL) {   // two desks, their monitors wide, not stretched tall
+        for (let i = 0; i < 2; i++) {
+          const cx = X(0.26 + i * 0.48), dy = Y(GY + 0.01) - 150 * u, dw = X(0.4);
+          rect(back_, cx - dw / 2, dy, dw, 14 * u, '#c9b8a0', 3 * u);
+          rect(back_, cx - dw / 2 + 10 * u, dy + 14 * u, 8 * u, Y(GY + 0.01) - dy - 14 * u, '#a99a86');
+          rect(back_, cx + dw / 2 - 18 * u, dy + 14 * u, 8 * u, Y(GY + 0.01) - dy - 14 * u, '#a99a86');
+          rect(back_, cx - 110 * u, dy - 150 * u, 220 * u, 136 * u, '#2f3442', 6 * u);
+          rect(back_, cx - 98 * u, dy - 140 * u, 196 * u, 114 * u, '#7fa8d9', 3 * u, { opacity: 0.9 });
+          rect(back_, cx - 4 * u, dy - 22 * u, 8 * u, 22 * u, '#2f3442');
+        }
+        // a window band of sky above the desks
+        rect(back_, X(0.08), Y(0.18), X(0.84), Y(0.2), '#ffffff', 6 * u); rect(back_, X(0.09), Y(0.185), X(0.82), Y(0.19), grad('ofw', [[0, '#bcd9e6'], [1, '#e3eef0']]));
+        rect(back_, X(0.5) - 5 * u, Y(0.185), 10 * u, Y(0.19), '#ffffff');
+      }
+      for (let i = 0; i < (TALL ? 0 : 3); i++) {
         const cx = X(0.2 + i * 0.3), dy = Y(0.66);
         rect(back_, cx - X(0.1), dy, X(0.2), 14 * u, '#c9b8a0', 3 * u);
         rect(back_, cx - X(0.09), dy + 14 * u, 8 * u, Y(GY + 0.01) - dy - 14 * u, '#a99a86');
@@ -132,14 +157,18 @@ window.VFScene = (C) => {
     },
     lab() {
       rect(back_, 0, 0, W, H, grad('lb', [[0, '#eef3f4'], [1, '#dde6e8']]));
-      rect(back_, X(0.55), Y(0.12), X(0.36), Y(0.32), '#ffffff', 6 * u, { stroke: '#c5ced2', 'stroke-width': 4 * u });
-      path(back_, `M${X(0.58)} ${Y(0.38)} C ${X(0.66)} ${Y(0.37)}, ${X(0.74)} ${Y(0.2)}, ${X(0.88)} ${Y(0.16)}`, 'none', { stroke: P.teal, 'stroke-width': 5 * u, 'stroke-linecap': 'round' });
+      // the board: in a tall frame wide and short, not a tall strip
+      const [bx, by, bw, bh] = TALL ? [0.3, 0.2, 0.62, 0.18] : [0.55, 0.12, 0.36, 0.32];
+      rect(back_, X(bx), Y(by), X(bw), Y(bh), '#ffffff', 6 * u, { stroke: '#c5ced2', 'stroke-width': 4 * u });
+      path(back_, TALL ? `M${X(0.35)} ${Y(0.35)} C ${X(0.5)} ${Y(0.345)}, ${X(0.62)} ${Y(0.25)}, ${X(0.87)} ${Y(0.22)}`
+        : `M${X(0.58)} ${Y(0.38)} C ${X(0.66)} ${Y(0.37)}, ${X(0.74)} ${Y(0.2)}, ${X(0.88)} ${Y(0.16)}`, 'none', { stroke: P.teal, 'stroke-width': 5 * u, 'stroke-linecap': 'round' });
       floorBand(GY + 0.01, '#cdd5d8', '#bcc6ca');
-      rect(back_, X(0.04), Y(0.64), X(0.4), 14 * u, '#d7dde0', 3 * u);
-      rect(back_, X(0.06), Y(0.64) + 14 * u, X(0.36), Y(GY + 0.01 - 0.64) - 14 * u, '#bfc8cc', 3 * u);
-      [[0.1, '#7fd1c6'], [0.18, '#f2c14e'], [0.26, '#d98bb0']].forEach(([x, c]) => {
-        path(back_, `M${X(x) - 10 * u} ${Y(0.64) - 60 * u} h${20 * u} v${22 * u} l${18 * u} ${38 * u} h${-56 * u} l${18 * u} ${-38 * u} z`, '#ffffff', { stroke: '#9fb0b6', 'stroke-width': 3 * u, opacity: 0.95 });
-        path(back_, `M${X(x) - 22 * u} ${Y(0.64) - 18 * u} h${44 * u} l${8 * u} ${16 * u} h${-60 * u} z`, c);
+      const by0 = TALL ? GY - 0.09 : 0.64;   // the bench's top
+      rect(back_, X(0.04), Y(by0), X(TALL ? 0.5 : 0.4), 14 * u, '#d7dde0', 3 * u);
+      rect(back_, X(0.06), Y(by0) + 14 * u, X(TALL ? 0.46 : 0.36), Y(GY + 0.01 - by0) - 14 * u, '#bfc8cc', 3 * u);
+      (TALL ? [[0.12, '#7fd1c6'], [0.27, '#f2c14e'], [0.42, '#d98bb0']] : [[0.1, '#7fd1c6'], [0.18, '#f2c14e'], [0.26, '#d98bb0']]).forEach(([x, c]) => {
+        path(back_, `M${X(x) - 10 * u} ${Y(by0) - 60 * u} h${20 * u} v${22 * u} l${18 * u} ${38 * u} h${-56 * u} l${18 * u} ${-38 * u} z`, '#ffffff', { stroke: '#9fb0b6', 'stroke-width': 3 * u, opacity: 0.95 });
+        path(back_, `M${X(x) - 22 * u} ${Y(by0) - 18 * u} h${44 * u} l${8 * u} ${16 * u} h${-60 * u} z`, c);
       });
     },
     city() {
@@ -152,7 +181,8 @@ window.VFScene = (C) => {
     street() {
       SETS.city();
       rect(back_, 0, Y(GY + 0.035), W, H - Y(GY + 0.035), P.road);
-      for (let x = 0; x < W; x += 120 * u) rect(back_, x + 20 * u, Y(0.955), 60 * u, 7 * u, '#e9e6df', 3 * u);
+      const my = TALL ? Y((GY + 0.035 + 1) / 2) : Y(0.955);   // the lane marks, in the middle of the road
+      for (let x = 0; x < W; x += 120 * u) rect(back_, x + 20 * u, my, 60 * u, 7 * u, '#e9e6df', 3 * u);
       for (let x = 60 * u; x < W; x += 340 * u) { rect(back_, x, Y(GY) - 150 * u, 6 * u, 150 * u, '#6b7280'); circ(back_, x + 3 * u, Y(GY) - 150 * u, 30 * u, '#7fae72'); circ(back_, x + 24 * u, Y(GY) - 130 * u, 24 * u, '#6c9f63'); }
     },
     field() {
@@ -207,7 +237,7 @@ window.VFScene = (C) => {
     },
     control() {
       rect(back_, 0, 0, W, H, '#1b1838');
-      const wx = X(0.04), wy = Y(0.06), ww = X(0.92), wh = Y(0.62);
+      const wx = X(0.04), wy = Y(TALL ? 0.11 : 0.06), ww = X(0.92), wh = Y(TALL ? 0.5 : 0.62);
       const defs = sv('defs', {}, back_), cp = sv('clipPath', { id: 'cw' }, defs);
       rect(cp, wx, wy, ww, wh, 0, 26 * u);
       const view = g(back_, { 'clip-path': 'url(#cw)' });
@@ -216,8 +246,9 @@ window.VFScene = (C) => {
       for (let i = 0; i < 120; i++) circ(lay, wx + rnd() * ww * 1.1, wy + rnd() * wh, (0.5 + rnd() * rnd() * 2) * u, '#fff', { opacity: (0.3 + rnd() * 0.7).toFixed(2) });
       drift.push((tt) => lay.setAttribute('transform', `translate(${(-tt * 5 * u).toFixed(2)} 0)`));
       rect(back_, wx, wy, ww, wh, 'none', 26 * u, { stroke: '#4b4680', 'stroke-width': 10 * u });
-      rect(back_, 0, Y(0.72), W, H - Y(0.72), '#2a2650');
-      rect(back_, X(0.1), Y(0.74), X(0.8), Y(0.05), '#3a3570', 10 * u);
+      const dk = TALL ? 0.66 : 0.72;   // the desk under the window
+      rect(back_, 0, Y(dk), W, H - Y(dk), '#2a2650');
+      rect(back_, X(0.1), Y(TALL ? 0.68 : 0.74), X(0.8), TALL ? 90 * u : Y(0.05), '#3a3570', 10 * u);
     },
   };
   (SETS[set] || SETS.plain)();
@@ -354,7 +385,7 @@ window.VFScene = (C) => {
     const kind = t.kind === 'price' && t.old == null ? 'tag' : (t.kind || (t.old != null ? 'price' : 'tag'));
     const n = el('div', `scene-tag st-${kind}`, { position: 'absolute', left: 0, top: 0, whiteSpace: 'nowrap', fontFamily: 'var(--ft)' }, null, front);
     const big = kind === 'big' || kind === 'strike';
-    const size = num(t.size, big ? 0.085 : kind === 'label' ? 0.04 : 0.05) * H;
+    const size = num(t.size, big ? 0.085 : kind === 'label' ? 0.04 : 0.05) * TU;
     n.style.fontSize = `${size}px`;
     let strike = null;
     if (kind === 'price') {
@@ -374,15 +405,16 @@ window.VFScene = (C) => {
     return { t, n, kind, strike, x: X(num(t.x, 0.5)), y: Y(num(t.y, 0.3)), at: num(t.at, 0.35 + i * 0.2), rot: num(t.rot, kind === 'sticker' ? -6 : kind === 'tag' || kind === 'price' ? (i % 2 ? 4 : -4) : 0) };
   }).filter(Boolean);
   const BUBBLES = PEOPLE.filter((F) => F.p.say).map((F, i) => {
-    const n = el('div', `scene-bubble${F.p.think ? ' think' : ''}`, { position: 'absolute', left: 0, top: 0, fontFamily: 'var(--ft)', fontSize: `${Y(num(F.p.saySize, 0.042))}px` }, null, front);
+    const n = el('div', `scene-bubble${F.p.think ? ' think' : ''}`, { position: 'absolute', left: 0, top: 0, fontFamily: 'var(--ft)', fontSize: `${TY(num(F.p.saySize, 0.042))}px` }, null, front);
     n.innerHTML = `${markup(F.p.say)}<i></i>`;
     return { F, n, at: num(F.p.sayAt, F.at + 0.45 + i * 0.15) };
   });
   let SCR = null;
   if (S.screen && typeof S.screen === 'object') {
     const s = S.screen;
-    const n = el('div', 'scene-screen', { position: 'absolute', fontFamily: 'var(--ft)', left: `${X(num(s.x, 0.5) - num(s.w, 0.5) / 2)}px`, top: `${Y(num(s.y, 0.42) - num(s.h, 0.5) / 2)}px`,
-      width: `${X(num(s.w, 0.5))}px`, height: `${Y(num(s.h, 0.5))}px`, fontSize: `${Y(0.034)}px` }, null, front);
+    const [dy, dw, dh] = TALL ? [0.36, 0.84, 0.3] : [0.42, 0.5, 0.5];   // in a tall frame a wide board, not a tall strip
+    const n = el('div', 'scene-screen', { position: 'absolute', fontFamily: 'var(--ft)', left: `${X(num(s.x, 0.5) - num(s.w, dw) / 2)}px`, top: `${Y(num(s.y, dy) - num(s.h, dh) / 2)}px`,
+      width: `${X(num(s.w, dw))}px`, height: `${Y(num(s.h, dh))}px`, fontSize: `${TY(0.034)}px` }, null, front);
     n.innerHTML = `<div class="hd"><b>${markup(s.title || '')}</b><span>${markup(s.note || '')}</span></div><div class="val"></div>${s.label ? `<div class="lab">${markup(s.label)}</div>` : ''}`;
     const val = n.querySelector('.val');
     const cv = sv('svg', { width: '100%', height: '100%', viewBox: '0 0 100 100', preserveAspectRatio: 'none' }, n, { position: 'absolute', left: '6%', width: '88%', bottom: '10%', height: '42%', overflow: 'visible' });
@@ -396,10 +428,10 @@ window.VFScene = (C) => {
   let TITLE = null;
   if (S.title) {
     TITLE = el('div', `scene-title${dark ? ' on-dark' : ''}`, { position: 'absolute', left: `${X(0.08)}px`, right: `${X(0.08)}px`, top: `${Y(num(S.title_y, 0.12))}px`,
-      textAlign: 'center', fontFamily: 'var(--ft)', fontSize: `${Y(num(S.size, 0.1))}px` }, markup(S.title));
+      textAlign: 'center', fontFamily: 'var(--ft)', fontSize: `${TY(num(S.size, 0.1))}px` }, markup(S.title));
   }
   let KICK = null;
-  if (S.kicker) KICK = el('div', 'scene-kicker', { position: 'absolute', left: `${X(0.012)}px`, top: `${Y(S.hud ? 0.175 : 0.03)}px`, fontFamily: 'var(--ft)', fontSize: `${Y(0.045)}px` }, esc(S.kicker), box);
+  if (S.kicker) KICK = el('div', 'scene-kicker', { position: 'absolute', left: `${X(0.012)}px`, top: `${Y(S.hud ? 0.175 : 0.03)}px`, fontFamily: 'var(--ft)', fontSize: `${TY(0.045)}px` }, esc(S.kicker), box);
 
   // ---------------------------------------------------------------- styles of the pieces
   if (!document.getElementById('scene-css')) {
@@ -451,6 +483,9 @@ window.VFScene = (C) => {
 
   // ---------------------------------------------------------------- the moment tt
   const placeC = (n, cx, cy) => { n.style.left = `${cx - n.offsetWidth / 2}px`; n.style.top = `${cy - n.offsetHeight / 2}px`; };
+  // a tall frame keeps a tag whole: its centre moved in so that it sits inside the frame (a wide one places it as given)
+  const keepIn = (c, half, size) => { const m = 0.03 * W; return half * 2 + 2 * m >= size ? size / 2 : Math.min(Math.max(c, half + m), size - half - m); };
+  const placeT = TALL ? (n, cx, cy) => placeC(n, keepIn(cx, n.offsetWidth / 2, W), keepIn(cy, n.offsetHeight / 2, H)) : placeC;
   return (tt) => {
     const k = kenEase(tt / dur), side = idx % 2 ? -1 : 1;
     cam.style.transform = `translate(${(side * k * 0.012 * W).toFixed(2)}px, 0) scale(${(1 + 0.045 * k).toFixed(4)})`;
@@ -468,14 +503,16 @@ window.VFScene = (C) => {
     }
     for (const T of TAGS) {
       const q = prog(tt, T.at, 0.4);
-      placeC(T.n, T.x, T.y);
+      placeT(T.n, T.x, T.y);
       T.n.style.opacity = clamp(q * 3).toFixed(3);
       T.n.style.transform = `translateY(${((1 - ease(q)) * -0.04 * H).toFixed(1)}px) rotate(${T.rot}deg) scale(${(0.8 + 0.2 * back(q)).toFixed(4)})`;
       if (T.strike) T.strike.style.width = `${(112 * ease(prog(tt, T.at + (T.kind === 'strike' ? 0.5 : 0.45), 0.35))).toFixed(1)}%`;
     }
     for (const B of BUBBLES) {
       const q = prog(tt, B.at, 0.3), hd = B.F.head || [B.F.x0, B.F.y - B.F.h];
-      B.n.style.left = `${hd[0] - B.n.offsetWidth / 2 + B.F.dir * B.F.h * 0.1}px`; B.n.style.top = `${hd[1] - B.n.offsetHeight - B.F.h * 0.08}px`;
+      B.n.style.left = TALL ? `${keepIn(hd[0] + B.F.dir * B.F.h * 0.1, B.n.offsetWidth / 2, W) - B.n.offsetWidth / 2}px`
+        : `${hd[0] - B.n.offsetWidth / 2 + B.F.dir * B.F.h * 0.1}px`;
+      B.n.style.top = `${hd[1] - B.n.offsetHeight - B.F.h * 0.08}px`;
       B.n.style.opacity = clamp(q * 3).toFixed(3); B.n.style.transform = `scale(${(0.7 + 0.3 * back(q)).toFixed(4)})`;
     }
     if (SCR) {
