@@ -52,6 +52,7 @@ ViralFactory（爆款工厂）给你的编程 Agent（Codex、Claude Code）一�
 
 ## 更新
 
+- **2026-12-21**：**深度解读**新增示例片《为什么芯片这么贵》（黑金风格）。配音改为按故事节拍给语气（`tone`）；几句连读（`flow`）默认关闭，测试表明它只会让语速变慢。
 - **2026-12-21**：爆款赢在前 3 秒。每条片子的第 0 帧都是完整画面（刷到时看到的封面），出规划前自动检查**开头和节奏**：钩子不超过 16 个字、8 秒内出第一个爆点、每 2–3 秒换一个画面。规划里附上开头 3 秒的连拍，并先让一个只看分镜的**新观众**（另一个 agent）打分。新增**选题和角度**：让它出点子，就给你几个候选标题挑。
 - **2026-12-21**：`vf publish` 一键出**发布包**：3 个封面候选（3:4 和视频比例）、5 个标题、简介和话题、SRT 字幕，以及不带配乐的版本，方便在平台上配热门音乐。
 - **2026-12-21**：新增两套高端风格**黑金**和**科技蓝**，配新版式（3D 图表、对比表、横幅标题、数据地图、带头像的引语卡），以及新技能**深度解读**（财经、科技深度讲解）。所有成片的字幕改用正确的简体字形和真正的粗体。
@@ -95,7 +96,7 @@ ViralFactory（爆款工厂）给你的编程 Agent（Codex、Claude Code）一�
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="../../skills/viralfactory/skills/shoot-along/DESCRIPTION.md"><img src="../assets/readme/skills/shoot-along.webp" alt="照着拍示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/shoot-along/DESCRIPTION.md">照着拍</a></b><br>照着拍摄卡用手机拍几段，自动剪成一条卡点 vlog：每段挑最好的一截、切点对上节拍、叠上字和配乐。<br><sub>竖屏</sub></td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/deep-dive/DESCRIPTION.md"><img src="../assets/readme/skills/deep-dive.webp" alt="深度解读示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/deep-dive/DESCRIPTION.md">深度解读</a></b><br>财经科技深度解读，把一件大事讲透：金色大数字、倾斜图表、对比表和地图，黑金或科技蓝两种风格。<br><sub>横屏或竖屏</sub></td>
 </tr>
 </table>
 

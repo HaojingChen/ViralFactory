@@ -52,6 +52,7 @@ ViralFactory gives your coding agent (Codex, Claude Code) a set of **video skill
 
 ## Updates
 
+- **2026-12-21**: New example for **Deep Dive**: 《为什么芯片这么贵》 in black-gold. Voices now act each beat of the story (`tone`); saying lines a few at a time (`flow`) is off by default, as tests showed it only slowed the voice.
 - **2026-12-21**: Hits are won in the first three seconds. Every film's first frame is now a finished picture (the cover a feed shows), and the skills check the **opening and the pace** before the plan: a hook of at most 16 characters, the first surprise within 8 seconds, a new picture every 2–3 seconds. The plan shows the first three seconds as they play, and a **fresh viewer** (a second agent that has seen only the storyboard) scores it before you do. New **topic and angle** step: ask for ideas and get titles to pick from.
 - **2026-12-21**: `vf publish` makes the **post**: 3 cover candidates (3:4 and the video's ratio), 5 titles, a description and hashtags, an SRT subtitle file, and a version without music so you can add a trending track on the platform.
 - **2026-12-21**: Two premium looks, **黑金** (black gold) and **科技蓝** (tech blue), with new layouts (a 3D chart, a comparison table, a ribbon heading, a data map, a quote card with a portrait), and a new skill, **深度解读**, for finance and tech deep dives. Subtitles now use the right simplified-Chinese glyphs and real bold on every film.
@@ -95,7 +96,7 @@ Keep a clip's shots, timing, camera and sound, and put your own characters in it
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="skills/viralfactory/skills/shoot-along/DESCRIPTION.md"><img src="docs/assets/readme/skills/shoot-along.webp" alt="Shoot Along examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/shoot-along/DESCRIPTION.md">Shoot Along</a></b><br>Film a few clips from the shooting card; they are cut into a beat-synced vlog: the best moment of each, on the beat, with titles and music on top.<br><sub>Portrait</sub></td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/deep-dive/DESCRIPTION.md"><img src="docs/assets/readme/skills/deep-dive.webp" alt="Deep Dive examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/deep-dive/DESCRIPTION.md">Deep Dive</a></b><br>One big business or tech story, explained in depth: big gold numbers, tilted charts, comparison tables and maps. Black-gold or tech-blue look.<br><sub>Landscape or portrait</sub></td>
 </tr>
 </table>
 

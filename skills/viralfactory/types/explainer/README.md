@@ -119,6 +119,11 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
   | `screen` | a report board: its number counts up and its curve draws | {`title` (地球科技日报), `note` (第 30 天), `value` ("×1.35", "销量 ×0.49"), `from` (the number it counts from), `label` (red, at the right), `down`: true (a falling curve), `curve`: false, `x`, `y`, `w`, `h`} |
   | `title` | the premise or a chapter, big at the top | `**…**` in teal; `size`, `title_y` |
 
+  In a tall frame (9:16) a scene is composed for the phone by itself: the floor at 0.76 of the height (the subtitles
+  sit on it), each set's furniture, windows and report `screen` laid out for the narrow frame, the words of tags,
+  bubbles, titles and screens sized from the width (1.25 × it) rather than the height, and tags and bubbles moved
+  inside the frame; sizes and places are still shares of the frame. A wide frame is drawn as before.
+
   Keep a scene to one idea: one or two people, two or three props, one or two tags. Use the same `k` for the
   same person across shots ("你", the boss), and the same set for a place you come back to. The picture comes
   slowly closer, people breathe and walk, props float a little; the first things come up in the first half
@@ -126,7 +131,7 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
 - **A counter in the corner** (any layout): `"hud": [["时间", "第 30 天"], ["地球科技", "×1.35"]]`, rows of
   [label, value] (or {`label`, `value`, `color`}). It stays on every shot after it until a shot gives a new one
   (its numbers count up from the old) or `"hud": false`. Use it for what the story counts: days, a multiplier,
-  a countdown, money.
+  a countdown, money. In a tall frame the panel is 1.3 × larger and a little lower (under a phone app's top bar).
 - **Lyric videos** (`song`; the skill `lyric-mv`). The user's own song is the sound, and its lyrics come in on
   screen as they are sung: one `lyric` shot per sung line, no voice, no subtitles, no sound effects. Start with
   `vf.py new DIR --skill lyric-mv --song FILE --lyrics FILE` (or `--lrc FILE`), or `scripts/lyrics.py DIR --song FILE
@@ -318,17 +323,19 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
   (at most about 1.1): a voice played much faster sounds machine-made; ask for the pace in
   `instruct` instead ("语速快"). `voice.trim: true` cuts the silence the voice leaves around each
   line and shortens its longer pauses at commas to 0.3 s as heard (`inner_pause`).
-  **Make the voice act, not read.** Two settings do most of it:
-  - `voice.flow: true` says a few lines at a time as one passage (up to 3 lines in one tone), so
-    the tune and pace run on from sentence to sentence as when a person reads a paragraph,
-    instead of each line starting afresh and ending flat. The pause after a line is the voice's
-    own; a shot's `pause_after` still sets one where the story needs a beat (before a reveal: 0.5).
+  **Make the voice act, not read.** A shot's `tone` does most of it (measured 2026-12-21 on
+  three films: the pitch moves more and words are misheard no more often than without it):
   - a shot's `tone`: how its line and the following ones are said, until a shot sets another, in
     a few words: "压低声音，像在讲一个秘密", "惊讶，加重语气", "放慢，总结，语气笃定". Write one at every
     beat of the story outline (the hook, the question, each escalation, the low point, the
     twist, the ending), not on every shot: the beats are what the listener should feel change.
     It is added to the voice's own `instruct` (which stays the overall voice: who speaks, how
     fast). Preset voices only.
+  - `voice.flow: true` (off by default) says a few lines at a time as one passage (up to 3 lines
+    in one tone), so the tune runs on from sentence to sentence. In the same test it made the
+    voice about 15% slower and moved the pitch no more than `tone` alone, so leave it off for
+    fast short videos; try it for a calm, long narration. The pause after a line is then the
+    voice's own; a shot's `pause_after` still sets one where the story needs a beat.
   `voice.loudness` (LUFS) levels the whole voice-over to that loudness with its peaks held under
   -1 dB; without it the voice is levelled to -14 LUFS, where short videos play (a voice as
   synthesized is -20 to -26). Changing it synthesizes and draws nothing again: each shot only

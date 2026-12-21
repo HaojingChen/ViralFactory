@@ -19,7 +19,7 @@
 
 <table>
 <tr>
-<td align="center" valign="top"><img src="examples/chip-price.jpg" height="200" alt="为什么芯片这么贵"><br><sub>为什么芯片这么贵（黑金 · 16:9）</sub></td>
+<td align="center" valign="top"><img src="examples/chip-price.jpg" height="200" alt="为什么芯片这么贵"><br><sub>为什么芯片这么贵</sub></td>
 </tr>
 </table>
 

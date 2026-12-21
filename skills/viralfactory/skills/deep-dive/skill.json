@@ -57,8 +57,7 @@
    "language": "Chinese",
    "loudness": -14,
    "rate": 1.0,
-   "trim": true,
-   "flow": true
+   "trim": true
   },
   "gap": 0.2,
   "subtitles": {
@@ -79,6 +78,80 @@
    "title": "为什么芯片这么贵",
    "script": "examples/chip-price.json",
    "shots": 14,
+   "duration": 91.41,
+   "studio": "deep-dive--chip-price",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "一块指甲盖大的AI芯片，凭什么能卖到两三万美元？",
+     "layout": "cover"
+    },
+    {
+     "t": 5.6,
+     "text": "它的原料是硅，说到底，是从沙子里炼出来的。",
+     "layout": "photo"
+    },
+    {
+     "t": 10.37,
+     "text": "钱到底花在哪儿？第一笔，花在一台机器上。",
+     "layout": "banner"
+    },
+    {
+     "t": 17.23,
+     "text": "造最先进芯片的极紫外光刻机，一台就要2亿多美元。",
+     "layout": "number"
+    },
+    {
+     "t": 24.3,
+     "text": "而全世界能造它的，只有荷兰阿斯麦一家。",
+     "layout": "keyword"
+    },
+    {
+     "t": 30.33,
+     "text": "第二笔是工厂：一座先进晶圆厂，动辄200亿美元。",
+     "layout": "photo"
+    },
+    {
+     "t": 37.13,
+     "text": "一片晶圆越来越贵：28纳米3000美元，2纳米近3万。",
+     "layout": "chart"
+    },
+    {
+     "t": 45.37,
+     "text": "同样一片晶圆，从2011年到今天，价格涨到了10倍。",
+     "layout": "table"
+    },
+    {
+     "t": 51.5,
+     "text": "1965年，戈登·摩尔预言：芯片上的元件，大约每年翻一番。",
+     "layout": "quote"
+    },
+    {
+     "t": 59.07,
+     "text": "这就是摩尔定律。可每往前一步，要砸的钱都更多。",
+     "layout": "photo"
+    },
+    {
+     "t": 66.5,
+     "text": "第三笔，是一条绕地球一圈的供应链。",
+     "layout": "banner"
+    },
+    {
+     "t": 70.73,
+     "text": "荷兰造光刻机，日本做光刻胶，韩国产内存，台湾负责代工。",
+     "layout": "map"
+    },
+    {
+     "t": 78.0,
+     "text": "任何一环断了，最先进的芯片就造不出来。",
+     "layout": "photo"
+    },
+    {
+     "t": 83.0,
+     "text": "所以，芯片贵的不是沙子，而是把沙子变成芯片的整个世界。",
+     "layout": "cover"
+    }
+   ],
    "poster": "examples/chip-price.jpg",
    "checks": false
   }

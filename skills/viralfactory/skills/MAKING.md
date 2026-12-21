@@ -140,8 +140,8 @@ The project is the workbench; the skill gets the look once it works.
    frame looks like in a few characters: 黑底皱纸, 胶片木框), `subtitles.max_chars` from the line length,
    and set `voice`: a `speaker` by the pitch and manner, an `instruct` for the manner and pace
    (it moves the pitch too: 低沉、浑厚 lowers a voice by a tenth or more), and what `script.md`
-   suggests for `loudness` and `trim` (a `gap` of 0.05–0.1 with trim), and `flow: true` (lines said
-   a few at a time, so the voice runs on like the reference's narrator). How the reference's voice
+   suggests for `loudness` and `trim` (a `gap` of 0.05–0.1 with trim); `flow: true` (lines said a few
+   at a time) only for a calm, slow narrator, since it slows the voice. How the reference's voice
    changes at its beats (it whispers the hook, shouts the reveal) goes in the skill's writing rules as
    the `tone` to give those beats.
 4. Make what the reference frames itself with, as our own, in `DIR/look/` (the skill carries
