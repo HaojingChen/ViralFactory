@@ -22,17 +22,24 @@
   "9:16",
   "16:9"
  ],
+ "styles": [
+  "gold",
+  "navy"
+ ],
  "checks": {
   "shots": [
-   8,
-   12
+   14,
+   24
   ],
   "line_chars": [
-   10,
-   36
+   6,
+   22
   ],
   "story": true,
-  "brief": true
+  "brief": true,
+  "hook_chars": 16,
+  "payoff_by": 8,
+  "median_shot": 3.2
  },
  "minute": {
   "minutes": [
@@ -126,7 +133,8 @@
     }
    ],
    "poster": "examples/february.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/february.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/february.mp4",
+   "checks": false
   },
   {
    "slug": "timezones",
@@ -183,7 +191,8 @@
     }
    ],
    "poster": "examples/timezones.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/timezones.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/timezones.mp4",
+   "checks": false
   },
   {
    "slug": "timezones-wide",
@@ -240,7 +249,8 @@
     }
    ],
    "poster": "examples/timezones-wide.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/timezones-wide.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/timezones-wide.mp4",
+   "checks": false
   }
  ]
 }

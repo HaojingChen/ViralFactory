@@ -22,15 +22,18 @@
  ],
  "checks": {
   "shots": [
-   14,
-   18
+   16,
+   26
   ],
   "line_chars": [
    6,
-   24
+   22
   ],
   "story": true,
-  "brief": true
+  "brief": true,
+  "hook_chars": 16,
+  "payoff_by": 8,
+  "median_shot": 3.2
  },
  "minute": {
   "minutes": [
@@ -245,7 +248,8 @@
     }
    ],
    "poster": "examples/song-huizong.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/song-huizong.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/song-huizong.mp4",
+   "checks": false
   },
   {
    "slug": "su-dongpo",
@@ -337,7 +341,8 @@
     }
    ],
    "poster": "examples/su-dongpo.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/su-dongpo.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/su-dongpo.mp4",
+   "checks": false
   }
  ]
 }

@@ -1,0 +1,417 @@
+{
+ "canvas": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30
+ },
+ "style": "gold",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Uncle_Fu",
+  "language": "Chinese",
+  "instruct": "成熟男声，沉稳有力，语速适中，像财经纪录片的解说，关键数字加重语气",
+  "loudness": -14,
+  "rate": 1.0,
+  "trim": true,
+  "flow": true
+ },
+ "gap": 0.2,
+ "subtitles": {
+  "on": true,
+  "max_chars": 16
+ },
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/finding-movement.mp3",
+  "under": 20,
+  "fade": 1.2,
+  "credit": "Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "template": "deep-dive",
+ "schema": "viralfactory/explainer/v1",
+ "title": "为什么芯片这么贵",
+ "request": "为什么芯片这么贵",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "cover",
+   "kicker": "深度解读",
+   "title": "芯片\n凭什么**这么贵**",
+   "line": "一块指甲盖大的AI芯片，凭什么能卖到两三万美元？",
+   "tone": "压低声音，抛出一个悬念",
+   "search": "silicon wafer",
+   "brief": "金属质感的大标题压在暗下来的晶圆特写上：芯片凭什么这么贵",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:5C2A5953R_-_49913961083_%E2%80%93_Silicon_Wafer_20200519.jpg",
+    "license": "CC BY 2.0",
+    "credit": "Rob Bulmahn / Wikimedia Commons / CC BY 2.0"
+   },
+   "credit": "Rob Bulmahn / Wikimedia Commons / CC BY 2.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:5C2A5953R_-_49913961083_%E2%80%93_Silicon_Wafer_20200519.jpg",
+    "at": "2026-12-21T17:28:11"
+   }
+  },
+  {
+   "id": "s02",
+   "layout": "photo",
+   "kicker": "原料",
+   "title": "**硅**，来自沙子",
+   "line": "它的原料是硅，说到底，是从沙子里炼出来的。",
+   "search": "quartz sand",
+   "brief": "沙粒/石英的特写，标题：硅，来自沙子",
+   "image": "media/s02.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Quartz,_Tibet.jpg",
+    "license": "CC BY-SA 2.5",
+    "credit": "JJ Harrison ( https://www.jjharrison.com.au/ ) / Wikimedia Commons / CC BY-SA 2.5"
+   },
+   "credit": "JJ Harrison ( https://www.jjharrison.com.au/ ) / Wikimedia Commons / CC BY-SA 2.5",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Quartz,_Tibet.jpg",
+    "at": "2026-12-21T17:28:11"
+   }
+  },
+  {
+   "id": "s03",
+   "layout": "banner",
+   "kicker": "PART 01",
+   "title": "一台机器",
+   "label": "第一笔钱 · 光刻机",
+   "line": "那钱到底花在了哪儿？第一笔，花在一台机器上。",
+   "tone": "放慢，进入正题",
+   "search": "semiconductor clean room",
+   "brief": "暗色网格地面上，一条透视的金色横幅写着「一台机器」，上方钉着一张黄光光刻车间的小照片",
+   "image": "media/s03.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Clean_room.jpg",
+    "license": "Public domain",
+    "credit": "Uploaded by Duk 08:45, 16 Feb 2005 (UTC) / Wikimedia Commons / Public domain"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Clean_room.jpg",
+    "at": "2026-12-21T17:45:30"
+   }
+  },
+  {
+   "id": "s04",
+   "layout": "number",
+   "kicker": "极紫外 EUV 光刻机",
+   "number": "**2亿**美元+",
+   "label": "新一代 High-NA 机型，约 **3.8亿美元**",
+   "line": "造最先进芯片的极紫外光刻机，一台就要两亿多美元。",
+   "brief": "暗色 HUD 网格背景，金色大数字 2亿美元+ 数上来"
+  },
+  {
+   "id": "s05",
+   "layout": "keyword",
+   "kicker": "ASML · 荷兰",
+   "title": "独此一家",
+   "label": "全球的 EUV 光刻机，**100%** 出自这里",
+   "line": "而全世界能造它的，只有荷兰阿斯麦一家。",
+   "tone": "加重语气",
+   "search": "ASML Veldhoven",
+   "brief": "阿斯麦总部照片压暗，金属质感大字：独此一家",
+   "image": "media/s05.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:ASML_headquarters_Veldhoven.jpg",
+    "license": "Public domain",
+    "credit": "A ansems / Wikimedia Commons / Public domain"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:ASML_headquarters_Veldhoven.jpg",
+    "at": "2026-12-21T17:28:11"
+   }
+  },
+  {
+   "id": "s06",
+   "layout": "photo",
+   "kicker": "PART 02 · 晶圆厂",
+   "title": "一座工厂\n**200亿**美元",
+   "line": "第二笔是工厂。一座先进的晶圆厂，造价动辄两百亿美元。",
+   "search": "semiconductor clean room",
+   "brief": "洁净室里的设备与穿防尘服的工人，标题：一座工厂 200 亿美元",
+   "image": "media/s06.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Semiconductor_clean_room.jpg",
+    "license": "Public domain",
+    "credit": "Aileen Devlin/ Jefferson Lab from Newport News, USA / Wikimedia Commons / Public domain"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Semiconductor_clean_room.jpg",
+    "at": "2026-12-21T17:28:11"
+   }
+  },
+  {
+   "id": "s07",
+   "layout": "chart",
+   "title": "一片晶圆的价格",
+   "unit": "美元",
+   "line": "所以一片晶圆越来越贵：二十八纳米约三千美元，两纳米已近三万。",
+   "items": [
+    {
+     "label": "28纳米",
+     "value": 3000
+    },
+    {
+     "label": "7纳米",
+     "value": 10000
+    },
+    {
+     "label": "5纳米",
+     "value": 16000
+    },
+    {
+     "label": "3纳米",
+     "value": 20000,
+     "tag": "苹果 A17 Pro"
+    },
+    {
+     "label": "2纳米",
+     "value": 30000,
+     "tag": "历史新高"
+    }
+   ],
+   "cite": "数据：业内估算（Tom's Hardware、TrendForce 等），每片 300mm 晶圆",
+   "brief": "3D 倾斜的玻璃卡片上，五根金色柱子从 28 纳米长到 2 纳米，2 纳米上方标着「历史新高」",
+   "show": {
+    "三千美元": "3000美元"
+   }
+  },
+  {
+   "id": "s08",
+   "layout": "table",
+   "title": "十四年，**贵了十倍**",
+   "cols": [
+    "",
+    "28纳米",
+    "2纳米"
+   ],
+   "items": [
+    {
+     "label": "量产",
+     "cells": [
+      "2011年",
+      "2025年"
+     ]
+    },
+    {
+     "label": "光刻",
+     "cells": [
+      "深紫外 DUV",
+      "极紫外 EUV"
+     ]
+    },
+    {
+     "label": "一片晶圆",
+     "cells": [
+      "约3千美元",
+      "约**3万**美元"
+     ]
+    }
+   ],
+   "line": "同样一片晶圆，从二〇一一年到今天，价格涨到了十倍。",
+   "search": "semiconductor wafer",
+   "brief": "玻璃面板对比表：28 纳米和 2 纳米的量产年份、光刻方式、晶圆价格，2 纳米一列高亮",
+   "image": "media/s08.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:V11-wafer-dc328.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Retro-Computing Society of Rhode Island / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Retro-Computing Society of Rhode Island / Wikimedia Commons / CC BY-SA 4.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:V11-wafer-dc328.jpg",
+    "at": "2026-12-21T17:28:11"
+   }
+  },
+  {
+   "id": "s09",
+   "layout": "quote",
+   "title": "元件的复杂度，\n大约**每年翻一番**",
+   "line": "一九六五年，戈登·摩尔预言：芯片上的元件，大约每年翻一番。",
+   "tone": "放慢，像在讲一段历史",
+   "items": [
+    {
+     "label": "戈登·摩尔",
+     "en": "Gordon Moore",
+     "text": "英特尔联合创始人 · 1965",
+     "search": "Gordon Moore ID2004",
+     "image": "media/s09.1.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Rajiv_L_Gupta_George_Barclay_Gordon_Moore_ID2004_(cropped,_Moore).JPG",
+      "license": "CC BY-SA 3.0",
+      "credit": "Staff photographer / Wikimedia Commons / CC BY-SA 3.0"
+     },
+     "review": {
+      "verdict": "ok",
+      "page": "https://commons.wikimedia.org/wiki/File:Rajiv_L_Gupta_George_Barclay_Gordon_Moore_ID2004_(cropped,_Moore).JPG",
+      "at": "2026-12-21T17:28:11"
+     }
+    }
+   ],
+   "search": "Intel 4004",
+   "brief": "压暗的芯片照片上，框着金色角标的玻璃引语卡，右边是摩尔的照片和名牌",
+   "image": "media/s09.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:The_Intel_4004_CPU.png",
+    "license": "CC BY 4.0",
+    "credit": "OJB Quantum / Wikimedia Commons / CC BY 4.0"
+   },
+   "credit": "OJB Quantum / Wikimedia Commons / CC BY 4.0；Staff photographer / Wikimedia Commons / CC BY-SA 3.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Intel_4004_CPU.png",
+    "at": "2026-12-21T17:28:11"
+   }
+  },
+  {
+   "id": "s10",
+   "layout": "photo",
+   "kicker": "摩尔定律",
+   "title": "每往前一步\n都要**砸更多钱**",
+   "line": "这就是摩尔定律。可每往前走一步，要砸的钱都更多。",
+   "search": "silicon wafer",
+   "brief": "晶圆上密密麻麻的芯片特写，标题：每往前一步都要砸更多钱",
+   "image": "media/s10.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Multicrystalline_silicon_wafer_with_thin_film_iridescence.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Radiotrefoil / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Radiotrefoil / Wikimedia Commons / CC BY-SA 4.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Multicrystalline_silicon_wafer_with_thin_film_iridescence.jpg",
+    "at": "2026-12-21T17:45:30"
+   }
+  },
+  {
+   "id": "s11",
+   "layout": "banner",
+   "kicker": "PART 03",
+   "title": "全球供应链",
+   "label": "第三笔钱 · 绕地球一圈",
+   "line": "第三笔，是一条绕地球一圈的供应链。",
+   "search": "container ship",
+   "brief": "透视横幅「全球供应链」，上方钉着一张港口集装箱船的小照片",
+   "image": "media/s11.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:2021-11-19_Damaged_container_ship,_MV_ZIM_KINGSTON_-_IMO_9389693.jpg",
+    "license": "CC BY 4.0",
+    "credit": "Gordon Leggett / Wikimedia Commons / CC BY 4.0"
+   },
+   "credit": "Gordon Leggett / Wikimedia Commons / CC BY 4.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:2021-11-19_Damaged_container_ship,_MV_ZIM_KINGSTON_-_IMO_9389693.jpg",
+    "at": "2026-12-21T17:45:30"
+   }
+  },
+  {
+   "id": "s12",
+   "layout": "map",
+   "title": "缺一环，都造不出来",
+   "cite": "数据：TrendForce 2025年二季度；QYResearch；ASML",
+   "items": [
+    {
+     "label": "荷兰",
+     "value": "100%",
+     "text": "EUV 光刻机",
+     "x": 0.515,
+     "y": 0.214
+    },
+    {
+     "label": "日本",
+     "value": "约90%",
+     "text": "EUV 光刻胶",
+     "x": 0.888,
+     "y": 0.302
+    },
+    {
+     "label": "韩国",
+     "value": "约70%",
+     "text": "DRAM 内存",
+     "x": 0.853,
+     "y": 0.292
+    },
+    {
+     "label": "台湾",
+     "value": "70%",
+     "text": "晶圆代工",
+     "x": 0.836,
+     "y": 0.362
+    }
+   ],
+   "line": "荷兰造光刻机，日本做光刻胶，韩国产内存，台湾负责代工。",
+   "search": "Earth's City Lights DMSP",
+   "brief": "暗色世界地图上四个数据气泡：荷兰 100%、日本约 90%、韩国约 70%、台湾 70%",
+   "image": "media/s12.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Earth%27s_City_Lights_by_DMSP,_1994-1995_(large).jpg",
+    "license": "Public domain",
+    "credit": "Data: Marc Imhoff/NASA GSFC, Christopher Elvidge/NOAA NGDC; Image: Craig Mayhew  / Wikimedia Commons / Public domain"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Earth%27s_City_Lights_by_DMSP,_1994-1995_(large).jpg",
+    "at": "2026-12-21T17:28:11"
+   }
+  },
+  {
+   "id": "s13",
+   "layout": "photo",
+   "title": "断一环\n就**停摆**",
+   "line": "任何一环断了，最先进的芯片就造不出来。",
+   "tone": "加重语气",
+   "search": "integrated circuit macro",
+   "brief": "芯片电路的微距特写，标题：断一环就停摆",
+   "image": "media/s13.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Linear_CCD_macro_shot_with_black_background..png",
+    "license": "CC BY-SA 4.0",
+    "credit": "MacroWorld21 / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "MacroWorld21 / Wikimedia Commons / CC BY-SA 4.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Linear_CCD_macro_shot_with_black_background..png",
+    "at": "2026-12-21T17:28:11"
+   }
+  },
+  {
+   "id": "s14",
+   "layout": "cover",
+   "title": "贵的不是**沙子**",
+   "label": "是把沙子变成芯片的整个世界",
+   "line": "所以，芯片贵的不是沙子，而是把沙子变成芯片的整个世界。",
+   "tone": "放慢，总结，语气笃定",
+   "pause_after": 0.6,
+   "search": "sand dunes aerial",
+   "brief": "航拍沙丘压暗，金属大字：贵的不是沙子",
+   "image": "media/s14.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Sand_Dunes_(8490155804).jpg",
+    "license": "CC BY 2.0",
+    "credit": "Western Arctic National Parklands / Wikimedia Commons / CC BY 2.0"
+   },
+   "credit": "Western Arctic National Parklands / Wikimedia Commons / CC BY 2.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Sand_Dunes_(8490155804).jpg",
+    "at": "2026-12-21T17:45:30"
+   }
+  }
+ ]
+}

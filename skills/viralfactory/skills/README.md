@@ -33,7 +33,10 @@ in the gallery, or under the id you give with `--as`.
     name, version, type ("explainer" | "recast"), tagline, summary, tags [..], author
     input       {"hint": shown in the box, "accepts": ["topic", "script", "video", "pictures"]}
     ratios      ["9:16", "16:9"]           the first is the default
-    checks      {"shots": [8, 12], "line_chars": [10, 36], "story": true, "brief": true}
+    styles      ["gold", "navy"]           optional: other looks the skill offers besides explainer.style
+                                           (vf new --style S; the gallery and SKILL.md name them)
+    checks      {"shots": [14, 24], "line_chars": [6, 22], "story": true, "brief": true,
+                 "hook_chars": 16, "payoff_by": 8, "median_shot": 3.2}
                 the shape of a good script of this kind, enforced: `vf plan` shows no creation-plan card
                 while one fails, and lists what to fix; `explainer.py check` reports them. Each is optional:
                 shots     how many shots, for a script written from a topic (a user's own script keeps its own)
@@ -42,7 +45,12 @@ in the gallery, or under the id you give with `--as`.
                           last line may be short). Not for English, a recording or a song
                 story     a story.md outline first (references/story.md), for a script written from a topic
                 brief     a `brief` on every shot (what is on screen and what happens), for the plan card
-                `vf skill check` refuses a block whose examples fail it: fit the values to good scripts
+                hook_chars  the first line at most this many characters (references/story.md: the hook)
+                payoff_by   the shot marked "beat": "payoff" (the first surprise) starts by this many seconds
+                median_shot the middle shot lasts at most this many seconds (a new picture every 2–3 s)
+                          (the last three: for a script written from a topic, estimated before the voice)
+                `vf skill check` refuses a block whose examples fail it: fit the values to good scripts, or
+                mark an older example "checks": false in its examples entry (kept for its look)
     minute      {"minutes": [3, 5], "cost": "本地运行，免费"}   minutes to voice and render one
                 minute of film on this machine (the agent's writing and pictures come on top)
     explainer   {"style", "theme", "voice", "subtitles", "gap"}   copied into a new explainer.json;

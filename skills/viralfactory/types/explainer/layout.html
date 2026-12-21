@@ -7,9 +7,10 @@
   window.renderAt(t) draws the moment t (seconds from the shot's start). Pure function of t:
   no timers, no CSS animation, no clock. Text marked **like this** is highlighted.
 
-  Styles (look): pop, news, paper, neon, bold, minimal, cinema  — STYLES below
+  Styles (look): pop, news, paper, neon, bold, minimal, cinema, gold, navy  — STYLES below (gold and navy, the
+    deep-dive looks, draw cover, keyword, quote and chart their own way and have table, banner and map: premium.*)
   Layouts (what is on screen): cover, photo, number, quote, list, split, headline, compare,
-    rank, timeline, chart, keyword, grid, qa, tier, the drawn ones: line, steps, route, scene (a flat illustration,
+    rank, timeline, chart, keyword, grid, qa, tier, table, banner, map, the drawn ones: line, steps, route, scene (a flat illustration,
     scene.js), and lyric (a song's line as moving type, for lyric videos)  — L.* below
   A word layout over the shot's `image` (or clip) shows it behind the words (backdrop); without one the page
   itself moves a little (ground).
@@ -163,6 +164,35 @@
   .st-minimal .pic { border-radius: 0; box-shadow: none; }
   .st-minimal .card { border-radius: 0; background: none; border-top: 2px solid var(--fg); }
   .st-minimal .dot, .st-minimal .badge { background: none; color: var(--accent); border: 2px solid var(--accent); }
+  /* ---- gold (黑金) and navy (科技蓝): the deep-dive looks (.pm): dark glass panels in hairline frames with corner
+     brackets, metallic titles and figures (--metal), one highlight colour (--hi) for the column or bar that matters */
+  .pm .title { letter-spacing: .02em; }
+  .pm .metal, .pm .title mark, .pm .num, .pm .kw, .pm .mnum { background: var(--metal); -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; }
+  .pm .metal, .pm .num, .pm .kw { filter: drop-shadow(0 .04em .12em rgba(0,0,0,.55)); }
+  .pm .unit { -webkit-text-fill-color: transparent; }
+  .pm .kicker { background: rgba(0,0,0,.35); color: var(--accent); border: 1px solid var(--line); border-radius: 0; letter-spacing: .32em;
+                font-weight: 600; padding: .34em .7em .34em 1em; box-shadow: none; }
+  .pm .pic { border-radius: 2px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.6); background: #0b0b0d; }
+  .pm .card { border-radius: 3px; border: 1px solid var(--line); overflow: hidden;
+              background: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.012) 45%, rgba(255,255,255,.035)), var(--card);
+              box-shadow: 0 30px 90px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07); }
+  /* corner brackets: eight thin strokes drawn by one pseudo-element (over the card's own picture, under nothing) */
+  .pm .card::after, .pm .brk::after { content: ''; position: absolute; inset: var(--bi, 10px); pointer-events: none; z-index: 2;
+    --bl: var(--bk, 26px); --bw: var(--bt, 2px); --bc: var(--accent);
+    background:
+      linear-gradient(var(--bc), var(--bc)) left top / var(--bl) var(--bw) no-repeat, linear-gradient(var(--bc), var(--bc)) left top / var(--bw) var(--bl) no-repeat,
+      linear-gradient(var(--bc), var(--bc)) right top / var(--bl) var(--bw) no-repeat, linear-gradient(var(--bc), var(--bc)) right top / var(--bw) var(--bl) no-repeat,
+      linear-gradient(var(--bc), var(--bc)) left bottom / var(--bl) var(--bw) no-repeat, linear-gradient(var(--bc), var(--bc)) left bottom / var(--bw) var(--bl) no-repeat,
+      linear-gradient(var(--bc), var(--bc)) right bottom / var(--bl) var(--bw) no-repeat, linear-gradient(var(--bc), var(--bc)) right bottom / var(--bw) var(--bl) no-repeat; }
+  .pm .dot, .pm .badge { background: rgba(0,0,0,.4); color: var(--accent); border: 1.5px solid var(--accent); }
+  .pm .bar { border-radius: 0; height: 2px !important; background: linear-gradient(90deg, var(--accent), transparent); }
+  .pm .tier-cap { background: rgba(0,0,0,.85); color: var(--accent); border: 1px solid var(--accent); }
+  .pm .chip { position: absolute; white-space: nowrap; padding: .28em .75em; border: 1px solid var(--hi); color: var(--hi); background: rgba(0,0,0,.55);
+              font-weight: 700; letter-spacing: .08em; line-height: 1.1; }
+  .pm .cite { position: absolute; font-weight: 400; color: var(--muted); letter-spacing: .04em; line-height: 1.3; white-space: nowrap; }
+  .pm .cell { position: absolute; display: flex; align-items: center; line-height: 1.2; }
+  .pm .cell mark { background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 </style>
 </head>
 <body>
@@ -258,9 +288,50 @@
         el('div', 'abs', { left: 0, right: 0, top: 0, height: `${bh}px`, background: '#000', zIndex: 5 });
         el('div', 'abs', { left: 0, right: 0, bottom: 0, height: `${bh}px`, background: '#000', zIndex: 5 });
       } },
+    // 黑金: near-black, faint HUD lines, warm metallic gold, serif display titles, a hairline frame with corner brackets
+    gold: { vars: { bg: '#09080a', fg: '#f6f0e3', accent: '#d9b56c', accent2: '#f1dca6', muted: 'rgba(246,240,227,.64)', card: 'rgba(16,14,12,.66)',
+        line: 'rgba(217,181,108,.36)', hi: '#e3bf72',
+        metal: 'linear-gradient(180deg, #fff6da 0%, #f3d98f 28%, #cfa24f 50%, #8d6526 54%, #c99a4a 68%, #f5dc98 88%, #fff1c9 100%)' },
+      fonts: { ft: '"Noto Serif CJK SC", "Songti SC", "SimSun", serif', fn: '"Noto Serif CJK SC", "Songti SC", "SimSun", serif' },
+      tw: 700, enter: 'cine', premium: true,
+      decor(stage, el) { return premiumDecor(stage, el, false); } },
+    // 科技蓝: deep navy, cyan and white light, a perspective grid floor, glass panels, a warm orange for the highlight
+    navy: { vars: { bg: '#030a1d', fg: '#eef6ff', accent: '#4fd4ff', accent2: '#ff9d42', muted: 'rgba(214,232,255,.66)', card: 'rgba(7,24,60,.6)',
+        line: 'rgba(96,196,255,.34)', hi: '#ffa04a',
+        metal: 'linear-gradient(180deg, #ffffff 0%, #f0f9ff 38%, #b9e6ff 52%, #6cc6ff 58%, #cdeeff 80%, #ffffff 100%)' },
+      tw: 900, enter: 'rise', premium: true,
+      decor(stage, el) { return premiumDecor(stage, el, true); } },
   };
+  // the furniture of gold and navy: HUD hairlines (gold) or a grid floor running to a glowing horizon (navy), a soft
+  // light drifting across, a vignette, and a hairline frame with corner brackets around the whole picture
+  function premiumDecor(stage, el, floor) {
+    const moves = [];
+    if (floor) {
+      el('div', 'abs', { inset: 0, background: 'radial-gradient(ellipse 90% 60% at 50% 0%, rgba(40,110,220,.35), transparent 70%)' });
+      const hz = H * (portrait ? 0.62 : 0.58);
+      const fl = el('div', 'abs', { left: `${-W}px`, width: `${3 * W}px`, top: `${hz}px`, height: `${H * 1.6}px`, transformOrigin: '50% 0',
+        transform: 'perspective(700px) rotateX(74deg)', backgroundImage: 'linear-gradient(rgba(79,212,255,.34) 2px, transparent 2px), linear-gradient(90deg, rgba(79,212,255,.34) 2px, transparent 2px)',
+        backgroundSize: `${120 * u}px ${120 * u}px`, WebkitMaskImage: 'linear-gradient(180deg, transparent 0%, #000 45%)', maskImage: 'linear-gradient(180deg, transparent 0%, #000 45%)' });
+      el('div', 'abs', { left: 0, right: 0, top: `${hz - 160 * u}px`, height: `${320 * u}px`, background: 'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(79,212,255,.28), transparent 70%)' });
+      moves.push((t) => { fl.style.backgroundPosition = `0 ${(t * 40 * u) % (120 * u)}px`; });
+    } else {
+      el('div', 'abs', { inset: 0, backgroundImage: 'linear-gradient(rgba(217,181,108,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(217,181,108,.055) 1px, transparent 1px)',
+        backgroundSize: `${120 * u}px ${120 * u}px`, backgroundPosition: `${(W / 2) % (120 * u)}px ${(H / 2) % (120 * u)}px` });
+      const g = el('div', 'abs', { width: `${Math.hypot(W, H) * 0.7}px`, height: `${Math.hypot(W, H) * 0.7}px`, borderRadius: '50%',
+        background: 'radial-gradient(circle closest-side, rgba(217,170,90,.16), transparent)' });
+      const side = idx % 2 ? 1 : -1, R = Math.hypot(W, H) * 0.35;
+      moves.push((t) => { const a = idx * 2.1 + t * 0.3; g.style.transform = `translate(${(W / 2 + side * W * 0.28 - R + Math.cos(a) * 90 * u).toFixed(1)}px, ${(H * 0.3 - R + Math.sin(a) * 60 * u).toFixed(1)}px)`; });
+    }
+    el('div', 'abs', { inset: 0, zIndex: 3, pointerEvents: 'none', background: 'radial-gradient(ellipse at 50% 46%, transparent 55%, rgba(0,0,0,.62) 100%)' });
+    const m = (portrait ? 30 : 34) * u;
+    const fr = el('div', 'abs brk', { left: `${m}px`, top: `${m}px`, right: `${m}px`, bottom: `${m}px`, zIndex: 5, pointerEvents: 'none',
+      border: '1px solid rgba(255,255,255,.07)' });
+    fr.style.setProperty('--bi', '-1px'); fr.style.setProperty('--bk', `${40 * u}px`); fr.style.setProperty('--bt', `${Math.max(2, 2.5 * u)}px`);
+    return (t) => { for (const f of moves) f(t); };
+  }
   const ST = STYLES[D.style] || STYLES.pop;
-  document.body.className = `st-${STYLES[D.style] ? D.style : 'pop'}` + (D.look ? ' lk' : '');
+  document.body.className = `st-${STYLES[D.style] ? D.style : 'pop'}` + (D.look ? ' lk' : '') + (ST.premium ? ' pm' : '');
+  const PM = !!ST.premium;                       // gold, navy: the deep-dive layouts (premium*, below) draw the shots
   const root = document.documentElement.style;
   const vars = { ...ST.vars };
   if (ST.palette) { const [bg, ac] = ST.palette[idx % ST.palette.length]; vars.bg = bg; vars.accent = ac; }
@@ -408,11 +479,11 @@
   const SUB = LK.subtitles && LK.subtitles.y != null ? LK.subtitles : null;
   const zoneTop = top0 + (H / W > 1.5 ? 150 : H / W > 1.2 ? 100 : 70) * u, zoneBot = WN && (LK.window.subs || 'below') !== 'inside' ? H * 0.93
     : SUB && !WN ? clamp(+SUB.y * H - (+SUB.size || 0.058) * Math.min(W, H) * 0.8 - 24 * u, H * 0.6, H * 0.9)
-    : portrait ? H * 0.74 : H * 0.735;
+    : portrait ? H * (PM ? 0.76 : 0.74) : H * (PM ? 0.78 : 0.735);
   const stackTop = (total) => Math.max(zoneTop, (zoneTop + zoneBot) / 2 - total / 2);
   // the top of the subtitles, less a margin: where pictures that run down the frame stop (a look's own subtitle place,
   // else the style's, as explainer.py's STYLE_SUBS puts them); in a window with the subtitles under it, its bottom
-  const SUBY = { news: 0.84, paper: 0.84, minimal: 0.85, cinema: 0.83 };
+  const SUBY = { news: 0.84, paper: 0.84, minimal: 0.85, cinema: 0.83, gold: 0.86, navy: 0.86 };
   const subTop = WN && (LK.window.subs || 'below') !== 'inside' ? H
     : (SUB ? +SUB.y : SUBY[D.style] || 0.8) * CH - (WN ? WN.y : 0) - (SUB && SUB.size ? +SUB.size : 0.058) * Math.min(CW, CH) * 0.75 - 28 * u;
   // The 「AI生成」 corner: the export draws its plate in the frame's top-right corner (project.py ai_mark: words 2.2% of
@@ -1749,6 +1820,444 @@
     }
   };
 
+  // ================================================================ the deep-dive layouts (gold, navy)
+  // Under the premium looks these shots are drawn their own way (cover, keyword, quote, chart) and three layouts are
+  // theirs (table, banner, map; in another look they fall back to a plain drawing). Every other layout keeps its own
+  // drawing, in the look's colours, panels and metallic type (the .pm rules above).
+  const premium = {};
+  const NAVY = D.style === 'navy';
+  // the shot's picture full-frame behind the words: darkened, a vignette, drifting
+  const dimBack = (dim = 0.72, blurPx = 0) => {
+    if (!S.image) return null;
+    const bg = img(S.image, 'bgimg');
+    bg.style.filter = `brightness(${(1 - dim).toFixed(2)}) saturate(.8)${blurPx ? ` blur(${(blurPx * u).toFixed(1)}px)` : ''}`;
+    el('div', 'shade', { background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,.55) 100%)' });
+    return (tt) => drift(tt, bg);
+  };
+  // a kicker between two hairlines, letter-spaced
+  const kick = (text, size) => { const k = el('div', 'abs', { display: 'flex', alignItems: 'center', gap: '.7em', whiteSpace: 'nowrap', color: 'var(--accent)',
+      fontSize: px(size), fontWeight: 600, letterSpacing: '.34em', lineHeight: 1.2 });
+    const ln = (deg) => `<i style="display:block;width:2.4em;height:${Math.max(1, 1.5 * u)}px;background:linear-gradient(${deg}deg,transparent,var(--accent))"></i>`;
+    k.innerHTML = `${ln(90)}<span style="margin-right:-.34em">${esc(text)}</span>${ln(270)}`;
+    return k; };
+  // smaller until it fits its box's width (nowrap words: a cell, a ribbon's row)
+  const textW = (node) => { const r = document.createRange(); r.selectNodeContents(node); const b = r.getBoundingClientRect(), o = node.getBoundingClientRect();
+    return b.width * (node.offsetWidth / Math.max(1, o.width)); };   // its words' width, in the page's own px (a tilted card's too)
+  const shrink = (node, room, floor = 0.5) => { const s0 = parseFloat(node.style.fontSize) || 40; let s = s0;
+    while (textW(node) > room + 1 && s > s0 * floor) { s *= 0.95; node.style.fontSize = `${s}px`; } };
+  // a figure in a string ("约90%", "3.8亿") counts up: the first number in it, its decimals and the words around it kept
+  const counting = (str) => { const s0 = String(str ?? ''), m = /-?\d[\d,]*(\.\d+)?/.exec(s0);
+    if (!m) return () => esc(s0);
+    const v = +m[0].replace(/,/g, ''), dec = m[1] ? m[1].length - 1 : 0, comma = m[0].includes(',');
+    return (p) => { let x = (v * p).toFixed(dec); if (comma) x = x.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return esc(s0.slice(0, m.index)) + x + esc(s0.slice(m.index + m[0].length)); }; };
+  const commas = (x, dec) => x.toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+  // cover: one huge metallic title in the middle of a darkened full-frame picture, a hairline kicker over it
+  premium.cover = () => {
+    const bg = S.image ? img(S.image, 'bgimg') : null;
+    if (bg) { bg.style.filter = 'brightness(.55) saturate(.8)';
+      el('div', 'shade', { background: 'radial-gradient(ellipse 70% 60% at 50% 46%, rgba(0,0,0,.45) 0%, rgba(0,0,0,.12) 70%, rgba(0,0,0,.5) 100%)' });
+      el('div', 'shade', { background: 'linear-gradient(180deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 62%, rgba(0,0,0,.72) 100%)' }); }
+    const k = S.kicker ? kick(S.kicker, tall ? 34 : 30) : null;
+    const t = el('div', 'title metal', { left: px(70), right: px(70), textAlign: 'center', lineHeight: 1.12, whiteSpace: 'nowrap', transformOrigin: '50% 50%' }, mark(S.title));
+    fitText(t, S.size || (portrait ? 150 : 172), 70);
+    const rule = el('div', 'abs', { height: `${Math.max(1, 2 * u)}px`, background: 'linear-gradient(90deg, transparent, var(--accent), transparent)' });
+    const lab = S.label ? el('div', 'body', { left: px(100), right: px(100), textAlign: 'center', color: 'var(--fg)', fontWeight: 400,
+      letterSpacing: '.14em', fontSize: px(tall ? 48 : 42) }, mark(S.label)) : null;
+    let placed = false;
+    return (tt) => { if (bg) motion(tt, bg, S.motion || 'push', 0.08);
+      if (!placed) { placed = true;
+        const kh = k ? k.offsetHeight + 48 * u : 0, lh = lab ? lab.offsetHeight + 84 * u : 0, top = stackTop(kh + t.offsetHeight + lh);
+        if (k) Object.assign(k.style, { top: `${top}px`, left: `${W / 2 - k.offsetWidth / 2}px` });
+        t.style.top = `${top + kh}px`; rule.style.top = `${top + kh + t.offsetHeight + 40 * u}px`;
+        if (lab) lab.style.top = `${top + kh + t.offsetHeight + 84 * u}px`; }
+      if (k) enter(k, prog(tt, 0.05, 0.5));
+      const e = ease(prog(tt, 0.12, 0.9));
+      t.style.opacity = e; t.style.transform = `translateY(${((1 - e) * 18 * u).toFixed(1)}px) scale(${(1.05 - 0.05 * e + 0.025 * clamp(tt / dur)).toFixed(4)})`;
+      t.style.filter = e < 1 ? `blur(${((1 - e) * 10 * u).toFixed(1)}px) drop-shadow(0 .04em .12em rgba(0,0,0,.55))` : '';
+      const rw = 420 * u * ease(prog(tt, 0.55, 0.7)); rule.style.left = `${W / 2 - rw / 2}px`; rule.style.width = `${rw}px`;
+      if (lab) enter(lab, prog(tt, 0.7, 0.6)); };
+  };
+  // photo: the picture full-frame, a deep shade on the words' side (left; the top in portrait), the title big and
+  // white with its marked words in metal, a short accent rule under it. No words, or `shade: 0`: the usual photo
+  const plainPhoto = L.photo;
+  premium.photo = () => {
+    if (!(S.title || S.kicker) || S.shade === 0) return plainPhoto();
+    const bg = img(S.image, 'bgimg');
+    bg.style.filter = 'brightness(.86) saturate(.85)';
+    el('div', 'shade', { background: portrait
+      ? 'linear-gradient(180deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.66) 30%, rgba(0,0,0,.12) 50%, rgba(0,0,0,0) 62%, rgba(0,0,0,.62) 100%)'
+      : 'linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.74) 28%, rgba(0,0,0,.2) 56%, rgba(0,0,0,0) 70%), linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 62%, rgba(0,0,0,.6) 100%)' });
+    if (S.shade != null) document.querySelectorAll('.shade').forEach((n) => { n.style.opacity = clamp(+S.shade); });
+    const x0 = (portrait ? 84 : 120) * u;
+    const k = S.kicker ? el('div', 'kicker t', { left: `${x0}px`, fontSize: px(portrait ? 36 : 32) }, esc(S.kicker)) : null;
+    const t = S.title ? el('div', 'title t', { left: `${x0}px`, right: portrait ? `${x0}px` : `${W * 0.44}px`, whiteSpace: 'nowrap', lineHeight: 1.16,
+      color: 'var(--fg)', textShadow: '0 2px 6px rgba(0,0,0,.6), 0 6px 34px rgba(0,0,0,.7)' }, mark(S.title)) : null;
+    if (t) fitText(t, S.size || (portrait ? 112 : 116), 64);
+    const rule = el('div', 'abs', { left: `${x0}px`, height: `${Math.max(1, 3 * u)}px`, background: 'linear-gradient(90deg, var(--accent), transparent)' });
+    let placed = false;
+    return (tt) => { motion(tt, bg, S.motion || 'push', 0.07);
+      if (!placed) { placed = true;
+        const kh = k ? k.offsetHeight + 34 * u : 0, th = t ? t.offsetHeight : 0, total = kh + th + 44 * u;
+        const top = portrait ? Math.max(zoneTop, top0 + 120 * u) : Math.max(zoneTop, H * 0.45 - total / 2);
+        if (k) k.style.top = `${top}px`;
+        if (t) t.style.top = `${top + kh}px`;
+        rule.style.top = `${top + kh + th + 36 * u}px`; }
+      if (k) enter(k, prog(tt, 0.08, 0.5));
+      if (t) { const e = ease(prog(tt, 0.2, 0.7)); t.style.opacity = e; t.style.transform = `translateY(${((1 - e) * 22 * u).toFixed(1)}px)`;
+        t.style.filter = e < 1 ? `blur(${((1 - e) * 8 * u).toFixed(1)}px)` : ''; }
+      rule.style.width = `${150 * u * ease(prog(tt, 0.55, 0.6))}px`; };
+  };
+  // keyword: the word in metal, coming in wide-spaced and settling, between a kicker and its meaning
+  premium.keyword = () => {
+    const bd = dimBack(0.62);
+    const w = el('div', 'title kw', { left: px(60), right: px(60), textAlign: 'center', whiteSpace: 'nowrap', transformOrigin: '50% 50%', lineHeight: 1.1 }, mark(S.title || ''));
+    fitText(w, S.size || (portrait ? 220 : 240), 80);
+    const k = S.kicker ? kick(S.kicker, tall ? 34 : 30) : null;
+    const rule = el('div', 'abs', { height: `${Math.max(1, 2 * u)}px`, background: 'linear-gradient(90deg, transparent, var(--accent), transparent)' });
+    const lab = S.label ? el('div', 'body', { left: px(100), right: px(100), textAlign: 'center', color: 'var(--fg)', fontWeight: 400, letterSpacing: '.06em',
+      fontSize: `${Math.max((tall ? 50 : 44) * u, (WN ? 44 : 32) * cu)}px` }, mark(S.label)) : null;
+    return (tt) => { if (bd) bd(tt);
+      const kh = k ? k.offsetHeight + 56 * u : 0, lh = lab ? lab.offsetHeight + 96 * u : 0, top = stackTop(kh + w.offsetHeight + lh);
+      if (k) { Object.assign(k.style, { top: `${top}px`, left: `${W / 2 - k.offsetWidth / 2}px` }); enter(k, prog(tt, 0.35, 0.5)); }
+      w.style.top = `${top + kh}px`;
+      const e = ease(prog(tt, 0.05, 0.7));
+      w.style.opacity = e; w.style.letterSpacing = `${(0.02 + 0.25 * (1 - e)).toFixed(3)}em`;
+      w.style.transform = `scale(${(1.1 - 0.1 * e + 0.03 * clamp(tt / dur)).toFixed(4)})`;
+      const rw = 360 * u * ease(prog(tt, 0.5, 0.6)); Object.assign(rule.style, { top: `${top + kh + w.offsetHeight + 44 * u}px`, left: `${W / 2 - rw / 2}px`, width: `${rw}px` });
+      if (lab) { lab.style.top = `${top + kh + w.offsetHeight + 96 * u}px`; enter(lab, prog(tt, 0.6, 0.5)); } };
+  };
+  // quote: a framed glass panel, the quote character by character, who said it: their picture in a metal ring, a name tag
+  premium.quote = () => {
+    const bd = dimBack(0.8, 3);
+    const who = (S.items || [])[0] || (S.label ? { label: String(S.label).replace(/^[—–\-\s]+/, '') } : null);
+    const panel = el('div', 'card', {});
+    panel.style.setProperty('--bi', `${14 * u}px`); panel.style.setProperty('--bk', `${34 * u}px`);
+    const qm = el('div', 'abs metal', { fontFamily: 'var(--ft)', fontWeight: 700, lineHeight: 1, fontSize: px(portrait ? 150 : 160) }, '“', panel);
+    const box = el('div', 'title', { lineHeight: 1.38 }, '', panel);
+    const parts = [];
+    String(S.title || '').split(/(\*\*.+?\*\*)/).forEach((seg) => {
+      const hi = /^\*\*.+\*\*$/.test(seg); const txt = hi ? seg.slice(2, -2) : seg;
+      for (const ch of txt) {
+        if (ch === '\n') { box.append(document.createElement('br')); continue; }
+        const sp = document.createElement(hi ? 'mark' : 'span'); sp.textContent = ch; box.append(sp); parts.push(sp); }
+    });
+    const D0 = (portrait ? 300 : 330) * u;
+    let face = null, ring = null;
+    if (who && who.image) {
+      ring = el('div', 'abs', { width: `${D0 + 44 * u}px`, height: `${D0 + 44 * u}px`, borderRadius: '50%', border: '1px solid var(--line)' }, null, panel);
+      face = el('div', 'abs', { width: `${D0}px`, height: `${D0}px`, borderRadius: '50%', padding: `${Math.max(3, 5 * u)}px`, background: 'var(--metal)',
+        boxShadow: '0 24px 60px rgba(0,0,0,.6)' }, null, panel);
+      const im = img(who.image, '', face, who.focus);
+      Object.assign(im.style, { width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover', display: 'block', filter: 'saturate(.85) contrast(1.05)' });
+    }
+    const tag = who ? el('div', 'abs', { display: 'flex', flexDirection: 'column', alignItems: face ? 'center' : 'flex-start', gap: `${8 * u}px`, whiteSpace: 'nowrap' },
+      `<b style="font-family:var(--ft);font-weight:700;font-size:${46 * u}px;color:var(--fg);letter-spacing:.06em">${esc(who.label || '')}</b>`
+      + (who.en ? `<span style="font-size:${24 * u}px;letter-spacing:.26em;color:var(--muted);text-transform:uppercase">${esc(who.en)}</span>` : '')
+      + (who.text ? `<span style="font-size:${26 * u}px;letter-spacing:.12em;color:var(--accent)">${esc(who.text)}</span>` : ''), panel) : null;
+    const pad = (portrait ? 64 : 80) * u, pw = W - (portrait ? 112 : 240) * u;
+    let G = null;
+    const lay = () => {
+      const side = face && !portrait, col = side ? D0 + 160 * u : 0, tw = pw - 2 * pad - col;
+      Object.assign(box.style, { left: `${pad}px`, width: `${tw}px` });
+      const faceH = face ? D0 + 44 * u + (tag ? tag.offsetHeight + 30 * u : 0) : 0;
+      const room = (zoneBot - zoneTop) - 2 * pad - (portrait ? faceH + 60 * u : 0) - 90 * u - (!face && tag ? tag.offsetHeight + 50 * u : 0);
+      fitting((kk) => fs(box, S.size || (portrait ? 78 : 80), kk), () => box.offsetHeight, room, 0.6);
+      const textH = 90 * u + box.offsetHeight + (!face && tag ? 50 * u + tag.offsetHeight : 0);
+      const ph = 2 * pad + (side ? Math.max(textH, faceH) : textH + (portrait ? faceH + 60 * u : 0));
+      const top = stackTop(ph);
+      Object.assign(panel.style, { left: `${(W - pw) / 2}px`, width: `${pw}px`, top: `${top}px`, height: `${ph}px` });
+      let ty = pad + (portrait && face ? faceH + 60 * u : side ? Math.max(0, (Math.max(textH, faceH) - textH) / 2) : 0);
+      qm.style.left = `${pad - 8 * u}px`; qm.style.top = `${ty - 30 * u}px`;
+      box.style.top = `${ty + 90 * u}px`;
+      if (face) {
+        const fx = side ? pw - pad - col / 2 : pw / 2, fy = side ? pad + Math.max(0, (Math.max(textH, faceH) - faceH) / 2) : pad;
+        Object.assign(ring.style, { left: `${fx - D0 / 2 - 22 * u}px`, top: `${fy}px` });
+        Object.assign(face.style, { left: `${fx - D0 / 2}px`, top: `${fy + 22 * u}px` });
+        if (tag) Object.assign(tag.style, { left: `${fx - tag.offsetWidth / 2}px`, top: `${fy + D0 + 44 * u + 30 * u}px` });
+      } else if (tag) Object.assign(tag.style, { left: `${pad}px`, top: `${ty + 90 * u + box.offsetHeight + 50 * u}px` });
+      G = true;
+    };
+    const span = Math.min(dur * 0.55, parts.length * 0.06);
+    return (tt) => { if (bd) bd(tt); if (!G) lay();
+      enter(panel, prog(tt, 0, 0.5)); qm.style.opacity = ease(prog(tt, 0.15, 0.4));
+      parts.forEach((sp, i) => { sp.style.opacity = clamp((tt - 0.35 - (i / Math.max(1, parts.length)) * span) / 0.12); });
+      if (face) { const p = prog(tt, 0.3, 0.6); face.style.opacity = ease(p); face.style.transform = `scale(${(0.86 + 0.14 * back(p)).toFixed(4)})`;
+        ring.style.opacity = 0.9 * ease(prog(tt, 0.55, 0.5)); ring.style.transform = `rotate(${(tt * 8).toFixed(2)}deg)`; }
+      if (tag) enter(tag, prog(tt, face ? 0.6 : 0.4 + span, 0.5)); };
+  };
+  // chart: columns on a glass card tilted in perspective: gradient bars, values over them, tags over the key bars,
+  // the source under the plot; bars grow as the voice names them
+  premium.chart = () => {
+    const items = S.items || [], n = items.length, max = Math.max(...items.map((i) => +i.value || 0), 1);
+    const bd = dimBack(0.82, 4);
+    const tiltBox = el('div', 'abs', {});            // the tilt (the card's own transform is its entrance)
+    const card = el('div', 'card', { left: 0, top: 0, width: '100%', height: '100%' }, null, tiltBox);
+    card.style.setProperty('--bi', `${12 * u}px`);
+    const t = S.title ? el('div', 'title', { fontSize: px(S.size || (tall ? 62 : 56)), whiteSpace: 'nowrap', lineHeight: 1.15 }, mark(S.title), card) : null;
+    const unit = S.unit ? el('div', 'cite', { fontSize: px(tall ? 26 : 24) }, esc(EN ? `Unit: ${S.unit}` : `单位：${S.unit}`), card) : null;
+    const cite = S.cite ? el('div', 'cite', { fontSize: px(tall ? 25 : 23) }, esc(S.cite), card) : null;
+    const grid = [0, 1, 2, 3].map((i) => el('div', 'abs', { height: '1px', background: i ? 'rgba(255,255,255,.07)' : 'var(--line)' }, null, card));
+    const step = Math.min(0.5, (dur - 1.2) / Math.max(1, n)), rv = RV(n), TB = (i) => (rv ? rv[i] : 0.4 + i * step);
+    const hiOf = (i, it) => (S.active != null ? i === +S.active : +it.value === max);
+    const rows = items.map((it, i) => {
+      const hi = hiOf(i, it);
+      const bar = el('div', 'abs', { background: hi ? (NAVY ? 'linear-gradient(180deg, #ffd9a6 0%, var(--hi) 30%, #a24d16 100%)' : 'linear-gradient(180deg, #fff3cc 0%, #ecc97c 28%, #bf8d3e 72%, #7d5820 100%)')
+        : 'linear-gradient(180deg, color-mix(in srgb, var(--accent) 78%, transparent) 0%, color-mix(in srgb, var(--accent) 14%, transparent) 100%)',
+        borderTop: `${Math.max(2, 3 * u)}px solid ${hi ? '#fff' : 'var(--accent)'}` }, null, card);
+      const val = el('div', hi ? 'abs mnum' : 'abs', { fontFamily: 'var(--fn)', fontWeight: 700, whiteSpace: 'nowrap', lineHeight: 1, color: 'var(--fg)',
+        ...(hi && NAVY ? { background: 'none', WebkitTextFillColor: 'var(--hi)', color: 'var(--hi)' } : {}) }, '', card);
+      const lab = el('div', 'abs', { textAlign: 'center', whiteSpace: 'nowrap', color: hi ? 'var(--fg)' : 'var(--muted)', fontWeight: hi ? 700 : 500, lineHeight: 1.2 }, mark(it.label || ''), card);
+      const chip = it.tag ? el('div', 'chip', {}, esc(it.tag), card) : null;
+      const stem = it.tag ? el('div', 'abs', { width: '1px', background: 'var(--hi)', opacity: 0.7 }, null, card) : null;
+      return { bar, val, lab, chip, stem, hi, v: +it.value || 0, dec: String(it.value).includes('.') ? String(it.value).split('.')[1].length : 0 };
+    });
+    let G = null;
+    const lay = () => {
+      const cw = portrait ? W - 96 * u : Math.min(W * 0.76, 1460 * u), ch = Math.min(zoneBot - zoneTop - 30 * u, portrait ? 1080 * u : 760 * u);
+      const top = stackTop(ch);
+      Object.assign(tiltBox.style, { left: `${(W - cw) / 2}px`, top: `${top}px`, width: `${cw}px`, height: `${ch}px`,
+        transform: portrait ? 'perspective(2200px) rotateX(12deg)' : 'perspective(2400px) rotateY(-15deg) rotateX(6deg)', transformOrigin: '50% 55%' });
+      const P = (portrait ? 56 : 64) * u;
+      if (t) { Object.assign(t.style, { left: `${P}px`, top: `${P}px` }); shrink(t, cw - 2 * P - (unit ? unit.offsetWidth + 30 * u : 0)); }
+      if (unit) Object.assign(unit.style, { right: `${P}px`, top: `${P + (t ? t.offsetHeight - unit.offsetHeight - 6 * u : 0)}px` });
+      const fsz = (tall ? 34 : 32) * u, vsz = (tall ? 44 : 42) * u, csz = (tall ? 26 : 24) * u;
+      rows.forEach((r) => { r.lab.style.fontSize = `${fsz}px`; r.val.style.fontSize = `${vsz * (r.hi ? 1.15 : 1)}px`; if (r.chip) r.chip.style.fontSize = `${csz}px`; });
+      const labH = Math.max(0, ...rows.map((r) => r.lab.offsetHeight)), citeH = cite ? cite.offsetHeight + 26 * u : 0;
+      const y0 = P + (t ? t.offsetHeight : 0) + (rows.some((r) => r.chip) ? 150 : 90) * u, base = ch - P - citeH - labH - 22 * u;
+      if (cite) Object.assign(cite.style, { left: `${P}px`, top: `${ch - P - cite.offsetHeight}px` });
+      const x0 = P + 10 * u, pw = cw - 2 * P - 20 * u, cell = pw / Math.max(1, n), bw = Math.min(cell * 0.44, 130 * u);
+      grid.forEach((g, i) => Object.assign(g.style, { left: `${P}px`, width: `${cw - 2 * P}px`, top: `${base - (base - y0) * i / 3}px` }));
+      rows.forEach((r, i) => { r.cx = x0 + cell * (i + 0.5); r.bw = bw;
+        Object.assign(r.lab.style, { left: `${r.cx - cell / 2}px`, width: `${cell}px`, top: `${base + 22 * u}px` }); shrink(r.lab, cell - 8 * u); });
+      G = { y0, base };
+    };
+    const glowOn = (r, tt, i) => { const b = r.hi ? breath(tt, TB(n - 1) + 0.8) : 0;
+      r.bar.style.boxShadow = r.hi ? `0 0 ${((24 + 30 * b) * u).toFixed(1)}px color-mix(in srgb, ${NAVY ? 'var(--hi)' : 'var(--accent)'} 55%, transparent)` : ''; };
+    return (tt) => { if (bd) bd(tt); if (!G) lay();
+      enter(card, prog(tt, 0, 0.55)); if (t) enter(t, prog(tt, 0.1, 0.5));
+      if (unit) unit.style.opacity = ease(prog(tt, 0.3, 0.4)); if (cite) cite.style.opacity = ease(prog(tt, 0.5, 0.5));
+      grid.forEach((g, i) => { g.style.opacity = ease(prog(tt, 0.15 + i * 0.05, 0.4)); });
+      const { y0, base } = G;
+      rows.forEach((r, i) => { const p = ease(prog(tt, TB(i), 0.8)), h = (base - y0) * (r.v / max) * p;
+        Object.assign(r.bar.style, { left: `${r.cx - r.bw / 2}px`, width: `${r.bw}px`, top: `${base - h}px`, height: `${Math.max(0, h)}px`, opacity: p > 0 ? 1 : 0 });
+        r.val.textContent = commas(r.v * p, r.dec);
+        r.val.style.left = `${r.cx - r.val.offsetWidth / 2}px`; r.val.style.top = `${base - h - r.val.offsetHeight - 16 * u}px`; r.val.style.opacity = clamp(p * 3);
+        r.lab.style.opacity = ease(prog(tt, TB(i) - 0.1, 0.4));
+        if (r.chip) { const q = ease(prog(tt, TB(i) + 0.65, 0.4)), vy = base - h - r.val.offsetHeight - 16 * u;
+          Object.assign(r.chip.style, { left: `${r.cx - r.chip.offsetWidth / 2}px`, top: `${vy - 30 * u - r.chip.offsetHeight + (1 - q) * 14 * u}px`, opacity: q });
+          Object.assign(r.stem.style, { left: `${r.cx}px`, top: `${vy - 30 * u}px`, height: `${22 * u * q}px` }); }
+        glowOn(r, tt, i); }); };
+  };
+  // table: rows × 2–4 columns on a glass panel, the last column the one that matters (lit in the highlight colour);
+  // rows come up as the voice names them
+  premium.table = () => {
+    const cols = S.cols || [], items = (S.items || []).slice(0, 5), n = items.length, nc = Math.max(2, cols.length);
+    const bd = dimBack(0.82, 4);
+    const t = S.title ? el('div', 'title t', { textAlign: 'center', transformOrigin: '50% 50%', whiteSpace: 'nowrap' }, mark(S.title)) : null;
+    const panel = el('div', 'card', {});
+    panel.style.setProperty('--bi', `${12 * u}px`);
+    const band = el('div', 'abs', { background: 'linear-gradient(180deg, color-mix(in srgb, var(--hi) 24%, transparent), color-mix(in srgb, var(--hi) 7%, transparent))',
+      borderLeft: '1px solid color-mix(in srgb, var(--hi) 60%, transparent)', borderRight: '1px solid color-mix(in srgb, var(--hi) 60%, transparent)',
+      borderTop: `${Math.max(2, 3 * u)}px solid var(--hi)` }, null, panel);
+    const cell = (html, css) => el('div', 'cell', css, html, panel);
+    const heads = cols.slice(0, nc).map((c, j) => cell(mark(c || ''), { justifyContent: j ? 'center' : 'flex-start', whiteSpace: 'nowrap', letterSpacing: '.16em',
+      fontWeight: j === nc - 1 ? 800 : 600, color: j === nc - 1 ? 'var(--hi)' : 'var(--muted)' }));
+    const rows = items.map((it) => ({
+      line: el('div', 'abs', { height: '1px', background: 'var(--line)' }, null, panel),
+      lab: cell(mark(it.label || ''), { justifyContent: 'flex-start', whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--fg)' }),
+      cells: (it.cells || []).slice(0, nc - 1).map((c, j) => cell(mark(String(c ?? '')), { justifyContent: 'center', whiteSpace: 'nowrap',
+        fontWeight: j === nc - 2 ? 800 : 500, color: j === nc - 2 ? 'var(--hi)' : 'var(--fg)' })) }));
+    const step = Math.min(0.6, (dur - 1) / Math.max(1, n)), rv = RV(n), TR = (i) => (rv ? rv[i] : 0.5 + i * step);
+    let G = null;
+    const lay = () => {
+      const pw = portrait ? W - 96 * u : Math.min(W - 240 * u, 1400 * u), fw = pw * (nc === 2 ? 0.42 : nc === 3 ? 0.3 : 0.25), cw = (pw - fw) / (nc - 1);
+      const sizes = (k) => { if (t) fs(t, S.size || (tall ? 84 : 72), k);
+        heads.forEach((h) => { h.style.fontSize = `${(tall ? 30 : 28) * u * k}px`; });
+        rows.forEach((r) => { r.lab.style.fontSize = `${(tall ? 42 : 40) * u * k}px`; r.cells.forEach((c, j) => { c.style.fontSize = `${(j === nc - 2 ? (tall ? 50 : 48) : (tall ? 44 : 42)) * u * k}px`; }); }); };
+      const headH = (tall ? 100 : 92) * u, rowH = (tall ? 132 : 116) * u;
+      let k = 1; sizes(k);
+      const ph = () => headH + n * rowH * k + 24 * u, total = () => (t ? t.offsetHeight + 56 * u : 0) + ph();
+      while (total() > zoneBot - zoneTop && k > 0.62) { k *= 0.94; sizes(k); }
+      const top = stackTop(total());
+      if (t) { Object.assign(t.style, { left: px(60), right: px(60), top: `${top}px` }); }
+      const py = top + (t ? t.offsetHeight + 56 * u : 0), H0 = ph();
+      Object.assign(panel.style, { left: `${(W - pw) / 2}px`, top: `${py}px`, width: `${pw}px`, height: `${H0}px` });
+      const X = (j) => (j ? fw + (j - 1) * cw : 0), Wd = (j) => (j ? cw : fw), lp = (portrait ? 44 : 56) * u;
+      Object.assign(band.style, { left: `${X(nc - 1)}px`, width: `${cw}px`, top: 0, height: `${H0}px` });
+      heads.forEach((h, j) => Object.assign(h.style, { left: `${X(j) + (j ? 0 : lp)}px`, width: `${Wd(j) - (j ? 0 : lp)}px`, top: 0, height: `${headH}px` }));
+      rows.forEach((r, i) => { const y = headH + i * rowH * k;
+        Object.assign(r.line.style, { left: `${lp * 0.6}px`, right: `${lp * 0.6}px`, top: `${y}px` });
+        Object.assign(r.lab.style, { left: `${lp}px`, width: `${fw - lp - 10 * u}px`, top: `${y}px`, height: `${rowH * k}px` }); shrink(r.lab, fw - lp - 10 * u);
+        r.cells.forEach((c, j) => { Object.assign(c.style, { left: `${X(j + 1) + 10 * u}px`, width: `${cw - 20 * u}px`, top: `${y}px`, height: `${rowH * k}px` }); shrink(c, cw - 24 * u); }); });
+      G = true;
+    };
+    return (tt) => { if (bd) bd(tt); if (!G) lay();
+      if (t) { enter(t, prog(tt, 0, 0.5)); sweep(t, prog(tt, 0.5, 0.5)); }
+      enter(panel, prog(tt, 0.1, 0.5));
+      band.style.opacity = ease(prog(tt, 0.35, 0.6)); heads.forEach((h) => { h.style.opacity = ease(prog(tt, 0.3, 0.4)); });
+      rows.forEach((r, i) => { const p = prog(tt, TR(i), 0.45); r.line.style.opacity = ease(p);
+        [r.lab, ...r.cells].forEach((c, j) => { c.style.opacity = ease(prog(tt, TR(i) + j * 0.08, 0.4)); c.style.transform = `translateY(${((1 - ease(p)) * 18 * u).toFixed(1)}px)`; });
+        const last = r.cells[r.cells.length - 1]; if (last) last.style.transform += ` scale(${(1 + 0.05 * breath(tt, TR(n - 1) + 0.8)).toFixed(4)})`; }); };
+  };
+  // banner: a long ribbon in perspective over a dark grid floor, the title on it and the subtitle beside it; a small
+  // picture pinned above it on a thin line, its pin a target ring on the ribbon
+  premium.banner = () => {
+    const floor = (op) => { const hz = H * (portrait ? 0.6 : 0.56);
+      const f = el('div', 'abs', { left: `${-W}px`, width: `${3 * W}px`, top: `${hz}px`, height: `${H * 1.6}px`, transformOrigin: '50% 0', transform: 'perspective(700px) rotateX(74deg)',
+        backgroundImage: `linear-gradient(color-mix(in srgb, var(--accent) ${op}%, transparent) 2px, transparent 2px), linear-gradient(90deg, color-mix(in srgb, var(--accent) ${op}%, transparent) 2px, transparent 2px)`,
+        backgroundSize: `${120 * u}px ${120 * u}px`, WebkitMaskImage: 'linear-gradient(180deg, transparent 0%, #000 45%)', maskImage: 'linear-gradient(180deg, transparent 0%, #000 45%)' });
+      el('div', 'abs', { left: 0, right: 0, top: `${hz - 180 * u}px`, height: `${360 * u}px`, background: 'radial-gradient(ellipse 55% 50% at 50% 50%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%)' });
+      return f; };
+    const fl = NAVY ? null : floor(30);
+    const rh = (portrait ? 250 : 200) * u;
+    const rib = el('div', 'abs', { left: `${-W * 0.04}px`, width: `${W * 1.1}px`, height: `${rh}px`, transformOrigin: '20% 50%',
+      background: NAVY ? 'linear-gradient(90deg, #0a3a86 0%, #1677d4 45%, #3fc6ff 100%)' : 'var(--metal)',
+      boxShadow: `0 ${40 * u}px ${90 * u}px rgba(0,0,0,.65), inset 0 ${2 * u}px 0 rgba(255,255,255,.55), inset 0 ${-2 * u}px 0 rgba(0,0,0,.3)` });
+    const ink2 = NAVY ? '#ffffff' : '#1a1209';
+    const row = el('div', 'abs', { left: `${W * 0.04 + (portrait ? 80 : 150) * u}px`, top: 0, height: '100%', display: 'flex',
+      flexDirection: portrait ? 'column' : 'row', justifyContent: 'center', alignItems: portrait ? 'flex-start' : 'center', gap: portrait ? `${10 * u}px` : `${36 * u}px`, whiteSpace: 'nowrap', color: ink2 }, null, rib);
+    const tt0 = el('div', '', { position: 'relative', fontFamily: 'var(--ft)', fontWeight: 'var(--tw)', fontSize: px(S.size || (portrait ? 116 : 112)), lineHeight: 1.08, letterSpacing: '.06em' },
+      esc(String(S.title || '').replace(/\*\*/g, '').replace(/\n/g, ' ')), row);
+    const div = !portrait && S.label ? el('div', '', { position: 'relative', width: `${Math.max(2, 2.5 * u)}px`, height: `${70 * u}px`, background: ink2, opacity: 0.4 }, null, row) : null;
+    const lb = S.label ? el('div', '', { position: 'relative', fontSize: px(portrait ? 40 : 40), fontWeight: 600, letterSpacing: '.18em', opacity: 0.82 }, esc(S.label), row) : null;
+    const kk = S.kicker ? el('div', 'abs', { left: `${W * 0.04 + (portrait ? 80 : 150) * u}px`, bottom: `${rh + 22 * u}px`, color: 'var(--accent)', fontSize: px(30),
+      fontWeight: 700, letterSpacing: '.4em', whiteSpace: 'nowrap' }, esc(S.kicker), rib) : null;
+    const pinX = portrait ? 0.62 : 0.6;
+    const pin = el('div', 'abs', { left: `${W * 0.04 + W * pinX}px`, top: 0, width: '1px', height: '1px' }, null, rib);
+    const [pf, pim] = S.image ? pic(S.image, { width: px(portrait ? 470 : 380), height: px(portrait ? 320 : 240) }) : [null, null];
+    const line = pf ? el('div', 'abs', { width: `${Math.max(1, 1.5 * u)}px`, background: 'linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 40%, transparent))' }) : null;
+    const rings = pf ? [0, 1, 2].map((i) => el('div', 'abs', { borderRadius: '50%', border: `${Math.max(1.5, (i ? 1.5 : 3) * u)}px solid ${i === 2 ? 'var(--accent)' : NAVY ? '#fff' : '#1a1209'}` })) : [];
+    const tilt = portrait ? 'perspective(1500px) rotateY(-12deg) rotateZ(-3deg)' : 'perspective(1700px) rotateY(-20deg) rotateZ(-3deg)';
+    let G = null;
+    const lay = () => {
+      shrink(tt0, (W * (portrait ? 0.86 : 0.62)));
+      const pH = pf ? (portrait ? 320 : 240) * u + 130 * u : 0, block = pH + rh + (kk ? 70 * u : 0);
+      const top = clamp(stackTop(block) + pH + (kk ? 70 * u : 0), zoneTop + pH, zoneBot - rh);
+      rib.style.top = `${top}px`; rib.style.transform = tilt;
+      const pr = pin.getBoundingClientRect(), o = stage.getBoundingClientRect();
+      G = { px: pr.left - o.left, py: pr.top - o.top };
+      if (pf) { const w = pf.offsetWidth, h = pf.offsetHeight;
+        Object.assign(pf.style, { left: `${G.px - w / 2}px`, top: `${G.py - 110 * u - h}px` });
+        Object.assign(line.style, { left: `${G.px - 0.75 * u}px`, top: `${G.py - 110 * u}px`, height: `${110 * u}px` }); }
+    };
+    return (tt) => { if (!G) lay();
+      if (fl) fl.style.backgroundPosition = `0 ${(tt * 40 * u) % (120 * u)}px`;
+      const e = ease(prog(tt, 0.05, 0.7));
+      rib.style.clipPath = `inset(-60% ${((1 - e) * 100).toFixed(2)}% -10% 0)`;
+      rib.style.transform = `${tilt} translateX(${(-tt * 8 * u).toFixed(1)}px)`;
+      enter(tt0, prog(tt, 0.35, 0.6)); if (lb) enter(lb, prog(tt, 0.6, 0.5)); if (div) div.style.opacity = 0.4 * ease(prog(tt, 0.55, 0.4));
+      if (kk) kk.style.opacity = ease(prog(tt, 0.5, 0.5));
+      if (pf) { const p = prog(tt, 0.55, 0.6); pf.style.opacity = ease(p); pf.style.transform = `translateY(${((1 - ease(p)) * -30 * u).toFixed(1)}px)`; drift(tt, pim);
+        line.style.transform = `scaleY(${ease(prog(tt, 0.85, 0.4)).toFixed(3)})`; line.style.transformOrigin = '50% 0';
+        rings.forEach((r, i) => { const since = tt * SPD - 1.1, rr = i === 2 ? (since > 0 ? 16 + 44 * ((since % 1.6) / 1.6) : 0) : (i ? 20 : 9);
+          const op = i === 2 ? (since > 0 ? 0.8 * (1 - (since % 1.6) / 1.6) : 0) : ease(prog(tt, 1.0, 0.3));
+          Object.assign(r.style, { left: `${G.px - rr * u}px`, top: `${G.py - rr * u}px`, width: `${2 * rr * u}px`, height: `${2 * rr * u}px`, opacity: op }); }); } };
+  };
+  // map: the shot's map darkened, a point for each place and a round data bubble on a thin line from it: a big figure,
+  // what it counts, the place's name under it (a picture inside the bubble when the item has one)
+  premium.map = () => {
+    const pts = (S.items || []).filter((it) => it && isFinite(+it.x) && isFinite(+it.y) && it.x !== '' && it.y !== ''), n = pts.length;
+    const map = S.image ? img(S.image, '') : null;
+    if (map) Object.assign(map.style, { position: 'absolute', left: 0, top: 0, width: `${W}px`, height: `${H}px`, objectFit: 'fill',
+      filter: NAVY ? 'brightness(.52) saturate(.55) contrast(1.1)' : 'brightness(.5) saturate(.3) sepia(.35) contrast(1.1)', transformOrigin: '50% 50%' });
+    el('div', 'shade', { background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 40%, rgba(0,0,0,.6) 100%)' });
+    el('div', 'shade', { background: 'linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(0,0,0,.55) 100%)' });
+    const k = S.kicker ? el('div', 'kicker t', { left: px(80), fontSize: px(tall ? 32 : 28) }, esc(S.kicker)) : null;
+    const t = S.title ? el('div', 'title t', { left: px(80), right: px(80), fontSize: px(S.size || (tall ? 80 : 68)) }, mark(S.title)) : null;
+    const cite = S.cite ? el('div', 'cite', { left: px(82), fontSize: px(tall ? 25 : 23) }, esc(S.cite)) : null;
+    const svg = sv('svg', { width: W, height: H }, stage, { position: 'absolute', left: 0, top: 0, overflow: 'visible' });
+    const Db = (portrait ? 236 : 206) * u;
+    const parts = pts.map((it, i) => {
+      const hi = S.active != null && i === +S.active, col = hi ? 'var(--hi)' : 'var(--accent)';
+      const lineE = sv('line', {}, svg, { stroke: col, strokeWidth: Math.max(1, 1.6 * u), opacity: 0.85 });
+      const halo = sv('circle', { r: 0 }, svg, { fill: 'none', stroke: col, strokeWidth: Math.max(1, 1.5 * u) });
+      const dot = sv('circle', { r: 0 }, svg, { fill: col });
+      const b = el('div', 'abs', { width: `${Db}px`, height: `${Db}px`, borderRadius: '50%', overflow: 'hidden', border: `${Math.max(1.5, 2 * u)}px solid ${col}`,
+        background: 'radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--card) 70%, #fff 6%), rgba(0,0,0,.82))',
+        boxShadow: `0 ${18 * u}px ${50 * u}px rgba(0,0,0,.6), 0 0 ${30 * u}px color-mix(in srgb, ${col} 30%, transparent), inset 0 0 ${30 * u}px rgba(0,0,0,.6)`, transformOrigin: '50% 50%' });
+      if (it.image) { const im = img(it.image, '', b, it.focus); Object.assign(im.style, { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.32, filter: 'grayscale(.6)' }); }
+      const fig = counting(it.value);
+      const v = el('div', 'abs mnum', { left: 0, right: 0, textAlign: 'center', fontFamily: 'var(--fn)', fontWeight: 700, whiteSpace: 'nowrap', lineHeight: 1,
+        fontSize: `${Db * 0.27}px`, ...(hi && NAVY ? { background: 'none', WebkitTextFillColor: 'var(--hi)' } : {}) }, fig(1), b);
+      const tx = it.text ? el('div', 'abs', { left: `${Db * 0.1}px`, right: `${Db * 0.1}px`, textAlign: 'center', color: 'var(--fg)', fontWeight: 500, lineHeight: 1.2,
+        fontSize: `${Db * 0.105}px`, whiteSpace: 'nowrap' }, esc(it.text), b) : null;
+      const name = el('div', 'abs', { whiteSpace: 'nowrap', padding: '.18em .7em', background: 'rgba(0,0,0,.7)', border: `1px solid ${col}`, color: 'var(--fg)',
+        fontWeight: 700, letterSpacing: '.12em', fontSize: `${Math.max(Db * 0.12, 24 * u)}px`, lineHeight: 1.2 }, esc(it.label || ''));
+      return { it, hi, lineE, halo, dot, b, v, tx, name, fig };
+    });
+    const step = Math.min(0.7, (dur - 1.2) / Math.max(1, n)), rv = RV(n), TM = (i) => (rv ? rv[i] : 0.5 + i * step);
+    let G = null;
+    const lay = () => {
+      // the words: top left; the map scaled so its points spread over the frame (at least covering it)
+      let y = zoneTop + 10 * u;
+      if (k) { k.style.top = `${y}px`; y += k.offsetHeight + 22 * u; }
+      if (t) { t.style.top = `${y}px`; y += t.offsetHeight + 16 * u; }
+      if (cite) { cite.style.top = `${y}px`; y += cite.offsetHeight; }
+      const wordsB = y + 20 * u, wordsR = Math.max(t ? 80 * u + t.scrollWidth : 0, k ? 80 * u + k.offsetWidth : 0, cite ? 82 * u + cite.offsetWidth : 0);
+      const iw = map && map.naturalWidth || W, ih = map && map.naturalHeight || H;
+      const xs = pts.map((p) => +p.x), ys = pts.map((p) => +p.y);
+      const bx0 = Math.min(...xs), bx1 = Math.max(...xs), by0 = Math.min(...ys), by1 = Math.max(...ys);
+      const cover = Math.max(W / iw, H / ih);
+      let sc = map ? Math.max(cover, Math.min((W * (portrait ? 0.5 : 0.52)) / Math.max(0.02, bx1 - bx0) / iw, ((zoneBot - wordsB) * 0.55) / Math.max(0.02, by1 - by0) / ih)) : 1;
+      if (!map) sc = 1;
+      const mw = map ? iw * sc : W, mh = map ? ih * sc : H;
+      const cy = (wordsB + zoneBot) / 2;
+      const ox = map ? clamp(W * 0.5 - (bx0 + bx1) / 2 * mw, W - mw, 0) : 0, oy = map ? clamp(cy - (by0 + by1) / 2 * mh, H - mh, 0) : 0;
+      if (map) Object.assign(map.style, { left: `${ox}px`, top: `${oy}px`, width: `${mw}px`, height: `${mh}px` });
+      const P = pts.map((p) => [ox + +p.x * mw, oy + +p.y * mh]);
+      // each bubble where it covers nothing: around its point, away from the others' middle, inside the safe area
+      const cx0 = P.reduce((a, p) => a + p[0], 0) / Math.max(1, n), cy0 = P.reduce((a, p) => a + p[1], 0) / Math.max(1, n);
+      const taken = [[0, 0, wordsR + 30 * u, wordsB]], over = (a, q) => Math.max(0, Math.min(a[2], q[2]) - Math.max(a[0], q[0])) * Math.max(0, Math.min(a[3], q[3]) - Math.max(a[1], q[1]));
+      P.forEach(([x, y]) => taken.push([x - 26 * u, y - 26 * u, x + 26 * u, y + 26 * u]));
+      const mg = 50 * u, nameH = Db * 0.2;
+      parts.forEach((q, i) => { const [x, y] = P[i]; let best = null;
+        const away = Math.atan2(y - cy0, x - cx0);
+        for (const dist of [Db * 0.95 + 40 * u, Db * 1.35 + 40 * u, Db * 1.8 + 40 * u]) for (let a = 0; a < 24; a++) {
+          const ang = a / 24 * Math.PI * 2, bx = x + Math.cos(ang) * dist, by = y + Math.sin(ang) * dist;
+          const box = [bx - Db / 2, by - Db / 2, bx + Db / 2, by + Db / 2 + nameH];
+          const out = box[0] < mg || box[2] > W - mg || box[1] < Math.max(mg, zoneTop) || box[3] > zoneBot + 10 * u || (box[2] > AIC.x0 && box[1] < AIC.y1);
+          let sc2 = (out ? 1e7 : 0) + taken.reduce((s, r) => s + over(box, r), 0) * 10;
+          sc2 += (1 - Math.cos(ang - away)) * Db * Db * 0.05 + dist * Db * 0.02;
+          if (!best || sc2 < best.s) best = { s: sc2, bx, by, box };
+        }
+        taken.push(best.box); q.at = [best.bx, best.by]; q.p = [x, y]; });
+      parts.forEach((q) => { const [bx, by] = q.at;
+        Object.assign(q.b.style, { left: `${bx - Db / 2}px`, top: `${by - Db / 2}px` });
+        const vh = q.v.offsetHeight, th = q.tx ? q.tx.offsetHeight + 8 * u : 0, y0 = (Db - vh - th) / 2;
+        q.v.style.top = `${y0}px`; if (q.tx) q.tx.style.top = `${y0 + vh + 8 * u}px`;
+        Object.assign(q.name.style, { left: `${bx - q.name.offsetWidth / 2}px`, top: `${by + Db / 2 - q.name.offsetHeight * 0.45}px` });
+        // the line from the point to the bubble's edge
+        const dx = bx - q.p[0], dy = by - q.p[1], d = Math.hypot(dx, dy) || 1, ex = bx - dx / d * Db / 2, ey = by - dy / d * Db / 2;
+        q.seg = [q.p[0], q.p[1], ex, ey];
+        Object.assign(q, { len: Math.hypot(ex - q.p[0], ey - q.p[1]) });
+        q.lineE.setAttribute('x1', q.p[0]); q.lineE.setAttribute('y1', q.p[1]); q.lineE.setAttribute('x2', ex); q.lineE.setAttribute('y2', ey);
+        q.lineE.style.strokeDasharray = `${q.len + 1} ${q.len + 1}`;
+        q.dot.setAttribute('cx', q.p[0]); q.dot.setAttribute('cy', q.p[1]); q.halo.setAttribute('cx', q.p[0]); q.halo.setAttribute('cy', q.p[1]); });
+      G = true;
+    };
+    return (tt) => { if (!G) lay();
+      if (map) map.style.transform = `scale(${(1 + 0.03 * kenEase(tt / dur)).toFixed(4)})`;
+      if (k) enter(k, prog(tt, 0)); if (t) { enter(t, prog(tt, 0.08, 0.5)); sweep(t, prog(tt, 0.5, 0.5)); }
+      if (cite) cite.style.opacity = ease(prog(tt, 0.4, 0.5));
+      parts.forEach((q, i) => { const T = TM(i), pd = prog(tt, T - 0.2, 0.3), pl = prog(tt, T - 0.05, 0.35), pb = prog(tt, T + 0.15, 0.5);
+        q.dot.setAttribute('r', (7 * u * back(pd)).toFixed(2)); q.dot.style.opacity = pd > 0 ? 1 : 0;
+        const since = tt * SPD - T, ph = since > 0 ? (since % 1.8) / 1.8 : 0;
+        q.halo.setAttribute('r', since > 0 ? ((12 + 26 * ease(ph)) * u).toFixed(2) : 0); q.halo.style.opacity = since > 0 ? (0.8 * (1 - ph)).toFixed(3) : 0;
+        q.lineE.style.strokeDashoffset = `${(q.len + 1) * (1 - ease(pl))}`; q.lineE.style.opacity = pl > 0 ? 0.85 : 0;
+        q.b.style.opacity = clamp(pb * 3); q.b.style.transform = `scale(${(0.6 + 0.4 * back(pb)).toFixed(4)})`;
+        q.v.innerHTML = q.fig(ease(prog(tt, T + 0.2, 0.7)));
+        enter(q.name, prog(tt, T + 0.4, 0.4)); }); };
+  };
+  // the three layouts of the deep-dive looks, in another look: a plain drawing of the same words
+  L.table = () => { const items = S.items || [], cols = S.cols || [];
+    const S2 = { ...S, bullets: items.map((it) => `${it.label || ''}：${(it.cells || []).map((c, j) => `${cols[j + 1] ? cols[j + 1] + ' ' : ''}${c}`).join(' · ')}`) };
+    Object.assign(S, S2); return L.list(); };
+  L.banner = () => L.cover();
+  L.map = () => L.route();
+  if (PM) Object.assign(L, premium);
+
   // ================================================================ a skill's look around the layouts
   const fill = (x) => String(x == null ? '' : x).replace(/\{brand\}/g, D.brand || '').replace(/\{date\}/g, D.date || '')
     .replace(/\{title\}/g, D.title || '').replace(/\{n\}/g, String(idx + 1)).replace(/\{count\}/g, String(D.count || ''))
@@ -1926,7 +2435,7 @@
   // a different way every shot. Under the style's own furniture; a picture behind the words covers it.
   const ground = () => {
     const st = STYLES[D.style] ? D.style : 'pop';
-    if (st === 'neon') return null;                // its grid and glows already move
+    if (st === 'neon' || PM) return null;          // its grid and glows already move (gold, navy: premiumDecor)
     const R = Math.hypot(W, H), a0 = idx * 2.1, moves = [];
     const glow = (color, alpha, size, x, y, ax, ay, sp) => {
       const g = el('div', 'abs', { left: 0, top: 0, width: `${size}px`, height: `${size}px`, borderRadius: '50%', opacity: alpha,
@@ -1994,6 +2503,24 @@
       }
     }
   };
+  // the presenter (explainer.json `presenter`): the user's own picture in a round frame in a corner of every shot,
+  // clear of the subtitles and of the 「AI生成」 corner; a ring of the look's metal (else its accent), a name under it
+  const presenter = () => {
+    const P = D.presenter; if (!P || !P.image) return;
+    const k = Math.min(CW, CH), sz = clamp(+P.size || 0.16, 0.08, 0.3) * k, c = /^(br|bl|tr|tl)$/.test(P.corner || '') ? P.corner : 'br', m = 0.045 * k;
+    const nameH = P.name ? 0.05 * k : 0, sy = (SUB ? +SUB.y : SUBY[D.style] || 0.8) * CH;
+    const left = c[1] === 'l' ? m : CW - m - sz;
+    const top = c[0] === 't' ? (c === 'tr' ? Math.round(0.02 * k) + 1.9 * AIS + 0.03 * k : m)
+      : (CW >= CH ? CH - m - sz - nameH : sy - 0.06 * k - sz - nameH);
+    const wrap = el('div', 'abs', { left: `${left}px`, top: `${top}px`, width: `${sz}px`, height: `${sz}px`, borderRadius: '50%', zIndex: 6,
+      padding: `${Math.max(3, sz * 0.03)}px`, background: PM ? 'var(--metal)' : 'var(--accent)', boxShadow: '0 10px 30px rgba(0,0,0,.5)' }, null, canvas);
+    const im = img(P.image, '', wrap, P.focus);
+    Object.assign(im.style, { width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover', display: 'block' });
+    if (P.name) el('div', 'abs', { left: `${left + sz / 2}px`, top: `${top + sz + 0.012 * k}px`, translate: '-50% 0', zIndex: 6, whiteSpace: 'nowrap',
+      padding: '.15em .7em', background: 'rgba(0,0,0,.72)', color: '#fff', border: PM ? '1px solid var(--accent)' : 'none', borderRadius: PM ? '0' : '999px',
+      fontSize: `${0.024 * k}px`, fontWeight: 700, letterSpacing: '.08em' }, esc(P.name), canvas);
+  };
+  presenter();
   credit();
   decorate('over');
   // A counter panel in the top-left corner on any layout (a shot's `hud`: rows of [label, value] or {label, value,

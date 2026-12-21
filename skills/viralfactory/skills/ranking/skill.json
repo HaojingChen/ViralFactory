@@ -24,15 +24,18 @@
  ],
  "checks": {
   "shots": [
-   6,
-   12
+   10,
+   22
   ],
   "line_chars": [
-   8,
-   32
+   6,
+   22
   ],
   "story": true,
-  "brief": true
+  "brief": true,
+  "hook_chars": 16,
+  "payoff_by": 8,
+  "median_shot": 3.2
  },
  "minute": {
   "minutes": [
@@ -129,7 +132,8 @@
     }
    ],
    "poster": "examples/planets.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/planets.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/planets.mp4",
+   "checks": false
   },
   {
    "slug": "planets-wide",
@@ -181,7 +185,8 @@
     }
    ],
    "poster": "examples/planets-wide.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/planets-wide.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/planets-wide.mp4",
+   "checks": false
   },
   {
    "slug": "vitamin-c",
@@ -238,7 +243,8 @@
     }
    ],
    "poster": "examples/vitamin-c.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/vitamin-c.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/vitamin-c.mp4",
+   "checks": false
   }
  ]
 }

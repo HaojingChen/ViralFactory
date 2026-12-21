@@ -22,17 +22,24 @@
   "9:16",
   "16:9"
  ],
+ "styles": [
+  "gold",
+  "navy"
+ ],
  "checks": {
   "shots": [
-   7,
-   13
+   14,
+   24
   ],
   "line_chars": [
-   10,
-   36
+   6,
+   22
   ],
   "story": true,
-  "brief": true
+  "brief": true,
+  "hook_chars": 16,
+  "payoff_by": 8,
+  "median_shot": 3.2
  },
  "minute": {
   "minutes": [
@@ -125,7 +132,8 @@
     }
    ],
    "poster": "examples/qrcode.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/qrcode.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/qrcode.mp4",
+   "checks": false
   },
   {
    "slug": "gpu",
@@ -177,7 +185,8 @@
     }
    ],
    "poster": "examples/gpu.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/gpu.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/gpu.mp4",
+   "checks": false
   }
  ]
 }

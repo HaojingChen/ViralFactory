@@ -1,11 +1,11 @@
 ---
 name: vf-what-if
-description: "假如推演（ViralFactory 技能）：一个“假如”的设定，推成一场天马行空的冒险：有对手、有倒计时、有反转。把一个“假如……每天……”的设定推成一个故事：一条规则加一个倒计时，一个对手每次登场都更慌，从你的房间一路升级到城市、全人类和太空，中间撞墙，再被规则本身带出的反转翻盘。角落里的计数器一直在跳，扁平卡通场景（代码画的房间、商店、城市、太空，简笔小人、图标、价签）讲每一步。没有配音，字幕讲故事，配欢快的放克音乐。适合脑洞推演、反转故事、科技与生活的连锁反应。 Makes a video told in subtitles over music, no voice (16:9, MP4, two to three and a half minutes) from a topic or the user's own script: flat scenes drawn by code, a counter, subtitles and music. Use it when the user asks for a 假如推演 video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf)."
+description: "假如推演（ViralFactory 技能）：一个“假如”的设定，推成一场天马行空的冒险：有对手、有倒计时、有反转。把一个“假如”的设定推成一个故事：一条规则，加上让它要命的东西（对手、倒计时、连锁反应、一个两难的选择），一路升级到天马行空的尺度，中间撞墙，再被规则本身带出的反转翻盘。开头一秒就抛出赌注，角落里的计数器一直在跳，扁平卡通场景（代码画的房间、商店、城市、太空，简笔小人、图标、价签）讲每一步。没有配音，字幕讲故事，配欢快的放克音乐。适合脑洞推演、反转故事、科技与生活的连锁反应。 Makes a video told in subtitles over music, no voice (16:9, MP4, two to three and a half minutes) from a topic or the user's own script: flat scenes drawn by code, a counter, subtitles and music. Use it when the user asks for a 假如推演 video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf)."
 ---
 
 # 假如推演 (what-if) — a ViralFactory skill
 
-一个“假如”的设定，按天推演下去，扁平动画讲完一个世界的变化。把一个“假如……每天……”的设定一天天推下去：角落里的计数器一直在跳，扁平卡通场景（代码画的房间、商店、城市、太空，简笔小人、图标、价签）讲每一步后果，一个收“日报”的旁观者反复登场。没有配音，字幕讲故事，配欢快的放克音乐。适合脑洞推演、经济常识、科技与生活的连锁反应。
+一个“假如”的设定，推成一场天马行空的冒险：有对手、有倒计时、有反转。把一个“假如”的设定推成一个故事：一条规则，加上让它要命的东西（对手、倒计时、连锁反应、一个两难的选择），一路升级到天马行空的尺度，中间撞墙，再被规则本身带出的反转翻盘。开头一秒就抛出赌注，角落里的计数器一直在跳，扁平卡通场景（代码画的房间、商店、城市、太空，简笔小人、图标、价签）讲每一步。没有配音，字幕讲故事，配欢快的放克音乐。适合脑洞推演、反转故事、科技与生活的连锁反应。
 
 ## Make a video with it
 
@@ -16,16 +16,19 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
 1. Start: `vf new --skill what-if` with `--topic "…"` (you write the script) or
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    16:9. Not installed? Pass this folder's path to `--skill` instead of the id.
-2. With `--topic`, outline the story first in `DIR/story.md` by `<viralfactory>/references/story.md`
-   (the question, what pushes back, the ladder, the turns, the ending) and pass its ten checks. Then
+2. With `--topic`, choose the angle first (`<viralfactory>/references/topics.md`; propose a few when the
+   topic is broad), then outline the story in `DIR/story.md` by `<viralfactory>/references/story.md` (the
+   hook and frame 0, the first payoff by 8 s, what pushes back, the turn, the ending) and pass its checks. Then
    write `DIR/explainer.json` by the rules below and the explainer guide
    (`<viralfactory>/types/explainer/README.md`, "Scenes"): one shot per subtitle line, its
    scene (set, people, props, tags) or layout, the counter. Facts must be right.
 3. Check it: `python3 <viralfactory>/scripts/explainer.py check DIR`, and look at a few shots:
    `python3 <viralfactory>/scripts/explainer.py still DIR s05` (a JPG in `DIR/render/`).
 4. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
-   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/` and a 创作规划 card
-   in the editor's chat. Show the user the storyboard (outside the editor, the sheets' paths) and end your
+   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/`, the first three
+   seconds (`DIR/plan/opening.jpg`) and a 创作规划 card in the editor's chat. With a script you wrote, first
+   `vf plan DIR --draft` and have a fresh viewer judge it (`<viralfactory>/references/viewer-review.md`); fix
+   what it flags, then plan. Show the user the storyboard (outside the editor, the sheets' paths) and end your
    turn: make nothing before their yes (the card's 开始制作, or yes in words, recorded with `card.py decide`).
    On 要改, change what they asked and plan again. On 按修改重出规划 (their edits on the shots), run
    `vf apply-plan DIR`, give the changed shots their briefs and pictures, and plan again.
@@ -44,20 +47,39 @@ subtitles carry the script over bright funk music. 16:9, 2–3.5 minutes.
 
 The premise must be the user's (or one you propose and they accept). Never reuse a premise, a
 script, characters, an opponent or counters from a video you were shown as a reference.
-Of this skill's examples, 假如人类每天缩小1% shows the story to aim for; 每天少睡1% and 电池每天进步1%
-are older and flat (consequences without an opponent or a turn): take only their layouts.
+Of this skill's examples, 假如人类每天缩小1% shows a story that climbs and turns (but opens slowly: its
+first consequence comes at 27 s, where the rules below ask for 10); 每天少睡1% and 电池每天进步1% are older
+and flat (consequences without an opponent or a turn): take only their layouts. Do not make every 假如
+the shrink film with another noun: choose the engine for the premise.
 
 **The story** (`<viralfactory>/references/story.md`; outline it in `DIR/story.md` first). A 假如
 video is watched to the end for one reason: the viewer wants to know how far it goes and who wins.
 A list of sensible consequences, each the size of the last, inside one year of daily life, is the
-failure to avoid. Build it like this:
+failure to avoid.
+
+**Choose an engine** for the premise, and say which in `story.md`:
+- **对手 + 倒计时** (a rival and a clock): something that wins when the rule runs its course (楼下的猫等着
+  人类变得比老鼠还小); a counter counts down to it; the rule itself turns it. The shrink film.
+- **连锁反应** (dominoes): one change topples one part of life after another, each rung a new world
+  (电价 → 工厂 → 城市 → 国界 → 星际航行); no villain, the danger is the last domino; the turn is a domino that
+  comes back around and saves the first.
+- **换个视角** (the other side): told by whoever the rule hits hardest or helps most (a cat, a mosquito,
+  the moon, an alien inspector), who thinks it is winning; the turn is the moment it finds out it needs us.
+- **两难 / 赌局** (a deal): the viewer is offered the rule as a bargain (每天多活1小时，代价是……) and the
+  film plays out what they would win and lose; the turn shows the price was the gift, or the reverse;
+  end on the question back to the viewer ("你换不换？").
+
+Whatever the engine:
 - **A rule and a clock.** The rule changes one thing (每天进步1%、每天缩小1%、每天远离1公里). The
   clock is what makes it matter: an opponent on its way (an invented alien fleet, an asteroid, an
   ice age, a giant monopoly), a deadline, a danger that grows with the rule itself (人越来越小，
   楼下的猫越来越大). The hook names both: "假如从今天起，人类每天缩小1%\n楼下的猫，还能忍几天？".
-- **The observer is the opponent's face.** Someone who receives the daily report and reacts, more
-  strongly at each milestone (看了一眼 → 皱起眉头 → 坐不住了 → 吓出一身汗 → 认输): the running gag. The
-  counter shows the clock beside the rule (时间 / the rule's number / 倒计时 or the opponent's view).
+- **Someone reacts.** A face the viewer reads at each milestone, more strongly each time (看了一眼 →
+  皱起眉头 → 坐不住了 → 吓出一身汗 → 认输): the running gag. A daily report in a `control` room is one way
+  (the shrink film's); a neighbour, a pet, a news anchor, the moon itself are others. The counter shows
+  the clock beside the rule (时间 / the rule's number / 倒计时 or the opponent's view).
+- **Its own spectacle.** Every premise has a picture only it can make (人比猫爪还小，站在猫爪边上;
+  整座城市搬进一个鞋盒); build two or three shots around it, low and close, "你" big enough to read a face.
 - **The ladder climbs to the sky.** Months, then years. 你的生活 → 你的街 → 整座城 → 全国 →
   全人类 → 地球 → 太空、另一颗星. Each rung one picture nobody has seen (一栋楼住下整座城、
   一粒米够一家人吃三天、整个城市搬进一个鞋盒). The last third is the biggest.
@@ -74,17 +96,19 @@ failure to avoid. Build it like this:
   joke on the old world; then back to 你 in one small image that calls back the opening, and a
   short last line. No channel name, no "关注我".
 
-Structure (45–70 lines, one line a shot):
-1. Hook (1–2 lines): the rule and the clock as a `scene` `title` in two lines, the change marked
-   (`假如人类每天\n**缩小 1%**`), over a big set (`space` with `planet: earth`, `night`, `city`).
+Structure (45–70 lines, one line a shot). The opening is held to `references/story.md`: the hook
+line at most 16 characters with its picture already on screen at frame 0, and the first payoff
+(`"beat": "payoff"`) starting by 10 s:
+1. Hook (1–2 lines): the rule and the stake as a `scene` `title` in two lines, the change marked
+   (`假如人类每天\n**缩小 1%**`), over a big set (`space` with `planet: earth`, `night`, `city`),
+   or a cold open on the film's wildest picture ("一粒米，够一家人吃三天") before going back.
    The counter (`hud`) starts here at day 0, with the clock's row.
-2. Set-up (3–6 lines): the opponent and its clock; who "你" are (age, job, where), in one or two
-   scenes with the same person (`k`); the one rule as two `tag` cards around a prop; the maths
-   once, as a `line` or `chart` (1% a day doubles in 70 days, ×37.8 in a year, ×1428 in two;
-   −1% a day halves in 69 days, leaves 2.6% after a year).
-3. The observer (1–2 lines): in `control` with a `screen` (`title`: 「…日报」, `note`: the day,
-   `value`: the number they watch). It comes back at every milestone, reacting more each time,
-   in its pose and a speech bubble.
+2. The first payoff (1–2 lines, by 10 s): the rule's first visible effect, the first jump of the
+   counter or the cold open's picture. Mark it `"beat": "payoff"`.
+3. Set-up, folded in fast (2–4 lines): the opponent or the danger and its clock; who "你" are (age,
+   job, where), in one or two scenes with the same person (`k`); the maths once, as a `line` or
+   `chart` (1% a day doubles in 70 days, ×37.8 in a year, ×1428 in two; −1% a day halves in 69 days,
+   leaves 2.6% after a year). Whoever reacts appears here, and comes back at every milestone.
 4. The first rungs (8–12 lines): time stamps in order (第7天, 第30天, 第70天 …), each line one
    concrete consequence a viewer can picture: a price, a queue, a job, a law, a new habit. 你
    loses something here. Alternate the big world (city, office, lab, shop) with 你.
@@ -95,7 +119,9 @@ Structure (45–70 lines, one line a shot):
    moment that calls back the opening; the old plan or the old fear as a `strike` tag.
 
 Lines and pace:
-- 8–22 characters a line (most 10–16), one fact or one event each. A line stays up as long as
+- 8–22 characters a line (most 10–16), one fact or one event each. The picture shows what the line
+  says, never against it: a scary line gets a scared pose and a dark set, not a smiling face; "几亿只猫"
+  is a crowd or a number shot, not three cats; a family "in" a box is drawn inside it. A line stays up as long as
   it takes to read (6.5 characters a second, at least 1.6 s): 45 lines make about 2 minutes,
   65 lines about 3.
 - Write numbers in digits (第70天, 307亿, ×0.49). Keep units the same all through.
@@ -148,8 +174,8 @@ lines to 5–14 words, numbers in digits; the premise as "What if you slept\n**1
 
 ## Examples
 
-Finished scripts made with this skill: follow their rhythm and layouts, not their words.
+Finished scripts made with this skill: learn their look, their layouts and how a shot is built, never their words. One marked *older* was made before the opening and pace rules of references/story.md (its first seconds and its pace are slower than they now ask): take only its look.
 
-- `examples/shrink.json` — 假如人类每天缩小1% (62 shots)
-- `examples/sleep.json` — 假如人类每天少睡1% (27 shots)
-- `examples/battery.json` — 假如电池每天进步1% (35 shots)
+- `examples/shrink.json` — 假如人类每天缩小1% (62 shots) *older*
+- `examples/sleep.json` — 假如人类每天少睡1% (27 shots) *older*
+- `examples/battery.json` — 假如电池每天进步1% (35 shots) *older*

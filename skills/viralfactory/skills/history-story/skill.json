@@ -24,15 +24,18 @@
  ],
  "checks": {
   "shots": [
-   9,
-   13
+   14,
+   24
   ],
   "line_chars": [
-   8,
-   36
+   6,
+   24
   ],
   "story": true,
-  "brief": true
+  "brief": true,
+  "hook_chars": 16,
+  "payoff_by": 8,
+  "median_shot": 3.6
  },
  "minute": {
   "minutes": [
@@ -131,7 +134,8 @@
     }
    ],
    "poster": "examples/dunhuang.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/dunhuang.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/dunhuang.mp4",
+   "checks": false
   },
   {
    "slug": "zhenghe",
@@ -198,7 +202,8 @@
     }
    ],
    "poster": "examples/zhenghe.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/zhenghe.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/zhenghe.mp4",
+   "checks": false
   },
   {
    "slug": "apollo11",
@@ -265,7 +270,8 @@
     }
    ],
    "poster": "examples/apollo11.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/apollo11.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/apollo11.mp4",
+   "checks": false
   }
  ]
 }

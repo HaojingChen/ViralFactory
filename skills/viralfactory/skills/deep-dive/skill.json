@@ -1,0 +1,86 @@
+{
+ "id": "deep-dive",
+ "name": "深度解读",
+ "version": "1.0.0",
+ "type": "explainer",
+ "tagline": "财经科技深度解读，把一件大事讲透",
+ "summary": "黑金或科技蓝的高级质感：金属大标题、3D 倾斜的数据图、对比表、透视横幅、带数据气泡的地图和名人引语卡。沉稳男声，把一个行业、一家公司、一个价格背后的来龙去脉讲透。适合财经、科技、产业链、商业故事。",
+ "tags": [
+  "财经",
+  "科技数码",
+  "知识"
+ ],
+ "author": "ViralFactory",
+ "input": {
+  "hint": "输入一个想讲透的问题，比如：为什么芯片这么贵？一杯咖啡的钱，都流向了谁？",
+  "accepts": [
+   "topic",
+   "script"
+  ]
+ },
+ "ratios": [
+  "16:9",
+  "9:16"
+ ],
+ "styles": [
+  "gold",
+  "navy"
+ ],
+ "checks": {
+  "shots": [
+   18,
+   30
+  ],
+  "line_chars": [
+   6,
+   22
+  ],
+  "story": true,
+  "brief": true,
+  "hook_chars": 16,
+  "payoff_by": 8,
+  "median_shot": 3.2
+ },
+ "minute": {
+  "minutes": [
+   4,
+   8
+  ],
+  "cost": "本地运行，免费"
+ },
+ "explainer": {
+  "style": "gold",
+  "voice": {
+   "mode": "preset",
+   "speaker": "Uncle_Fu",
+   "instruct": "成熟男声，沉稳有力，语速适中，像财经纪录片的解说，关键数字加重语气",
+   "language": "Chinese",
+   "loudness": -14,
+   "rate": 1.0,
+   "trim": true,
+   "flow": true
+  },
+  "gap": 0.2,
+  "subtitles": {
+   "on": true,
+   "max_chars": 16
+  },
+  "music": {
+   "src": "media/music/finding-movement.mp3",
+   "under": 20,
+   "fade": 1.2,
+   "credit": "Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0"
+  }
+ },
+ "accent": "#d8b46a",
+ "examples": [
+  {
+   "slug": "chip-price",
+   "title": "为什么芯片这么贵",
+   "script": "examples/chip-price.json",
+   "shots": 14,
+   "poster": "examples/chip-price.jpg",
+   "checks": false
+  }
+ ]
+}

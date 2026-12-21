@@ -17,18 +17,22 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    16:9; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
    `--skill` instead of the id.
-2. With `--topic`, outline the story first in `DIR/story.md` by `<viralfactory>/references/story.md`
-   (the question, what pushes back, the ladder, the turns, the ending) and pass its ten checks. Then
+2. With `--topic`, choose the angle first (`<viralfactory>/references/topics.md`; propose a few when the
+   topic is broad), then outline the story in `DIR/story.md` by `<viralfactory>/references/story.md` (the
+   hook and frame 0, the first payoff by 8 s, what pushes back, the turn, the ending) and pass its checks. Then
    write `DIR/explainer.json` by the rules below and the explainer guide
    (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
-   words on screen and a picture search. Facts must be right.
+   words on screen and a picture search, and a `tone` at each beat of the story (how the voice
+   says it: the hook, each turn, the twist, the ending). Facts must be right.
 3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
    Then look at each pick in its shot (`python3 <viralfactory>/scripts/explainer.py still DIR sNN`) and
    record a verdict: `vf review DIR s01=ok s03=cut:0.4,0.3 s05=alt:2 s07=search:"…"` (fits / frame it on
    its subject / another candidate / search again with these words); `vf plan` waits for every pick's verdict.
 4. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
-   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/` and a 创作规划 card
-   in the editor's chat. Show the user the storyboard (outside the editor, the sheets' paths) and end your
+   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/`, the first three
+   seconds (`DIR/plan/opening.jpg`) and a 创作规划 card in the editor's chat. With a script you wrote, first
+   `vf plan DIR --draft` and have a fresh viewer judge it (`<viralfactory>/references/viewer-review.md`); fix
+   what it flags, then plan. Show the user the storyboard (outside the editor, the sheets' paths) and end your
    turn: make nothing before their yes (the card's 开始制作, or yes in words, recorded with `card.py decide`).
    On 要改, change what they asked and plan again. On 按修改重出规划 (their edits on the shots), run
    `vf apply-plan DIR`, give the changed shots their briefs and pictures, and plan again.
@@ -60,7 +64,7 @@ a drifting picture, or a clip drawn in code. Use only these layouts:
 - No others (`qa`, `quote`, `list`, `compare`, `timeline`, `grid`, `rank`, …): those cards look
   small and busy in this style. Say a question, a rule or a list as a `cover` or `keyword` instead.
 
-Structure (17–20 lines, one line a shot):
+Structure (beats, 18–30 shots in all). A new picture every 2–3 seconds (`<viralfactory>/references/story.md`, "Pace"): a beat below is one to three shots, each a clause of 8–16 characters with its own picture; mark the shot where the first surprise lands `"beat": "payoff"` (it starts by 8 s):
 1. Hook (3 lines, 2–3 s each):
    - the claim itself as a huge `cover` title (2–8 characters, `size` 230, ending in ？ or ！) over
      a picture or clip of the subject, such as a cake with 23 on it, or a Mandelbrot zoom for an
@@ -85,7 +89,7 @@ Structure (17–20 lines, one line a shot):
 
 Lines and pace:
 - About 5 characters a second: the voice plays at 1.14× and its pauses are cut. Lines are 8–16
-  characters, a few hook lines shorter. 17–20 lines make 45–55 seconds.
+  characters, a few hook lines shorter. 20–26 lines make 45–55 seconds.
 - Start the first line with a word, not a number. A numeral at the very start was misheard
   (二十三 → 十三), so write "只要二十三个人，…".
 - The items of a `line`, `chart` or `steps` come up as the voice names them (numbers match as
@@ -151,7 +155,7 @@ too. The claim as a short question or exclamation ("0.999… = 1?"); a `kicker` 
 
 ## Examples
 
-Finished scripts made with this skill: follow their rhythm and layouts, not their words.
+Finished scripts made with this skill: learn their look, their layouts and how a shot is built, never their words. One marked *older* was made before the opening and pace rules of references/story.md (its first seconds and its pace are slower than they now ask): take only its look.
 
-- `examples/point-nine.json` — 0.999… 为什么等于 1 (19 shots)
-- `examples/birthday.json` — 23 个人里，有人同一天生日？ (19 shots)
+- `examples/point-nine.json` — 0.999… 为什么等于 1 (19 shots) *older*
+- `examples/birthday.json` — 23 个人里，有人同一天生日？ (19 shots) *older*

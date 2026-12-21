@@ -2,7 +2,7 @@
 
 A voice reads a script; every line is one shot; each shot is a code-drawn layout (a big
 title, a figure, a quote, a list, a chart, a curve, steps, a route on a map, a tier board, a picture…)
-in one of seven looks (styles), over the shot's picture or clip, with subtitles along the bottom, sound
+in one of nine looks (styles), over the shot's picture or clip, with subtitles along the bottom, sound
 effects where things land and the sound levelled to -14 LUFS. Pictures and clips come from a stock
 search, from the user, or from an image model. No video model is needed, so a minute of video takes
 minutes, not hours, and every word stays editable.
@@ -32,9 +32,16 @@ Starting points:
 ## 1. The script
 
 - From a topic, the script starts as a story outline in `story.md` ([references/story.md](../../references/story.md)):
-  the question the hook opens, what pushes back, the ladder, the turns, the ending; then the lines, checked against
-  its ten checks. Facts stay right; what is built from them is told to be watched to the end.
-- One line = one shot = one breath: 8–30 Chinese characters. Split longer sentences.
+  the angle ([references/topics.md](../../references/topics.md)), the hook and frame 0, the first payoff by 8 s, what
+  pushes back, the turn, the ending; then the lines, checked against its checks. Facts stay right; what is built from
+  them is told to be watched to the end.
+- One line = one shot = one picture: mostly 8–16 Chinese characters (2–3 s said), a new picture every 2–3 seconds.
+  Split longer sentences, each half with its own picture. Mark the shot where the first surprise lands
+  `"beat": "payoff"` (vf plan checks it starts early; the skill's `checks` say how early).
+- The first shot starts already settled (its entrance played before frame 0), so frame 0 is the cover a feed shows:
+  put the hook's words and picture there.
+- Voiced: give the story's beats a `tone` (how the voice says them: "压低声音，卖个关子", "惊讶，加重语气",
+  "放慢，语气笃定"), at the hook, each turn, the low point, the twist and the ending; see `voice` in §2.
 - The first line is the hook (a question, a surprising number, a claim); the last line a
   call to action or a one-line takeaway. About 3.5–4.5 characters a second when read: a
   60-second video is about 220–260 characters.
@@ -82,15 +89,18 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
 | `headline` | a news item: picture on top, headline under it | `title` | `image`, `kicker` (快讯), `label` (one line of detail) |
 | `number` | one figure that matters | `number` ("500克", "2,250,000,000杯", "37%"; a formula or "0.333…" is shown whole, without counting up; `**50.7%**` counts up in the mark's colour, `**1** − 0.493` marks a part; it counts up as the voice says it, its value heard in the line as digits, else from the start; the shot's `"at": 3.1` sets when; a figure said later than 0.6 s in stays hidden until then, so no "0" waits on screen) | `kicker`, `label`, `image` or `video` (behind the figure), `at` |
 | `keyword` | one word or term that lands with a punch | `title` (1–4 characters is best) | `kicker`, `label` (what it means), `image` or `video` (behind) |
-| `quote` | a saying, a punchline, a definition | `title` (the quote) | `label` (who said it), `image` or `video` (behind) |
+| `quote` | a saying, a punchline, a definition | `title` (the quote) | `label` (who said it), `image` or `video` (behind); in `gold` and `navy` also `items` [{`image` (their photo), `label` (name), `en` (the name in Latin letters), `text` (title · year)}], one: the quote on a framed glass card beside their picture in a metal ring and a name tag |
 | `qa` | a question, then its answer | `title` (the question), `label` (the answer) | `image` or `video` (behind) |
 | `list` | two to four points | `title`, `bullets` | `image` or `video` (behind) |
 | `timeline` | dated steps, a history | `items` [{`label` (when), `text`}], 2–6 | `title`, `active` (index to keep bright), `image` or `video` (behind); in a wide frame the line runs across |
-| `chart` | a few quantities side by side: the bars grow and their values count up | `items` [{`label`, `value` (a number), `unit`}], 2–6 | `title`, `unit` (for all), `active` (index of the bar in colour; default the largest), `image` or `video` (behind); columns in a wide frame |
+| `chart` | a few quantities side by side: the bars grow and their values count up | `items` [{`label`, `value` (a number), `unit`}], 2–6 | `title`, `unit` (for all), `active` (index of the bar in colour; default the largest), `image` or `video` (behind); columns in a wide frame. In `gold` and `navy`: columns on a glass card tilted in perspective, `tag` on an item (a chip over its bar: 历史新高, the product that used it), `cite` (one line under the plot: where the figures come from) |
 | `line` | a quantity that changes along something: a forgetting curve, a chance that grows with a group, a price over the years | `items` [{`label` (under the axis), `value` (a number)}], 2–8, in order | `title`, `kicker`, `label` (the takeaway, under the chart), `unit` (for all, or on one item), `x` on every item (places the points by that number, e.g. people or years; else evenly), `active` (index of the point that gets the big callout), `image` or `video` (behind) |
 | `steps` | how something works, a procedure, a recipe | `items` [{`label` (the step, a few words), `text` (one short line under it)}] or `bullets`, 2–6 | `title`, `kicker`, `active` (index lit at the end), `image` or `video` (behind) |
 | `route` | a journey: a voyage, a trade route, a march, a migration | `items` [{`label` (the place), `x`, `y` (where it is: shares of the map, 0 0 its top left)}], 2–10, in travel order | `title`, `kicker`, `label` (one line under the map), `text` on an item (a second line under its name), `side` on an item (`left`, `right`, `above`, `below`: where its name goes), `active` (the stop in colour; default the last), `image` (the map to draw on, filling a look's `window`; without one, a chart grid with a compass) |
 | `compare` | A vs B | `items`, exactly 2 [{`label`, `text`, `image`, `focus`}] | `title`, `image` or `video` (behind both cards, when the items have no pictures) |
+| `table` | then and now, two or three options compared on a few counts: rows × columns, the last column lit (`gold`, `navy`; in another look its rows become a list) | `cols` (2–4 heads; the first heads the row names, may be ""), `items` [{`label` (the row), `cells` (one per column after the first)}], 1–5 | `title`, `image` or `video` (behind, dimmed); `**…**` in a cell turns metallic; rows come up as the voice names them |
+| `banner` | a chapter card: PART 01 and what it is about | `title` (2–6 characters) | `kicker` (PART 01), `label` (a short phrase beside the title), `image` (a small picture pinned above the ribbon on a thin line, its pin a target ring); in `gold` and `navy` a long ribbon in perspective over a dark grid floor (another look: a cover) |
+| `map` | who holds what, where: data bubbles on a map | `items` [{`label` (the place), `x`, `y` (its point on the map: shares, 0 0 the top left), `value` (the bubble's big figure, "70%", "约90%": its number counts up), `text` (what it counts)}], 1–6 | `title`, `kicker`, `cite`, `image` (the map: a dark one, e.g. NASA's night lights; it is scaled so the points spread over the frame), `active` (the bubble in the highlight colour), an item's `image` (a picture inside its bubble); bubbles come up as the voice names their places (another look: a route) |
 | `rank` | one entry of a top-N | `rank` (3), `title` (the entry) | `image`, `label` |
 | `grid` | two to four pictures at once | `items` [{`image`, `label`, `focus`}] | `title` |
 | `tier` | a tier board (夯 / 顶级 / 人上人 / NPC / 拉完了): one entry lands per shot (shown big in a free part of the board, its name on a pill under it, then dropped into its row) | `items` [{`label`, `tier` (0 = top row), `image`}]: every entry placed so far, the new one last | `title`, `tiers` (row names), `active` (index of the entry that lands; default the last) |
@@ -181,7 +191,7 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
   digits; keep a line to 8–22 characters, one point each.
 - **Words over a picture.** A word layout (`number`, `keyword`, `quote`, `qa`, `list`, `timeline`, `chart`,
   `compare`, `line`, `steps`) with an `image` or `video` shows it full-frame behind the words, drifting slowly
-  (a clip plays): darkened with a vignette in `pop`, `neon` and `cinema`, frosted in `news`, `paper` and
+  (a clip plays): darkened with a vignette in `pop`, `neon`, `cinema`, `gold` and `navy`, frosted in `news`, `paper` and
   `minimal`, blurred under the colour in `bold`. Without one the page itself moves a little in the style's
   colours (a skill's `look.background` replaces that). A plain page is the weakest shot: give most word shots
   a picture or clip of what the line is about (`search`, section 3).
@@ -259,7 +269,12 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
   | `bold` | a new bright colour every shot, 得意黑 stroked titles, stickers, comic shadows | entertainment, rankings, 盘点, youth topics |
   | `minimal` | white page, serif titles, hairline frame, page numbers | brands, culture, calm long reads |
   | `cinema` | near-black, letterbox bars, still film grain, vignette, serif type, gold accent, soft focus-pull entrances | history, places, biographies, narrated stories |
+  | `gold` (黑金) | near-black with faint HUD lines and a vignette, a hairline frame with corner brackets, metallic gold titles and figures, serif display type, glass-dark panels with corner brackets; its own `cover`, `photo` (a deep shade on the title's side, marked words in metal), `keyword`, `quote` (glass card with the speaker's portrait and name tag), `chart` (tilted card, tags, source line), and the `table`, `banner`, `map` layouts | 财经 / 科技 deep dives, industry stories, business, money (the `deep-dive` skill) |
+  | `navy` (科技蓝) | deep navy, a perspective grid floor to a glowing horizon, cyan and white chrome type, the same glass panels and layouts as `gold`, warm orange for what is highlighted (the lit column, the key bar) | technology, AI, space, data deep dives |
 
+  A film takes its skill's style; `vf.py new … --style navy` starts it in another one (a skill lists the other looks it
+  offers in skill.json `styles`, e.g. `["gold", "navy"]`; the skill's own `look`, if any, is then left out), and
+  changing `style` in explainer.json later redraws every shot with the voice kept.
   `brand` and `date` (top level, e.g. "3月8日"; no date unless set) fill the `news` header. `theme` overrides the style's
   colours: `bg`, `fg`, `accent`, `accent2`, `muted` (e.g. the user's brand colour as
   `accent`). The style also sets the subtitles' look; `subtitles.style` overrides it.
@@ -299,9 +314,21 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
   voice in words; `mode clone` copies a recording the user owns or has the right to use.
   Never clone a real person's voice without their consent. `voice.rate` (0.7–1.5) plays every
   line faster or slower with the pitch kept, for when `instruct` ("语速偏快") is not enough to
-  match a pace; changing it re-times every shot but synthesizes nothing again. `voice.trim: true`
-  cuts the silence the voice leaves around each line and shortens its pauses at commas to 0.15 s
-  as heard, so `gap` alone is the pause between lines (for a voice that never stops).
+  match a pace; changing it re-times every shot but synthesizes nothing again. Keep it near 1
+  (at most about 1.1): a voice played much faster sounds machine-made; ask for the pace in
+  `instruct` instead ("语速快"). `voice.trim: true` cuts the silence the voice leaves around each
+  line and shortens its longer pauses at commas to 0.3 s as heard (`inner_pause`).
+  **Make the voice act, not read.** Two settings do most of it:
+  - `voice.flow: true` says a few lines at a time as one passage (up to 3 lines in one tone), so
+    the tune and pace run on from sentence to sentence as when a person reads a paragraph,
+    instead of each line starting afresh and ending flat. The pause after a line is the voice's
+    own; a shot's `pause_after` still sets one where the story needs a beat (before a reveal: 0.5).
+  - a shot's `tone`: how its line and the following ones are said, until a shot sets another, in
+    a few words: "压低声音，像在讲一个秘密", "惊讶，加重语气", "放慢，总结，语气笃定". Write one at every
+    beat of the story outline (the hook, the question, each escalation, the low point, the
+    twist, the ending), not on every shot: the beats are what the listener should feel change.
+    It is added to the voice's own `instruct` (which stays the overall voice: who speaks, how
+    fast). Preset voices only.
   `voice.loudness` (LUFS) levels the whole voice-over to that loudness with its peaks held under
   -1 dB; without it the voice is levelled to -14 LUFS, where short videos play (a voice as
   synthesized is -20 to -26). Changing it synthesizes and draws nothing again: each shot only
@@ -345,6 +372,12 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
   pictures stay bare): `"subtitles": {"box": "auto"}` is the default, `true` puts one behind every
   subtitle, `false` none (a subtitle style's own `box` is drawn either way).
 - `pause_after` lengthens the silence after a line (a beat before a reveal).
+- `presenter` (top level, optional): the user's own picture (a presenter's avatar; never someone else's face) in a
+  round frame in a corner of every shot: `{"image": "media/me.png", "corner": "br", "name": "主讲 · 小陈", "size": 0.16,
+  "on": ["cover", "photo"]}`. `corner` `br` (default), `bl`, `tl`, `tr` (below the 「ViralFactory」 mark); `size` its
+  width as a share of the frame's short side (0.08–0.3); `name` a small tag under it; `on` only these layouts. It keeps
+  clear of the subtitles (in a tall frame it sits above them). A shot's `"presenter": false` leaves it out there. The
+  ring is the look's metal in `gold` and `navy`, else its accent. None by default.
 
 ## 3. Pictures
 
@@ -438,12 +471,15 @@ editor.py PROJECT                             the editable result
 
 Before building, show the user the plan (`vf.py plan`): every shot as a still with its time, its line and its
 `brief` (one plain sentence a shot may carry: what is on screen and what happens), the story's logline and
-retell from story.md, the length and the sound, as storyboard sheets in `plan/` and a 创作规划 card in the
-editor. Build only after the user's yes; `vf.py make` waits for it.
+retell from story.md, the length and the sound, as storyboard sheets in `plan/`, the film's first three seconds
+as `plan/opening.jpg` (a frame every half second), and a 创作规划 card in the editor. Build only after the user's
+yes; `vf.py make` waits for it. For a script you wrote, `vf.py plan --draft` first (no card) and have a fresh
+viewer judge the opening and the sheets ([references/viewer-review.md](../../references/viewer-review.md)).
 
 **What the plan waits for.** `vf.py plan` shows no card, and lists what to fix, while `check` finds a problem,
 the skill's own checks fail (skill.json `checks`: how many shots, how long a line, story.md first, a `brief` on
-every shot; `explainer.py check` reports them too; [skills/README.md](../../skills/README.md)), a picture picked
+every shot, the hook's length `hook_chars`, the first `"beat": "payoff"` starting by `payoff_by` seconds, the
+middle shot's length `median_shot`; `explainer.py check` reports them too; [skills/README.md](../../skills/README.md)), a picture picked
 from a search has no verdict (section 3, step 4), a shot still carries the user's `picture_note`, or the user's
 edits on the last card are not in yet. A line too long for the skill is split into two shots at a natural pause,
 one too short merged with its neighbour (only the last line, an ending beat, may be short).

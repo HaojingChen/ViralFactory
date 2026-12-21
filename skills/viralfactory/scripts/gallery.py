@@ -497,17 +497,23 @@ def first_message(t: dict, topic: str, ratio: str, speaker: str, root: Path, kin
     return (f"用「{t['name']}」技能做一条视频。\n{what}\n比例 {ratio}，{voice}。\n\n"
             f"先读 {Path(t['dir']) / 'SKILL.md'}（这个技能的写法）和 {SKILL / 'types' / 'explainer' / 'README.md'}，"
             f"然后在 {root} 里{doing}（explainer.json 已建好）。"
-            + (f"故事大纲写在 {root / 'story.md'}，按 {SKILL / 'references' / 'story.md'}：开头抛出的问题、对手或倒计时、"
-               "一路升级、低谷、提前埋好的反转、呼应开头的结局；过完十条检查再写台词，平淡的就重写。"
+            + (f"先按 {SKILL / 'references' / 'topics.md'} 想好角度（题目太宽就先给我几个候选标题挑），"
+               f"故事大纲写在 {root / 'story.md'}，按 {SKILL / 'references' / 'story.md'}：开头 3 秒的钩子（第一句不超过 16 个字，"
+               "第 0 帧就是完整画面）、8 秒内第一个爆点（那一镜标 \"beat\": \"payoff\"）、对手或倒计时、反转、呼应开头的结局；"
+               "每 2–3 秒换一个画面，一句台词一个画面。过完检查再写台词，平淡的就重写。"
                if story else "")
             + "事实要准确，图片用真实来源并按许可署名。"
             + (f"我选了「你定，直接做」：所有决定都交给你，不要出创作规划等我确认，也不要问我问题，题目方向、分镜、画面都由你定。"
-               f"台词和图片定好后直接运行 python3 {SKILL / 'scripts' / 'vf.py'} make {root} --yes，一口气做完。"
+               f"有配音的片子，在故事的每个节拍给那一镜写 tone（这几句怎么说）。台词和图片定好后直接运行 python3 {SKILL / 'scripts' / 'vf.py'} make {root} --yes，一口气做完。"
                "做完告诉我你替我定了什么（方向、标题、每镜画面的取舍）、片长、一句话转述和每镜内容。"
                if handoff else
                f"开始前如果缺一个只有我能回答的问题（比如题目太宽、要选一个方向），用 python3 {SKILL / 'scripts' / 'card.py'} ask {root} "
                "--question … --option … --option … 出一张选择卡片问我，一次只问一件事，然后停下等我点；能自己定的就自己定，不要问。"
-               f"台词和图片定好后，先给每镜写一句 brief（画面里是什么、发生什么），运行 python3 {SKILL / 'scripts' / 'vf.py'} plan {root}，"
+               f"有配音的片子，在故事的每个节拍（开头钩子、追问、升级、低谷、反转、结尾）给那一镜写 tone（这几句怎么说，比如「压低声音，卖个关子」「惊讶，加重语气」）。"
+               f"台词和图片定好后，先给每镜写一句 brief（画面里是什么、发生什么）"
+               + (f"，运行 python3 {SKILL / 'scripts' / 'vf.py'} plan {root} --draft，按 {SKILL / 'references' / 'viewer-review.md'} "
+                  "让一个没看过故事的新观众只看开头 3 秒和分镜打分，按它的意见改好" if story else "")
+               + f"，再运行 python3 {SKILL / 'scripts' / 'vf.py'} plan {root}，"
                "出一份创作规划（每镜一张预览图、台词和说明，对话里会出现「创作规划」卡片），然后停下来等我确认；"
                "我点「开始制作」或说可以之后才配音、渲染、出片（编辑器里会先放出整条片子的预览图，做好一镜换一镜）。"
                "做完告诉我片长、一句话转述和每镜内容。"))

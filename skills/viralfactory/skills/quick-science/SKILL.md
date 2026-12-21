@@ -17,19 +17,23 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    9:16, 16:9; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
    `--skill` instead of the id.
-2. With `--topic`, outline the story first in `DIR/story.md` by `<viralfactory>/references/story.md`
-   (the question, what pushes back, the ladder, the turns, the ending) and pass its ten checks. Then
+2. With `--topic`, choose the angle first (`<viralfactory>/references/topics.md`; propose a few when the
+   topic is broad), then outline the story in `DIR/story.md` by `<viralfactory>/references/story.md` (the
+   hook and frame 0, the first payoff by 8 s, what pushes back, the turn, the ending) and pass its checks. Then
    write `DIR/explainer.json` by the rules below and the explainer guide
    (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
-   words on screen and a picture search. Facts must be right.
+   words on screen and a picture search, and a `tone` at each beat of the story (how the voice
+   says it: the hook, each turn, the twist, the ending). Facts must be right.
 3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
    Clips the same way: `vf pictures DIR --videos --only s04,s07`, look at the sheet, pick.
    Then look at each pick in its shot (`python3 <viralfactory>/scripts/explainer.py still DIR sNN`) and
    record a verdict: `vf review DIR s01=ok s03=cut:0.4,0.3 s05=alt:2 s07=search:"…"` (fits / frame it on
    its subject / another candidate / search again with these words); `vf plan` waits for every pick's verdict.
 4. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
-   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/` and a 创作规划 card
-   in the editor's chat. Show the user the storyboard (outside the editor, the sheets' paths) and end your
+   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/`, the first three
+   seconds (`DIR/plan/opening.jpg`) and a 创作规划 card in the editor's chat. With a script you wrote, first
+   `vf plan DIR --draft` and have a fresh viewer judge it (`<viralfactory>/references/viewer-review.md`); fix
+   what it flags, then plan. Show the user the storyboard (outside the editor, the sheets' paths) and end your
    turn: make nothing before their yes (the card's 开始制作, or yes in words, recorded with `card.py decide`).
    On 要改, change what they asked and plan again. On 按修改重出规划 (their edits on the shots), run
    `vf apply-plan DIR`, give the changed shots their briefs and pictures, and plan again.
@@ -51,7 +55,7 @@ the hive → a jar sealed in a tomb for 3,000 years); one line turns it, set up 
 it in the viewer's own hand, bigger than they thought. Every line is a picture and a reaction, never
 a textbook sentence.
 
-Structure (9–11 lines, one line a shot):
+Structure (beats, 14–24 shots in all). A new picture every 2–3 seconds (`<viralfactory>/references/story.md`, "Pace"): a beat below is one to three shots, each a clause of 8–16 characters with its own picture; mark the shot where the first surprise lands `"beat": "payoff"` (it starts by 8 s):
 
 1. Hook (1 line): the surprising claim as a `cover` (`kicker` 冷知识) over a real picture or
    clip of the subject: "几千年的蜂蜜\n居然**没坏**", "章鱼有\n**三颗心**".
@@ -64,10 +68,12 @@ Structure (9–11 lines, one line a shot):
    - two things side by side: `compare`, a picture on each card;
    - two things to remember: `grid` with two pictures;
    - the one word the line turns on: `keyword` over a clip.
-4. A twist or a "by the way" (1–2 lines): `number`, `split` or `headline`.
+4. The turn (1–2 lines): the fact that flips what the viewer just learned, on the same thread (never a
+   "顺便一提" that leaves it): `number`, `split` or `headline`.
 5. Payoff (1 line): answer the hook in one sentence ("水少、够酸、还会自己杀菌，难怪几千年都放不坏",
    "三颗心是被蓝血逼出来的"), as a `cover` or `headline` over a picture, with `"pause_after": 0.6`
-   so the music closes the film. No "关注我" or "每天一个冷知识" card: the payoff is the ending.
+   so the music closes the film. No "关注我" or "每天一个冷知识" card: the payoff is the ending; a question
+   back to the viewer may close it ("你还知道哪种动物有不止一颗心？").
 
 Layouts: only `cover`, `photo`, `split`, `headline`, `number`, `keyword`, `qa`, `chart`,
 `steps`, `compare` and `grid`; never the same one twice in a row. (`list`, `quote`, `timeline`,
@@ -125,10 +131,26 @@ blood\n**needs** three hearts"). Voice Aiden (skill.json `languages.English`).
 - sound effects on (a whoosh into each cut, ticks and pops where things land); the export brings
   the mix to -14 LUFS with peaks at or under -1 dBTP and marks it 「ViralFactory」
 
+## Other looks: 黑金 and 科技蓝
+
+This skill's look is `pop` (above, and its examples). It also offers the two premium deep-dive looks, for
+a 冷知识 about money, industry or technology, or when the user asks for 高端 / 高级感 / 大气:
+
+- `gold` (黑金): near-black, metallic gold serif titles and figures, glass-dark panels in hairline frames
+  with corner brackets, a tilted chart card;
+- `navy` (科技蓝): deep navy, a perspective grid floor, cyan-white chrome type, orange for the highlight.
+
+Start with `vf new --skill quick-science --style gold …` (or `--style navy`), or set `"style": "gold"` in an existing
+project's explainer.json and make it again (the voice is kept). Everything in "How to write it" holds; in these
+looks `chart` sits on a tilted card (give the key bars a `tag` and the chart a `cite`), `quote` can show who said
+it (`items`: their photo, name, title), and three more layouts are there: `table` (then vs now, the last column
+lit), `banner` (a chapter card) and `map` (data bubbles on a dark map); see `types/explainer/README.md` and the
+`deep-dive` skill. Pictures with a dark area behind the words suit both looks best.
+
 ## Examples
 
-Finished scripts made with this skill: follow their rhythm and layouts, not their words.
+Finished scripts made with this skill: learn their look, their layouts and how a shot is built, never their words. One marked *older* was made before the opening and pace rules of references/story.md (its first seconds and its pace are slower than they now ask): take only its look.
 
-- `examples/honey.json` — 蜂蜜为什么放不坏 (9 shots)
-- `examples/octopus.json` — 章鱼为什么有三颗心 (10 shots)
-- `examples/octopus-wide.json` — 章鱼为什么有三颗心（横屏） (10 shots)
+- `examples/honey.json` — 蜂蜜为什么放不坏 (9 shots) *older*
+- `examples/octopus.json` — 章鱼为什么有三颗心 (10 shots) *older*
+- `examples/octopus-wide.json` — 章鱼为什么有三颗心（横屏） (10 shots) *older*

@@ -140,7 +140,10 @@ The project is the workbench; the skill gets the look once it works.
    frame looks like in a few characters: 黑底皱纸, 胶片木框), `subtitles.max_chars` from the line length,
    and set `voice`: a `speaker` by the pitch and manner, an `instruct` for the manner and pace
    (it moves the pitch too: 低沉、浑厚 lowers a voice by a tenth or more), and what `script.md`
-   suggests for `loudness` and `trim` (a `gap` of 0.05–0.1 with trim).
+   suggests for `loudness` and `trim` (a `gap` of 0.05–0.1 with trim), and `flow: true` (lines said
+   a few at a time, so the voice runs on like the reference's narrator). How the reference's voice
+   changes at its beats (it whispers the hook, shouts the reveal) goes in the skill's writing rules as
+   the `tone` to give those beats.
 4. Make what the reference frames itself with, as our own, in `DIR/look/` (the skill carries
    that folder): a texture for `look.background.image` (wood, cloth, paper: a short script drawing
    it is best, it has no licence to carry; match the reference's warmth, grain direction, how
@@ -208,7 +211,7 @@ project. It lands in the user's skills (`$VF_HOME/skills/ID`). Then:
   topic. Delete the `vf:write-me` lines. Open it with **The story**: the story engine of notes.md
   as a pattern for any topic (what pushes back in this kind, how the ladder climbs, where the low
   point and the turns fall, how it ends, what the running gag is), the rule that the script starts
-  as `DIR/story.md` by `<viralfactory>/references/story.md` and passes its ten checks, and three to
+  as `DIR/story.md` by `<viralfactory>/references/story.md` and passes its checks, and three to
   six topics or premises that leave room to climb (wild, not tame: 假如月亮每天远离地球1公里 rather
   than 假如手机每天便宜1元). Then write: what the video does for the viewer; the beats, each
   with its layouts and its words-on-screen pattern; how many lines, how long a line, characters a
@@ -250,7 +253,7 @@ compare again into `compare-2`, and so on. What to change for each row of `compa
 | characters per subtitle line | `subtitles.max_chars` (big subtitles hold fewer: a line never gets wider than 90% of the frame) |
 | seconds per shot | shorter or longer lines; split a long line into two shots |
 | cuts that are dissolves | `look.transition: "dissolve"`, or `transition` per shot (`cut` where a new point starts) |
-| characters a second | `voice.rate` = reference ÷ trial (0.7–1.5); `instruct` ("语速偏快") first |
+| characters a second | `instruct` ("语速快", "语速偏慢") first; then `voice.rate` = reference ÷ trial, kept within 0.9–1.1 (faster than that sounds machine-made) |
 | under the voice: not heard (reference) vs quiet between sentences (trial) | the reference never pauses: `voice.trim: true` and a `gap` of 0.05–0.1 |
 | under the voice: music (reference) vs anything else (trial) | `vf music DIR QUERY`, `--pick N`, and `music.under` from `script.md`; a piece with long silences or a loud start does not fit (look at the sheet) |
 | between sentences, against the voice: quieter / louder by N dB | `music.under` N lower / higher; a long `fade` over a music-only ending also measures quieter (1–1.5 s) |
@@ -258,7 +261,7 @@ compare again into `compare-2`, and so on. What to change for each row of `compa
 | loudness: quieter | `voice.loudness` = the reference's LUFS (short videos: about -14 to -11) |
 
 When it holds, put the tuned look and voice back into the skill (`look`, the subtitle style,
-`gap`, and the voice's `rate`, `trim` and `loudness`) and fix the skill's rules if the script
+`gap`, and the voice's `rate`, `trim`, `flow` and `loudness`) and fix the skill's rules if the script
 needed them:
 
     vf skill look ID --from DIR
@@ -269,8 +272,8 @@ script (a list of consequences of the same size, nothing pushing back, no turn) 
 before the look is tuned: no look saves it.
 
 **Done when** all four hold:
-- the trial's `story.md` and its lines pass the ten checks of references/story.md, and the story
-  climbs and turns at least as much as the reference's;
+- the trial's `story.md` and its lines pass the checks of references/story.md, its plan passes the fresh viewer
+  (references/viewer-review.md), and the story climbs and turns at least as much as the reference's;
 - every look row of `compare.md` (colours, texture, subtitles, title size, picture kind, window)
   is same or close, or the difference is deliberate and written in notes.md;
 - seconds per shot is within 30%, characters a second within 15% and loudness within 3 dB of the

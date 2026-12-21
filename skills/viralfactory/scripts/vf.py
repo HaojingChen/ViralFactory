@@ -10,7 +10,7 @@ that makes that kind of video, to keep or to give to someone else).
   vf.py skills [--json]                     the skills, built-in and yours: id, name, type, ratios, voice
   vf.py voices [--json]                     the preset voices
   vf.py new [DIR] --skill ID|DIR (--topic TEXT [--title T] | --script FILE | --recording FILE) [--media FILES…]
-                [--ratio 9:16] [--speaker NAME] [--language English]
+                [--ratio 9:16] [--speaker NAME] [--language English] [--style gold|navy|…]
                                             --language English: an English film (English voice, subtitles cut
                                             between words; the skill's English settings when it has them)
   vf.py new DIR --skill lyric-mv --song FILE (--lyrics FILE | --lrc FILE) [--title T --artist A] [--start S --end S]
@@ -44,6 +44,10 @@ that makes that kind of video, to keep or to give to someone else).
                                             prints the text found cut, covered or out of frame (render/qa.json)
   vf.py qa DIR [--only s02,s05]             measure the text of shots drawn before that check
   vf.py status DIR [--json]                 where a project stands and what is missing
+  vf.py publish DIR [--only post,covers,srt,audio]
+                                            after export: the post's titles, description and tags (from the
+                                            agent's DIR/publish.json), 3 covers, subtitles.srt, a version without
+                                            music, in DIR/publish/ (scripts/publish.py)
   vf.py open DIR [--port 8770]              the editor for one project (preview, change shots, chat)
 
 Filmed templates (照着拍: the user films, the template edits; scripts/shoot.py):
@@ -226,6 +230,8 @@ def status(root: Path) -> dict:
                 st["final"]["stale"] = True      # changed in the editor after the last export
         except OSError:
             pass
+        import publish as PB
+        st["final"]["publish"] = PB.state(root)      # none / done / stale: the package to post (vf.py publish)
     return st
 
 
@@ -253,6 +259,7 @@ def main() -> None:
     a.add_argument("--media", nargs="+", help="your own pictures and clips (files or folders) for the shots")
     a.add_argument("--title"); a.add_argument("--ratio"); a.add_argument("--speaker")
     a.add_argument("--language", help="the film's language: Chinese (default) or English")
+    a.add_argument("--style", help="another look than the skill's own, e.g. gold (黑金) or navy (科技蓝)")
     a.add_argument("--song", help="a lyric video: the user's song (then --lyrics FILE or --lrc FILE; lyrics.py)")
     a.add_argument("--lyrics"); a.add_argument("--lrc"); a.add_argument("--artist")
     a.add_argument("--start", help="seconds of the song where the film starts"); a.add_argument("--end")
@@ -270,11 +277,14 @@ def main() -> None:
     a.add_argument("dir"); a.add_argument("--only")
     a = sub.add_parser("music"); a.add_argument("dir"); a.add_argument("query", nargs="?")
     a.add_argument("--n", default="6"); a.add_argument("--pick")
-    sub.add_parser("plan", help="the storyboard to show the user before making: a still per shot, the sheets, a card").add_argument("dir")
+    a = sub.add_parser("plan", help="the storyboard to show the user before making: a still per shot, the sheets, a card")
+    a.add_argument("dir"); a.add_argument("--draft", action="store_true", help="no card yet: for the fresh viewer's review first")
     a = sub.add_parser("make"); a.add_argument("dir"); a.add_argument("--jobs", default="3")
     a.add_argument("--only"); a.add_argument("--no-export", action="store_true")
     a.add_argument("--yes", action="store_true", help="make without a confirmed plan: only when the user asked to skip it (你定 / 不用问我 / 直接做)")
     a = sub.add_parser("status"); a.add_argument("dir"); a.add_argument("--json", action="store_true")
+    a = sub.add_parser("publish", help="after export: titles, covers, subtitles.srt, a version without music (DIR/publish/)")
+    a.add_argument("dir"); a.add_argument("--only")
     a = sub.add_parser("open"); a.add_argument("dir"); a.add_argument("--port", default="8770")
     a = sub.add_parser("studio"); a.add_argument("studio", nargs="?", help="default: the last studio served, else ~/.viralfactory/studio")
     a.add_argument("--port", default="8780"); a.add_argument("--editor-port", default="8770")
@@ -407,6 +417,7 @@ def main() -> None:
             cmd += ["--media", *[str(Path(x).resolve()) for x in args.media]]
         cmd += (["--ratio", args.ratio] if args.ratio else []) + (["--speaker", args.speaker] if args.speaker else [])
         cmd += ["--language", args.language] if args.language else []
+        cmd += ["--style", args.style] if args.style else []
         rc = run("explainer.py", *cmd)
         if rc == 0 and args.song:      # a lyric video: the song and its lyrics into timed shots
             rc = run("lyrics.py", str(root), "--song", str(Path(args.song).resolve()),
@@ -436,7 +447,7 @@ def main() -> None:
     if args.cmd == "qa":
         sys.exit(run("explainer.py", "qa", str(root), *(["--only", args.only] if args.only else [])))
     if args.cmd == "plan":
-        sys.exit(run("explainer.py", "plan", str(root)))
+        sys.exit(run("explainer.py", "plan", str(root), *(["--draft"] if args.draft else [])))
     if args.cmd == "make":
         if (root / "explainer.json").is_file() and not (args.yes or args.only or (root / "final.mp4").is_file()) \
                 and X.wants_plan(X.load(root)):
@@ -467,6 +478,8 @@ def main() -> None:
         if rc == 0:
             print(where_to_edit(root))
         sys.exit(rc)
+    if args.cmd == "publish":
+        sys.exit(run("publish.py", str(root), *(["--only", args.only] if args.only else [])))
     if args.cmd == "status":
         st = status(root)
         if args.json:
@@ -491,6 +504,9 @@ def main() -> None:
         if st.get("final"):
             f = st["final"]
             print(f"  final.mp4 {f['seconds']} s{' (project.json changed after it; export again if those edits should be in it)' if f.get('stale') else ''}")
+            print({"done": f"  publish: {root / 'publish'} (titles, covers, subtitles, no-music version)",
+                   "stale": f"  publish: final.mp4 changed since; vf.py publish {root} again"}.get(
+                f.get("publish"), f"  publish: when the film is right, vf.py publish {root} (titles, covers, subtitles, no-music version)"))
         if st.get("credits"):
             print("  credits (put them in the post's description):\n    " + "\n    ".join(st["credits"]))
         print(f"  next: {st['next']}")

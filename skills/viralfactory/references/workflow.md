@@ -146,7 +146,8 @@ the rest and report it at the end.
 ### 0.6 Final report
 
 Pass `check_project.py final`, rebuild the replay page, then report as in types/recast/README.md
-"Deliver".
+"Deliver". After export, `vf.py publish DIR` makes the package to post (titles, covers, subtitles, a version without
+music; it says what to write into `publish.json` first).
 
 ## 1. Shots
 

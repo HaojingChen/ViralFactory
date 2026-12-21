@@ -127,7 +127,7 @@ words in the look's `script` and `caps` fonts). Set `"language": "English"` only
 
 ## Examples
 
-Finished scripts made with this skill: follow their rhythm and layouts, not their words.
+Finished scripts made with this skill: learn their look, their layouts and how a shot is built, never their words. One marked *older* was made before the opening and pace rules of references/story.md (its first seconds and its pace are slower than they now ask): take only its look.
 
 - `examples/every-planet.json` — 每顆星球都在加速離去 (15 shots)
 - `examples/afterglow.json` — Afterglow (10 shots)

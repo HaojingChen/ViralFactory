@@ -17,18 +17,22 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    9:16, 16:9; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
    `--skill` instead of the id.
-2. With `--topic`, outline the story first in `DIR/story.md` by `<viralfactory>/references/story.md`
-   (the question, what pushes back, the ladder, the turns, the ending) and pass its ten checks. Then
+2. With `--topic`, choose the angle first (`<viralfactory>/references/topics.md`; propose a few when the
+   topic is broad), then outline the story in `DIR/story.md` by `<viralfactory>/references/story.md` (the
+   hook and frame 0, the first payoff by 8 s, what pushes back, the turn, the ending) and pass its checks. Then
    write `DIR/explainer.json` by the rules below and the explainer guide
    (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
-   words on screen and a picture search. Facts must be right.
+   words on screen and a picture search, and a `tone` at each beat of the story (how the voice
+   says it: the hook, each turn, the twist, the ending). Facts must be right.
 3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
    Then look at each pick in its shot (`python3 <viralfactory>/scripts/explainer.py still DIR sNN`) and
    record a verdict: `vf review DIR s01=ok s03=cut:0.4,0.3 s05=alt:2 s07=search:"…"` (fits / frame it on
    its subject / another candidate / search again with these words); `vf plan` waits for every pick's verdict.
 4. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
-   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/` and a 创作规划 card
-   in the editor's chat. Show the user the storyboard (outside the editor, the sheets' paths) and end your
+   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/`, the first three
+   seconds (`DIR/plan/opening.jpg`) and a 创作规划 card in the editor's chat. With a script you wrote, first
+   `vf plan DIR --draft` and have a fresh viewer judge it (`<viralfactory>/references/viewer-review.md`); fix
+   what it flags, then plan. Show the user the storyboard (outside the editor, the sheets' paths) and end your
    turn: make nothing before their yes (the card's 开始制作, or yes in words, recorded with `card.py decide`).
    On 要改, change what they asked and plan again. On 按修改重出规划 (their edits on the shots), run
    `vf apply-plan DIR`, give the changed shots their briefs and pictures, and plan again.
@@ -41,7 +45,7 @@ script shot by shot when done.
 ## How to write it
 
 A documentary-style story: a place, a person or an event, told with real old pictures, period
-art, maps and a few moving clips under a deep narrator. About a minute: 10–12 lines, 50–65
+art, maps and a few moving clips under a deep narrator. About a minute: 14–20 lines, 50–65
 seconds. Tone: calm, vivid, respectful; history over legend.
 
 **The story** (`<viralfactory>/references/story.md`): open on the most dramatic moment (a sealed door
@@ -68,7 +72,7 @@ Every shot shows a picture or a clip; no shot is words on the bare dark page. Th
 - Not `list`, `steps`, `qa`, `chart`, `line`, `keyword`, `quote` or `timeline`: cards without
   a picture read as slides in this look. Put a date in a `kicker` or a title instead.
 
-Structure (one line a shot):
+Structure (beats, 14–24 shots in all). A new picture every 2–3 seconds (`<viralfactory>/references/story.md`, "Pace"): a beat below is one to three shots, each a clause of 8–16 characters with its own picture; mark the shot where the first surprise lands `"beat": "payoff"` (it starts by 8 s); a cinematic film may hold a picture to 3–4 s:
 1. Cold open (1 line): a scene or a striking number on a full-screen moving `photo`.
 2. Title card (1 line): "这里，是敦煌莫高窟。" / "这，就是郑和下西洋。" on `cover`.
 3. The story in order (6–8 lines): mostly `photo`, with one `number` and one or two of `grid`,
@@ -80,7 +84,7 @@ Structure (one line a shot):
 
 Lines and pace:
 - The voice plays at 1.2× with the pauses inside a line cut to 0.15 s: about 4.1–4.6 spoken
-  characters a second, and 0.35 s between lines. Lines are 10–36 characters; 11 lines of 200–260
+  characters a second, and 0.35 s between lines. Lines are 8–20 characters; 15–18 lines of 200–260
   characters make 55–61 seconds.
 - Numbers as they are said (一千六百多米, 两万七千八百多人, 公元三六六年); the subtitle shows
   digits. Write years with 零, not 〇 (一四零五年, 一九零零年): this voice misreads 〇.
@@ -137,8 +141,8 @@ English spelling (Zheng He, Dunhuang).
 
 ## Examples
 
-Finished scripts made with this skill: follow their rhythm and layouts, not their words.
+Finished scripts made with this skill: learn their look, their layouts and how a shot is built, never their words. One marked *older* was made before the opening and pace rules of references/story.md (its first seconds and its pace are slower than they now ask): take only its look.
 
-- `examples/dunhuang.json` — 敦煌莫高窟 (11 shots)
-- `examples/zhenghe.json` — 郑和下西洋 (11 shots)
-- `examples/apollo11.json` — 阿波罗11号（横屏，用自己的素材） (11 shots)
+- `examples/dunhuang.json` — 敦煌莫高窟 (11 shots) *older*
+- `examples/zhenghe.json` — 郑和下西洋 (11 shots) *older*
+- `examples/apollo11.json` — 阿波罗11号（横屏，用自己的素材） (11 shots) *older*

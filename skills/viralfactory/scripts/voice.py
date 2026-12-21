@@ -9,7 +9,7 @@
 PROJECT_DIR/voice/voice.json (written by the agent or the editor):
   {"voice": {"mode": "preset", "speaker": "Serena", "instruct": "语速稍快，亲切", "language": "Chinese"},
    "gap": 0.25,                                   pause between lines, seconds
-   "lines": [{"id": "l01", "text": "…", "pause_after": 0.6}, …]}
+   "lines": [{"id": "l01", "text": "…", "tone": "好奇，放慢", "pause_after": 0.6}, …]}
 
   "rate": 1.15  optional, in "voice": every line played faster (or slower, below 1), pitch kept;
                0.7–1.5. For matching a reference's pace when `instruct` alone is not enough.
@@ -17,8 +17,18 @@ PROJECT_DIR/voice/voice.json (written by the agent or the editor):
                voice-over measures this many LUFS (platforms play short videos around -14), peaks
                held under -1 dBFS.
   "trim": true optional, in "voice": cut the silence the voice leaves before and after each line
-               and shorten its pauses inside a line (at commas, colons) to 0.15 s as heard, so
-               `gap` alone is the pause between lines (a voice that never stops: trim, gap 0.05–0.1).
+               and shorten its pauses inside a line (at commas, colons) that run longer than
+               `inner_pause` (default 0.3 s) to that, as heard; the pause between lines is then
+               `gap`, `pause_after`, or with `flow` the voice's own.
+  "flow": true optional, in "voice": say a few lines at a time as one passage (up to 3 lines of
+               about 60 syllables, in one tone), so the voice's tune and pace run on from line to
+               line as a person reads a paragraph, instead of every line starting afresh. Each
+               passage is cut at the pauses between its lines; the pause after a line is then the
+               voice's own (shortened to 0.12–0.6 s), unless the line sets `pause_after`.
+  a line's "tone": how this line and the ones after it are said, until a line sets another
+               ("压低声音，像在讲一个秘密", "突然提高音量，难以置信", "" back to the voice's own): added
+               to the voice's `instruct`. Preset voices only (a designed or cloned voice keeps one
+               delivery).
   mode preset  one of the speakers below, `instruct` optional (emotion, pace)
   mode design  `instruct` describes the voice ("30岁男声，低沉，新闻播报感"); one reference
                sentence is made in that voice and every line is cloned from it
@@ -97,41 +107,120 @@ def load(root: Path) -> dict:
             ok = False
         if not ok:
             sys.exit(f"error: voice rate {v['rate']!r}: a number from 0.7 to 1.5")
+    if "flow" in v and not isinstance(v["flow"], bool):
+        sys.exit("error: voice flow: true or false")
+    if "inner_pause" in v:
+        try:
+            ok = 0.12 <= float(v["inner_pause"]) <= 1.0
+        except (TypeError, ValueError):
+            ok = False
+        if not ok:
+            sys.exit(f"error: voice inner_pause {v['inner_pause']!r}: seconds from 0.12 to 1")
+    bad = [str(ln.get("id")) for ln in cfg.get("lines", []) if "tone" in ln and not (isinstance(ln["tone"], str) and len(ln["tone"]) <= 60)]
+    if bad:
+        sys.exit(f"error: a line's tone is a few words (at most 60 characters): {', '.join(bad)}")
     ids = [ln.get("id") for ln in cfg.get("lines", [])]
     if len(ids) != len(set(ids)) or not all(ids):
         sys.exit("error: every line needs a unique id")
     return cfg
 
 
-def line_key(voice: dict, text: str, span: list | None = None) -> str:
+def line_key(voice: dict, text: str, span: list | None = None, tone: str = "", ctx: list | None = None) -> str:
+    """A line's cache name: its words and the voice; its tone; and, said within a passage (flow), the passage."""
     if voice.get("mode") == "recording":   # a piece of the user's recording: where it is, not what it says
         return hashlib.sha1(json.dumps(["recording", voice.get("src"), span]).encode()).hexdigest()[:14]
     v = {k: voice.get(k) for k in VOICE_KEYS if voice.get(k)}
     if v.get("ref_audio"):  # a changed recording is a new voice
         p = Path(v["ref_audio"])
         v["ref_audio"] = hashlib.sha1(p.read_bytes()).hexdigest()[:12] if p.exists() else v["ref_audio"]
-    return hashlib.sha1(json.dumps([v, text.strip()], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:14]
+    key = [v, text.strip()] + ([tone] if tone else []) + ([ctx] if ctx and len(ctx) > 1 else [])
+    return hashlib.sha1(json.dumps(key, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:14]
+
+
+def tones(cfg: dict) -> list[str]:
+    """Each line's tone: the last one set, at this line or before (a line's "" goes back to the voice's own).
+    Preset voices only: a designed or cloned voice is said one way."""
+    if cfg["voice"].get("mode", "preset") != "preset":
+        return [""] * len(cfg["lines"])
+    out, cur = [], ""
+    for ln in cfg["lines"]:
+        if "tone" in ln:
+            cur = str(ln["tone"]).strip()
+        out.append(cur)
+    return out
+
+
+def instruct_for(voice: dict, tone: str) -> str:
+    base = str(voice.get("instruct") or "").strip().rstrip("。；;")
+    return f"{base}；{tone}" if base and tone else (tone or base)
+
+
+FLOW_LINES, FLOW_WEIGHT = 3, 60   # a passage: at most this many lines, about this many syllables
+
+
+def weight(text: str) -> float:
+    import re
+    t = re.sub(r"\*\*|[|｜]", "", text)
+    return (len(re.findall(r"[\u3400-\u9fff0-9]", t)) + 1.5 * len(re.findall(r"[A-Za-z]+", t))) or 1.0
+
+
+def passages(cfg: dict) -> list[list[int]]:
+    """The lines (indexes) said together: with `flow`, runs of up to FLOW_LINES lines in one tone, broken where a
+    line asks for a long pause (pause_after 0.5 s or more) or has no words; else every line alone."""
+    lines, tn = cfg["lines"], tones(cfg)
+    if not cfg["voice"].get("flow"):
+        return [[k] for k, ln in enumerate(lines) if ln["text"].strip()]
+    out, cur, w = [], [], 0.0
+    for k, ln in enumerate(lines):
+        if not ln["text"].strip():
+            if cur:
+                out.append(cur)
+            cur, w = [], 0.0
+            continue
+        lw = weight(ln["text"])
+        if cur and (len(cur) >= FLOW_LINES or w + lw > FLOW_WEIGHT or tn[k] != tn[cur[-1]]
+                    or float(lines[cur[-1]].get("pause_after", 0)) >= 0.5):
+            out.append(cur)
+            cur, w = [], 0.0
+        cur.append(k)
+        w += lw
+    if cur:
+        out.append(cur)
+    return out
+
+
+def keys(cfg: dict) -> list[str]:
+    """Every line's cache name, as make() voices it (its passage and tone in it)."""
+    v, tn, out = cfg["voice"], tones(cfg), [""] * len(cfg["lines"])
+    for group in passages(cfg) if v.get("mode") != "recording" else [[k] for k in range(len(cfg["lines"]))]:
+        ctx = [cfg["lines"][k]["text"].strip() for k in group]
+        for k in group:
+            ln = cfg["lines"][k]
+            out[k] = line_key(v, ln["text"], ln.get("span"), tn[k], ctx)
+    for k, ln in enumerate(cfg["lines"]):
+        out[k] = out[k] or line_key(v, ln["text"], ln.get("span"), tn[k])
+    return out
 
 
 TRIM = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03:detection=peak"
-INNER_PAUSE = 0.15   # seconds a pause inside a line (a comma, a colon) is shortened to, as heard (after `rate`)
+INNER_PAUSE = 0.3   # seconds a longer pause inside a line (a comma, a colon) is shortened to, as heard (after `rate`)
 
 
-def inner(rate: float) -> str:
-    """The filter that shortens every pause inside a line longer than 0.12 s to INNER_PAUSE as heard: the line is
-    trimmed before atempo plays it `rate` times faster, so it keeps INNER_PAUSE × rate."""
-    return (f"silenceremove=stop_periods=-1:stop_duration=0.12:stop_threshold=-45dB:"
-            f"stop_silence={INNER_PAUSE * rate:.3f}:detection=peak")
+def inner(rate: float, cap: float = INNER_PAUSE) -> str:
+    """The filter that shortens every pause inside a line longer than `cap` to `cap` as heard: the line is trimmed
+    before atempo plays it `rate` times faster, so it keeps cap × rate. Shorter pauses stay as the voice made them."""
+    return (f"silenceremove=stop_periods=-1:stop_duration={cap * rate:.3f}:stop_threshold=-45dB:"
+            f"stop_silence={cap * rate:.3f}:detection=peak")
 
 
-def rated(f: Path, rate: float, trim: bool = False) -> Path:
+def rated(f: Path, rate: float, trim: bool = False, cap: float = INNER_PAUSE) -> Path:
     """The line with its edge silence cut and its inner pauses shortened (trim) and played at `rate` (ffmpeg atempo,
     pitch kept), made once next to the original (voice/cache/<key>.wav, which stays: a changed trim re-trims it,
     it does not voice the line again). The name carries the rate and a short hash of the trim, so a new trim
     makes new files."""
     if abs(rate - 1) < 1e-3 and not trim:
         return f
-    cut = [TRIM, "areverse", TRIM, "areverse", inner(rate)] if trim else []
+    cut = [TRIM, "areverse", TRIM, "areverse", inner(rate, cap)] if trim else []
     chain = cut + ([f"atempo={rate:g}"] if abs(rate - 1) >= 1e-3 else [])
     tag = f"-t{hashlib.sha1(','.join(cut).encode()).hexdigest()[:6]}" if trim else ""
     out = f.with_name(f"{f.stem}-r{rate:g}{tag}.wav")
@@ -206,16 +295,25 @@ def make(root: Path, via: str | None, dry: bool, then_layout: bool = True) -> No
         if not dry and then_layout:
             layout(root, cfg)
         return
-    todo = []
-    for ln in cfg["lines"]:
-        key = line_key(v, ln["text"])
-        out = vdir / "cache" / f"{key}.wav"
-        ln["_file"] = out
-        if not out.exists() and ln["text"].strip():
-            todo.append({"id": key, "text": ln["text"].strip(), "out": str(out)})
-    uniq = list({t["id"]: t for t in todo}.values())
-    print(f"{len(cfg['lines'])} lines, {len(uniq)} to synthesize ({v['mode']}"
-          + (f", {v.get('speaker')}" if v["mode"] == "preset" else "") + ")")
+    ks, tn = keys(cfg), tones(cfg)
+    for ln, key in zip(cfg["lines"], ks):
+        ln["_file"] = vdir / "cache" / f"{key}.wav"
+    uniq, seen, n_lines = [], set(), 0
+    for group in passages(cfg):
+        if all(cfg["lines"][k]["_file"].exists() for k in group) or ks[group[0]] in seen:
+            continue
+        seen.add(ks[group[0]])
+        rows = [{"id": ks[k], "text": cfg["lines"][k]["text"].strip(), "out": str(cfg["lines"][k]["_file"])} for k in group]
+        n_lines += len(rows)
+        it = {"group": rows} if len(rows) > 1 else rows[0]
+        if v["mode"] == "preset":
+            it["instruct"] = instruct_for(v, tn[group[0]])
+        uniq.append(it)
+    if any("tone" in ln for ln in cfg["lines"]) and v["mode"] != "preset":
+        print("note: a designed or cloned voice says every line one way; the lines' tones are left out")
+    print(f"{len(cfg['lines'])} lines, {n_lines} to synthesize ({v['mode']}"
+          + (f", {v.get('speaker')}" if v["mode"] == "preset" else "")
+          + (f", in {len(uniq)} passages" if v.get("flow") and n_lines else "") + ")")
     if uniq and not dry:
         req = {"voice": v, "items": uniq}
         if v["mode"] == "design":
@@ -228,10 +326,10 @@ def make(root: Path, via: str | None, dry: bool, then_layout: bool = True) -> No
         r = subprocess.run(runner_cmd(via) + [str(rf)], cwd=str(root))
         if r.returncode != 0:
             sys.exit(f"error: the runner failed (exit {r.returncode})")
-        missing = [u["id"] for u in uniq if not Path(u["out"]).exists()]
+        missing = [r["id"] for u in uniq for r in u.get("group", [u]) if not Path(r["out"]).exists()]
         if missing:
             sys.exit(f"error: the runner made no file for {len(missing)} lines")
-        print(f"synthesized {len(uniq)} lines in {time.time() - t:.0f} s")
+        print(f"synthesized {n_lines} lines in {time.time() - t:.0f} s")
     if not dry and then_layout:
         layout(root, cfg)
 
@@ -274,10 +372,12 @@ def _narration(root: Path, cfg: dict, files: list[tuple[int, dict, Path]], gap: 
             params = params or p
             data = w.readframes(p.nframes)
         dur = p.nframes / p.framerate
+        last = k == files[-1][0]
+        pause = 0.0 if last else float(ln.get("_pause", ln.get("pause_after", gap)))
         rows.append({"id": ln["id"], "text": ln["text"], "file": str(Path(f).relative_to(root)),
-                     "start": round(t, 3), "end": round(t + dur, 3), "duration": round(dur, 3)})
+                     "start": round(t, 3), "end": round(t + dur, 3), "duration": round(dur, 3),
+                     **({} if last else {"pause": round(pause, 3)})})
         frames.append(data)
-        pause = float(ln.get("pause_after", gap)) if k < len(cfg["lines"]) - 1 else 0.0
         if pause > 0:
             frames.append(b"\0" * (int(round(pause * p.framerate)) * p.sampwidth * p.nchannels))
         t += dur + pause
@@ -297,14 +397,20 @@ def layout(root: Path, cfg: dict | None = None) -> None:
     v, vdir = cfg["voice"], root / "voice"
     gap = float(cfg.get("gap", 0.25))
     rate, trim = float(v.get("rate") or 1), bool(v.get("trim"))
+    cap = float(v.get("inner_pause") or INNER_PAUSE)
+    ks = keys(cfg) if v.get("mode") != "recording" else None
     files = []
     for k, ln in enumerate(cfg["lines"]):
-        f = ln.get("_file") or vdir / "cache" / f"{line_key(v, ln['text'], ln.get('span'))}.wav"
+        f = ln.get("_file") or vdir / "cache" / f"{ks[k] if ks else line_key(v, ln['text'], ln.get('span'))}.wav"
         if not ln["text"].strip():
             continue
         if not Path(f).exists():
             sys.exit(f"error: line {ln['id']} has no audio yet; run voice.py make")
-        files.append((k, ln, rated(Path(f), rate, trim)))
+        side = Path(f).with_suffix(".json")
+        if "pause_after" not in ln and side.exists():    # said within a passage: the pause the voice made after it
+            natural = float(json.loads(side.read_text(encoding="utf-8")).get("gap_after") or 0)
+            ln["_pause"] = min(0.6, max(0.12, natural / rate)) if trim else 0.0
+        files.append((k, ln, rated(Path(f), rate, trim, cap)))
     t, rows = _narration(root, cfg, files, gap)
     note = ""
     if v.get("loudness") is not None:   # one gain for every line, in whole dB, so one changed line rarely moves it

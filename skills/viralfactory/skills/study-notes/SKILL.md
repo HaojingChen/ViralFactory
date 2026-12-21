@@ -17,11 +17,13 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    9:16, 3:4; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
    `--skill` instead of the id.
-2. With `--topic`, outline the story first in `DIR/story.md` by `<viralfactory>/references/story.md`
-   (the question, what pushes back, the ladder, the turns, the ending) and pass its ten checks. Then
+2. With `--topic`, choose the angle first (`<viralfactory>/references/topics.md`; propose a few when the
+   topic is broad), then outline the story in `DIR/story.md` by `<viralfactory>/references/story.md` (the
+   hook and frame 0, the first payoff by 8 s, what pushes back, the turn, the ending) and pass its checks. Then
    write `DIR/explainer.json` by the rules below and the explainer guide
    (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
-   words on screen and a picture search. Facts must be right.
+   words on screen and a picture search, and a `tone` at each beat of the story (how the voice
+   says it: the hook, each turn, the twist, the ending). Facts must be right.
 3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
    Clips: `vf pictures DIR --videos --only s03,s05`, look at the sheet, pick the same way.
    Draw the clips that no search finds (see "How to write it").
@@ -29,8 +31,10 @@ missing, tell the user this skill needs ViralFactory installed; do not imitate i
    record a verdict: `vf review DIR s01=ok s03=cut:0.4,0.3 s05=alt:2 s07=search:"…"` (fits / frame it on
    its subject / another candidate / search again with these words); `vf plan` waits for every pick's verdict.
 4. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
-   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/` and a 创作规划 card
-   in the editor's chat. Show the user the storyboard (outside the editor, the sheets' paths) and end your
+   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/`, the first three
+   seconds (`DIR/plan/opening.jpg`) and a 创作规划 card in the editor's chat. With a script you wrote, first
+   `vf plan DIR --draft` and have a fresh viewer judge it (`<viralfactory>/references/viewer-review.md`); fix
+   what it flags, then plan. Show the user the storyboard (outside the editor, the sheets' paths) and end your
    turn: make nothing before their yes (the card's 开始制作, or yes in words, recorded with `card.py decide`).
    On 要改, change what they asked and plan again. On 按修改重出规划 (their edits on the shots), run
    `vf apply-plan DIR`, give the changed shots their briefs and pictures, and plan again.
@@ -45,14 +49,14 @@ script shot by shot when done.
 
 A warm, notebook-like explainer of one method or one piece of knowledge, ending with
 something the viewer can do today. Tone: gentle, encouraging, second person (你), like a
-senior student sharing her notes. 8–10 lines, about 180–230 characters: 40–50 seconds.
+senior student sharing her notes. 12–18 lines, about 180–230 characters: 40–50 seconds.
 
 **The story** (`<viralfactory>/references/story.md`): the pain first, sharp enough that the viewer
 nods; the wrong fix everyone tries (what pushes back); where the real answer came from, as a small
 story of a discovery; the turn: it is easier than they thought; the ending keeps the hook's promise
 with one thing to try today.
 
-Structure (one line a shot):
+Structure (beats, 12–22 shots in all). A new picture every 2–3 seconds (`<viralfactory>/references/story.md`, "Pace"): a beat below is one to three shots, each a clause of 8–16 characters with its own picture; mark the shot where the first surprise lands `"beat": "payoff"` (it starts by 8 s); a gentle film may hold a picture to 3–4 s:
 1. Hook (1 line): a pain the viewer knows, as a question ("为什么昨天背的单词，今天就忘了一大半？").
    `cover` over a drawn clip that shows it happening (a phone that keeps buzzing, a word list
    whose meanings blur into ??); the title is the promise (背了就忘 / **不是你笨**).
@@ -130,7 +134,7 @@ too. Titles of 1–4 words a row, the word to remember in `**…**`.
 
 ## Examples
 
-Finished scripts made with this skill: follow their rhythm and layouts, not their words.
+Finished scripts made with this skill: learn their look, their layouts and how a shot is built, never their words. One marked *older* was made before the opening and pace rules of references/story.md (its first seconds and its pace are slower than they now ask): take only its look.
 
-- `examples/forgetting-curve.json` — 艾宾浩斯遗忘曲线 (8 shots)
-- `examples/pomodoro.json` — 番茄工作法 (8 shots)
+- `examples/forgetting-curve.json` — 艾宾浩斯遗忘曲线 (8 shots) *older*
+- `examples/pomodoro.json` — 番茄工作法 (8 shots) *older*

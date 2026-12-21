@@ -1,6 +1,6 @@
 ---
 name: viralfactory
-description: Short videos made with skills on the user's machine, a skill per kind of video. Explainer skills (冷知识科普, 一分钟看懂, 排行盘点, 人文历史解说, 手账知识笔记, 硬核科技拆解, 谬误拆解, 胶片冷知识, or the user's own) turn a topic, a script, the user's recorded voice, or their own photos and clips into a voiced portrait or landscape video: local voice, real pictures, code-drawn shots, subtitles, music. The recast skill (真人换角) puts the user's characters into an existing clip, keeping its motion and camera, on a model they choose. It also turns a video the user likes into a new skill (拆解爆款, 做同款) and packs skills to share. Videos stay editable in a web editor. Use it for any short video, explainer, 口播, 科普, 冷知识, ranking or 从夯到拉 video; a video from the user's script, voice, photos or clips (用我的素材做视频); a 横屏版 or 竖屏版; swapping people in a clip (视频换人); copying a viral video's form; sharing a skill; setting up ViralFactory; and whenever the folder holds ViralFactory's explainer.json, viralfactory.json or project.json. Not for lip-sync alone or editing a still.
+description: Short videos made with skills on the user's machine, a skill per kind of video. Explainer skills (冷知识科普, 一分钟看懂, 排行盘点, 人文历史解说, 手账知识笔记, 硬核科技拆解, 谬误拆解, 胶片冷知识, 深度解读, 假如推演, or the user's own) turn a topic, a script, the user's recorded voice, or their own photos and clips into a voiced portrait or landscape video: local voice, real pictures, code-drawn shots, subtitles, music. 歌词MV sets the user's own song and lyrics as moving type; 照着拍 gives a shooting card and cuts the user's phone clips into a beat-synced vlog. The recast skill (真人换角) puts the user's characters into an existing clip, keeping its motion and camera, on a model they choose. It also turns a video the user likes into a new skill (拆解爆款, 做同款) and packs skills to share. Videos stay editable in a web editor. Use it for any short video, explainer, 口播, 科普, 冷知识, 假如 / what-if, 财经 or 科技 deep dive, ranking or 从夯到拉 video, a lyric video (歌词MV) or a vlog from their phone clips (照着拍); choosing a topic or an angle (选题); a video from the user's script, voice, photos or clips (用我的素材做视频); a 横屏版 or 竖屏版; swapping people in a clip (视频换人); copying a viral video's form; sharing a skill; setting up ViralFactory; and whenever the folder holds ViralFactory's explainer.json, viralfactory.json or project.json. Not for lip-sync alone or editing a still.
 ---
 
 # ViralFactory: one skill per kind of video
@@ -37,10 +37,14 @@ a folder of the user's only when they name one, and then point them to `vf.py op
 | To share or import a skill | packages | [skills/README.md](skills/README.md) |
 | To get a computer ready, or a tool is missing | setup | `python3 scripts/vf.py setup` (below) |
 
-**A script you write is a story first.** From a topic, outline it in the project's `story.md` by
-[references/story.md](references/story.md) (the question, what pushes back, how it climbs, where it turns, how it
-ends) and run its ten checks before writing the lines: a hit is watched for its story, a list of true facts is not.
-The user's own script, recording, lyrics or clips stay as they gave them.
+**A script you write is a story first.** Choose the angle ([references/topics.md](references/topics.md): when the
+user asks for ideas or gives a broad area, propose a few titles to pick from), then outline it in the project's
+`story.md` by [references/story.md](references/story.md) (the hook and frame 0, the first payoff by 8 s, what pushes
+back, where it turns, how it ends) and run its checks before writing the lines: a hit is watched for its first three
+seconds and its story, a list of true facts is not. A new picture every 2–3 seconds. Before the user sees the plan,
+a fresh viewer judges it ([references/viewer-review.md](references/viewer-review.md)): `vf.py plan DIR --draft`,
+the review into `review/viewer.md`, fixes, then `vf.py plan DIR`. The user's own script, recording, lyrics or clips
+stay as they gave them.
 
 **Show the plan before making.** When the lines and pictures are set, give each shot a `brief` and run
 `vf.py plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/` and a 创作规划 card (the story, the
@@ -62,6 +66,12 @@ fix the briefs and pictures of those shots, and `vf.py plan DIR` again for a new
 subtitles, covered, running into other text) into `DIR/render/qa.json`; `vf.py make` prints it and `vf.py status`
 lists the shots. Fix each (shorter words or another layout), `vf.py make DIR --only s03,s07`, and look at a still of
 each before handing the film over.
+
+**After export: the post.** When the user is happy with the film, `vf.py publish DIR`. The first run prints what to
+write into `DIR/publish.json` (5 titles, which one goes on the cover, a 简介 ending with a question, 3-8 hashtags): write
+it from the film's own lines and run it again. `DIR/publish/` then holds the post to copy, 3 covers (3:4 and the film's
+shape; look at `covers.jpg` and name other shots in `cover_shots` if none is strong), `subtitles.srt`, a version without
+music for a platform's own, and a README; tell the user to tick the platform's AI-generated declaration when posting.
 
 **English videos.** Chinese is the default. For an English one, start it with `vf.py new … --language English`
 (explainer.json `"language": "English"`): an English voice, subtitles cut between words, English reading speed and
@@ -88,13 +98,17 @@ single still) is out of scope: say so.
 | `tech-decoded` 硬核科技拆解 | one technology taken apart |
 | `fallacy-debunk` 谬误拆解 | a belief that feels right, tested with numbers until it falls |
 | `history-film` 胶片冷知识 | a historical figure's lesser-known facts, in a carved-wood film frame |
+| `deep-dive` 深度解读 | an industry, a price or a company explained, in a premium black-gold or tech-blue look |
+| `what-if` 假如推演 | a "what if" premise pushed into an adventure, told in subtitles over music |
+| `lyric-mv` 歌词MV | the user's own song and lyrics as moving type |
+| `shoot-along` 照着拍 | a shooting card for the user's phone, then their clips cut into a beat-synced vlog |
 | `recast` 真人换角 | the user's clip with their own people in it |
 
 When none fits, use the closest and say what differs, or make a new one (MAKING.md).
 
 ## Shared by every type
 
-- `voice.py`: the voice-over (Qwen3-TTS on the CPU; preset, described or cloned voice),
+- `voice.py`: the voice-over (Qwen3-TTS on the CPU; preset, described or cloned voice; `flow` says a few lines as one passage, a shot's `tone` sets how a beat is said),
   cached per line.
 - `search_media.py`: stock pictures and clips (Wikimedia Commons; Pexels with a key in
   `PEXELS_API_KEY_FILE`), with their credit and licence.
@@ -139,7 +153,7 @@ your eyes disagree, the frames win and the disagreement becomes a finding.
 
 | Script | Use |
 | --- | --- |
-| `vf.py setup / skills / voices / new / mine / pictures / pick / review / plan / apply-plan / make / qa / reframe / status / open / studio / skill …` | One command over the others, for people and agents (`--json` on the read commands): `setup` checks and prepares this computer (Linux, macOS, Windows); list skills and voices, start with a skill (from a topic, a script, a recording, the user's own pictures and clips), find pictures and record a verdict on each pick, show the plan and write the user's edits on it back, make the film and measure its words on screen, the same film in another shape, see where a project stands and what is next, open the editor or the gallery; `skill show / check / pack / install / from-work` for the second output |
+| `vf.py setup / skills / voices / new / mine / pictures / pick / review / plan / apply-plan / make / qa / reframe / status / publish / open / studio / skill …` | One command over the others, for people and agents (`--json` on the read commands): `setup` checks and prepares this computer (Linux, macOS, Windows); list skills and voices, start with a skill (from a topic, a script, a recording, the user's own pictures and clips), find pictures and record a verdict on each pick, show the plan and write the user's edits on it back, make the film and measure its words on screen, the same film in another shape, see where a project stands and what is next, open the editor or the gallery; `skill show / check / pack / install / from-work` for the second output |
 | `skills.py list / show / check / pack / install / from-work` | Skills: list built-in and yours, check a folder, pack one .zip to share, install a package (refuses anything but text, data, pictures and films), turn a finished explainer into a skill |
 | `init_project.py` | New project: layout, inputs, project-local scripts and cards, run log, doctor |
 | `doctor.py` | Python, Pillow, numpy, ffmpeg, and whether each channel's key is set (never prints one) |

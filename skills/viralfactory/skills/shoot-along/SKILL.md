@@ -75,7 +75,7 @@ laid over the film, `texts`, in English, a few words each, at most 5).
 
 ## Examples
 
-Finished scripts made with this skill: follow their rhythm and layouts, not their words.
+Finished scripts made with this skill: learn their look, their layouts and how a shot is built, never their words. One marked *older* was made before the opening and pace rules of references/story.md (its first seconds and its pace are slower than they now ask): take only its look.
 
 - `examples/weekend-cooking.json` — 周末自己做饭 (23 shots)
 - `examples/prep-day.json` — 一次备好一周的菜 (23 shots)

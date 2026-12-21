@@ -23,15 +23,18 @@
  ],
  "checks": {
   "shots": [
-   15,
-   22
+   18,
+   30
   ],
   "line_chars": [
    6,
-   26
+   22
   ],
   "story": true,
-  "brief": true
+  "brief": true,
+  "hook_chars": 16,
+  "payoff_by": 8,
+  "median_shot": 3.2
  },
  "minute": {
   "minutes": [
@@ -235,7 +238,8 @@
     }
    ],
    "poster": "examples/point-nine.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/point-nine.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/point-nine.mp4",
+   "checks": false
   },
   {
    "slug": "birthday",
@@ -342,7 +346,8 @@
     }
    ],
    "poster": "examples/birthday.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/birthday.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/birthday.mp4",
+   "checks": false
   }
  ]
 }

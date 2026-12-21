@@ -12,6 +12,8 @@
 // awaited first (fonts, pictures). DATA.json is given to the page as window.__DATA__
 // before its scripts run. Each frame is a screenshot piped into ffmpeg (H.264, yuv420p).
 // --still renders one frame at time T to a JPG instead (for looking).
+// DATA.json "lead" (seconds): the video starts that far into the page's time, so its first frame is already
+// settled (a film's first shot: frame 0 is the cover a feed shows, not a fade-in).
 //
 // Chrome: $VF_CHROME, else the first of the usual places that exists.
 'use strict';
@@ -254,10 +256,11 @@ async function batch(browser, list, W, H) {
   { stdio: ['pipe', 'inherit', 'inherit'] });
   const done = new Promise((res, rej) => ff.on('close', (c) => (c === 0 ? res() : rej(new Error('ffmpeg exit ' + c)))));
   const t0 = Date.now();
+  const lead = data && +data.lead > 0 ? +data.lead : 0;
   // the text is measured (--qa) as the shot settles, on its last frame, after that frame is saved
   const qaAt = o.qa ? new Set([n - 1]) : new Set(), moments = [];
   for (let i = 0; i < n; i++) {
-    await p.evaluate((t) => window.renderAt(t), i / fps);
+    await p.evaluate((t) => window.renderAt(t), i / fps + lead);
     const buf = await shot();
     if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
     if (qaAt.has(i)) moments.push({ t: +(i / fps).toFixed(3), ...(await p.evaluate(qaMeasure)) });

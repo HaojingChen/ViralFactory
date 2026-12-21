@@ -4,7 +4,7 @@
  "version": "1.0.0",
  "type": "explainer",
  "tagline": "一个“假如”的设定，推成一场天马行空的冒险：有对手、有倒计时、有反转",
- "summary": "把一个“假如……每天……”的设定推成一个故事：一条规则加一个倒计时，一个对手每次登场都更慌，从你的房间一路升级到城市、全人类和太空，中间撞墙，再被规则本身带出的反转翻盘。角落里的计数器一直在跳，扁平卡通场景（代码画的房间、商店、城市、太空，简笔小人、图标、价签）讲每一步。没有配音，字幕讲故事，配欢快的放克音乐。适合脑洞推演、反转故事、科技与生活的连锁反应。",
+ "summary": "把一个“假如”的设定推成一个故事：一条规则，加上让它要命的东西（对手、倒计时、连锁反应、一个两难的选择），一路升级到天马行空的尺度，中间撞墙，再被规则本身带出的反转翻盘。开头一秒就抛出赌注，角落里的计数器一直在跳，扁平卡通场景（代码画的房间、商店、城市、太空，简笔小人、图标、价签）讲每一步。没有配音，字幕讲故事，配欢快的放克音乐。适合脑洞推演、反转故事、科技与生活的连锁反应。",
  "tags": [
   "脑洞",
   "科学科普",
@@ -32,7 +32,10 @@
    22
   ],
   "story": true,
-  "brief": true
+  "brief": true,
+  "hook_chars": 16,
+  "payoff_by": 10,
+  "median_shot": 3.0
  },
  "minute": {
   "minutes": [
@@ -443,7 +446,8 @@
     }
    ],
    "poster": "examples/shrink.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/shrink.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/shrink.mp4",
+   "checks": false
   },
   {
    "slug": "sleep",

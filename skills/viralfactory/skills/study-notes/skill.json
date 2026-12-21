@@ -24,15 +24,18 @@
  ],
  "checks": {
   "shots": [
-   7,
-   11
+   12,
+   22
   ],
   "line_chars": [
-   10,
-   36
+   6,
+   24
   ],
   "story": true,
-  "brief": true
+  "brief": true,
+  "hook_chars": 16,
+  "payoff_by": 8,
+  "median_shot": 3.6
  },
  "minute": {
   "minutes": [
@@ -120,7 +123,8 @@
     }
    ],
    "poster": "examples/forgetting-curve.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/forgetting-curve.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/forgetting-curve.mp4",
+   "checks": false
   },
   {
    "slug": "pomodoro",
@@ -172,7 +176,8 @@
     }
    ],
    "poster": "examples/pomodoro.jpg",
-   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/pomodoro.mp4"
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/pomodoro.mp4",
+   "checks": false
   }
  ]
 }

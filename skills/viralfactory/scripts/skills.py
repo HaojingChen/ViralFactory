@@ -217,6 +217,9 @@ def check(d: Path) -> tuple[list[str], list[str]]:
             errs.append(f"skill.json ratios: some of {', '.join(RATIOS)}")
         if not (s.get("explainer") or {}).get("style"):
             warns.append("skill.json explainer.style missing: the default look (pop) is used")
+        offered = s.get("styles")
+        if offered is not None and not (isinstance(offered, list) and all(x in STYLE_NAMES for x in offered)):
+            errs.append(f"skill.json styles: the other looks the skill offers (vf new --style S), some of {', '.join(STYLE_NAMES)}")
         look = (s.get("explainer") or {}).get("look")
         if look:
             sys.path.insert(0, str(HERE))
@@ -237,7 +240,8 @@ def check(d: Path) -> tuple[list[str], list[str]]:
         errs += [f"skill.json {p}" for p in bad]
         if chk is None and "topic" in ((s.get("input") or {}).get("accepts") or []):
             warns.append('skill.json has no checks: state the shape of a good script of this kind, e.g. "checks": '
-                         '{"shots": [8, 12], "line_chars": [10, 36], "story": true, "brief": true} (skills/README.md)')
+                         '{"shots": [14, 24], "line_chars": [6, 22], "story": true, "brief": true, "hook_chars": 16, "payoff_by": 8, '
+                         '"median_shot": 3.2} (skills/README.md)')
         elif isinstance(chk, dict) and not bad:
             for e in s.get("examples") or []:
                 p = (d / e["script"]).resolve() if e.get("script") else None
@@ -478,15 +482,18 @@ def link(s: dict, agent: str) -> Path:
 LAYOUT_NAMES = {"cover": "封面", "photo": "全屏图", "number": "数字", "quote": "金句", "list": "要点", "split": "上图下文",
                 "headline": "头条", "compare": "对比", "rank": "排行", "timeline": "时间线", "chart": "柱状图",
                 "keyword": "关键词", "grid": "拼图", "qa": "问答", "tier": "分档"}
-STYLE_NAMES = {"pop": "波普", "news": "新闻", "paper": "手账", "neon": "霓虹", "bold": "撞色", "minimal": "极简", "cinema": "电影感"}
+STYLE_NAMES = {"pop": "波普", "news": "新闻", "paper": "手账", "neon": "霓虹", "bold": "撞色", "minimal": "极简", "cinema": "电影感", "gold": "黑金", "navy": "科技蓝"}
 
 
 WRITE_ME = "<!-- vf:write-me -->"
-EXAMPLES_INTRO = "Finished scripts made with this skill: follow their rhythm and layouts, not their words."
+EXAMPLES_INTRO = ("Finished scripts made with this skill: learn their look, their layouts and how a shot is built, never "
+                  "their words. One marked *older* was made before the opening and pace rules of references/story.md "
+                  "(its first seconds and its pace are slower than they now ask): take only its look.")
 
 
 def _example_lines(exs: list) -> str:
     return "\n".join(f"- `{x['script']}` — {x.get('title', '')}" + (f" ({x['shots']} shots)" if x.get("shots") else "")
+                     + (" *older*" if x.get("checks") is False else "")
                      for x in exs if x.get("script")) or "- (none yet)"
 
 
@@ -556,16 +563,19 @@ Nothing costs money; only picture searches leave the machine, never the song. Sh
 timing table when done.""" if song else f"""1. Start: `vf new --skill {s['id']}` with `--topic "…"` (you write the script) or
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    {', '.join(ratios)}. Not installed? Pass this folder's path to `--skill` instead of the id.
-2. With `--topic`, outline the story first in `DIR/story.md` by `<viralfactory>/references/story.md`
-   (the question, what pushes back, the ladder, the turns, the ending) and pass its ten checks. Then
+2. With `--topic`, choose the angle first (`<viralfactory>/references/topics.md`; propose a few when the
+   topic is broad), then outline the story in `DIR/story.md` by `<viralfactory>/references/story.md` (the
+   hook and frame 0, the first payoff by 8 s, what pushes back, the turn, the ending) and pass its checks. Then
    write `DIR/explainer.json` by the rules below and the explainer guide
    (`<viralfactory>/types/explainer/README.md`, "Scenes"): one shot per subtitle line, its
    scene (set, people, props, tags) or layout, the counter. Facts must be right.
 3. Check it: `python3 <viralfactory>/scripts/explainer.py check DIR`, and look at a few shots:
    `python3 <viralfactory>/scripts/explainer.py still DIR s05` (a JPG in `DIR/render/`).
 4. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
-   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/` and a 创作规划 card
-   in the editor's chat. Show the user the storyboard (outside the editor, the sheets' paths) and end your
+   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/`, the first three
+   seconds (`DIR/plan/opening.jpg`) and a 创作规划 card in the editor's chat. With a script you wrote, first
+   `vf plan DIR --draft` and have a fresh viewer judge it (`<viralfactory>/references/viewer-review.md`); fix
+   what it flags, then plan. Show the user the storyboard (outside the editor, the sheets' paths) and end your
    turn: make nothing before their yes (the card's 开始制作, or yes in words, recorded with `card.py decide`).
    On 要改, change what they asked and plan again. On 按修改重出规划 (their edits on the shots), run
    `vf apply-plan DIR`, give the changed shots their briefs and pictures, and plan again.
@@ -577,8 +587,9 @@ user the film and the script shot by shot when done.""" if mute else f"""1. Star
    `--script FILE` (the user's own words, kept word for word). `--ratio` one of
    {', '.join(ratios)}; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
    `--skill` instead of the id.
-2. With `--topic`, outline the story first in `DIR/story.md` by `<viralfactory>/references/story.md`
-   (the question, what pushes back, the ladder, the turns, the ending) and pass its ten checks. Then
+2. With `--topic`, choose the angle first (`<viralfactory>/references/topics.md`; propose a few when the
+   topic is broad), then outline the story in `DIR/story.md` by `<viralfactory>/references/story.md` (the
+   hook and frame 0, the first payoff by 8 s, what pushes back, the turn, the ending) and pass its checks. Then
    write `DIR/explainer.json` by the rules below and the explainer guide
    (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
    words on screen and a picture search. Facts must be right.
@@ -587,8 +598,10 @@ user the film and the script shot by shot when done.""" if mute else f"""1. Star
    record a verdict: `vf review DIR s01=ok s03=cut:0.4,0.3 s05=alt:2 s07=search:"…"` (fits / frame it on
    its subject / another candidate / search again with these words); `vf plan` waits for every pick's verdict.
 4. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
-   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/` and a 创作规划 card
-   in the editor's chat. Show the user the storyboard (outside the editor, the sheets' paths) and end your
+   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/`, the first three
+   seconds (`DIR/plan/opening.jpg`) and a 创作规划 card in the editor's chat. With a script you wrote, first
+   `vf plan DIR --draft` and have a fresh viewer judge it (`<viralfactory>/references/viewer-review.md`); fix
+   what it flags, then plan. Show the user the storyboard (outside the editor, the sheets' paths) and end your
    turn: make nothing before their yes (the card's 开始制作, or yes in words, recorded with `card.py decide`).
    On 要改, change what they asked and plan again. On 按修改重出规划 (their edits on the shots), run
    `vf apply-plan DIR`, give the changed shots their briefs and pictures, and plan again.
@@ -794,6 +807,8 @@ def work_checks(doc: dict, parent: dict | None) -> dict:
         out["line_chars"] = [max(1, lo), max(1, lo, hi)]
     out["story"] = pc.get("story", True)
     out["brief"] = pc.get("brief", True)
+    out.update({k: pc[k] for k in ("hook_chars", "payoff_by", "median_shot")      # the parent's opening and pace,
+                if k in pc and not X.pace_problems(doc, {k: pc[k]})})                # where the work itself meets them
     return out
 
 
