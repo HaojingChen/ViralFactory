@@ -208,12 +208,12 @@ Windows 上把 `python3` 换成 `py`，或者在 WSL2 里运行。缺什么，`s
 <details>
 <summary><b>图片从哪里来？</b></summary>
 <br>
-先用你自己的。不够再从 Wikimedia Commons 搜（NASA 的公有领域档案也在里面，不需要 key），或者用免费 key 接入 Pexels。每张图都记下出处和许可，需要署名的会写在片子里和发布说明里。
+先用你自己的。不够再从 Wikimedia Commons 搜（NASA 的公有领域档案也在里面，不需要 key），或者用免费 key 接入 Pexels。每张图都记下出处和许可：每条片子旁边会生成一份 `cite.md`，按镜头列出所有出处；画面上不放署名，需要署名的写进发布说明。
 </details>
 
 ## 出处和协议
 
-示例片中的图片和视频片段来自 Wikimedia Commons 和 NASA，按各自的许可使用；配乐来自 Kevin MacLeod（incompetech.com，CC BY），音效为 CC0；歌词MV的示例片用的是 zonble 的[《每顆星球都在加速離去》](https://archive.org/details/every_planet_Is_leaving)（CC BY 3.0）和 Josh Woodward 的 [Afterglow](https://www.joshwoodward.com/song/Afterglow)（CC BY 4.0），歌词是歌曲本身的歌词；照着拍的示例片用 Wikimedia Commons 上的手机实拍片段（Wiki Loves Africa，大多为 CC BY-SA 4.0）代替用户自己拍的素材，因此这两条片子也按 CC BY-SA 4.0 发布；假如推演的场景用了 [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) 图标（Microsoft，MIT 许可）。所有出处都列在[项目主页](https://haojingchen.github.io/ViralFactory/)和每条片子里。项目主页的标题字体取自[得意黑 Smiley Sans](https://github.com/atelier-anchor/smiley-sans)（SIL OFL 1.1）的子集；片子里用到的字体和许可见 [types/explainer/fonts](../../skills/viralfactory/types/explainer/fonts)。
+示例片中的图片和视频片段来自 Wikimedia Commons 和 NASA，按各自的许可使用；配乐来自 Kevin MacLeod（incompetech.com，CC BY），音效为 CC0；歌词MV的示例片用的是 zonble 的[《每顆星球都在加速離去》](https://archive.org/details/every_planet_Is_leaving)（CC BY 3.0）和 Josh Woodward 的 [Afterglow](https://www.joshwoodward.com/song/Afterglow)（CC BY 4.0），歌词是歌曲本身的歌词；照着拍的示例片用 Wikimedia Commons 上的手机实拍片段（Wiki Loves Africa，大多为 CC BY-SA 4.0）代替用户自己拍的素材，因此这两条片子也按 CC BY-SA 4.0 发布；假如推演的场景用了 [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) 图标（Microsoft，MIT 许可）。所有出处都列在[项目主页](https://haojingchen.github.io/ViralFactory/)，并按片子逐条列在 [cite.md](../../cite.md) 里。项目主页的标题字体取自[得意黑 Smiley Sans](https://github.com/atelier-anchor/smiley-sans)（SIL OFL 1.1）的子集；片子里用到的字体和许可见 [types/explainer/fonts](../../skills/viralfactory/types/explainer/fonts)。
 
 请只对你拥有或已获授权的视频换角。ViralFactory 不去除水印、台标或平台标识：原片里有的，成片里也会有。
 

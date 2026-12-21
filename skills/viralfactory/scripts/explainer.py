@@ -1376,6 +1376,8 @@ def shot_data(root: Path, doc: dict, s: dict, dur: float, heard: dict | None = N
         if s.get("video_speed") is not None:   # a set speed (shoot.py fit); without it the clip plays as before
             shot["video"]["speed"] = float(s["video_speed"])
         shot.setdefault("motion", "none")      # the footage moves by itself
+    if doc.get("credits") != "screen":     # credits go in cite.md, not on the picture, unless the film asks for them
+        shot.pop("credit", None)
     for it in shot.get("items") or []:
         if it.get("image"):
             it["image"] = str((root / it["image"]).resolve())
@@ -4162,6 +4164,38 @@ def credits(doc: dict) -> list[str]:
     if m.get("src") and m.get("credit") and needs_credit({"license": (m.get("source") or {}).get("license") or "cc by"}):
         out.append(f"{'歌曲' if song_of(doc) else '音乐'}：{m['credit']}")
     return list(dict.fromkeys(out))
+
+
+def write_cite(root: Path, doc: dict) -> Path:
+    """cite.md beside the film: every picture, clip and piece of music it uses, with its author, licence and page,
+    shot by shot (the credits stay off the picture unless explainer.json says "credits": "screen")."""
+    def row(o: dict) -> str | None:
+        src = o.get("source") or {}
+        if not (o.get("image") or o.get("video")) or not src or str(src.get("license", "")).lower().startswith(OWN):
+            return None
+        who = str(src.get("credit") or o.get("credit") or "").strip() or "（未注明作者）"
+        lic = str(src.get("license") or "").strip()
+        page = str(src.get("page") or "").strip()
+        need = "" if needs_credit(src) else "（无需署名）"
+        return f"- {who}" + (f"，{lic}" if lic and lic not in who else "") + need + (f"：<{page}>" if page else "")
+    out = [f"# 素材出处：{doc.get('title') or root.name}", "",
+           "片中用到的图片、视频片段和配乐，按镜头列出。发布时可以把需要署名的几条贴进简介。", ""]
+    for s in doc.get("shots") or []:
+        rows = [r for r in (row(o) for o in [s] + list(s.get("items") or [])) if r]
+        if not rows and s.get("credit") and not any(o.get("source") for o in [s] + list(s.get("items") or [])):
+            rows = [f"- {s['credit']}"]
+        if rows:
+            line = re.sub(r"\s+", " ", str(s.get("line") or s.get("title") or "")).strip()
+            out += [f"**{s['id']}** {line[:30]}", *dict.fromkeys(rows), ""]
+    m = music_of(doc)
+    if m.get("src") and (m.get("credit") or m.get("source")):
+        page = str((m.get("source") or {}).get("page") or "").strip()
+        out += [f"**{'歌曲' if song_of(doc) else '配乐'}**", f"- {m.get('credit') or m['src']}" + (f"：<{page}>" if page else ""), ""]
+    if len(out) == 4:
+        out.append("这条片子没有用到需要列出的外部素材。")
+    f = root / "cite.md"
+    f.write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
+    return f
 
 
 def needs_credit(source: dict | None) -> bool:

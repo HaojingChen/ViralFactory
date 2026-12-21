@@ -106,7 +106,7 @@ Pictures and clips:
 
 - Real hardware, die shots and places from Wikimedia Commons (`vf pictures`; Fritzchens
   Fritz's die shots are CC0), or NASA. CC BY and CC BY-SA need a `credit` ("Author /
-  Wikimedia Commons / CC BY 3.0", shown small at the bottom right); CC0 and public domain need
+  Wikimedia Commons / CC BY 3.0", listed in cite.md beside the film); CC0 and public domain need
   none but keep `source.page`.
 - The credit is small grey text: over a bright or busy bottom edge it cannot be read. Darken
   that picture's lowest sixth with a soft black gradient (as gpu s08 does for its sunlit

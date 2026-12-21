@@ -20,14 +20,14 @@
 
   project.py export PROJECT_DIR [-o OUT.mp4]
         Render project.json to an MP4 at the project's full size (ffmpeg only): H.264 in
-        TV range, tagged BT.709, as phones and platforms expect. A small 「ViralFactory」 on a
-        see-through dark plate goes in the top-right corner and the file's comment says it
-        is AI-generated. A subtitle over a light or busy picture gets a see-through rounded
+        TV range, tagged BT.709, as phones and platforms expect. The file's comment says it is
+        AI-generated; the picture carries no mark unless asked ("ai_mark": true puts a small
+        「ViralFactory」 on a see-through plate in the top-right corner). A subtitle over a light or busy picture gets a see-through rounded
         plate behind it (the picture under it is looked at first; calm dark ones stay bare).
         The sound is measured and brought to -14 LUFS (two-pass loudnorm) unless it is
         within 1.5 LU already and its peaks are at or under -1 dBTP.
         project.json "export" (explainer.json "export" is copied there):
-          {"ai_mark": false}      the mark off the picture (the comment stays)
+          {"ai_mark": true}       the small mark in the top-right corner (off by default)
           {"loudness": -16}       another level; false: the sound as mixed
           {"subtitles": {"box": "auto"}}   the plate behind subtitles: "auto" (default) where
                                   the picture needs it, true behind every one, false never
@@ -74,7 +74,7 @@ DEFAULT_FONT = "Noto Sans CJK SC"
 VIDEO_EXT = {".mp4", ".mov", ".m4v", ".webm", ".mkv"}
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp"}
 AUDIO_EXT = {".wav", ".mp3", ".m4a", ".aac", ".flac", ".ogg"}
-AI_MARK = "ViralFactory"     # drawn small in the top-right corner of every export (project.json "export": {"ai_mark": false})
+AI_MARK = "ViralFactory"     # drawn small in the top-right corner only when asked (project.json "export": {"ai_mark": true})
 AI_MARK_SIZE = 0.018        # its height, a share of the frame's short side (the plate stays inside the corner layout.html keeps clear)
 AI_MARK_PLATE = 0.42        # the opacity of the dark plate behind it, so it reads on white and cream pages too
 AIGC_COMMENT = "AIGC: AI生成内容 (ViralFactory)"   # the export's metadata, always
@@ -960,7 +960,7 @@ def export(root: Path, out: Path, progress=None, doc: dict | None = None) -> Pat
                       f"boxborderw={round(size * 0.35)}"]
         chains.append(f"[{last}]drawtext=" + ":".join(parts) + f"[t{t_idx}]")
         last = f"t{t_idx}"
-    if ex.get("ai_mark", True) is not False:
+    if ex.get("ai_mark") is True:
         mark, mx, my = ai_mark(W, H, fps)
         chains.append(f"{mark}[mark]")
         chains.append(f"[{last}][mark]overlay=x={mx}:y={my}[marked]")

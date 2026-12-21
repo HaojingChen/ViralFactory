@@ -470,6 +470,11 @@ def main() -> None:
         rc = run("explainer.py", "build", str(root), "--jobs", args.jobs, *(["--only", args.only] if args.only else []))
         if rc == 0 and not args.no_export:
             rc = run("project.py", "export", str(root), "-o", str(root / "final.mp4"))
+        if rc == 0 and (root / "explainer.json").is_file():
+            try:
+                X.write_cite(root, X.load(root))
+            except (OSError, ValueError, KeyError) as e:
+                print(f"note: cite.md not written: {e}", file=sys.stderr)
         if rc == 0 and (root / "render" / X.QA_FILE).is_file():
             try:     # the words on screen, as the render measured them: what to fix before handing over
                 print(X.qa_summary(json.loads((root / "render" / X.QA_FILE).read_text(encoding="utf-8"))).replace("DIR", str(root)))

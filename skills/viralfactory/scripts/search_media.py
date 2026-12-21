@@ -71,11 +71,20 @@ def pexels_key() -> str:
     return key
 
 
-def get_json(url: str, headers: dict) -> dict:
+def get_json(url: str, headers: dict, tries: int = 5) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": UA, **headers})
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.loads(r.read().decode("utf-8"))
+        for k in range(tries):
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            # Wikimedia answers a busy search with HTTP 200 and an error body: wait and ask again
+            # rather than read it as "no results"
+            err = data.get("error") if isinstance(data, dict) else None
+            if not (isinstance(err, dict) and "too-busy" in str(err.get("code", ""))):
+                return data
+            if k == tries - 1:
+                raise SearchError("the provider's search is too busy; try again in a minute")
+            time.sleep(3 * 2 ** k)
     except urllib.error.HTTPError as e:
         body = e.read()[:300].decode("utf-8", "replace")
         if e.code in (401, 403):

@@ -98,7 +98,7 @@ Rules:
   upward as it drifts; otherwise a thin strip of it shows under its shade.
 - Licences: only CC0, public domain, CC BY and CC BY-SA. Every picture and clip keeps its
   `source` (page, license, credit); CC BY and CC BY-SA ones also go in the shot's `credit`
-  ("author / Wikimedia Commons / licence"), shown small at the bottom right. Never a generated
+  ("author / Wikimedia Commons / licence"), listed in cite.md beside the film. Never a generated
   picture of a real animal or object presented as a photo.
 - Drawn layouts (`chart`, `steps`) bring up each item as the voice names it: name the items in
   the line, in order, the first one early, or give each an `"at"` (seconds into the shot). An

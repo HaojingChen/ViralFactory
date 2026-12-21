@@ -15,6 +15,7 @@ DIR/publish/ then holds:
   subtitles.srt           the subtitles, timed as the export drew them (project.json, laid out as export lays it)
   no-music.mp4            the same picture with the voice (and sound effects) but no music, for a platform's own
                           music; a film without a voice gets no-audio.mp4 (the picture alone) instead
+  cite.md                 where every picture, clip and piece of music came from, shot by shot (also DIR/cite.md)
   README.txt              what each file is (Chinese), and the reminder to declare AI-generated content
 
 publish.json:
@@ -834,7 +835,9 @@ def write_readme(film: dict, out: Path, notes: dict) -> None:
     elif notes.get("audio") == "no-audio":
         rows.append("no-audio.mp4          同样的画面，没有声音（这条片子没有旁白，只有音乐）：想用平台热门音乐时发这个，在平台里加 BGM")
     rows += ["", "发布时注意：按平台规定，AI 生成的内容要声明。发布页里勾选「AI 生成内容」/「作者声明：内容由 AI 生成」。",
-             "画面右上角的 ViralFactory 小字和文件里的 AIGC 标记请保留。"]
+             "文件里的 AIGC 标记请保留。"]
+    if notes.get("cite"):
+        rows.append("cite.md               片中每张图片、每段视频和配乐的出处（作者、协议、原页面），按镜头列出")
     if credits(film):
         rows.append("用到的图片和音乐要署名（CC 协议）：署名在 post.md 末尾，贴进简介或置顶评论。")
     (out / "README.txt").write_text("\n".join(rows) + "\n", encoding="utf-8")
@@ -918,6 +921,9 @@ def main() -> None:
         if "post" in only:
             write_post(film, pj, out)
             print(f"post: {out / 'post.md'} (and post.txt)")
+        if X is not None and film.get("exp"):
+            notes["cite"] = X.write_cite(film["root"], film["exp"])
+            shutil.copyfile(notes["cite"], out / "cite.md")
         write_readme(film, out, notes)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

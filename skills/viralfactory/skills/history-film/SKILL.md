@@ -115,7 +115,7 @@ Pictures:
 - Public-domain paintings, portraits, calligraphy, rubbings, seals, maps and old photographs
   from Wikimedia Commons. Search a work by its Chinese title (瑞鹤图, 千里江山图, 瘦金体) and a person
   by name; things in English (bronze ding, Forbidden City). `vf pick` fills in the credit of
-  CC BY / CC BY-SA pictures (it shows small at the bottom right; public domain and CC0 need
+  CC BY / CC BY-SA pictures (listed in cite.md beside the film; public domain and CC0 need
   none); one picture to one shot unless the next shot looks closer at it.
 - Take the largest file there is: the window is 1080 px wide and about 1030 px tall, and a
   picture blown up more than about 1.3× looks soft in it. `zoom` on a detail (`focus` on it) only

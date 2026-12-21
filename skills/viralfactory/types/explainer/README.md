@@ -369,10 +369,9 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
   into a shot, as a filmed template's title and sign-off (`vf shoot fit` writes them). Each: `id`, `text`, `from`/`to`
   (the first and last shot it stays over) or `start`/`end` (seconds), `style`: `size` (share of the short side),
   `x`, `y`, `color`, `stroke`, `strokeWidth` (× the usual edge), `shadow`, `bold`, `font`, `box`, `boxColor`, `boxOpacity`.
-- `export` (top level, optional; copied into project.json): every export carries a small 「ViralFactory」 on a
-  see-through dark plate in the top-right corner (it reads on white and cream pages too) and an AIGC note in
-  the file's comment, as platforms ask of AI-made videos (`"ai_mark": false` takes the mark off the picture,
-  the note stays). The picture is H.264 in TV range, tagged BT.709, as phones and platforms
+- `export` (top level, optional; copied into project.json): every export carries an AIGC note in the file's
+  comment, as platforms ask of AI-made videos; the picture itself is clean (`"ai_mark": true` adds a small
+  「ViralFactory」 on a see-through plate in the top-right corner). The picture is H.264 in TV range, tagged BT.709, as phones and platforms
   expect. The finished mix is brought to -14 LUFS unless it is within 0.5 LU already with its peaks at or
   under -1 dBTP (`"loudness": -16` another level, `false` the sound as mixed). A subtitle over a light or
   busy picture gets a see-through rounded plate behind it (all of a shot's subtitles alike; calm dark
@@ -401,7 +400,9 @@ layout's picture goes behind its words, a `route`'s is its map), then:
    about, anything that misleads.
 3. `explainer.py pick PROJECT s01=2 s03.1=4 …` copies the picks to `media/`, sets `image`
    and `source`, and rebuilds each shot's `credit` line from the licenses that ask for one
-   (CC BY, CC BY-SA…; public domain and CC0 need none; it shows small at the bottom right, over a
+   (CC BY, CC BY-SA…; public domain and CC0 need none). The credits stay off the picture: `vf make` writes
+   them all, shot by shot with each page, to `cite.md` beside the film, and `vf publish` puts it in the
+   package (`"credits": "screen"` at the top of explainer.json draws the line small at the bottom right, over a
    look's bars). Set `focus` if the subject is off-centre. A pick that does not exist changes nothing
    and says which ones do.
 4. **Review every pick in its shot** (`explainer.py still PROJECT s03`, at full size: the subject, the crop,

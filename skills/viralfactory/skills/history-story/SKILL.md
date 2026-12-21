@@ -112,7 +112,7 @@ Pictures and clips:
   scene, if any, is marked "AI 示意".
 - Licences: CC0 and public-domain pictures need no credit but keep their `source`; CC BY and
   CC BY-SA pictures, clips, maps and music need their credit in `source.credit` and in the
-  shot's `credit` (`vf pick` writes both; it shows small at the bottom right). Say when you
+  shot's `credit` (`vf pick` writes both; listed in cite.md beside the film). Say when you
   changed a picture ("（改色裁切）"). Never anything without a free licence.
 
 **In English** (`vf new --skill history-story --language English …`): the voice, the subtitle
