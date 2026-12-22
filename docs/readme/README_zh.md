@@ -8,13 +8,13 @@
 <p>
   <a href="https://haojingchen.github.io/ViralFactory/"><b>看示例片</b></a>
   &nbsp;&bull;&nbsp;
-  <a href="https://haojingchen.github.io/ViralFactory/#trending"><b>本周爆款</b></a>
-  &nbsp;&bull;&nbsp;
   <a href="#快速开始"><b>快速开始</b></a>
   &nbsp;&bull;&nbsp;
   <a href="#技能"><b>技能</b></a>
   &nbsp;&bull;&nbsp;
   <a href="#做自己的技能"><b>做技能</b></a>
+  &nbsp;&bull;&nbsp;
+  <a href="https://haojingchen.github.io/ViralFactory/#trending"><b>本周爆款</b></a>
   &nbsp;&bull;&nbsp;
   <a href="../../README.md"><b>English</b></a>
 </p>

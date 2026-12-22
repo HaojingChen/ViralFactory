@@ -8,13 +8,13 @@ Saw a video you like? Turn its form into a skill and share it.
 <p>
   <a href="https://haojingchen.github.io/ViralFactory/"><b>Watch the films</b></a>
   &nbsp;&bull;&nbsp;
-  <a href="https://haojingchen.github.io/ViralFactory/#trending"><b>This week’s hits</b></a>
-  &nbsp;&bull;&nbsp;
   <a href="#quick-start"><b>Quick start</b></a>
   &nbsp;&bull;&nbsp;
   <a href="#skills"><b>Skills</b></a>
   &nbsp;&bull;&nbsp;
   <a href="#make-your-own-skill"><b>Make a skill</b></a>
+  &nbsp;&bull;&nbsp;
+  <a href="https://haojingchen.github.io/ViralFactory/#trending"><b>This week’s hits</b></a>
   &nbsp;&bull;&nbsp;
   <a href="docs/readme/README_zh.md"><b>简体中文</b></a>
 </p>

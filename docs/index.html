@@ -23,10 +23,10 @@
   <div class="nav-in">
     <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="26" height="26"><span>ViralFactory</span></a>
     <nav aria-label="Sections">
-      <a href="#trending"><span lang="en">Trending</span><span lang="zh">本周爆款</span></a>
       <a href="#skills"><span lang="en">Skills</span><span lang="zh">技能</span></a>
       <a href="#inputs"><span lang="en">How it works</span><span lang="zh">怎么用</span></a>
       <a href="#make"><span lang="en">Make a skill</span><span lang="zh">做技能</span></a>
+      <a href="#trending"><span lang="en">Trending</span><span lang="zh">本周爆款</span></a>
       <a href="#start"><span lang="en">Get started</span><span lang="zh">开始使用</span></a>
     </nav>
     <div class="nav-end">
@@ -75,47 +75,6 @@
     <span lang="zh">配合 Codex 或 Claude Code，在 Linux、macOS 和 Windows 上运行。讲解类视频不需要显卡，也不用任何付费服务，配音、配乐和音效都自带。MIT 协议开源。</span>
   </p></div>
 </section>
-
-<!-- ============================================================ this week's hits -->
-<section class="trend" id="trending">
-  <div class="wrap head">
-    <h2><span lang="en">This week’s hits. Make one like it.</span><span lang="zh">本周爆款，做一条同款。</span></h2>
-    <p><span lang="en">Pick a video that took off this week and tell us your topic. You get a request to paste to your agent: it studies how the video works and makes yours, with your own words and pictures.</span><span lang="zh">挑一条这周火起来的视频，填上你的主题，就会得到一段话，粘贴给你的 Agent：它会拆解这条视频为什么好看，再用你自己的内容和画面做一条。</span></p>
-  </div>
-
-  <form class="wrap paste" id="paste" novalidate>
-    <label for="link"><span lang="en">Have a video link already? Paste it here.</span><span lang="zh">已经有视频链接了？贴在这里。</span></label>
-    <div class="paste-row">
-      <input type="url" id="link" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://">
-      <button class="btn" type="submit"><span lang="en">Make one like it</span><span lang="zh">做同款</span></button>
-    </div>
-    <p class="paste-bad" id="linkBad" role="alert" hidden><span lang="en">That does not look like a video link. Copy it from the video’s own page.</span><span lang="zh">这不像是视频链接，请从视频页面重新复制。</span></p>
-  </form>
-
-  <div class="wrap">
-    <div class="plats" role="tablist" aria-label="Platform">
-      <button type="button" class="plat" role="tab" id="t-youtube" data-plat="youtube" aria-controls="hits" aria-selected="false">YouTube</button>
-      <button type="button" class="plat" role="tab" id="t-bilibili" data-plat="bilibili" aria-controls="hits" aria-selected="false"><span lang="en">Bilibili</span><span lang="zh">B 站</span></button>
-    </div>
-    <div id="hits" role="tabpanel" aria-live="polite"></div>
-  </div>
-</section>
-
-<dialog class="same" id="same" aria-labelledby="sameTitle">
-  <form method="dialog" class="same-in">
-    <h3 id="sameTitle"><span lang="en">Make one like it</span><span lang="zh">做同款</span></h3>
-    <p class="same-ref" id="sameRef"></p>
-    <label for="topic"><span lang="en">What is yours about?</span><span lang="zh">你的视频讲什么？</span></label>
-    <input type="text" id="topic" autocomplete="off" maxlength="120" data-ph-en="My cat’s first snow" data-ph-zh="我家猫第一次见到雪">
-    <label for="ask"><span lang="en">Paste this to your agent</span><span lang="zh">把这段话粘贴给你的 Agent</span></label>
-    <textarea id="ask" rows="9" readonly></textarea>
-    <p class="same-note"><span lang="en">Needs ViralFactory installed.</span><span lang="zh">需要先装好 ViralFactory。</span> <a href="#start" id="sameStart"><span lang="en">Get started</span><span lang="zh">开始使用</span></a></p>
-    <div class="same-end">
-      <button class="btn quiet" type="submit"><span lang="en">Close</span><span lang="zh">关闭</span></button>
-      <button class="btn" type="button" id="askCopy"><span class="idle"><span lang="en">Copy</span><span lang="zh">复制</span></span><span class="done"><span lang="en">Copied</span><span lang="zh">已复制</span></span></button>
-    </div>
-  </form>
-</dialog>
 
 <!-- ============================================================ the skills -->
 <!--SHELF-->
@@ -431,6 +390,47 @@ python3 scripts/vf.py skill install my-style.zip</code></pre>
   </ol>
   <div class="wrap"><p class="note"><span lang="en">A skill learns the form, not the content: no words, pictures, brands or people are copied from the original.</span><span lang="zh">技能只学形式，不搬原片的文字、图片、品牌和人。</span></p></div>
 </section>
+
+<!-- ============================================================ this week's hits -->
+<section class="trend" id="trending">
+  <div class="wrap head">
+    <h2><span lang="en">This week’s hits. Make one like it.</span><span lang="zh">本周爆款，做一条同款。</span></h2>
+    <p><span lang="en">Pick a video that took off this week and tell us your topic. You get a request to paste to your agent: it studies how the video works and makes yours, with your own words and pictures.</span><span lang="zh">挑一条这周火起来的视频，填上你的主题，就会得到一段话，粘贴给你的 Agent：它会拆解这条视频为什么好看，再用你自己的内容和画面做一条。</span></p>
+  </div>
+
+  <form class="wrap paste" id="paste" novalidate>
+    <label for="link"><span lang="en">Have a video link already? Paste it here.</span><span lang="zh">已经有视频链接了？贴在这里。</span></label>
+    <div class="paste-row">
+      <input type="url" id="link" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://">
+      <button class="btn" type="submit"><span lang="en">Make one like it</span><span lang="zh">做同款</span></button>
+    </div>
+    <p class="paste-bad" id="linkBad" role="alert" hidden><span lang="en">That does not look like a video link. Copy it from the video’s own page.</span><span lang="zh">这不像是视频链接，请从视频页面重新复制。</span></p>
+  </form>
+
+  <div class="wrap">
+    <div class="plats" role="tablist" aria-label="Platform">
+      <button type="button" class="plat" role="tab" id="t-youtube" data-plat="youtube" aria-controls="hits" aria-selected="false">YouTube</button>
+      <button type="button" class="plat" role="tab" id="t-bilibili" data-plat="bilibili" aria-controls="hits" aria-selected="false"><span lang="en">Bilibili</span><span lang="zh">B 站</span></button>
+    </div>
+    <div id="hits" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<dialog class="same" id="same" aria-labelledby="sameTitle">
+  <form method="dialog" class="same-in">
+    <h3 id="sameTitle"><span lang="en">Make one like it</span><span lang="zh">做同款</span></h3>
+    <p class="same-ref" id="sameRef"></p>
+    <label for="topic"><span lang="en">What is yours about?</span><span lang="zh">你的视频讲什么？</span></label>
+    <input type="text" id="topic" autocomplete="off" maxlength="120" data-ph-en="My cat’s first snow" data-ph-zh="我家猫第一次见到雪">
+    <label for="ask"><span lang="en">Paste this to your agent</span><span lang="zh">把这段话粘贴给你的 Agent</span></label>
+    <textarea id="ask" rows="9" readonly></textarea>
+    <p class="same-note"><span lang="en">Needs ViralFactory installed.</span><span lang="zh">需要先装好 ViralFactory。</span> <a href="#start" id="sameStart"><span lang="en">Get started</span><span lang="zh">开始使用</span></a></p>
+    <div class="same-end">
+      <button class="btn quiet" type="submit"><span lang="en">Close</span><span lang="zh">关闭</span></button>
+      <button class="btn" type="button" id="askCopy"><span class="idle"><span lang="en">Copy</span><span lang="zh">复制</span></span><span class="done"><span lang="en">Copied</span><span lang="zh">已复制</span></span></button>
+    </div>
+  </form>
+</dialog>
 
 <!-- ============================================================ get started -->
 <section class="start" id="start">
