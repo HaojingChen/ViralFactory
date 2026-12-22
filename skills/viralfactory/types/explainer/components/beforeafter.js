@@ -44,7 +44,7 @@ MG.register({
     rect(side,0,top,w,height,i ? mix(a,15) : mix(fg,8));
     if (image) {
       sv('image',{href:image,x:0,y:top,width:w,height,preserveAspectRatio:'xMidYMid slice'},side);
-      rect(side,0,top,w,height,bg,0,{opacity:.65});
+      rect(side,0,top,w,height,bg,0,{opacity:.5});
     }
     const content = group(side), tag = group(content);
     const span = mid-(wide ? 170 : 105);

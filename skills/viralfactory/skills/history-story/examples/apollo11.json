@@ -74,19 +74,34 @@
   },
   {
    "id": "s03",
-   "layout": "number",
-   "kicker": "土星五号火箭的高度",
-   "number": "110多米",
-   "label": "加满燃料重近 **3000** 吨",
+   "layout": "statgrid",
+   "title": "土星五号有多大",
+   "items": [
+    {
+     "label": "高度约",
+     "value": 110,
+     "unit": "米"
+    },
+    {
+     "label": "满载约重",
+     "value": 3000,
+     "unit": "吨"
+    },
+    {
+     "label": "火箭级数",
+     "value": 3,
+     "unit": "级"
+    }
+   ],
    "line": "土星五号火箭高一百一十多米，加满燃料重近三千吨。",
-   "show": {
-    "一百一十多米": "110多米"
-   },
    "image": "media/mine/03-03-rollout.jpg",
    "source": {
     "license": "own",
     "credit": "",
     "file": "03-rollout.jpg"
+   },
+   "show": {
+    "一百一十多米": "110多米"
    }
   },
   {
@@ -111,12 +126,35 @@
   },
   {
    "id": "s05",
-   "layout": "photo",
-   "kicker": "左起：阿姆斯特朗、柯林斯、奥尔德林",
-   "title": "三名**宇航员**",
-   "focus": [
-    0.5,
-    0.32
+   "layout": "splitscreen",
+   "items": [
+    {
+     "label": "阿姆斯特朗",
+     "image": "media/crew-1.jpg",
+     "source": {
+      "license": "own",
+      "credit": "",
+      "file": "04-crew.jpg"
+     }
+    },
+    {
+     "label": "奥尔德林",
+     "image": "media/crew-2.jpg",
+     "source": {
+      "license": "own",
+      "credit": "",
+      "file": "04-crew.jpg"
+     }
+    },
+    {
+     "label": "柯林斯",
+     "image": "media/crew-3.jpg",
+     "source": {
+      "license": "own",
+      "credit": "",
+      "file": "04-crew.jpg"
+     }
+    }
    ],
    "line": "船上是阿姆斯特朗、奥尔德林，和留守轨道的柯林斯。",
    "image": "media/mine/04-04-crew.jpg",
@@ -124,7 +162,11 @@
     "license": "own",
     "credit": "",
     "file": "04-crew.jpg"
-   }
+   },
+   "focus": [
+    0.5,
+    0.32
+   ]
   },
   {
    "id": "s06",

@@ -114,12 +114,12 @@
     {
      "t": 13.93,
      "text": "而全世界能造它的，只有荷兰阿斯麦一家。",
-     "layout": "keyword"
+     "layout": "waffle"
     },
     {
      "t": 17.0,
      "text": "第二笔是工厂：一座先进晶圆厂，动辄200亿美元。",
-     "layout": "photo"
+     "layout": "counter"
     },
     {
      "t": 20.73,
@@ -129,12 +129,12 @@
     {
      "t": 26.53,
      "text": "同样一片晶圆，从2011年到今天，价格涨到了10倍。",
-     "layout": "table"
+     "layout": "beforeafter"
     },
     {
      "t": 31.43,
      "text": "1965年，戈登·摩尔预言：芯片上的元件，大约每年翻一番。",
-     "layout": "quote"
+     "layout": "namecard"
     },
     {
      "t": 35.9,
@@ -154,7 +154,7 @@
     {
      "t": 48.4,
      "text": "任何一环断了，最先进的芯片就造不出来。",
-     "layout": "photo"
+     "layout": "cycle"
     },
     {
      "t": 51.23,
@@ -187,7 +187,7 @@
     {
      "t": 5.37,
      "text": "又过六天，董事会全票请他回来。",
-     "layout": "keyword"
+     "layout": "countdown"
     },
     {
      "t": 7.87,
@@ -227,7 +227,7 @@
     {
      "t": 27.3,
      "text": "开头那句出自这份笔录，还有122次“不知道”。",
-     "layout": "keyword"
+     "layout": "statgrid"
     },
     {
      "t": 30.7,

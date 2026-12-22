@@ -162,20 +162,22 @@
   },
   {
    "id": "s08",
-   "layout": "cover",
-   "title": "一个太阳\n能装下**130万**个地球",
+   "layout": "counter",
+   "title": "一个太阳能装下",
+   "value": 1300000,
+   "unit": "个地球",
+   "label": "太阳系第一大天体",
    "line": "但一个太阳，就能装下一百三十万个地球！",
-   "pause_after": 0.8,
-   "search": "SDO year 6 time-lapse sun 171 angstrom",
    "image": "media/s08-sun.jpg",
+   "video": "media/s08-sun.mp4",
    "source": {
     "page": "https://images.nasa.gov/details/GSFC_20160212_SDO_m12144_Year6",
     "license": "Public domain",
     "credit": "NASA's Goddard Space Flight Center / SDO (Scott Wiessinger, Tom Bridgman) / images.nasa.gov / Public domain"
    },
-   "kicker": "彩蛋",
    "transition": "zoom",
-   "video": "media/s08-sun.mp4"
+   "pause_after": 0.8,
+   "search": "SDO year 6 time-lapse sun 171 angstrom"
   }
  ],
  "sfx": {

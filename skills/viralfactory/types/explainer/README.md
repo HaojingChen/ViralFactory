@@ -409,7 +409,8 @@ See also [motion graphics components](#motion-graphics-components) for additiona
 Pick a shot from the [component catalog](components/CATALOG.md). Use its name as the layout
 and put the fields directly on the shot, for example
 `{"id":"s02","line":"骑行占了四分之三。","layout":"donut","title":"骑行占比","value":75,"label":"每四次出行就有三次骑车"}`.
-The usual image, theme, speech and subtitle settings apply. Use plain text. A default still
+The usual image, theme, speech and subtitle settings apply. A shot's picture or clip keeps showing (a clip keeps
+playing) behind the graphic, which then sits on a frosted card. Use plain text. A default still
 shows the settled design. Give `still` an explicit time to inspect an entrance.
 
 From the ViralFactory root, run `python3 scripts/components.py list` or `python3 scripts/components.py show flow`.

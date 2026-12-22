@@ -117,11 +117,12 @@
   },
   {
    "id": "s04",
-   "layout": "number",
-   "kicker": "举个例子",
-   "label": "一张 **RTX 4090** 里的 CUDA 核心",
+   "layout": "counter",
+   "title": "一张 RTX 4090",
+   "value": 16384,
+   "unit": "个核心",
+   "label": "可以同时开工",
    "line": "比如一张 RTX 4090，有一万六千多个核心，可以同时开工。",
-   "search": "NVIDIA RTX 4090 Founders Edition Nahaufnahme",
    "image": "media/s04.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_RTX_4090_Founders_Edition_-_Nahaufnahme_(ZMASLO).png",
@@ -129,11 +130,10 @@
     "credit": "ZMASLO / Wikimedia Commons / CC BY 3.0"
    },
    "credit": "ZMASLO / Wikimedia Commons / CC BY 3.0",
-   "number": "**16,384个**",
-   "at": 2.6,
    "show": {
     "一万六千多": "1.6万多"
-   }
+   },
+   "search": "NVIDIA RTX 4090 Founders Edition Nahaufnahme"
   },
   {
    "id": "s05",
@@ -178,9 +178,18 @@
   },
   {
    "id": "s06",
-   "layout": "split",
+   "layout": "versus",
+   "left": "AlexNet",
+   "right": "第二名",
+   "items": [
+    {
+     "label": "错误率·低者胜",
+     "left": 15.3,
+     "right": 26.2,
+     "unit": "%"
+    }
+   ],
    "line": "二〇一二年，一个叫 AlexNet 的模型，用两张游戏显卡训练，一战成名。",
-   "search": "GeForce GTX 580",
    "image": "media/s06.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:NVIDIA@40nm@Fermi@GF110@GeForce_GTX_580@UA10B338_1041A1_N2Y540.000_GF110-375-A1_DSC04152_(27576804994).jpg",
@@ -188,10 +197,7 @@
     "credit": "Fritzchens Fritz from Berlin / Wikimedia Commons / CC0",
     "note": "an EVGA GeForce GTX 580 taken apart, its GF110 chip and bare die on the board. Label facts: AlexNet (Krizhevsky, Sutskever, Hinton, NIPS 2012) was trained on two GTX 580 3GB cards and won ILSVRC-2012 with a top-5 test error of 15.3% against 26.2% for the second-best entry (the paper's abstract)"
    },
-   "kicker": "2012 · AlexNet",
-   "title": "两张游戏显卡\n**一战成名**",
-   "label": "ImageNet 图像识别赛：\n错误率 **15.3%**，第二名 26.2%",
-   "size": 88
+   "search": "GeForce GTX 580"
   },
   {
    "id": "s07",

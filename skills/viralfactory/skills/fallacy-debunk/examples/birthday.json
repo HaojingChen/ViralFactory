@@ -108,17 +108,18 @@
   },
   {
    "id": "s02",
-   "layout": "split",
+   "layout": "waffle",
+   "title": "23人 ÷ 365天",
+   "value": 6.3,
+   "label": "才占 6.3% 的日子",
    "line": "一年三百六十五天，才二十三个人？",
-   "title": "才23人？",
-   "size": 150,
-   "search": "wall calendar",
    "image": "media/s02.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:WallCalendar.jpg",
     "license": "Public domain",
     "credit": "Claudio Elias / Wikimedia Commons / Public domain"
-   }
+   },
+   "search": "wall calendar"
   },
   {
    "id": "s03",
@@ -230,13 +231,13 @@
   },
   {
    "id": "s09",
-   "layout": "number",
+   "layout": "gauge",
+   "title": "有人撞生日",
+   "value": 50.7,
+   "label": "超过一半",
    "line": "百分之五十点七！超过一半。",
-   "kicker": "有人撞生日：",
-   "number": "**50.7%**",
-   "label": "按一年 365 天、每天一样可能来算",
-   "video": "media/s09-sparklers.mp4",
    "image": "media/s09-sparklers.jpg",
+   "video": "media/s09-sparklers.mp4",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Sparklers_-_tokyo_-_2020_8_11.webm",
     "license": "CC BY-SA 4.0",
@@ -282,23 +283,20 @@
   },
   {
    "id": "s12",
-   "layout": "chart",
-   "line": "想有人和你同一天，得找二百五十三人。",
-   "title": "概率过半，要几个人？",
+   "layout": "scale",
+   "title": "概率过半要几个人",
+   "unit": "人",
    "items": [
     {
-     "label": "有人和你同一天",
-     "value": 253,
-     "unit": "人"
+     "label": "和你同天",
+     "value": 253
     },
     {
-     "label": "任意两人同一天",
-     "value": 23,
-     "unit": "人",
-     "at": 1.5
+     "label": "任意两人",
+     "value": 23
     }
    ],
-   "active": 0
+   "line": "想有人和你同一天，得找二百五十三人。"
   },
   {
    "id": "s13",

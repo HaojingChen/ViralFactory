@@ -115,14 +115,11 @@
   },
   {
    "id": "s05",
-   "layout": "keyword",
-   "kicker": "ASML · 荷兰",
-   "title": "独此一家",
-   "label": "全球的 EUV 光刻机，**100%** 出自这里",
+   "layout": "waffle",
+   "title": "EUV 光刻机份额",
+   "value": 100,
+   "label": "全部来自荷兰阿斯麦",
    "line": "而全世界能造它的，只有荷兰阿斯麦一家。",
-   "tone": "加重语气",
-   "search": "ASML Veldhoven",
-   "brief": "阿斯麦总部照片压暗，金属质感大字：独此一家",
    "image": "media/s05.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:ASML_headquarters_Veldhoven.jpg",
@@ -133,16 +130,19 @@
     "verdict": "ok",
     "page": "https://commons.wikimedia.org/wiki/File:ASML_headquarters_Veldhoven.jpg",
     "at": "2026-12-21T17:28:11"
-   }
+   },
+   "tone": "加重语气",
+   "search": "ASML Veldhoven",
+   "brief": "阿斯麦总部照片压暗，金属质感大字：独此一家"
   },
   {
    "id": "s06",
-   "layout": "photo",
-   "kicker": "PART 02 · 晶圆厂",
-   "title": "一座工厂\n**200亿**美元",
+   "layout": "counter",
+   "title": "一座先进晶圆厂",
+   "value": 200,
+   "unit": "亿美元",
+   "label": "动辄就是这个数",
    "line": "第二笔是工厂：一座先进晶圆厂，动辄两百亿美元。",
-   "search": "semiconductor clean room",
-   "brief": "洁净室里的设备与穿防尘服的工人，标题：一座工厂 200 亿美元",
    "image": "media/s06.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Semiconductor_clean_room.jpg",
@@ -153,7 +153,9 @@
     "verdict": "ok",
     "page": "https://commons.wikimedia.org/wiki/File:Semiconductor_clean_room.jpg",
     "at": "2026-12-21T17:28:11"
-   }
+   },
+   "search": "semiconductor clean room",
+   "brief": "洁净室里的设备与穿防尘服的工人，标题：一座工厂 200 亿美元"
   },
   {
    "id": "s07",
@@ -194,39 +196,22 @@
   },
   {
    "id": "s08",
-   "layout": "table",
-   "title": "十四年，**贵了十倍**",
-   "cols": [
-    "",
-    "28纳米",
-    "2纳米"
-   ],
+   "layout": "beforeafter",
+   "title": "一片晶圆的价格",
+   "unit": "美元",
    "items": [
     {
-     "label": "量产",
-     "cells": [
-      "2011年",
-      "2025年"
-     ]
+     "label": "2011年",
+     "value": 3000,
+     "at": 0.5
     },
     {
-     "label": "光刻",
-     "cells": [
-      "深紫外 DUV",
-      "极紫外 EUV"
-     ]
-    },
-    {
-     "label": "一片晶圆",
-     "cells": [
-      "约3千美元",
-      "约**3万**美元"
-     ]
+     "label": "2025年",
+     "value": 30000,
+     "at": 2.2
     }
    ],
    "line": "同样一片晶圆，从二〇一一年到今天，价格涨到了十倍。",
-   "search": "semiconductor wafer",
-   "brief": "玻璃面板对比表：28 纳米和 2 纳米的量产年份、光刻方式、晶圆价格，2 纳米一列高亮",
    "image": "media/s08.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:V11-wafer-dc328.jpg",
@@ -239,45 +224,36 @@
     "page": "https://commons.wikimedia.org/wiki/File:V11-wafer-dc328.jpg",
     "at": "2026-12-21T17:28:11"
    },
-   "pause_after": 0.9
+   "pause_after": 0.9,
+   "search": "semiconductor wafer",
+   "brief": "玻璃面板对比表：28 纳米和 2 纳米的量产年份、光刻方式、晶圆价格，2 纳米一列高亮"
   },
   {
    "id": "s09",
-   "layout": "quote",
-   "title": "元件的复杂度，\n大约**每年翻一番**",
-   "line": "一九六五年，戈登·摩尔预言：芯片上的元件，大约每年翻一番。",
-   "tone": "放慢，像在讲一段历史",
+   "layout": "namecard",
+   "name": "戈登·摩尔",
+   "role": "英特尔联合创始人",
    "items": [
     {
-     "label": "戈登·摩尔",
-     "en": "Gordon Moore",
-     "text": "英特尔联合创始人 · 1965",
-     "search": "Gordon Moore ID2004",
-     "image": "media/s09.1.jpg",
-     "source": {
-      "page": "https://commons.wikimedia.org/wiki/File:Rajiv_L_Gupta_George_Barclay_Gordon_Moore_ID2004_(cropped,_Moore).JPG",
-      "license": "CC BY-SA 3.0",
-      "credit": "Staff photographer / Wikimedia Commons / CC BY-SA 3.0"
-     },
-     "review": {
-      "verdict": "ok",
-      "page": "https://commons.wikimedia.org/wiki/File:Rajiv_L_Gupta_George_Barclay_Gordon_Moore_ID2004_(cropped,_Moore).JPG",
-      "at": "2026-12-21T17:28:11"
-     }
+     "label": "1965年提出预言"
+    },
+    {
+     "label": "元件每年翻一番"
     }
    ],
+   "image": "media/s09.1.jpg",
+   "line": "一九六五年，戈登·摩尔预言：芯片上的元件，大约每年翻一番。",
+   "tone": "放慢，像在讲一段历史",
    "search": "Intel 4004",
    "brief": "压暗的芯片照片上，框着金色角标的玻璃引语卡，右边是摩尔的照片和名牌",
-   "image": "media/s09.jpg",
    "source": {
-    "page": "https://commons.wikimedia.org/wiki/File:The_Intel_4004_CPU.png",
-    "license": "CC BY 4.0",
-    "credit": "OJB Quantum / Wikimedia Commons / CC BY 4.0"
+    "page": "https://commons.wikimedia.org/wiki/File:Rajiv_L_Gupta_George_Barclay_Gordon_Moore_ID2004_(cropped,_Moore).JPG",
+    "license": "CC BY-SA 3.0",
+    "credit": "Staff photographer / Wikimedia Commons / CC BY-SA 3.0"
    },
-   "credit": "OJB Quantum / Wikimedia Commons / CC BY 4.0；Staff photographer / Wikimedia Commons / CC BY-SA 3.0",
    "review": {
     "verdict": "ok",
-    "page": "https://commons.wikimedia.org/wiki/File:The_Intel_4004_CPU.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Rajiv_L_Gupta_George_Barclay_Gordon_Moore_ID2004_(cropped,_Moore).JPG",
     "at": "2026-12-21T17:28:11"
    }
   },
@@ -377,12 +353,23 @@
   },
   {
    "id": "s13",
-   "layout": "photo",
-   "title": "断一环\n就**停摆**",
+   "layout": "cycle",
+   "title": "缺一不可",
+   "items": [
+    {
+     "label": "光刻机"
+    },
+    {
+     "label": "光刻胶"
+    },
+    {
+     "label": "内存"
+    },
+    {
+     "label": "代工"
+    }
+   ],
    "line": "任何一环断了，最先进的芯片就造不出来。",
-   "tone": "加重语气",
-   "search": "integrated circuit macro",
-   "brief": "芯片电路的微距特写，标题：断一环就停摆",
    "image": "media/s13.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Linear_CCD_macro_shot_with_black_background..png",
@@ -394,7 +381,10 @@
     "verdict": "ok",
     "page": "https://commons.wikimedia.org/wiki/File:Linear_CCD_macro_shot_with_black_background..png",
     "at": "2026-12-21T17:28:11"
-   }
+   },
+   "tone": "加重语气",
+   "search": "integrated circuit macro",
+   "brief": "芯片电路的微距特写，标题：断一环就停摆"
   },
   {
    "id": "s14",

@@ -143,13 +143,20 @@
   },
   {
    "id": "s05",
-   "layout": "split",
-   "kicker": "你的第一反应",
-   "title": "因为**太甜**？",
+   "layout": "search",
+   "query": "蜂蜜为什么不坏",
+   "items": [
+    {
+     "text": "因为太甜？"
+    },
+    {
+     "text": "因为密封好？"
+    },
+    {
+     "text": "因为加了防腐剂？"
+    }
+   ],
    "line": "你肯定猜：因为它太甜了？",
-   "tone": "顺着观众的猜测，语气轻松",
-   "search": "honey jar dipper",
-   "brief": "一罐蜂蜜、一根挂着蜜往下滴的蜂蜜棒和一盘小饼，标题：因为太甜？",
    "image": "media/s05.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg",
@@ -160,7 +167,10 @@
     "verdict": "ok",
     "page": "https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg",
     "at": "2026-12-21T20:41:57"
-   }
+   },
+   "tone": "顺着观众的猜测，语气轻松",
+   "search": "honey jar dipper",
+   "brief": "一罐蜂蜜、一根挂着蜜往下滴的蜂蜜棒和一盘小饼，标题：因为太甜？"
   },
   {
    "id": "s06",
@@ -207,14 +217,22 @@
   },
   {
    "id": "s07",
-   "layout": "number",
-   "number": "**17**%",
-   "kicker": "成熟蜂蜜的含水量",
-   "label": "花蜜原本含水常超七成",
+   "layout": "beforeafter",
+   "title": "含水量",
+   "unit": "%",
+   "items": [
+    {
+     "label": "花蜜约",
+     "value": 70,
+     "at": 0.1
+    },
+    {
+     "label": "蜂蜜约",
+     "value": 17,
+     "at": 1.0
+    }
+   ],
    "line": "关键是水少：只有百分之十七左右。",
-   "tone": "揭晓答案，语气笃定",
-   "search": "honeycomb close up",
-   "brief": "蜂巢上爬满蜜蜂的特写视频（压暗），数字 17% 数上来。",
    "image": "media/s07.jpg",
    "video": "media/s07.mp4",
    "source": {
@@ -222,12 +240,15 @@
     "license": "CC BY-SA 3.0",
     "credit": "Ask a Biologist / Wikimedia Commons / CC BY-SA 3.0"
    },
+   "credit": "Ask a Biologist / Wikimedia Commons / CC BY-SA 3.0",
    "review": {
     "verdict": "ok",
     "page": "https://commons.wikimedia.org/wiki/File:Queen_honey_bee_laying_eggs.webm",
     "at": "2026-12-21T20:33:47"
    },
-   "credit": "Ask a Biologist / Wikimedia Commons / CC BY-SA 3.0"
+   "tone": "揭晓答案，语气笃定",
+   "search": "honeycomb close up",
+   "brief": "蜂巢上爬满蜜蜂的特写视频（压暗），数字 17% 数上来。"
   },
   {
    "id": "s08",
@@ -343,26 +364,35 @@
   },
   {
    "id": "s13",
-   "layout": "keyword",
-   "beat": "turn",
-   "title": "**水**",
-   "label": "蜂蜜最怕的东西",
+   "layout": "checklist",
+   "title": "蜂蜜怕什么",
+   "items": [
+    {
+     "label": "时间",
+     "done": false
+    },
+    {
+     "label": "水",
+     "done": true
+    }
+   ],
    "line": "蜂蜜最怕的，不是时间，是水。",
-   "tone": "揭秘，干脆利落，语速快",
-   "search": "water drop macro",
-   "brief": "一滴水落进水面、溅起水花的特写，一个大字“水”。",
    "image": "media/s13.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Water_Drop_03.jpg",
     "license": "CC BY-SA 3.0",
     "credit": "Indrajit Das / Wikimedia Commons / CC BY-SA 3.0"
    },
+   "credit": "Indrajit Das / Wikimedia Commons / CC BY-SA 3.0",
    "review": {
     "verdict": "ok",
     "page": "https://commons.wikimedia.org/wiki/File:Water_Drop_03.jpg",
     "at": "2026-12-21T20:33:47"
    },
-   "credit": "Indrajit Das / Wikimedia Commons / CC BY-SA 3.0"
+   "tone": "揭秘，干脆利落，语速快",
+   "beat": "turn",
+   "search": "water drop macro",
+   "brief": "一滴水落进水面、溅起水花的特写，一个大字“水”。"
   },
   {
    "id": "s14",

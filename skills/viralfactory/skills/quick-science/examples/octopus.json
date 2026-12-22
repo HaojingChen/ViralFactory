@@ -141,8 +141,22 @@
   },
   {
    "id": "s06",
-   "layout": "steps",
-   "search": "Octopus vulgaris Merculiano",
+   "layout": "cycle",
+   "title": "血怎么走",
+   "items": [
+    {
+     "label": "鳃心"
+    },
+    {
+     "label": "鳃"
+    },
+    {
+     "label": "体心"
+    },
+    {
+     "label": "全身"
+    }
+   ],
    "line": "第三颗叫体心，负责把吸饱了氧气的血，送到全身。",
    "image": "media/s06.jpg",
    "source": {
@@ -150,24 +164,8 @@
     "license": "Public domain",
     "credit": "Comingio Merculiano (1845-1915) in Jatta Giuseppe (1860-1903) / Wikimedia Commons / Public domain"
    },
-   "motion": "push",
-   "kicker": "三颗心接力",
-   "title": "第三颗：**体心**",
-   "items": [
-    {
-     "label": "两颗鳃心",
-     "text": "把血压过鳃"
-    },
-    {
-     "label": "鳃",
-     "text": "血吸饱氧气"
-    },
-    {
-     "label": "体心",
-     "text": "送到全身"
-    }
-   ],
-   "pause_after": 0.8
+   "pause_after": 0.8,
+   "search": "Octopus vulgaris Merculiano"
   },
   {
    "id": "s07",
@@ -210,25 +208,25 @@
   },
   {
    "id": "s09",
-   "layout": "number",
-   "kicker": "顺便一提",
-   "number": "5亿",
-   "label": "个神经元，约 **2/3** 长在腕足里",
-   "search": "octopus nervous system animation",
+   "layout": "donut",
+   "title": "约 5 亿个神经元",
+   "value": 67,
+   "label": "约三分之二长在腕足里",
    "line": "顺便一提，章鱼大约有五亿个神经元，三分之二都长在腕足上。",
    "image": "media/s09.jpg",
+   "video": "media/s09.mp4",
+   "video_start": 0,
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Anatomie_Oktopus.webm",
     "license": "CC BY 4.0",
     "credit": "ZDF/Terra X/N. Bergenthal/O. Roetz/WENDEVARGA/Michel Cren Pietsch / Wikimedia Commons / CC BY 4.0"
    },
    "credit": "ZDF/Terra X/N. Bergenthal/O. Roetz/WENDEVARGA/Michel Cren Pietsch / Wikimedia Commons / CC BY 4.0",
-   "video": "media/s09.mp4",
-   "video_start": 0,
    "focus": [
     0.24,
     0.5
-   ]
+   ],
+   "search": "octopus nervous system animation"
   },
   {
    "id": "s10",

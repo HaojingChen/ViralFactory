@@ -411,21 +411,51 @@
   },
   {
    "id": "s09",
-   "layout": "split",
-   "title": "补维C\n别只盯着**橙子**",
-   "credit": "数据：美国农业部 FoodData Central；Mikani / Wikimedia Commons / CC BY-SA 4.0",
+   "layout": "statgrid",
+   "title": "每100克维C含量",
+   "items": [
+    {
+     "label": "番石榴",
+     "value": 228,
+     "unit": "mg"
+    },
+    {
+     "label": "猕猴桃",
+     "value": 93,
+     "unit": "mg"
+    },
+    {
+     "label": "草莓",
+     "value": 59,
+     "unit": "mg"
+    },
+    {
+     "label": "橙子",
+     "value": 53,
+     "unit": "mg"
+    },
+    {
+     "label": "芒果",
+     "value": 36,
+     "unit": "mg"
+    },
+    {
+     "label": "香蕉",
+     "value": 8.7,
+     "unit": "mg"
+    }
+   ],
    "line": "数据来自美国农业部。想补维C，别只盯着橙子！",
-   "pause_after": 0.8,
-   "search": "Strawberries by Mikani",
-   "video": "media/s09.webm",
    "image": "media/s09.jpg",
+   "video": "media/s09.webm",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Strawberries_by_Mikani.webm",
     "license": "CC BY-SA 4.0",
     "credit": "Mikani / Wikimedia Commons / CC BY-SA 4.0"
    },
-   "kicker": "数据：美国农业部",
-   "size": 104
+   "credit": "数据：美国农业部 FoodData Central；Mikani / Wikimedia Commons / CC BY-SA 4.0",
+   "pause_after": 0.8,
+   "search": "Strawberries by Mikani"
   }
  ],
  "sfx": {

@@ -67,17 +67,29 @@
   },
   {
    "id": "s02",
-   "layout": "split",
-   "title": "艾宾浩斯的\n**记忆实验**",
-   "label": "1885 年，他出版了《论记忆》",
-   "search": "Hermann Ebbinghaus",
+   "layout": "namecard",
+   "name": "艾宾浩斯",
+   "role": "德国心理学家",
+   "items": [
+    {
+     "label": "拿自己做实验"
+    },
+    {
+     "label": "1885年《论记忆》"
+    }
+   ],
+   "focus": [
+    0.5,
+    0.2
+   ],
    "line": "一百多年前，德国心理学家艾宾浩斯，拿自己做了个实验。",
    "image": "media/s02.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Ebbinghaus2.jpg",
     "license": "Public domain",
     "credit": "Unknown author / Wikimedia Commons / Public domain"
-   }
+   },
+   "search": "Hermann Ebbinghaus"
   },
   {
    "id": "s03",
@@ -148,26 +160,25 @@
   },
   {
    "id": "s05",
-   "layout": "split",
-   "kicker": "遗忘规律",
-   "title": "**先快**后慢",
-   "size": 110,
-   "label": "忘得最狠的，是刚学完的**头一天**",
+   "layout": "donut",
+   "title": "一天后还记得",
+   "value": 34,
+   "label": "头一天忘得最狠",
    "line": "遗忘先快后慢，忘得最狠的，就是刚学完的头一天。",
-   "search": "eraser erasing pencil",
    "image": "media/s05-eraser.jpg",
    "video": "media/s05-eraser.webm",
    "video_start": 6.0,
-   "focus": [
-    0.5,
-    0.42
-   ],
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Aerra%27s_Films_of_the_Ordinary_IX_--_Dixon_Ticonderoga_Eraser.webm",
     "license": "CC BY-SA 4.0",
     "credit": "Aerra Carnicom / Wikimedia Commons / CC BY-SA 4.0"
    },
-   "credit": "Aerra Carnicom / Wikimedia Commons / CC BY-SA 4.0"
+   "credit": "Aerra Carnicom / Wikimedia Commons / CC BY-SA 4.0",
+   "focus": [
+    0.5,
+    0.42
+   ],
+   "search": "eraser erasing pencil"
   },
   {
    "id": "s06",

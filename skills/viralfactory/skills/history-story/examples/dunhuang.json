@@ -131,8 +131,25 @@
   },
   {
    "id": "s05",
-   "layout": "number",
-   "search": "Mogao cave 275",
+   "layout": "statgrid",
+   "title": "莫高窟的家底",
+   "items": [
+    {
+     "label": "洞窟",
+     "value": 735,
+     "unit": "个"
+    },
+    {
+     "label": "壁画约",
+     "value": 45000,
+     "unit": "㎡"
+    },
+    {
+     "label": "彩塑约",
+     "value": 2400,
+     "unit": "身"
+    }
+   ],
    "line": "今天保存下来的壁画有四万五千多平方米，彩塑两千四百多身。",
    "image": "media/s05.jpg",
    "source": {
@@ -141,12 +158,10 @@
     "credit": "Bairuilong / Wikimedia Commons / CC BY-SA 4.0"
    },
    "credit": "Bairuilong / Wikimedia Commons / CC BY-SA 4.0",
-   "kicker": "今天保存下来的壁画",
-   "number": "45,000多㎡",
-   "label": "彩塑 **2400** 多身",
    "show": {
     "四万五千多平方米": "45,000多平方米"
-   }
+   },
+   "search": "Mogao cave 275"
   },
   {
    "id": "s06",
@@ -190,10 +205,26 @@
   },
   {
    "id": "s08",
-   "layout": "photo",
-   "title": "流散\n**世界各地**",
-   "search": "Paul Pelliot Cave 17 1908",
-   "motion": "push",
+   "layout": "mindmap",
+   "center": "藏经洞文书",
+   "items": [
+    {
+     "label": "大英图书馆",
+     "text": "英国 伦敦"
+    },
+    {
+     "label": "法国国图",
+     "text": "法国 巴黎"
+    },
+    {
+     "label": "中国国图",
+     "text": "中国 北京"
+    },
+    {
+     "label": "东方文献所",
+     "text": "俄 圣彼得堡"
+    }
+   ],
    "line": "没过几年，大批文书被外国探险家带走，至今散落在世界各地。",
    "image": "media/s08.jpg",
    "source": {
@@ -202,7 +233,7 @@
     "credit": "Charles Nouette (1869-1910) / Wikimedia Commons / Public domain",
     "note": "media/s08.jpg: the 520x720 Commons file framed as a print with a cream border on a blurred, darkened copy; the print sits high so the push keeps it clear of the subtitles"
    },
-   "kicker": "1908 年，伯希和在藏经洞"
+   "search": "Paul Pelliot Cave 17 1908"
   },
   {
    "id": "s09",

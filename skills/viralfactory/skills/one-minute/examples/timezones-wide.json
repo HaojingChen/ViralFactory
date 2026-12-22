@@ -71,25 +71,24 @@
   },
   {
    "id": "s03",
-   "layout": "headline",
-   "kicker": "算一算",
-   "title": "往东每走 **15°**\n正午早来 1 小时",
-   "size": 92,
-   "label": "360° ÷ 24 小时 = 每小时 15°",
-   "search": "rotating earth",
+   "layout": "clock",
+   "title": "往东15°早1小时",
+   "hour": 11,
+   "minutes": 60,
+   "unit": "分钟",
    "line": "地球二十四小时转一圈，往东每走十五度，正午就早来一个小时。",
    "image": "media/s03.jpg",
    "video": "media/s03.mp4",
-   "zoom": 1.001,
-   "focus": [
-    0.5,
-    1
-   ],
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Spinning_Earth_with_clouds,_atmosphere,_and_night_lights_(SVS5570).webm",
     "license": "Public domain",
     "credit": "NASA Scientific Visualization Studio / Wikimedia Commons / Public domain"
-   }
+   },
+   "focus": [
+    0.5,
+    1
+   ],
+   "search": "rotating earth"
   },
   {
    "id": "s04",
@@ -157,24 +156,32 @@
   },
   {
    "id": "s07",
-   "layout": "split",
-   "kicker": "北京电报大楼",
-   "title": "中国这么大\n为什么只用**一个**时间？",
-   "size": 80,
-   "label": "1949 年起，全国统一用北京时间（东八区）",
-   "search": "Beijing Telegraph Building clock",
+   "layout": "search",
+   "query": "中国为什么只用一个时间",
+   "items": [
+    {
+     "text": "中国横跨几个时区"
+    },
+    {
+     "text": "新疆几点天亮"
+    },
+    {
+     "text": "北京时间怎么来的"
+    }
+   ],
    "line": "那中国这么大，为什么只用一个北京时间？",
    "image": "media/s07.jpg",
-   "focus": [
-    0.5,
-    0.35
-   ],
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E4%BA%AC%E7%94%B5%E6%8A%A5%E5%A4%A7%E6%A5%BC,_2020.jpg",
     "license": "CC BY-SA 4.0",
     "credit": "維基小霸王 / Wikimedia Commons / CC BY-SA 4.0"
    },
-   "credit": "維基小霸王 / Wikimedia Commons / CC BY-SA 4.0"
+   "credit": "維基小霸王 / Wikimedia Commons / CC BY-SA 4.0",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "search": "Beijing Telegraph Building clock"
   },
   {
    "id": "s08",

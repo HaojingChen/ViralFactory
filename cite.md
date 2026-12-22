@@ -462,7 +462,6 @@ The example films carry no credits on the picture. Every picture, clip and piece
 - Retro-Computing Society of Rhode Island / Wikimedia Commons / CC BY-SA 4.0：<https://commons.wikimedia.org/wiki/File:V11-wafer-dc328.jpg>
 
 **s09** 一九六五年，戈登·摩尔预言：芯片上的元件，大约每年翻一番。
-- OJB Quantum / Wikimedia Commons / CC BY 4.0：<https://commons.wikimedia.org/wiki/File:The_Intel_4004_CPU.png>
 - Staff photographer / Wikimedia Commons / CC BY-SA 3.0：<https://commons.wikimedia.org/wiki/File:Rajiv_L_Gupta_George_Barclay_Gordon_Moore_ID2004_(cropped,_Moore).JPG>
 
 **s10** 这就是摩尔定律。可每往前一步，要砸的钱都更多。

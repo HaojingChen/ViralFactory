@@ -128,7 +128,7 @@
     {
      "t": 30.97,
      "text": "但一个太阳，就能装下130万个地球！",
-     "layout": "cover"
+     "layout": "counter"
     }
    ],
    "poster": "examples/planets.jpg",
@@ -181,7 +181,7 @@
     {
      "t": 30.97,
      "text": "但一个太阳，就能装下130万个地球！",
-     "layout": "cover"
+     "layout": "counter"
     }
    ],
    "poster": "examples/planets-wide.jpg",
@@ -239,7 +239,7 @@
     {
      "t": 28.7,
      "text": "数据来自美国农业部。想补维C，别只盯着橙子！",
-     "layout": "split"
+     "layout": "statgrid"
     }
    ],
    "poster": "examples/vitamin-c.jpg",

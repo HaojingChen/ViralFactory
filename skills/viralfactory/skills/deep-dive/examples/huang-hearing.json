@@ -85,14 +85,12 @@
   },
   {
    "id": "s03",
-   "layout": "keyword",
-   "kicker": "11月23日 · 董事会公告",
-   "title": "全票",
-   "label": "离开前后，只有 **11** 天",
+   "layout": "countdown",
+   "title": "从离开到回来",
+   "start": 0,
+   "end": 11,
+   "unit": "天",
    "line": "又过六天，董事会全票请他回来。",
-   "tone": "加重语气",
-   "brief": "黄仁勋微笑的照片压暗，金属大字「全票」砸下来",
-   "search": "Jensen Huang",
    "image": "media/s03.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_(cropped).jpg",
@@ -100,15 +98,18 @@
     "credit": "Prime Minister's Office / Wikimedia Commons / GODL-India"
    },
    "credit": "Prime Minister's Office / Wikimedia Commons / GODL-India",
-   "focus": [
-    0.5,
-    0.12
-   ],
    "review": {
     "verdict": "cut",
     "page": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_(cropped).jpg",
     "at": "2026-12-22T01:22:51"
-   }
+   },
+   "tone": "加重语气",
+   "focus": [
+    0.5,
+    0.12
+   ],
+   "search": "Jensen Huang",
+   "brief": "黄仁勋微笑的照片压暗，金属大字「全票」砸下来"
   },
   {
    "id": "s04",
@@ -269,13 +270,26 @@
   },
   {
    "id": "s11",
-   "layout": "keyword",
-   "kicker": "笔录 · 据委员会统计",
-   "title": "不记得",
-   "label": "“我不记得” **138** 次 · “我不知道” **122** 次",
+   "layout": "statgrid",
+   "title": "笔录里的回答",
+   "items": [
+    {
+     "label": "不记得",
+     "value": 138,
+     "unit": "次"
+    },
+    {
+     "label": "不知道",
+     "value": 122,
+     "unit": "次"
+    },
+    {
+     "label": "合计",
+     "value": 260,
+     "unit": "次"
+    }
+   ],
    "line": "开头那句出自这份笔录，还有一百二十二次“不知道”。",
-   "search": "Jensen Huang",
-   "brief": "黄仁勋说话时的照片压暗，金属大字「不记得」，下方138次与122次",
    "image": "media/keep2/s13.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_008.jpg",
@@ -287,7 +301,9 @@
     "verdict": "ok",
     "page": "https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_008.jpg",
     "at": "2026-12-22T01:04:47"
-   }
+   },
+   "search": "Jensen Huang",
+   "brief": "黄仁勋说话时的照片压暗，金属大字「不记得」，下方138次与122次"
   },
   {
    "id": "s12",

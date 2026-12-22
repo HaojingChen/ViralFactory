@@ -47,21 +47,35 @@
   },
   {
    "id": "s02",
+   "layout": "danmaku",
+   "items": [
+    {
+     "text": "不可能！"
+    },
+    {
+     "text": "明明小于1"
+    },
+    {
+     "text": "肯定差一点"
+    },
+    {
+     "text": "骗人的吧"
+    },
+    {
+     "text": "数学老师呢"
+    },
+    {
+     "text": "我不信！"
+    }
+   ],
    "line": "很多人第一反应：这不可能！",
-   "layout": "photo",
-   "title": "不可能！",
-   "size": 150,
-   "search": "Munch Scream",
    "image": "media/s02.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_Google_Art_Project.jpg",
     "license": "Public domain",
     "credit": "Edvard Munch, The Scream, 1893 / Wikimedia Commons / Public domain"
    },
-   "focus": [
-    0.47,
-    0.5
-   ]
+   "search": "Munch Scream"
   },
   {
    "id": "s03",
@@ -141,10 +155,23 @@
   },
   {
    "id": "s08",
+   "layout": "progress",
+   "title": "离 1 还差多少",
+   "items": [
+    {
+     "label": "0.9",
+     "value": 90
+    },
+    {
+     "label": "0.99",
+     "value": 99
+    },
+    {
+     "label": "0.999",
+     "value": 99.9
+    }
+   ],
    "line": "很多人觉得，它永远差那么一点点。",
-   "layout": "photo",
-   "title": "永远差一点？",
-   "search": "Creation of Adam",
    "image": "media/s08.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:%27Adam%27s_Creation_Sistine_Chapel_ceiling%27_by_Michelangelo_JBU33cut.jpg",
@@ -155,9 +182,7 @@
     0.383,
     0.27
    ],
-   "zoom": 1.8,
-   "motion": "push",
-   "size": 110
+   "search": "Creation of Adam"
   },
   {
    "id": "s09",

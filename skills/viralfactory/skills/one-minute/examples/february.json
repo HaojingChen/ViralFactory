@@ -128,18 +128,12 @@
   },
   {
    "id": "s05",
-   "layout": "photo",
+   "layout": "calendar",
+   "month": "二月",
+   "day": 28,
+   "title": "只有28天",
    "line": "吃亏的，就是用来祭祀亡灵的二月，只有二十八天。",
-   "kicker": "吃亏的那个月",
-   "title": "祭祀亡灵的二月，\n只有**28天**",
-   "search": "Roman columbarium",
    "image": "media/s05.jpg",
-   "motion": "push",
-   "focus": [
-    0.95,
-    0.55
-   ],
-   "size": 100,
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Ricostruzione_di_un_colombario_romano_con_pezzi_del_I-II_secolo_dc.jpg",
     "license": "CC BY 3.0",
@@ -148,7 +142,12 @@
    "credit": "Sailko / Wikimedia Commons / CC BY 3.0",
    "show": {
     "二月": "二月"
-   }
+   },
+   "focus": [
+    0.95,
+    0.55
+   ],
+   "search": "Roman columbarium"
   },
   {
    "id": "s06",
@@ -210,24 +209,30 @@
   },
   {
    "id": "s08",
-   "layout": "split",
-   "title": "**2000**年是闰年，\n**1900**年却不是",
-   "line": "所以二〇〇〇年是闰年，一九〇〇年却不是。",
-   "kicker": "1900年2月的月历",
-   "label": "这页1900年的月历，二月只到 **28** 日",
-   "search": "calendar 1900 February",
-   "image": "media/s08.jpg",
-   "focus": [
-    0.5,
-    0.27
+   "layout": "checklist",
+   "title": "是闰年吗？",
+   "items": [
+    {
+     "label": "2000年",
+     "done": true
+    },
+    {
+     "label": "1900年",
+     "done": false
+    }
    ],
-   "motion": "push",
-   "size": 84,
+   "line": "所以二〇〇〇年是闰年，一九〇〇年却不是。",
+   "image": "media/s08.jpg",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Kalenderblad_februari_1900,_RP-P-1969-259.jpg",
     "license": "CC0",
     "credit": "Theo Nieuwenhuis (Rijksmuseum) / Wikimedia Commons / CC0"
-   }
+   },
+   "focus": [
+    0.5,
+    0.27
+   ],
+   "search": "calendar 1900 February"
   },
   {
    "id": "s09",

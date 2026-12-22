@@ -116,22 +116,23 @@
   },
   {
    "id": "s04",
-   "layout": "number",
-   "kicker": "据《明史》记载",
-   "number": "27,800多人",
-   "label": "第一次出航的**人数**",
-   "search": "ocean surface waves",
+   "layout": "counter",
+   "title": "第一次出航",
+   "value": 27800,
+   "unit": "多人",
+   "label": "据《明史》记载",
    "line": "据《明史》记载，第一次出航，就有两万七千八百多人。",
    "image": "media/s04.jpg",
+   "video": "media/s04.webm",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Ocean_surface_waves_04.ogv",
     "license": "CC0",
     "credit": "Mostafameraji / Wikimedia Commons / CC0"
    },
-   "video": "media/s04.webm",
    "show": {
     "两万七千八百多人": "27,800多人"
-   }
+   },
+   "search": "ocean surface waves"
   },
   {
    "id": "s05",
@@ -165,38 +166,39 @@
   },
   {
    "id": "s06",
-   "layout": "compare",
-   "title": "**郑和** VS **哥伦布**",
+   "layout": "beforeafter",
+   "title": "一次出航多少人",
+   "unit": "人",
    "items": [
     {
-     "label": "郑和 · 1405",
-     "text": "宝船 62 艘（据《明史》）\n27,800 多人",
+     "label": "郑和",
+     "value": 27800,
      "image": "media/s06.1.jpg",
-     "focus": [
-      0.5,
-      0.3
-     ],
-     "search": "Cheng Ho Fleet diorama",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Cheng_Ho_Fleet.JPG",
       "license": "CC0",
       "credit": "O.Mustafin / Wikimedia Commons / CC0"
-     }
-    },
-    {
-     "label": "哥伦布 · 1492",
-     "text": "3 艘船\n约 90 人",
-     "image": "media/s06.2.jpg",
+     },
      "focus": [
       0.5,
-      0.5
+      0.3
      ],
-     "search": "Las tres carabelas",
+     "at": 0.2
+    },
+    {
+     "label": "哥伦布",
+     "value": 90,
+     "image": "media/s06.2.jpg",
      "source": {
       "page": "https://commons.wikimedia.org/wiki/File:Las_tres_carabelas.jpg",
       "license": "Public domain",
       "credit": "M. Díaz (El Centenario, 1892) / Wikimedia Commons / Public domain"
-     }
+     },
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "at": 1.4
     }
    ],
    "line": "将近九十年后，哥伦布横渡大西洋，只有三艘船、九十来个人。",

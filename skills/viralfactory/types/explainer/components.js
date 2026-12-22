@@ -1,5 +1,7 @@
 // A component owns an SVG inside the layout's subtitle-safe area. All motion is seekable.
 window.MG = (() => {
+  // these fill the frame themselves or show the shot's own picture: no card under them, the picture stays dim
+  const BARE = new Set(['board', 'callout', 'danmaku', 'flightmap', 'phone']);
   const library = new Map();
   function register(spec, build) {
     if (library.has(spec.name)) throw Error('Duplicate component ' + spec.name);
@@ -9,7 +11,17 @@ window.MG = (() => {
   function draw(api) {
     const { S, D, W, u, wide, zoneTop, zoneBot, sv, dur, ease, clamp, SPD, backdrop } = api;
     const { spec, build } = library.get(S.layout);
-    const bgAt = backdrop(.82);
+    // Over a picture or a clip: it stays bright and moving, and the graphic stands on a sheet of glass before it.
+    const carded = !!S.image && !BARE.has(S.layout), bold = D.style === 'bold';
+    const bgAt = backdrop(S.layout === 'danmaku' ? .5 : !carded ? .82 : api.light ? 0 : bold ? .12 : .34);
+    if (carded) {
+      const photo = [...document.querySelectorAll('.bgimg')].pop();
+      photo.style.filter = S.layout === 'namecard' ? `blur(${18*u}px) saturate(1.1)` : 'saturate(1.08)';
+    }
+    const card = carded ? api.el('div', 'abs mgcard', { opacity: 0, borderRadius: 34*u+'px', boxShadow: `0 ${24*u}px ${70*u}px rgba(0,0,0,.38)`,
+      background: `color-mix(in srgb, var(--bg) ${bold ? 88 : api.light ? 84 : 66}%, transparent)`,
+      backdropFilter: `blur(${26*u}px) saturate(1.35)`,
+      border: bold ? `${6*u}px solid #111` : `${Math.max(1, 1.5*u)}px solid ${api.light ? 'rgba(255,255,255,.9)' : 'rgba(255,255,255,.2)'}` }) : null;
     if (api.light && !S.image) api.el('div', 'shade', { background: 'var(--bg)', opacity: .40 });
     const w = wide ? 1600 : 900, h = wide ? 640 : 1200;
     const svg = sv('svg', { width: W - 176*u, height: zoneBot-zoneTop, viewBox: '0 0 '+w+' '+h }, null,
@@ -85,10 +97,26 @@ window.MG = (() => {
     };
     const tick = build({ ...api, spec, svg, w, h, fg, bg, a, b, on, mix, line, soft, panel,
       group, rect, dot, path, text, title, wrap, count, afterFit, still, reveal, at, tween, enter, trace });
+    // The settled drawing sits in the middle of the space above the subtitles, and its card hugs it.
+    const place = () => {
+      if (S.layout === 'board') return;
+      frames.forEach(fn => fn(dur));
+      if (tick) tick(dur);
+      const box = svg.getBBox(), sw = W-176*u, sh = zoneBot-zoneTop, k = Math.min(sw/w, sh/h);
+      if (!box.height) return;
+      const y0 = Math.max(0, box.y), y1 = Math.min(h, box.y+box.height), x0 = Math.max(0, box.x), x1 = Math.min(w, box.x+box.width);
+      const top = zoneTop + (sh-(y1-y0)*k)/2;
+      svg.style.top = top - (sh-h*k)/2 - y0*k + 'px';
+      if (!card) return;
+      const px = 52*u, py = Math.min(48*u, Math.max(26*u, top-zoneTop+26*u)), left = 88*u + (sw-w*k)/2;
+      Object.assign(card.style, { left: Math.max(24*u, left+x0*k-px)+'px', top: top-py+'px', height: (y1-y0)*k+2*py+'px',
+        width: Math.min(W-24*u, left+x1*k+px) - Math.max(24*u, left+x0*k-px)+'px', boxSizing: 'border-box' });
+    };
     let fitted = false;
     return t => {
-      if (!fitted && document.fonts.status === 'loaded') { fits.forEach(fn => fn()); fitted = true; }
+      if (!fitted && document.fonts.status === 'loaded') { fits.forEach(fn => fn()); place(); fitted = true; }
       if (still) t = dur;
+      if (card) card.style.opacity = still ? 1 : ease(clamp(t/.32));
       if (bgAt) bgAt(t);
       frames.forEach(fn => fn(t));
       if (tick) tick(t);

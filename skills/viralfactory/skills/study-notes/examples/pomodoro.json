@@ -157,54 +157,62 @@
   },
   {
    "id": "s04",
-   "layout": "steps",
-   "title": "一轮怎么安排",
+   "layout": "cycle",
+   "title": "专注循环",
    "items": [
     {
-     "label": "专注 25 分钟",
-     "text": "只做一件事"
+     "label": "25分钟"
     },
     {
-     "label": "休息 5 分钟",
-     "text": "起来走走，看看远处"
+     "label": "休5分钟"
     },
     {
-     "label": "长休息 15–30 分钟",
-     "text": "每做完四个番茄钟",
-     "at": 3.75
+     "label": "做满4轮"
+    },
+    {
+     "label": "长休息"
     }
    ],
    "line": "然后休息五分钟；每做完四个番茄钟，就常休息十五到三十分钟。",
    "image": "media/s04-clock.jpg",
+   "video": "media/s04-clock.webm",
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Andreas_Huber_clock_ticking_Wien_Museum_Uhrenmuseum_Vienna_2024.webm",
     "license": "CC BY-SA 4.0",
     "credit": "Furkan Akkurt / Wikimedia Commons / CC BY-SA 4.0"
    },
+   "credit": "Furkan Akkurt / Wikimedia Commons / CC BY-SA 4.0",
    "show": {
     "常休息": "长休息"
    },
-   "search": "clock ticking",
-   "video": "media/s04-clock.webm",
-   "credit": "Furkan Akkurt / Wikimedia Commons / CC BY-SA 4.0"
+   "search": "clock ticking"
   },
   {
    "id": "s05",
-   "layout": "split",
-   "title": "手机**静音**放远\n只写**一件事**",
-   "label": "被打断了，就重新计时",
-   "search": "to-do list notebook pen",
+   "layout": "checklist",
+   "title": "开始之前",
+   "items": [
+    {
+     "label": "手机静音放远",
+     "done": true
+    },
+    {
+     "label": "写下一件事",
+     "done": true
+    }
+   ],
    "line": "开始前，先把手机静音放远，写下这一轮只做的那一件事。",
    "image": "media/s05.jpg",
-   "focus": [
-    0.55,
-    0.5
-   ],
    "source": {
     "page": "https://commons.wikimedia.org/wiki/File:Paperlist.jpg",
     "license": "CC0",
     "credit": "Glenn Carstens-Peters / Wikimedia Commons / CC0"
-   }
+   },
+   "focus": [
+    0.55,
+    0.5
+   ],
+   "search": "to-do list notebook pen"
   },
   {
    "id": "s06",
