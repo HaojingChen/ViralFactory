@@ -57,6 +57,18 @@ FONT_FILES = {
                              "OFL-Pacifico.txt", "https://github.com/google/fonts/raw/main/ofl/pacifico/OFL.txt"),
     "BebasNeue-Regular.ttf": ("https://github.com/google/fonts/raw/main/ofl/bebasneue/BebasNeue-Regular.ttf",
                               "OFL-BebasNeue.txt", "https://github.com/google/fonts/raw/main/ofl/bebasneue/OFL.txt"),
+    # the deep-dive themes' faces: hand (龙藏体), terminal (VT323), dossier (Courier Prime), pixel (缝合像素 Fusion Pixel)
+    "LongCang-Regular.ttf": ("https://github.com/google/fonts/raw/main/ofl/longcang/LongCang-Regular.ttf",
+                             "OFL-LongCang.txt", "https://github.com/google/fonts/raw/main/ofl/longcang/OFL.txt"),
+    "VT323-Regular.ttf": ("https://github.com/google/fonts/raw/main/ofl/vt323/VT323-Regular.ttf",
+                          "OFL-VT323.txt", "https://github.com/google/fonts/raw/main/ofl/vt323/OFL.txt"),
+    "CourierPrime-Regular.ttf": ("https://github.com/google/fonts/raw/main/ofl/courierprime/CourierPrime-Regular.ttf",
+                                 "OFL-CourierPrime.txt", "https://github.com/google/fonts/raw/main/ofl/courierprime/OFL.txt"),
+    "CourierPrime-Bold.ttf": ("https://github.com/google/fonts/raw/main/ofl/courierprime/CourierPrime-Bold.ttf",
+                              "OFL-CourierPrime.txt", "https://github.com/google/fonts/raw/main/ofl/courierprime/OFL.txt"),
+    "fusion-pixel-12px-proportional-zh_hans.ttf.woff2": (
+        "https://github.com/TakWolf/fusion-pixel-font/releases/download/2026.11.10/fusion-pixel-font-12px-proportional-ttf.woff2-v2026.11.10.zip",
+        "OFL-FusionPixel.txt", "https://raw.githubusercontent.com/TakWolf/fusion-pixel-font/master/LICENSE-OFL"),
 }
 AGENT_DIRS = {"claude": Path.home() / ".claude" / "skills",
               "codex": Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "skills",
@@ -172,7 +184,7 @@ def get_fonts(r: Report, install: bool):
         if f.is_file():
             r.ok(f"font {name}")
         else:
-            r.miss(f"font {name} (two explainer styles use it; others fall back)", "run: python scripts/vf.py setup --install",
+            r.miss(f"font {name} (some explainer styles use it; others fall back)", "run: python scripts/vf.py setup --install",
                    required=False)
 
 

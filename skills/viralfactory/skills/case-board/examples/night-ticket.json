@@ -1,0 +1,296 @@
+{
+  "schema": "viralfactory/explainer/v1",
+  "template": "case-board",
+  "title": "第五十一张票（虚构算例）",
+  "request": "用虚构的夜场票说明阶梯成本",
+  "canvas": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 24
+  },
+  "style": "paper",
+  "voice": {
+    "mode": "preset",
+    "speaker": "Serena",
+    "language": "Chinese",
+    "rate": 1.05,
+    "instruct": "像带朋友一起查账，语速稍快，关键处停半拍",
+    "trim": true,
+    "loudness": -14
+  },
+  "gap": 0.15,
+  "subtitles": {
+    "on": true,
+    "max_chars": 16
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "line": "多卖一张票，怎么少赚了？",
+      "brief": "钉上章鱼展夜场照，旁边贴出少赚的疑问。",
+      "layout": "board",
+      "board": "票房",
+      "duration": 3,
+      "items": [
+        {
+          "kind": "photo",
+          "id": "night",
+          "label": "章鱼馆夜场",
+          "image": "examples/night.jpg",
+          "source": {
+            "page": "https://commons.wikimedia.org/wiki/File:Sealife-Munich-Octopus.ogv",
+            "license": "CC0",
+            "credit": "MartinThoma / Wikimedia Commons / CC0"
+          },
+          "at": 0
+        },
+        {
+          "kind": "sticky",
+          "id": "puzzle",
+          "text": "多卖一张\n反而少赚？",
+          "at": 0.12
+        },
+        {
+          "kind": "link",
+          "style": "string",
+          "from": "night",
+          "to": "puzzle",
+          "label": "疑点",
+          "at": 0.55
+        }
+      ],
+      "surface": "cork",
+      "camera": "oblique",
+      "beat": "hook",
+      "tone": "好奇，尾音上扬",
+      "heading": "虚构算例 · 票房"
+    },
+    {
+      "id": "s02",
+      "line": "每张四十元，还包接送。",
+      "brief": "票价剪报贴到疑问旁，红笔划出接送条款。",
+      "layout": "board",
+      "board": "票房",
+      "duration": 3,
+      "items": [
+        {
+          "kind": "clipping",
+          "id": "terms",
+          "text": "40元含接送",
+          "sourceLine": "夜场票背面",
+          "at": 0.1
+        },
+        {
+          "kind": "mark",
+          "target": "terms",
+          "style": "underline",
+          "at": 1.05
+        }
+      ],
+      "aim": "terms"
+    },
+    {
+      "id": "s03",
+      "line": "多卖一张，竟少赚五百六十元。",
+      "brief": "拉回全板，把票面条款连到问题，盖上存疑章。",
+      "layout": "board",
+      "board": "票房",
+      "duration": 3,
+      "items": [
+        {
+          "kind": "link",
+          "style": "arrow",
+          "from": "puzzle",
+          "to": "terms",
+          "label": "票价",
+          "at": 0.1
+        },
+        {
+          "kind": "stamp",
+          "target": "puzzle",
+          "text": "存疑",
+          "at": 1.25
+        }
+      ],
+      "beat": "payoff",
+      "tone": "放慢，重读五百六十元"
+    },
+    {
+      "id": "s04",
+      "line": "昨晚五十人，正好坐满。",
+      "brief": "转向座位表，满载率指针转到百分之百。",
+      "layout": "board",
+      "board": "座位",
+      "duration": 3,
+      "items": [
+        {
+          "kind": "gauge",
+          "id": "full",
+          "label": "昨晚满座",
+          "value": 100,
+          "at": 0.18
+        }
+      ],
+      "move": "pan",
+      "heading": "虚构算例 · 座位"
+    },
+    {
+      "id": "s05",
+      "line": "今晚，来了第五十一人。",
+      "brief": "人数柱状图多出一人，红线把两晚接起来。",
+      "layout": "board",
+      "board": "座位",
+      "duration": 3,
+      "items": [
+        {
+          "kind": "bar",
+          "id": "people",
+          "label": "乘客人数",
+          "values": [
+            50,
+            51
+          ],
+          "labels": [
+            "昨晚",
+            "今晚"
+          ],
+          "at": 0.32
+        },
+        {
+          "kind": "link",
+          "style": "string",
+          "from": "full",
+          "to": "people",
+          "label": "再来",
+          "at": 0.72
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "line": "车只能坐五十人，得加车。",
+      "brief": "两条前提合并为加车的结论，箭头指出原因。",
+      "layout": "board",
+      "board": "座位",
+      "duration": 3,
+      "items": [
+        {
+          "kind": "merge",
+          "id": "extra",
+          "parts": [
+            "限坐50人",
+            "来了51人"
+          ],
+          "text": "加一辆车",
+          "at": 0.1
+        },
+        {
+          "kind": "link",
+          "style": "arrow",
+          "from": "people",
+          "to": "extra",
+          "label": "超员",
+          "at": 1.22
+        }
+      ],
+      "beat": "turn",
+      "tone": "在五十人后稍停"
+    },
+    {
+      "id": "s07",
+      "line": "两晚票房，只差四十元。",
+      "brief": "甩到两张票房收据，算出差额。",
+      "layout": "board",
+      "board": "差额",
+      "duration": 3,
+      "items": [
+        {
+          "kind": "receipts",
+          "id": "sales",
+          "labels": [
+            "昨晚",
+            "今晚"
+          ],
+          "values": [
+            2000,
+            2040
+          ],
+          "unit": "元",
+          "at": 0.15
+        }
+      ],
+      "move": "whip",
+      "heading": "虚构算例 · 差额"
+    },
+    {
+      "id": "s08",
+      "line": "可加一辆车，要付六百元。",
+      "brief": "贴上新增的包车费，把它和多收的票钱相连。",
+      "layout": "board",
+      "board": "差额",
+      "duration": 3,
+      "items": [
+        {
+          "kind": "number",
+          "id": "bus",
+          "label": "新增车费",
+          "value": 600,
+          "unit": "元",
+          "at": 0.23
+        },
+        {
+          "kind": "link",
+          "style": "string",
+          "from": "sales",
+          "to": "bus",
+          "label": "减去",
+          "at": 0.72
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "line": "其他收支不变，少赚五百六。",
+      "brief": "减去车费，便签上算出少赚的钱。",
+      "layout": "board",
+      "board": "差额",
+      "duration": 3,
+      "items": [
+        {
+          "kind": "sticky",
+          "id": "result",
+          "text": "40 − 600\n−560元",
+          "at": 0.35
+        },
+        {
+          "kind": "link",
+          "style": "arrow",
+          "from": "bus",
+          "to": "result",
+          "label": "净变动",
+          "at": 0.87
+        }
+      ],
+      "aim": "result"
+    },
+    {
+      "id": "s10",
+      "line": "最后一张票，叫来了一辆车。",
+      "brief": "拉远重看两笔账，在结果上盖下结论章。",
+      "layout": "board",
+      "board": "差额",
+      "duration": 3,
+      "items": [
+        {
+          "kind": "stamp",
+          "target": "result",
+          "text": "结论",
+          "at": 1.15
+        }
+      ],
+      "beat": "ending",
+      "tone": "轻轻落在一辆车上",
+      "pause_after": 0.6
+    }
+  ]
+}

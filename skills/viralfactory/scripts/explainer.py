@@ -152,6 +152,8 @@ import skills as K  # noqa: E402
 import voice as V  # noqa: E402
 import cn_digits as CN  # noqa: E402
 import icons as IC  # noqa: E402
+import case_board  # noqa: E402
+import components as MG  # noqa: E402
 
 SCHEMA = "viralfactory/explainer/v1"
 NEEDS = {"cover": ["title"], "photo": ["image"], "number": ["number"], "quote": ["title"],
@@ -160,9 +162,17 @@ NEEDS = {"cover": ["title"], "photo": ["image"], "number": ["number"], "quote": 
          "keyword": ["title"], "grid": ["items"], "qa": ["title", "label"], "tier": ["items"],
          "line": ["items"], "steps": [], "route": ["items"], "scene": [], "lyric": [],
          "table": ["items"], "banner": ["title"], "map": ["items"]}
+COMPONENTS = MG.discover()
+for name in COMPONENTS:
+    if name in NEEDS:
+        raise ValueError(f"component {name} shadows a layout")
+    NEEDS[name] = []   # the declaration checks required fields, including zero values
 MOST_ITEMS = {"timeline": 6, "chart": 6, "steps": 6, "line": 8, "route": 10, "table": 5, "map": 6}   # what fits on one page
-STYLES = ("pop", "news", "paper", "neon", "bold", "minimal", "cinema", "gold", "navy")
-PREMIUM = ("gold", "navy")   # the deep-dive looks (黑金, 科技蓝): framed glass panels, metallic titles, tilted charts
+STYLES = ("pop", "news", "paper", "neon", "bold", "minimal", "cinema", "gold", "navy",
+          "hand", "terminal", "dossier", "ink", "glass", "graphite", "lime", "night", "pixel", "chalk")
+# the deep-dive looks: their own cover, quote card, tilted chart, table, banner and map (layout.html premium.*):
+# 黑金, 科技蓝, 手写, 终端绿, 档案, 水墨, 玻璃紫, 石墨, 荧光绿, 夜色插画, 像素, 黑板
+PREMIUM = ("gold", "navy", "hand", "terminal", "dossier", "ink", "glass", "graphite", "lime", "night", "pixel", "chalk")
 # subtitle look per style (editor text style; size is set by sub_style)
 STYLE_SUBS = {"pop": {"color": "#ffffff", "stroke": "#000000"},
               "news": {"color": "#ffffff", "stroke": "#000000", "box": True, "boxColor": "#111318", "y": 0.84, "_stroke": 0},
@@ -172,7 +182,17 @@ STYLE_SUBS = {"pop": {"color": "#ffffff", "stroke": "#000000"},
               "minimal": {"color": "#111111", "stroke": "#fafaf7", "y": 0.85},
               "cinema": {"color": "#f3ead8", "stroke": "#000000", "y": 0.83},
               "gold": {"color": "#ffffff", "stroke": "#0a0806", "y": 0.86, "_stroke": 0.8, "shadow": True},
-              "navy": {"color": "#ffffff", "stroke": "#020a1c", "y": 0.86, "_stroke": 0.8, "shadow": True}}
+              "navy": {"color": "#ffffff", "stroke": "#020a1c", "y": 0.86, "_stroke": 0.8, "shadow": True},
+              "hand": {"color": "#ffffff", "stroke": "#0c0c0c", "y": 0.86, "_stroke": 0.9, "shadow": True, "font": "LXGW WenKai"},
+              "terminal": {"color": "#d2ffe3", "stroke": "#02140a", "y": 0.86, "_stroke": 0.8, "shadow": True},
+              "dossier": {"color": "#f3e9d3", "stroke": "#120d08", "y": 0.86, "_stroke": 0.8, "shadow": True, "font": "Noto Serif CJK SC"},
+              "ink": {"color": "#1d1b17", "stroke": "#f3ecdc", "y": 0.86, "_stroke": 1.0, "font": "LXGW WenKai"},
+              "glass": {"color": "#ffffff", "stroke": "#1a0b44", "y": 0.86, "_stroke": 0.8, "shadow": True},
+              "graphite": {"color": "#ffffff", "stroke": "#0d0e10", "y": 0.86, "_stroke": 0.8, "shadow": True},
+              "lime": {"color": "#0a0a0a", "stroke": "#c8ff1a", "y": 0.86, "_stroke": 0, "box": True, "boxColor": "#c8ff1a", "boxOpacity": 1.0},
+              "night": {"color": "#fff7ec", "stroke": "#2a1650", "y": 0.86, "_stroke": 0.9, "shadow": True, "font": "ZCOOL KuaiLe"},
+              "pixel": {"color": "#ffffff", "stroke": "#0a0f2c", "y": 0.86, "_stroke": 0, "box": True, "boxColor": "#0a0f2c", "boxOpacity": 0.85},
+              "chalk": {"color": "#f4f2ea", "stroke": "#1c2d25", "y": 0.86, "_stroke": 0.9, "shadow": True, "font": "LXGW WenKai"}}
 # fontSize and strokeWidth are in pixels of a 1080-high frame (the editor's unit); sub_style()
 # scales them so a subtitle is about 5.8% of the frame's short side whatever its shape.
 SUB_STYLE = {"color": "#ffffff", "stroke": "#000000", "bold": True, "box": False, "x": 0.5, "y": 0.80}
@@ -565,6 +585,11 @@ def check(root: Path, doc: dict) -> list[str]:
         if lay not in NEEDS:
             probs.append(f"{w}: layout must be one of {', '.join(NEEDS)}")
             continue
+        if lay in COMPONENTS:
+            errors = MG.problems(COMPONENTS[lay]["fields"], s, f"{w}: {lay}.")
+            if errors:
+                probs.extend(errors)
+                continue    # invalid items cannot be checked for pictures
         for k in NEEDS[lay]:
             if not s.get(k):
                 probs.append(f"{w}: layout {lay} needs {k}")
@@ -675,6 +700,8 @@ def check(root: Path, doc: dict) -> list[str]:
             longest = max((len(x) for x in title.split("\n")), default=0)
             if doc["canvas"]["h"] >= doc["canvas"]["w"] and longest > limit * 2:
                 probs.append(f"{w}: title line of {longest} characters is too long for a portrait frame; break it with \\n")
+    if not probs and any(s.get("layout") == "board" for s in doc["shots"]):
+        probs += case_board.problems(doc["shots"])
     return probs
 
 
@@ -1047,7 +1074,7 @@ def shot_files(s: dict) -> list[str]:
 
 # ---------------------------------------------------------------- when a layout's items come up
 
-REVEAL_LAYOUTS = ("list", "timeline", "chart", "line", "steps", "route", "table", "map")   # the ones that bring their items up one by one
+REVEAL_LAYOUTS = ("list", "timeline", "chart", "line", "steps", "route", "table", "map") + tuple(COMPONENTS)   # the ones that bring their items up one by one
 REVEAL_LEAD = 0.1        # an item comes up this long before its first word is heard (a subtitle: SUB_LEAD)
 REVEAL_GAP = 0.25        # seconds at least between two items coming up where there is room…
 REVEAL_TIGHT = 0.15      # …and where unnamed ones must squeeze in before a named one (their ticks thin out: SFX_TICK_GAP)
@@ -1055,6 +1082,7 @@ REVEAL_SLACK = 0.2       # a named item may come up this much after its word, to
 REVEAL_SPREAD = (0.08, 0.85)   # items the voice does not name: between the ones it does, or over this share of the shot
 REVEAL_LAST = 0.88       # no item comes up later than this share of the shot, nor so late that it is not in by its end:
 REVEAL_SETTLE = {"chart": 0.8, "number": 1.2}   # how long an item takes to come in (a chart's bar grows; the others: 0.45 s), at the look's speed
+REVEAL_SETTLE.update({name: spec.get("settle", 0.6) for name, spec in COMPONENTS.items()})
 NUMERALS = re.compile(f"[{CN.N}]+")
 
 
@@ -1073,6 +1101,13 @@ def reveal_things(s: dict) -> list:
     bullets; six at most), the points of a line (with a value), the stops of a route (with x and y), the bars of a
     chart, the dates of a timeline, the points of a list (bullets)."""
     lay, items = s.get("layout"), s.get("items") or []
+    if lay in COMPONENTS:
+        field = COMPONENTS[lay].get("reveal", "items")
+        if field == "items":
+            return list(items)
+        if field not in s:
+            return []
+        return [{"value" if finite(s[field]) else "text": s[field], "at": s.get("at")}]
     if lay == "number":     # the figure, when it counts up (number_figure); the shot's own `at` is its time
         v = number_figure(s)
         return [] if v is None else [{"value": v[0], **({"at": s["at"]} if "at" in s else {})}]
@@ -1364,8 +1399,14 @@ def shot_data(root: Path, doc: dict, s: dict, dur: float, heard: dict | None = N
             "form", "deco", "backdrop", "pos", "cols", "cite")
     shot = {k: json.loads(json.dumps(s[k])) for k in keys if s.get(k) not in (None, "", [])}
     shot["layout"] = s.get("layout", "photo")
+    if shot["layout"] in COMPONENTS:
+        for k in COMPONENTS[shot["layout"]]["fields"]:
+            if k in s:
+                shot[k] = json.loads(json.dumps(s[k]))
     shot["duration"] = dur
     shot["index"] = next((k for k, x in enumerate(doc["shots"]) if x["id"] == s["id"]), 0)
+    if shot["layout"] == "board":
+        shot.update(case_board.context(root, doc["shots"], shot["index"]))
     reveal = reveal_times(doc, s, dur, heard)
     if reveal:
         shot["reveal"] = reveal
@@ -1394,6 +1435,8 @@ def shot_data(root: Path, doc: dict, s: dict, dur: float, heard: dict | None = N
             shot["hud_from"] = hud_from
     data = {"w": doc["canvas"]["w"], "h": doc["canvas"]["h"], "style": base_style(doc), "theme": doc.get("theme") or {},
             "brand": doc.get("brand", ""), "date": doc.get("date", ""), "count": len(doc["shots"]), "shot": shot}
+    if shot["layout"] in COMPONENTS:
+        data["components"] = list(COMPONENTS)
     if english(doc):
         data["lang"] = "en"           # the page sets English: Latin type first, English defaults
     pr = presenter_of(root, doc, s)
@@ -1508,6 +1551,11 @@ def render_key(data: dict, files: list[Path], fps: int) -> str:
     h.update(LAYOUT.read_bytes())
     if (data.get("shot") or {}).get("layout") == "scene":
         h.update(SCENE_JS.read_bytes())
+    layout = (data.get("shot") or {}).get("layout")
+    if layout in COMPONENTS:
+        h.update(MG.API.read_bytes())
+        h.update((MG.DIR / (layout + ".js")).read_bytes())
+        data = {k: v for k, v in data.items() if k != "components"}   # unrelated additions
     h.update(json.dumps([data, fps], sort_keys=True, ensure_ascii=False).encode())
     for f in files:
         if f and f.exists():
@@ -1536,6 +1584,7 @@ def shot_keys(root: Path, doc: dict, s: dict, dur: float, afile: Path | None,
         data = {**data, "lead": lead}
     fps = int(doc["canvas"].get("fps", 30))
     files = [root / p for p in shot_files(s) + look_files(doc.get("look"))]
+    files.extend(Path(it["image"]) for it in data["shot"].get("previous", []) if it.get("image"))
     return data, render_key(data, files + ([afile] if afile else []), fps), render_key(data, files, fps)
 
 
@@ -2300,6 +2349,9 @@ def reveal_cues(s: dict, rv: list[float], spd: float) -> list[tuple[float, str]]
     if lay == "route":
         act = n - 1 if act is None else act
         return [(max(0.0, t - (0.2 / spd if i == 0 else 0.0)), "ding" if i == act else "tick") for i, t in enumerate(rv)]
+    if lay == "board":
+        return [(t + 0.18 / spd, "hit") if it["kind"] == "stamp" else (t, "tick")
+                for it, t in zip(s["items"], rv)]
     out = [(t, "tick") for t in rv]
     if lay == "chart":
         vals = [float(it.get("value") or 0) if isinstance(it, dict) and finite(it.get("value")) else 0.0 for it in reveal_things(s)]
@@ -2437,6 +2489,9 @@ def still_data(root: Path, doc: dict, s: dict, at: float | None, frames_dir: Pat
         dur, a = float(s.get("duration", 3)), None
     data = shot_data(root, doc, s, dur, speech_times(root, {sid: a}, note=False).get(sid) if a and a.get("file") else None)
     t = at if at is not None else min(dur - 0.05, max(1.5, dur * 0.6))
+    if at is None and s.get("layout") in COMPONENTS:
+        data["still"] = True
+        t = max(0.0, dur - 1 / doc["canvas"].get("fps", 30)) if s.get("video") else dur
     frames = None
     if s.get("video"):
         frames = frames_dir / f"still-{sid}.frames"
@@ -2659,6 +2714,8 @@ LAYOUT_ZH = {"cover": "封面", "photo": "整幅图片", "number": "大数字", 
              "rank": "排名", "keyword": "关键词", "qa": "问答", "list": "清单", "timeline": "时间线", "lyric": "歌词",
              "chart": "图表", "compare": "对比", "line": "曲线", "steps": "步骤", "route": "路线图",
              "table": "对比表", "banner": "横幅标题", "map": "数据地图"}
+
+LAYOUT_ZH.update({name: spec["zh"] for name, spec in COMPONENTS.items()})
 
 
 def shot_brief(s: dict) -> str:
@@ -4509,7 +4566,8 @@ def main():
     a.add_argument("--recording", help="the user's own voice (audio or video): the narration, heard into lines")
     a.add_argument("--media", nargs="+", help="the user's own pictures and clips (files or folders): media/mine/")
     a.add_argument("--language", help="the film's language: Chinese (default) or English")
-    a.add_argument("--style", help=f"another look than the skill's: {', '.join(STYLES)} (gold 黑金, navy 科技蓝)")
+    a.add_argument("--style", help=f"another look than the skill's: {', '.join(STYLES)} (gold 黑金, navy 科技蓝, hand 手写, terminal 终端绿, "
+                   "dossier 档案, ink 水墨, glass 玻璃紫, graphite 石墨, lime 荧光绿, night 夜色插画, pixel 像素, chalk 黑板)")
     a = sub.add_parser("mine"); a.add_argument("project_dir"); a.add_argument("files", nargs="*")
     a = sub.add_parser("reframe"); a.add_argument("project_dir"); a.add_argument("to_dir"); a.add_argument("--ratio", required=True)
     sub.add_parser("skills", aliases=["templates"])

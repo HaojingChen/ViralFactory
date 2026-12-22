@@ -2,7 +2,7 @@
 
 A voice reads a script; every line is one shot; each shot is a code-drawn layout (a big
 title, a figure, a quote, a list, a chart, a curve, steps, a route on a map, a tier board, a picture…)
-in one of nine looks (styles), over the shot's picture or clip, with subtitles along the bottom, sound
+in one of nineteen looks (styles), over the shot's picture or clip, with subtitles along the bottom, sound
 effects where things land and the sound levelled to -14 LUFS. Pictures and clips come from a stock
 search, from the user, or from an image model. No video model is needed, so a minute of video takes
 minutes, not hours, and every word stays editable.
@@ -81,6 +81,8 @@ was heard to say (`voice/cache/*.times.json`, "text") for a word it got wrong.
 `explainer.py new PROJECT --script script.txt` makes a starting file, one shot per
 sentence. Then fill every shot (format in `scripts/explainer.py --help`):
 
+See also [motion graphics components](#motion-graphics-components) for additional layouts.
+
 | layout | for | needs | optional |
 |---|---|---|---|
 | `cover` | the hook, the ending, a chapter title | `title` | `kicker`, `label`, `image` (darkened behind) |
@@ -89,17 +91,17 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
 | `headline` | a news item: picture on top, headline under it | `title` | `image`, `kicker` (快讯), `label` (one line of detail) |
 | `number` | one figure that matters | `number` ("500克", "2,250,000,000杯", "37%"; a formula or "0.333…" is shown whole, without counting up; `**50.7%**` counts up in the mark's colour, `**1** − 0.493` marks a part; it counts up as the voice says it, its value heard in the line as digits, else from the start; the shot's `"at": 3.1` sets when; a figure said later than 0.6 s in stays hidden until then, so no "0" waits on screen) | `kicker`, `label`, `image` or `video` (behind the figure), `at` |
 | `keyword` | one word or term that lands with a punch | `title` (1–4 characters is best) | `kicker`, `label` (what it means), `image` or `video` (behind) |
-| `quote` | a saying, a punchline, a definition | `title` (the quote) | `label` (who said it), `image` or `video` (behind); in `gold` and `navy` also `items` [{`image` (their photo), `label` (name), `en` (the name in Latin letters), `text` (title · year)}], one: the quote on a framed glass card beside their picture in a metal ring and a name tag |
+| `quote` | a saying, a punchline, a definition | `title` (the quote) | `label` (who said it), `image` or `video` (behind); in the deep-dive looks (`gold`, `navy` and the ten after them in the style table) also `items` [{`image` (their photo), `label` (name), `en` (the name in Latin letters), `text` (title · year)}], one: the quote on a framed glass card beside their picture in a metal ring and a name tag |
 | `qa` | a question, then its answer | `title` (the question), `label` (the answer) | `image` or `video` (behind) |
 | `list` | two to four points | `title`, `bullets` | `image` or `video` (behind) |
 | `timeline` | dated steps, a history | `items` [{`label` (when), `text`}], 2–6 | `title`, `active` (index to keep bright), `image` or `video` (behind); in a wide frame the line runs across |
-| `chart` | a few quantities side by side: the bars grow and their values count up | `items` [{`label`, `value` (a number), `unit`}], 2–6 | `title`, `unit` (for all), `active` (index of the bar in colour; default the largest), `image` or `video` (behind); columns in a wide frame. In `gold` and `navy`: columns on a glass card tilted in perspective, `tag` on an item (a chip over its bar: 历史新高, the product that used it), `cite` (one line under the plot: where the figures come from) |
+| `chart` | a few quantities side by side: the bars grow and their values count up | `items` [{`label`, `value` (a number), `unit`}], 2–6 | `title`, `unit` (for all), `active` (index of the bar in colour; default the largest), `image` or `video` (behind); columns in a wide frame. In the deep-dive looks: columns on a glass card tilted in perspective, `tag` on an item (a chip over its bar: 历史新高, the product that used it), `cite` (one line under the plot: where the figures come from) |
 | `line` | a quantity that changes along something: a forgetting curve, a chance that grows with a group, a price over the years | `items` [{`label` (under the axis), `value` (a number)}], 2–8, in order | `title`, `kicker`, `label` (the takeaway, under the chart), `unit` (for all, or on one item), `x` on every item (places the points by that number, e.g. people or years; else evenly), `active` (index of the point that gets the big callout), `image` or `video` (behind) |
 | `steps` | how something works, a procedure, a recipe | `items` [{`label` (the step, a few words), `text` (one short line under it)}] or `bullets`, 2–6 | `title`, `kicker`, `active` (index lit at the end), `image` or `video` (behind) |
 | `route` | a journey: a voyage, a trade route, a march, a migration | `items` [{`label` (the place), `x`, `y` (where it is: shares of the map, 0 0 its top left)}], 2–10, in travel order | `title`, `kicker`, `label` (one line under the map), `text` on an item (a second line under its name), `side` on an item (`left`, `right`, `above`, `below`: where its name goes), `active` (the stop in colour; default the last), `image` (the map to draw on, filling a look's `window`; without one, a chart grid with a compass) |
 | `compare` | A vs B | `items`, exactly 2 [{`label`, `text`, `image`, `focus`}] | `title`, `image` or `video` (behind both cards, when the items have no pictures) |
-| `table` | then and now, two or three options compared on a few counts: rows × columns, the last column lit (`gold`, `navy`; in another look its rows become a list) | `cols` (2–4 heads; the first heads the row names, may be ""), `items` [{`label` (the row), `cells` (one per column after the first)}], 1–5 | `title`, `image` or `video` (behind, dimmed); `**…**` in a cell turns metallic; rows come up as the voice names them |
-| `banner` | a chapter card: PART 01 and what it is about | `title` (2–6 characters) | `kicker` (PART 01), `label` (a short phrase beside the title), `image` (a small picture pinned above the ribbon on a thin line, its pin a target ring); in `gold` and `navy` a long ribbon in perspective over a dark grid floor (another look: a cover) |
+| `table` | then and now, two or three options compared on a few counts: rows × columns, the last column lit (the deep-dive looks; in another look its rows become a list) | `cols` (2–4 heads; the first heads the row names, may be ""), `items` [{`label` (the row), `cells` (one per column after the first)}], 1–5 | `title`, `image` or `video` (behind, dimmed); `**…**` in a cell turns metallic; rows come up as the voice names them |
+| `banner` | a chapter card: PART 01 and what it is about | `title` (2–6 characters) | `kicker` (PART 01), `label` (a short phrase beside the title), `image` (a small picture pinned above the ribbon on a thin line, its pin a target ring); in the deep-dive looks a long ribbon in perspective over a dark grid floor (another look: a cover) |
 | `map` | who holds what, where: data bubbles on a map | `items` [{`label` (the place), `x`, `y` (its point on the map: shares, 0 0 the top left), `value` (the bubble's big figure, "70%", "约90%": its number counts up), `text` (what it counts)}], 1–6 | `title`, `kicker`, `cite`, `image` (the map: a dark one, e.g. NASA's night lights; it is scaled so the points spread over the frame), `active` (the bubble in the highlight colour), an item's `image` (a picture inside its bubble); bubbles come up as the voice names their places (another look: a route) |
 | `rank` | one entry of a top-N | `rank` (3), `title` (the entry) | `image`, `label` |
 | `grid` | two to four pictures at once | `items` [{`image`, `label`, `focus`}] | `title` |
@@ -196,7 +198,7 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
   digits; keep a line to 8–22 characters, one point each.
 - **Words over a picture.** A word layout (`number`, `keyword`, `quote`, `qa`, `list`, `timeline`, `chart`,
   `compare`, `line`, `steps`) with an `image` or `video` shows it full-frame behind the words, drifting slowly
-  (a clip plays): darkened with a vignette in `pop`, `neon`, `cinema`, `gold` and `navy`, frosted in `news`, `paper` and
+  (a clip plays): darkened with a vignette in `pop`, `neon`, `cinema` and the deep-dive looks (`ink`: lightened, as ink on paper), frosted in `news`, `paper` and
   `minimal`, blurred under the colour in `bold`. Without one the page itself moves a little in the style's
   colours (a skill's `look.background` replaces that). A plain page is the weakest shot: give most word shots
   a picture or clip of what the line is about (`search`, section 3).
@@ -276,14 +278,24 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
   | `cinema` | near-black, letterbox bars, still film grain, vignette, serif type, gold accent, soft focus-pull entrances | history, places, biographies, narrated stories |
   | `gold` (黑金) | near-black with faint HUD lines and a vignette, a hairline frame with corner brackets, metallic gold titles and figures, serif display type, glass-dark panels with corner brackets; its own `cover`, `photo` (a deep shade on the title's side, marked words in metal), `keyword`, `quote` (glass card with the speaker's portrait and name tag), `chart` (tilted card, tags, source line), and the `table`, `banner`, `map` layouts | 财经 / 科技 deep dives, industry stories, business, money (the `deep-dive` skill) |
   | `navy` (科技蓝) | deep navy, a perspective grid floor to a glowing horizon, cyan and white chrome type, the same glass panels and layouts as `gold`, warm orange for what is highlighted (the lit column, the key bar) | technology, AI, space, data deep dives |
+  | `hand` (手写) | the deep-dive layouts on black: white handwriting (龙藏体) for titles and figures, 霞鹜文楷 for the rest, white paper cards in a hand-drawn outline with a red offset, hatched bars, red for marked words, a pencil frame that boils, doodles that draw themselves | opinion, a personal take, what went wrong, a person's story |
+  | `terminal` (终端绿) | phosphor green on black: a HUD grid, scanlines, a radar sweeping at the edge, a REC clock and a cursor, green-tinted pictures, VT323 figures, amber for what is highlighted | cyber security, hacking, chips and compute, intelligence |
+  | `dossier` (档案) | a dark desk under a lamp, a typed sheet and a folder at the edges, dust in the light; typed paper cards with a clip and a red 已存档 stamp, sepia pictures, Courier Prime figures, case numbers | investigations, scandals, court cases, hidden history |
+  | `ink` (水墨) | a light page: rice paper, ink-wash mountains in drifting mist, birds, a red seal with the shot's number, 马善政 brush titles, pictures turned to ink on paper, a brush-stroke banner, the map's lights as ink dots, vermilion for what is highlighted | Chinese history and culture, traditional trades |
+  | `glass` (玻璃紫) | violet light, soft orbs and frosted tiles drifting, frosted-glass panels, sparkles, a violet-to-pink highlight | consumer tech, AI products, the internet |
+  | `graphite` (石墨) | quiet graphite with a fading dot grid, black-and-white pictures, one blue-violet-orange gradient for what matters (marked words, the key bar, the banner) | product launches, design, sober analysis |
+  | `lime` (荧光绿) | black and acid lime: 站酷庆科黄油体 poster titles with hard shadows, halftone pictures, hazard stripes, a ticker of the film's title up the left edge, Bebas Neue figures, black subtitles on a lime band | youth culture, sport, trends, hot takes |
+  | `night` (夜色插画) | a flat night illustration: twinkling stars, a crescent moon, a shooting star, hills, round trees, a little town with lit windows, big leaves; cream cards, warm orange, 站酷快乐体 | lifestyle, cities, gentle science, warm stories |
+  | `pixel` (像素) | a retro game screen: 缝合像素 pixel type, pixelated pictures, pixel stars blinking, pixel hills scrolling, scanlines, STAGE and SCORE, hearts, stepped panels, a dark band under the subtitles | games, esports, internet culture, nostalgia |
+  | `chalk` (黑板) | a green chalkboard in a wooden frame with a chalk tray, eraser smudges, chalk type (霞鹜文楷) with dust, hatched chalk bars, a circled column, chalk drawings that draw themselves | teaching, how something works, study methods |
 
   A film takes its skill's style; `vf.py new … --style navy` starts it in another one (a skill lists the other looks it
-  offers in skill.json `styles`, e.g. `["gold", "navy"]`; the skill's own `look`, if any, is then left out), and
+  offers in skill.json `styles`, e.g. `["gold", "navy", "ink"]`; the skill's own `look`, if any, is then left out), and
   changing `style` in explainer.json later redraws every shot with the voice kept.
   `brand` and `date` (top level, e.g. "3月8日"; no date unless set) fill the `news` header. `theme` overrides the style's
   colours: `bg`, `fg`, `accent`, `accent2`, `muted` (e.g. the user's brand colour as
   `accent`). The style also sets the subtitles' look; `subtitles.style` overrides it.
-  `paper` and `bold` need the fonts: `vf.py setup --install` once (or `types/explainer/fonts/get-fonts.sh`).
+  `paper`, `bold` and the deep-dive themes need the fonts: `vf.py setup --install` once (or `types/explainer/fonts/get-fonts.sh`).
 - `look` (top level, optional): a skill's own look, as data. It starts from a style (`base`)
   and changes only what you give; a skill made from a reference video carries one in
   `skill.json` (`explainer.look`), and `vf use` / `explainer.py new --skill` copy it in.
@@ -383,7 +395,106 @@ sentence. Then fill every shot (format in `scripts/explainer.py --help`):
   "on": ["cover", "photo"]}`. `corner` `br` (default), `bl`, `tl`, `tr` (below the 「ViralFactory」 mark); `size` its
   width as a share of the frame's short side (0.08–0.3); `name` a small tag under it; `on` only these layouts. It keeps
   clear of the subtitles (in a tall frame it sits above them). A shot's `"presenter": false` leaves it out there. The
-  ring is the look's metal in `gold` and `navy`, else its accent. None by default.
+  ring is the look's metal in the deep-dive looks, else its accent. None by default.
+
+### Motion graphics components
+
+Pick a shot from the [component catalog](components/CATALOG.md). Use its name as the layout
+and put the fields directly on the shot, for example
+`{"id":"s02","line":"骑行占了四分之三。","layout":"donut","title":"骑行占比","value":75,"label":"每四次出行就有三次骑车"}`.
+The usual image, theme, speech and subtitle settings apply. Use plain text. A default still
+shows the settled design. Give `still` an explicit time to inspect an entrance.
+
+From the ViralFactory root, run `python3 scripts/components.py list` or `python3 scripts/components.py show flow`.
+Preview with `python3 scripts/components.py sheet --style gold --ratio 16:9 --only flow,chat -o sheet.jpg`
+(omit `--only` for all) or `python3 scripts/components.py clip flow --ratio 9:16 -o flow.mp4`.
+
+**Adding one**. Create `components/name.js` starting with `MG.register(declaration, build)`.
+Use [flow.js](components/flow.js) as an example. The first argument is strict JSON with
+`name` (filename stem, lowercase letters, digits and underscores, starting with a letter),
+`zh`, `purpose`, `fields`, `example` (a full shot), and optionally `reveal` and `settle`.
+Fields require a `type` of `string`, `number`, `boolean`, `array` (with `of`) or `object` (with
+`fields`). Use `optional:true`, `min` and `max` (value, characters or item count), `enum`,
+`note` and, for arrays, `descending` (numeric field name). Run `python3 scripts/components.py catalog`
+to refresh the index. Discovery, validation and render keys need no edits.
+
+**Drawing**. The builder receives one object. Compose the `wide` and `tall` views separately.
+Use `S` for the shot, `D` for the film and `svg` for a subtitle-safe area of `w × h`
+(1600 × 640 wide, 900 × 1200 portrait). [components.js](components.js) supplies `group`,
+`rect`, `dot`, `path`, `text(parent, value, x, y, size, maxWidth)` and `count`. Use theme
+colours `fg`, `bg`, `a`, `b`, `on` (text over a), and fonts `var(--ft)`, `var(--fb)`, `var(--fn)`.
+The page helpers `el`, `sv`, `img`, `px`, `W`, `H`, `ease`, `back`, `clamp` and `prog` are also available.
+
+**Timing**. With `"reveal":"items"` (default), each item's `label`, `text` or `value` cues its
+entrance. Alternatively name one shot field, e.g. `"reveal":"value"`. Declare `at` in the
+item or shot for manual seconds. Allow `settle` seconds for the final entrance. Call
+`enter(node, at(i))`, `trace(path, at(i))` or `tween(at(i), seconds, (progress, t) => …)`.
+Indices start at zero. These handle look speed, short shots and stills. An optional returned
+function receives shot seconds on every seek (`dur` when `still`). Keep drawing deterministic.
+
+#### Reasoning board
+
+A `board` shot adds to the last shot with the same `board` id. Put **only new arrivals**
+in `items`, in spoken order. The renderer rebuilds the earlier pieces and the camera pose
+even when you preview one shot out of sequence. The following fictional shots form one board.
+
+```json
+[
+  {"id":"s01","layout":"board","board":"班车","surface":"cork","camera":"oblique",
+   "heading":"虚构算例 · 座位","line":"昨晚五十人，刚好一车。",
+   "items":[{"kind":"number","id":"seats","label":"每车座位","value":50,"unit":"座","at":0}]},
+  {"id":"s02","layout":"board","board":"班车","line":"今晚多一人，却得加一辆车。",
+   "items":[{"kind":"sticky","id":"extra","text":"多一人\n加一辆车"},
+            {"kind":"link","from":"seats","to":"extra","style":"string","label":"坐满"},
+            {"kind":"mark","target":"extra","style":"circle","at":1.7}],
+   "aim":"all"}
+]
+```
+
+Use 2–5 consecutive lines per board. A single shot also works for previews. Start a new
+board with a new id. Pick the film's `surface` (`desk`, `cork`, `glass`) and `camera`
+(`front`, `oblique`) on the **first** board shot. They default to cork and front. On
+the first shot of each board, optionally add a short `heading` and set `move` to `cut`
+(default), `pan` or `whip` from the previous board. Leave the normal layout transition
+at cut. The camera follows the items, then settles on `aim` (a visible piece id) or
+pulls back (`all`, the default). Portrait can keep a neighbouring premise in view.
+
+One shot accepts 1–5 items. Each physical piece has a unique `id` within its board
+(`all` is reserved) and takes the first free `slot` unless specified. Six fit on one
+board. For legibility, aim for two or three and use the others for short labels.
+The same slots read across in landscape and down in portrait.
+
+```text
+16:9         9:16
+1  2  3      1  6
+6  5  4      2  5
+             3  4
+```
+
+| Item kind | Fields besides id, slot and timing |
+| --- | --- |
+| `photo` | Local `image`, caption `label`, optional crop `focus` [x,y]. An item's `search` can be filled by `pick` before checking. |
+| `sticky`, `tape` | `text`. A note can split with a newline or wrap automatically. |
+| `clipping` | `text` and `sourceLine` |
+| `number` | `label`, `value`, `unit` |
+| `bar`, `line`, `radar` | `label`, parallel `labels` and `values` arrays. Radar axes range from 0 to 100. |
+| `gauge` | `label` and `value` in percent |
+| `receipts` | Two `labels`, two `values`, one `unit`. The signed difference is right minus left. |
+| `merge`, `metaphor` | Two strings in `parts` and `text` for the conclusion or shared property |
+| `loop` | Three strings in `parts`, in cycle order |
+
+Annotations occupy no slot and have no id. A `stamp` needs `target` and `text`. A `mark`
+needs `target` and `style` (`circle`, `underline`, `cross`, `tick`, `arrow`). Use at most
+one of each per target. A `link` needs `from`, `to`, `style` (`string` or `arrow`) and
+a short `label`. Refer to earlier pieces, once per pair. Prefer neighbouring slots.
+Long links share the aisle between rows, so inspect an overview before adding another.
+Give figures at most two decimal places. Every item can take `at` in seconds. Otherwise
+the spoken `label`, `text` or `value` sets the cue when word timing is available.
+
+See [field limits](components/CATALOG.md#board--推理画板) and the
+[ten-line example](../../skills/case-board/examples/night-ticket.json).
+To declare mixed items in another component, use an object with shared `fields` and
+a `kinds` mapping from each allowed `kind` to that kind's additional field declarations.
 
 ## 3. Pictures
 

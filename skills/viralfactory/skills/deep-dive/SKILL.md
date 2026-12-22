@@ -1,12 +1,12 @@
 ---
 name: vf-deep-dive
-description: "深度解读（ViralFactory 技能）：财经科技深度解读，把一件大事讲透。黑金或科技蓝的高级质感：金属大标题、3D 倾斜的数据图、对比表、透视横幅、带数据气泡的地图和名人引语卡，沉稳男声。适合财经、科技、产业链、商业故事。 Makes a voice-over deep-dive explainer video (16:9 first, 9:16 too, MP4, 60–90 s) from a topic or the user's own script: a local TTS voice, real pictures, code-drawn premium shots and subtitles. Use it when the user asks for a 深度解读, 财经/科技解读, 高端大气的口播 or 知识讲解 video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf)."
+description: "深度解读（ViralFactory 技能）：财经科技深度解读，把一件大事讲透。黑金、科技蓝等十二种高级画面风格（手写、终端绿、档案、水墨、玻璃紫、石墨、荧光绿、夜色插画、像素、黑板）：金属大标题、3D 倾斜的数据图、对比表、透视横幅、带数据气泡的地图和名人引语卡，沉稳男声。适合财经、科技、产业链、商业故事。 Makes a voice-over deep-dive explainer video (16:9 first, 9:16 too, MP4, 60–90 s) from a topic or the user's own script: a local TTS voice, real pictures, code-drawn premium shots and subtitles. Use it when the user asks for a 深度解读, 财经/科技解读, 高端大气的口播 or 知识讲解 video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf)."
 ---
 
 # 深度解读 (deep-dive) — a ViralFactory skill
 
-财经科技深度解读，把一件大事讲透。黑金（默认）或科技蓝的高级质感：金属大标题、3D 倾斜的数据图、对比表、透视横幅、
-带数据气泡的地图和名人引语卡。适合财经、科技、产业链、商业故事。
+财经科技深度解读，把一件大事讲透。黑金（默认）、科技蓝和另外十种画面风格：大标题封面、3D 倾斜的数据图、对比表、透视横幅、
+带数据气泡的地图和名人引语卡。适合财经、科技、产业链、商业故事，也能讲调查、历史、教学、游戏和潮流话题。
 
 ## Make a video with it
 
@@ -15,8 +15,8 @@ The runtime is `vf`: `python3 <viralfactory>/scripts/vf.py`, where `<viralfactor
 missing, tell the user this skill needs ViralFactory installed; do not imitate it by hand.
 
 1. Start: `vf new --skill deep-dive` with `--topic "…"` (you write the script) or `--script FILE`
-   (the user's own words, kept word for word). `--ratio 16:9` (default) or `9:16`; `--style navy` for the
-   科技蓝 look instead of 黑金 (`gold`, the default); `--speaker` one of `vf voices`. Not installed? Pass this
+   (the user's own words, kept word for word). `--ratio 16:9` (default) or `9:16`; `--style ID` for another look than 黑金 (`gold`, the
+   default): one of "The looks" below, chosen for the topic, or the one the user names (用水墨 → `ink`); `--speaker` one of `vf voices`. Not installed? Pass this
    folder's path to `--skill` instead of the id.
 2. With `--topic`, choose the angle first (`<viralfactory>/references/topics.md`; propose a few when the
    topic is broad), then outline the story in `DIR/story.md` by `<viralfactory>/references/story.md` (the
@@ -97,28 +97,50 @@ Pictures: real products, factories, places and people from Wikimedia Commons (CC
 their `credit`, set by `pick`). Prefer dark or night pictures, or pictures with a dark area where the words
 go: the look darkens every picture behind words, but a bright sky still flattens the gold.
 
-## The two looks
+## The looks
 
-- `gold` (黑金, default): near-black with faint HUD lines and a vignette, warm metallic gold on titles,
-  figures and the key bar, serif display type (Noto Serif CJK), glass-dark panels in hairline frames with
-  corner brackets. For money, power, history of an industry.
-- `navy` (科技蓝): deep navy, a perspective grid floor to a glowing horizon, cyan and white chrome type, glass
-  panels, warm orange for the highlight (the lit column, the key bar). For technology, AI, space, data.
+Twelve looks, each with the same layouts drawn its own way (cover, photo, keyword, number, quote card, tilted
+chart, table, banner, map with bubbles), its own type, panels, furniture, chart colours, subtitles and a light
+motion; all work in 16:9 and 9:16. Pick the one whose mood fits the story (one look for the whole film):
 
-Choose with `vf new … --style navy` (or set `"style": "navy"` in explainer.json and make again: the voice is
-kept). Both work in 16:9 and 9:16. A presenter avatar (the user's own picture, never anyone else's) can sit in
+| style | 名字 | what it looks like | fits |
+|---|---|---|---|
+| `gold` (default) | 黑金 | near-black, faint HUD lines, metallic gold serif titles and figures, glass-dark panels with corner brackets | money, power, business, the history of an industry |
+| `navy` | 科技蓝 | deep navy, a grid floor to a glowing horizon, cyan-white chrome type, orange for the highlight | technology, AI, space, data |
+| `hand` | 手写 | black page, white handwriting (龙藏体), white paper cards in a hand-drawn line with a red offset, hatched bars, red for the key words, doodles that draw themselves | opinion, a personal take, a review of what went wrong, a person's story |
+| `terminal` | 终端绿 | phosphor green on black: HUD grid, scanlines, a radar sweeping at the edge, a running REC clock, green-tinted pictures, amber for the highlight, VT323 figures | cyber security, hacking, chips and compute, surveillance, intelligence |
+| `dossier` | 档案 | a dark desk under a lamp; typed paper cards with a clip and a red 已存档 stamp, sepia pictures, typewriter figures, case numbers | investigations, scandals, court cases, business secrets, hidden history |
+| `ink` | 水墨 | light rice paper, brush titles (马善政), ink-wash mountains in mist, birds, a red seal with the shot's number, pictures turned to ink; a brush-stroke banner | Chinese history and culture, traditional trades, then and now in China |
+| `glass` | 玻璃紫 | violet light with drifting orbs, frosted-glass panels and tiles, violet-to-pink highlight | consumer tech, AI products, the internet, brands |
+| `graphite` | 石墨 | quiet graphite grey, black-and-white pictures, one blue-violet-orange gradient for what matters | product launches, design, sober business and data analysis |
+| `lime` | 荧光绿 | black and acid lime: heavy poster type (站酷庆科黄油体), hard offset shadows, halftone pictures, hazard stripes, a ticker up the left edge, black subtitles on lime | youth culture, sport, trends, hot takes and controversies |
+| `night` | 夜色插画 | a flat night illustration: stars, a crescent moon, hills, a little town with lit windows; cream cards, warm orange, round type (站酷快乐体) | lifestyle, cities, the night economy, gentle science, warm stories |
+| `pixel` | 像素 | a retro game screen: pixel type (缝合像素), pixelated pictures, blinking pixel stars, scrolling pixel hills, STAGE and SCORE, hearts | games, esports, internet culture, nostalgia |
+| `chalk` | 黑板 | a green chalkboard in a wooden frame with a chalk tray: chalk type (霞鹜文楷) with dust, hatched chalk bars, a circled column, chalk drawings | teaching, how something works, study methods, exams |
+
+Choose with `vf new … --style ink` (or set `"style": "ink"` in explainer.json and make again: the voice is
+kept). Pictures: `terminal`, `graphite` and `lime` show them in one colour, `ink` as ink on paper, `pixel`
+pixelated, `dossier` in sepia; every look darkens them behind words (`ink` lightens them: its words are ink on
+paper). The map: a dark one (NASA's night lights) in every look; `ink` turns it into ink dots on paper. A presenter avatar (the user's own picture, never anyone else's) can sit in
 a corner of every shot: `"presenter": {"image": "media/me.png", "corner": "br", "name": "主讲 · 名字"}`
 (types/explainer/README.md); none by default.
 
 ## Look and voice (already set by `vf new`)
 
-- style `gold` (黑金); offers `navy` (科技蓝)
+- style `gold` (黑金); offers `navy` (科技蓝), `hand` (手写), `terminal` (终端绿), `dossier` (档案), `ink` (水墨),
+  `glass` (玻璃紫), `graphite` (石墨), `lime` (荧光绿), `night` (夜色插画), `pixel` (像素), `chalk` (黑板)
 - voice Uncle_Fu: 成熟男声，沉稳有力，语速适中，像财经纪录片的解说，关键数字加重语气; lines said a few at a time
   as one passage (`flow`); silence around lines cut (trim); loudness -14 LUFS
 - music under the voice: Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0, 20 dB under it,
   faded out over the last 1.2 s
-- subtitles at most 16 characters a line, bold white with a soft shadow, low and centred
+- subtitles at most 16 characters a line, low and centred, in the look's own colours (bold white with a soft shadow
+  in 黑金; ink on paper in 水墨, black on a lime band in 荧光绿, a dark band in 像素, 霞鹜文楷 in 手写 and 黑板)
 - 0.2 s between lines; sound effects on (a hit on cover and banner titles, ticks as bars, rows and bubbles come up)
+
+
+## Motion-graphics components
+
+Besides the layouts above, any shot can use one of the 41 motion-graphics components (number roll, ring, pie, race, gauge, VS, before/after, funnel, clock, calendar, relation map, flow, mind map, flight map, chat, post, news card, document, search box, danmaku, name card, split screen, checklist, highlight, photo callout, phone frame and more). Each has its own landscape and portrait design and follows the film's look. Put the component name in the shot's `layout` and fill its fields; the [component catalog](../../types/explainer/components/CATALOG.md) lists every one with its fields and limits. Preview with `python3 scripts/components.py sheet --style <look> --ratio <16:9|9:16> --only <names> -o sheet.jpg`. Pick a component when it says the beat better than a photo: a share, a ranking, a before/after, a conversation, a document. Don't use the same one more than twice in a film.
 
 ## Examples
 

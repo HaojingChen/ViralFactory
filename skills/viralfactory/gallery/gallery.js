@@ -1,7 +1,8 @@
 // ViralFactory gallery: skills by category, their example films, make a video with one, share one.
 'use strict';
 
-const STYLE = { pop: '波普', news: '新闻', paper: '手账', neon: '霓虹', bold: '撞色', minimal: '极简', cinema: '电影感', gold: '黑金', navy: '科技蓝' };
+const STYLE = { pop: '波普', news: '新闻', paper: '手账', neon: '霓虹', bold: '撞色', minimal: '极简', cinema: '电影感', gold: '黑金', navy: '科技蓝',
+  hand: '手写', terminal: '终端绿', dossier: '档案', ink: '水墨', glass: '玻璃紫', graphite: '石墨', lime: '荧光绿', night: '夜色插画', pixel: '像素', chalk: '黑板' };
 // what a skill's pictures look like: its own look's name, or the style it uses ('' for a recast)
 const styleName = (t, card) => {
   const ex = t.explainer || {}, look = ex.look || null, base = (look && look.base) || ex.style;

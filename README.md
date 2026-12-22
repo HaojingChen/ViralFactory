@@ -65,7 +65,7 @@ ViralFactory gives your coding agent (Codex, Claude Code) a set of **video skill
 
 ## Skills
 
-A skill is one kind of video: its look, voice, pace and structure, with example films, in a folder of its own. ViralFactory comes with thirteen. All but Recast need nothing but an ordinary computer. Click a skill's name or picture to open its page and example films.
+A skill is one kind of video: its look, voice, pace and structure, with example films, in a folder of its own. All but Recast need nothing but an ordinary computer. Click a skill's name or picture to open its page and example films.
 
 <table>
 <tr>
@@ -98,11 +98,13 @@ Keep a clip's shots, timing, camera and sound, and put your own characters in it
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="skills/viralfactory/skills/shoot-along/DESCRIPTION.md"><img src="docs/assets/readme/skills/shoot-along.webp" alt="Shoot Along examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/shoot-along/DESCRIPTION.md">Shoot Along</a></b><br>Film a few clips from the shooting card; they are cut into a beat-synced vlog: the best moment of each, on the beat, with titles and music on top.<br><sub>Portrait</sub></td>
-<td width="50%" valign="top"><a href="skills/viralfactory/skills/deep-dive/DESCRIPTION.md"><img src="docs/assets/readme/skills/deep-dive.webp" alt="Deep Dive examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/deep-dive/DESCRIPTION.md">Deep Dive</a></b><br>One big business or tech story, explained in depth: big gold numbers, tilted charts, comparison tables and maps. Black-gold or tech-blue look.<br><sub>Landscape or portrait</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/deep-dive/DESCRIPTION.md"><img src="docs/assets/readme/skills/deep-dive.webp" alt="Deep Dive examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/deep-dive/DESCRIPTION.md">Deep Dive</a></b><br>One big business or tech story, explained in depth: big gold numbers, tilted charts, comparison tables and maps. Twelve looks, from black-gold and ink wash to chalkboard and pixel.<br><sub>Landscape or portrait</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/case-board/DESCRIPTION.md"><img src="docs/assets/readme/skills/case-board.webp" alt="Case Board example" width="100%"></a><br><b><a href="skills/viralfactory/skills/case-board/DESCRIPTION.md">Case Board</a></b><br>Photos, receipts, notes and small charts pinned to one board and joined with red string, while the camera follows the clues. For untangling an event, a bill or a mechanism.<br><sub>Landscape or portrait</sub></td>
+<td width="50%" valign="top"><h3>＋ Your own</h3>Any skill you make sits in the list beside these. See <a href="#make-your-own-skill">Make your own skill</a>.<h3>🧩 Shared components</h3>Every explainer skill can also use the <a href="skills/viralfactory/types/explainer/components/CATALOG.md">motion-graphics components</a>: races, gauges, relation maps, flight maps, chats, documents, countdowns and more, each designed for landscape and for portrait.</td>
 </tr>
 </table>
-
-**Your own.** Any skill you make sits in the list beside these. See [Make your own skill](#make-your-own-skill).
 
 ## Start from what you have
 

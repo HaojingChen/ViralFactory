@@ -259,7 +259,9 @@ def main() -> None:
     a.add_argument("--media", nargs="+", help="your own pictures and clips (files or folders) for the shots")
     a.add_argument("--title"); a.add_argument("--ratio"); a.add_argument("--speaker")
     a.add_argument("--language", help="the film's language: Chinese (default) or English")
-    a.add_argument("--style", help="another look than the skill's own, e.g. gold (黑金) or navy (科技蓝)")
+    a.add_argument("--style", help="another look than the skill's own, e.g. gold (黑金), navy (科技蓝), or a deep-dive theme: "
+                   "hand (手写), terminal (终端绿), dossier (档案), ink (水墨), glass (玻璃紫), graphite (石墨), lime (荧光绿), "
+                   "night (夜色插画), pixel (像素), chalk (黑板)")
     a.add_argument("--song", help="a lyric video: the user's song (then --lyrics FILE or --lrc FILE; lyrics.py)")
     a.add_argument("--lyrics"); a.add_argument("--lrc"); a.add_argument("--artist")
     a.add_argument("--start", help="seconds of the song where the film starts"); a.add_argument("--end")

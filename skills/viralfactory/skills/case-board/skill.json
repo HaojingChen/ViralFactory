@@ -1,0 +1,51 @@
+{
+  "id": "case-board",
+  "name": "推理画板",
+  "version": "1.0.0",
+  "type": "explainer",
+  "tagline": "跟着红线查线索，一块板解开一个疑点",
+  "summary": "照片、票据、剪报和小图表随讲述落到同一块画板上。镜头推近看细节，再拉远看因果。适合复盘事件、追踪一笔钱、拆解生意或讲清一个原理。",
+  "tags": ["知识", "财经", "故事"],
+  "author": "ViralFactory",
+  "input": {
+    "hint": "说出一个疑问，或贴上你的稿子。比如，为什么多卖一张夜场票，反倒少赚了钱？",
+    "accepts": ["topic", "script"]
+  },
+  "ratios": ["16:9", "9:16"],
+  "styles": ["paper", "gold", "navy", "pop", "minimal", "news", "neon", "bold", "cinema"],
+  "checks": {
+    "shots": [8, 24],
+    "line_chars": [6, 20],
+    "story": true,
+    "brief": true,
+    "hook_chars": 16,
+    "payoff_by": 8,
+    "median_shot": 3.2
+  },
+  "minute": {"minutes": [4, 8], "cost": "本地运行，免费"},
+  "explainer": {
+    "style": "paper",
+    "voice": {
+      "mode": "preset",
+      "speaker": "Serena",
+      "language": "Chinese",
+      "instruct": "像带朋友一起查账，语速稍快，关键处停半拍",
+      "rate": 1.05,
+      "trim": true,
+      "loudness": -14
+    },
+    "gap": 0.15,
+    "subtitles": {"on": true, "max_chars": 16},
+    "sfx": {"on": true, "volume": 0.8}
+  },
+  "accent": "#bd3427",
+  "examples": [
+    {
+      "slug": "night-ticket",
+      "title": "第五十一张票（虚构算例）",
+      "script": "examples/night-ticket.json",
+      "shots": 10,
+      "poster": "cover.jpg"
+    }
+  ]
+}

@@ -23,7 +23,17 @@
  ],
  "styles": [
   "gold",
-  "navy"
+  "navy",
+  "hand",
+  "terminal",
+  "dossier",
+  "ink",
+  "glass",
+  "graphite",
+  "lime",
+  "night",
+  "pixel",
+  "chalk"
  ],
  "checks": {
   "shots": [

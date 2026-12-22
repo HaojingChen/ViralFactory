@@ -131,21 +131,34 @@ blood\n**needs** three hearts"). Voice Aiden (skill.json `languages.English`).
 - sound effects on (a whoosh into each cut, ticks and pops where things land); the export brings
   the mix to -14 LUFS with peaks at or under -1 dBTP and marks it 「ViralFactory」
 
-## Other looks: 黑金 and 科技蓝
+## Other looks: 黑金, 科技蓝 and the other deep-dive looks
 
-This skill's look is `pop` (above, and its examples). It also offers the two premium deep-dive looks, for
+This skill's look is `pop` (above, and its examples). It also offers the premium deep-dive looks, for
 a 冷知识 about money, industry or technology, or when the user asks for 高端 / 高级感 / 大气:
 
 - `gold` (黑金): near-black, metallic gold serif titles and figures, glass-dark panels in hairline frames
   with corner brackets, a tilted chart card;
 - `navy` (科技蓝): deep navy, a perspective grid floor, cyan-white chrome type, orange for the highlight.
+- and ten more with the same layouts: `hand` (手写: white handwriting on black, paper cards, red; opinion, a
+  person's story), `terminal` (终端绿: phosphor HUD, scanlines, radar; security, chips, intelligence), `dossier` (档案:
+  typed paper on a dark desk, a red stamp; investigations, scandals), `ink` (水墨: rice paper, brush titles, ink
+  mountains; Chinese history and culture), `glass` (玻璃紫: frosted glass over violet light; consumer tech, AI
+  products), `graphite` (石墨: quiet grey, one gradient; product launches, sober analysis), `lime` (荧光绿: black and
+  acid lime poster type; youth, sport, hot takes), `night` (夜色插画: a flat night illustration, cream cards; lifestyle,
+  gentle topics), `pixel` (像素: a retro game screen; games, internet culture), `chalk` (黑板: a chalkboard; teaching).
+  The `deep-dive` skill's SKILL.md has the full table.
 
-Start with `vf new --skill quick-science --style gold …` (or `--style navy`), or set `"style": "gold"` in an existing
+Start with `vf new --skill quick-science --style gold …` (or `--style navy`, `--style ink`, …), or set `"style": "gold"` in an existing
 project's explainer.json and make it again (the voice is kept). Everything in "How to write it" holds; in these
 looks `chart` sits on a tilted card (give the key bars a `tag` and the chart a `cite`), `quote` can show who said
 it (`items`: their photo, name, title), and three more layouts are there: `table` (then vs now, the last column
 lit), `banner` (a chapter card) and `map` (data bubbles on a dark map); see `types/explainer/README.md` and the
-`deep-dive` skill. Pictures with a dark area behind the words suit both looks best.
+`deep-dive` skill. Pictures with a dark area behind the words suit these looks best.
+
+
+## Motion-graphics components
+
+Besides the layouts above, any shot can use one of the 41 motion-graphics components (number roll, ring, pie, race, gauge, VS, before/after, funnel, clock, calendar, relation map, flow, mind map, flight map, chat, post, news card, document, search box, danmaku, name card, split screen, checklist, highlight, photo callout, phone frame and more). Each has its own landscape and portrait design and follows the film's look. Put the component name in the shot's `layout` and fill its fields; the [component catalog](../../types/explainer/components/CATALOG.md) lists every one with its fields and limits. Preview with `python3 scripts/components.py sheet --style <look> --ratio <16:9|9:16> --only <names> -o sheet.jpg`. Pick a component when it says the beat better than a photo: a share, a ranking, a before/after, a conversation, a document. Don't use the same one more than twice in a film.
 
 ## Examples
 

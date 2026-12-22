@@ -486,7 +486,9 @@ def link(s: dict, agent: str) -> Path:
 LAYOUT_NAMES = {"cover": "封面", "photo": "全屏图", "number": "数字", "quote": "金句", "list": "要点", "split": "上图下文",
                 "headline": "头条", "compare": "对比", "rank": "排行", "timeline": "时间线", "chart": "柱状图",
                 "keyword": "关键词", "grid": "拼图", "qa": "问答", "tier": "分档"}
-STYLE_NAMES = {"pop": "波普", "news": "新闻", "paper": "手账", "neon": "霓虹", "bold": "撞色", "minimal": "极简", "cinema": "电影感", "gold": "黑金", "navy": "科技蓝"}
+STYLE_NAMES = {"pop": "波普", "news": "新闻", "paper": "手账", "neon": "霓虹", "bold": "撞色", "minimal": "极简", "cinema": "电影感", "gold": "黑金", "navy": "科技蓝",
+               "hand": "手写", "terminal": "终端绿", "dossier": "档案", "ink": "水墨", "glass": "玻璃紫", "graphite": "石墨", "lime": "荧光绿",
+               "night": "夜色插画", "pixel": "像素", "chalk": "黑板"}
 
 
 WRITE_ME = "<!-- vf:write-me -->"

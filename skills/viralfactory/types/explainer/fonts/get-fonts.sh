@@ -14,11 +14,19 @@ if [ ! -f LXGWWenKai-Medium.ttf ]; then    # 霞鹜文楷 LXGW WenKai, https://g
   curl -fsSL -o OFL-LXGWWenKai.txt https://raw.githubusercontent.com/lxgw/LxgwWenKai/main/OFL.txt
 fi
 for f in mashanzheng/MaShanZheng-Regular zcoolkuaile/ZCOOLKuaiLe-Regular zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular \
-         pacifico/Pacifico-Regular bebasneue/BebasNeue-Regular; do
-  name=$(basename "$f")                    # 马善政毛笔楷书, 站酷快乐体, 站酷庆科黄油体, Pacifico, Bebas Neue (Google Fonts' copies)
+         pacifico/Pacifico-Regular bebasneue/BebasNeue-Regular longcang/LongCang-Regular vt323/VT323-Regular \
+         courierprime/CourierPrime-Regular courierprime/CourierPrime-Bold; do
+  name=$(basename "$f")                    # 马善政毛笔楷书, 站酷快乐体, 站酷庆科黄油体, Pacifico, Bebas Neue, 龙藏体, VT323, Courier Prime (Google Fonts' copies)
   if [ ! -f "$name.ttf" ]; then
     curl -fsSL -o "$name.ttf" "https://github.com/google/fonts/raw/main/ofl/$f.ttf"
-    curl -fsSL -o "OFL-${name%-Regular}.txt" "https://github.com/google/fonts/raw/main/ofl/$(dirname "$f")/OFL.txt"
+    curl -fsSL -o "OFL-${name%-*}.txt" "https://github.com/google/fonts/raw/main/ofl/$(dirname "$f")/OFL.txt"
   fi
 done
+px=fusion-pixel-12px-proportional-zh_hans.ttf.woff2
+if [ ! -f "$px" ]; then                    # 缝合像素 Fusion Pixel (the pixel theme), https://github.com/TakWolf/fusion-pixel-font
+  curl -fsSL -o pixel.zip https://github.com/TakWolf/fusion-pixel-font/releases/download/2026.11.10/fusion-pixel-font-12px-proportional-ttf.woff2-v2026.11.10.zip
+  python3 -c "import zipfile; z=zipfile.ZipFile('pixel.zip'); open('$px','wb').write(z.read('$px'))"
+  curl -fsSL -o OFL-FusionPixel.txt https://raw.githubusercontent.com/TakWolf/fusion-pixel-font/master/LICENSE-OFL
+  rm -f pixel.zip
+fi
 ls -la
