@@ -1458,6 +1458,7 @@ if (window.__DATA__?.components) {
       let im = null;
       if (c.image) { im = img(c.image, '', card, c.focus); Object.assign(im.style, { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' });
         el('div', 'shade', { background: 'linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.78) 100%)' }, null, card); }
+      if (c.image && c.tag) el('div', 'abs', { left: px(24), top: px(22), padding: `${6 * u}px ${14 * u}px`, fontSize: px(tall ? 32 : 26), lineHeight: 1.2, color: 'rgba(255,255,255,.9)', background: 'rgba(0,0,0,.55)' }, esc(c.tag), card);
       const txt = c.text ? el('div', 'abs', { left: px(36), right: px(36), bottom: px(36), fontSize: px(tall ? 46 : sq ? 38 : wide ? 46 : 40), fontWeight: 700, lineHeight: 1.4,
         color: c.image ? 'rgba(255,255,255,.88)' : 'var(--muted)' }, mark(c.text), card) : null;
       const lab = el('div', 'abs', { left: px(36), right: px(36), bottom: px(36), fontSize: px(tall ? 72 : sq ? 54 : wide ? 76 : 66), fontWeight: 900, fontFamily: 'var(--ft)', lineHeight: 1.15,
@@ -1465,7 +1466,8 @@ if (window.__DATA__?.components) {
       return { card, im, lab, txt };
     });
     const vs = el('div', 'badge', { width: `${vsz}px`, height: `${vsz}px`, fontSize: `${vsz * 0.4}px`, left: `${W / 2 - vsz / 2}px`,
-      top: row ? `${y0 + ch / 2 - vsz / 2}px` : `${y0 + ch + gap / 2 - vsz / 2}px`, transformOrigin: '50% 50%' }, 'VS');
+      top: row ? `${y0 + ch / 2 - vsz / 2}px` : `${y0 + ch + gap / 2 - vsz / 2}px`, transformOrigin: '50% 50%' }, esc(S.vs == null ? 'VS' : S.vs));
+    if (S.vs === '') vs.style.display = 'none';
     return (tt) => { if (bd) bd(tt); if (t) enter(t, prog(tt, 0, 0.4));
       cards.forEach((c, i) => { if (c.txt) c.lab.style.bottom = `${36 * u + c.txt.offsetHeight + 14 * u}px`;
         enter(c.card, prog(tt, 0.15 + i * 0.35, 0.45)); if (c.im) drift(tt, c.im, i % 2 ? 'pull' : 'push', 0.08, false); });

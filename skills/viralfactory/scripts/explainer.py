@@ -1405,6 +1405,8 @@ def shot_data(root: Path, doc: dict, s: dict, dur: float, heard: dict | None = N
                 shot[k] = json.loads(json.dumps(s[k]))
     shot["duration"] = dur
     shot["index"] = next((k for k, x in enumerate(doc["shots"]) if x["id"] == s["id"]), 0)
+    if shot["layout"] == "compare" and isinstance(s.get("vs"), str):
+        shot["vs"] = s["vs"]                   # what stands between the two; "" for nothing
     if shot["layout"] == "board":
         shot.update(case_board.context(root, doc["shots"], shot["index"]))
     reveal = reveal_times(doc, s, dur, heard)

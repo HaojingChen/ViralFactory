@@ -478,6 +478,70 @@ The example films carry no credits on the picture. Every picture, clip and piece
 **配乐**
 - Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0
 
+### 辞职11天，他又回来了
+
+**s01** 黄仁勋在国会：一百三十八次“不记得”。
+- U.S. Senate COMMITTEE ON BANKING, HOUSING, AND URBAN AFFAIRS / Wikimedia Commons / Public domain（无需署名）：<https://commons.wikimedia.org/wiki/File:Jensen_Huang_testifying_before_the_COMMITTEE_ON_BANKING,_HOUSING,_AND_URBAN_AFFAIRS_(3_December_2026).jpg>
+
+**s02** 他辞职五天后，董事长说：不考虑。
+- Crocodiletiger~commonswiki / Wikimedia Commons / CC BY-SA 4.0：<https://commons.wikimedia.org/wiki/File:Nvdia_Endeavor_Grand_Opening_entry_lawn.jpg>
+
+**s03** 又过六天，董事会全票请他回来。
+- Prime Minister's Office / Wikimedia Commons / GODL-India：<https://commons.wikimedia.org/wiki/File:Jensen_Huang_(cropped).jpg>
+
+**s05** 起因是《纽约时报》曝的一段关系。
+- Robert Scoble from Half Moon Bay, USA / Wikimedia Commons / CC BY 2.0：<https://commons.wikimedia.org/wiki/File:New_York_Times_Building_(new_style).jpg>
+
+**s06** 她是新加坡公司高管，公司被查涉嫌转运芯片。
+- Phiarc / Wikimedia Commons / CC BY-SA 4.0：<https://commons.wikimedia.org/wiki/File:NVidia_GK107-860-A2.jpg>
+
+**s07** 报道称，美国官员怀疑她与中国情报机构有关。
+- Diliff / Wikimedia Commons / Public domain（无需署名）：<https://commons.wikimedia.org/wiki/File:US_Capitol_Building_at_night_Jan_2006.jpg>
+
+**s08** 改口理由：听取了政府高层意见。
+- Kevin Burkett from Philadelphia, Pa., USA / Wikimedia Commons / CC BY-SA 2.0：<https://commons.wikimedia.org/wiki/File:White_House_at_Night_(3415363676).jpg>
+
+**s09** 据Semafor，特朗普打进了董事会会议。
+- Daniel Torok / Wikimedia Commons / Public domain（无需署名）：<https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025).jpg>
+
+**s10** 回来才是考试：众议院闭门问了他近十二小时。
+- Martin Falbisoner / Wikimedia Commons / CC BY-SA 3.0：<https://commons.wikimedia.org/wiki/File:Capitol_at_Dusk_2.jpg>
+
+**s11** 开头那句出自这份笔录，还有一百二十二次“不知道”。
+- Anders Eidesvik / Wikimedia Commons / CC BY 4.0：<https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_008.jpg>
+
+**s12** 沃伦说他撒谎，里基茨一字不信。
+- Office of Senator Elizabeth Warren / Wikimedia Commons / Public domain（无需署名）：<https://commons.wikimedia.org/wiki/File:Elizabeth_Warren_8507557399_b50ed14f9b_h.jpg>
+- Matt Johnson / Wikimedia Commons / CC BY 2.0：<https://commons.wikimedia.org/wiki/File:Pete_Ricketts_(53491737563).jpg>
+
+**s13** 他承认芯片被走私，但没明知故卖。
+- U.S. Senate COMMITTEE ON BANKING, HOUSING, AND URBAN AFFAIRS / Wikimedia Commons / Public domain（无需署名）：<https://commons.wikimedia.org/wiki/File:Jensen_Huang_testifying_before_the_COMMITTEE_ON_BANKING,_HOUSING,_AND_URBAN_AFFAIRS_(3_December_2026).jpg>
+
+**s14** 问到女高管，他不认为她是间谍。
+- Anders Eidesvik / Wikimedia Commons / CC BY 4.0：<https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_009.jpg>
+
+**s15** 特朗普来电两次，他不觉得对方图回报。
+- Daniel Torok / Wikimedia Commons / Public domain（无需署名）：<https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025)_(3x4_close_cropped).jpg>
+
+**s16** 他反击：卡住芯片，只会帮华为。
+- Windmemories / Wikimedia Commons / CC BY-SA 4.0：<https://commons.wikimedia.org/wiki/File:20211213_Huawei_store_at_Yoyo_Park.jpg>
+
+**s17** 他说，直到最近才看清英伟达在地缘政治中的位置。
+- Hyins / Wikimedia Commons / Public domain（无需署名）：<https://commons.wikimedia.org/wiki/File:NVIDIA_G80_GPU_Core.jpg>
+- Anderseidesvik / Wikimedia Commons / CC BY-SA 4.0：<https://commons.wikimedia.org/wiki/File:Jensen_Huang_Stanford_2026-04-30_010_(cropped).jpg>
+
+**s18** 可案子没完：已有三人被起诉。
+- Blogtrepreneur / Wikimedia Commons / CC BY 2.0：<https://commons.wikimedia.org/wiki/File:Legal_Gavel_(27571702173).jpg>
+
+**s19** 他和英伟达都未被指控。
+- Daniel J. Prostak; Crocodiletiger~commonswiki / Wikimedia Commons / CC BY-SA 4.0：<https://commons.wikimedia.org/wiki/File:Nvdia_Endeavor_Grand_Opening_entry.jpg>
+
+**s20** 改口的董事会，也被要求作证了。
+- U.S. Senate COMMITTEE ON BANKING, HOUSING, AND URBAN AFFAIRS / Wikimedia Commons / Public domain（无需署名）：<https://commons.wikimedia.org/wiki/File:Jensen_Huang_testifying_before_the_COMMITTEE_ON_BANKING,_HOUSING,_AND_URBAN_AFFAIRS_(3_December_2026).jpg>
+
+**配乐**
+- Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0
+
 ## 人文历史解说
 
 ### 敦煌莫高窟

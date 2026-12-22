@@ -1,0 +1,520 @@
+{
+ "canvas": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30
+ },
+ "style": "gold",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "Uncle_Fu",
+  "language": "Chinese",
+  "instruct": "成熟男声，沉稳有力，语速适中，像财经纪录片的解说，关键数字加重语气",
+  "loudness": -14,
+  "rate": 1.2,
+  "trim": true
+ },
+ "gap": 0.2,
+ "subtitles": {
+  "on": true,
+  "max_chars": 16
+ },
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/finding-movement.mp3",
+  "under": 20,
+  "fade": 1.2,
+  "credit": "Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "template": "deep-dive",
+ "schema": "viralfactory/explainer/v1",
+ "title": "辞职11天，他又回来了",
+ "request": "黄仁勋辞职11天又复职，以及在国会听证会上的交锋",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "cover",
+   "kicker": "深度解读 · 国会问询",
+   "title": "**138**次\n“我不记得”",
+   "line": "黄仁勋在国会：一百三十八次“不记得”。",
+   "tone": "压低声音，抛出一个悬念",
+   "beat": "payoff",
+   "brief": "黄仁勋在国会作证的照片（12月3日参议院），他在画面右侧，左侧金属大字：138次“我不记得”",
+   "search": "Jensen Huang testifying",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_testifying_before_the_COMMITTEE_ON_BANKING,_HOUSING,_AND_URBAN_AFFAIRS_(3_December_2026).jpg",
+    "license": "Public domain",
+    "credit": "U.S. Senate COMMITTEE ON BANKING, HOUSING, AND URBAN AFFAIRS / Wikimedia Commons / Public domain"
+   },
+   "focus": [
+    0.0,
+    0.35
+   ],
+   "zoom": 1.5,
+   "review": {
+    "verdict": "cut",
+    "page": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_testifying_before_the_COMMITTEE_ON_BANKING,_HOUSING,_AND_URBAN_AFFAIRS_(3_December_2026).jpg",
+    "at": "2026-12-22T01:22:24"
+   }
+  },
+  {
+   "id": "s02",
+   "layout": "photo",
+   "kicker": "英伟达董事长 琼斯 · 11月17日",
+   "title": "“**不考虑**”\n让他回来",
+   "line": "他辞职五天后，董事长说：不考虑。",
+   "tone": "放慢，讲一个反转",
+   "brief": "英伟达总部大楼压暗，标题引号里的「不考虑」",
+   "image": "media/keep/s02.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Nvdia_Endeavor_Grand_Opening_entry_lawn.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Crocodiletiger~commonswiki / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Crocodiletiger~commonswiki / Wikimedia Commons / CC BY-SA 4.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Nvdia_Endeavor_Grand_Opening_entry_lawn.jpg",
+    "at": "2026-12-22T00:35:59"
+   },
+   "search": "Nvidia headquarters Santa Clara"
+  },
+  {
+   "id": "s03",
+   "layout": "keyword",
+   "kicker": "11月23日 · 董事会公告",
+   "title": "全票",
+   "label": "离开前后，只有 **11** 天",
+   "line": "又过六天，董事会全票请他回来。",
+   "tone": "加重语气",
+   "brief": "黄仁勋微笑的照片压暗，金属大字「全票」砸下来",
+   "search": "Jensen Huang",
+   "image": "media/s03.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_(cropped).jpg",
+    "license": "GODL-India",
+    "credit": "Prime Minister's Office / Wikimedia Commons / GODL-India"
+   },
+   "credit": "Prime Minister's Office / Wikimedia Commons / GODL-India",
+   "focus": [
+    0.5,
+    0.12
+   ],
+   "review": {
+    "verdict": "cut",
+    "page": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_(cropped).jpg",
+    "at": "2026-12-22T01:22:51"
+   }
+  },
+  {
+   "id": "s04",
+   "line": "消息一出，股价一天涨了三成。",
+   "layout": "ticker",
+   "title": "英伟达2003年来最大单日涨幅",
+   "value": 165.05,
+   "unit": "美元",
+   "change": 31.5,
+   "series": [
+    202.06,
+    206.69,
+    200.13,
+    181.6,
+    186.64,
+    178.67,
+    168.89,
+    173.73,
+    166.19,
+    162.85,
+    156.14,
+    155.46,
+    150.96,
+    145.98,
+    125.53,
+    165.05
+   ],
+   "brief": "行情卡：11月2日至23日的日收盘价一路跌到125.53，复职当天弹到165.05美元，涨31.5%"
+  },
+  {
+   "id": "s05",
+   "layout": "headline",
+   "kicker": "据《纽约时报》 · 10月29日",
+   "title": "CEO 与一位女高管\n关系密切",
+   "label": "英伟达回应：交往“并不反常”",
+   "line": "起因是《纽约时报》曝的一段关系。",
+   "brief": "上方纽约时报大楼照片，下方标题：CEO与一位女高管关系密切；英伟达回应并不反常",
+   "image": "media/keep/s05.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:New_York_Times_Building_(new_style).jpg",
+    "license": "CC BY 2.0",
+    "credit": "Robert Scoble from Half Moon Bay, USA / Wikimedia Commons / CC BY 2.0"
+   },
+   "credit": "Robert Scoble from Half Moon Bay, USA / Wikimedia Commons / CC BY 2.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:New_York_Times_Building_(new_style).jpg",
+    "at": "2026-12-22T00:35:59"
+   },
+   "search": "New York Times building"
+  },
+  {
+   "id": "s06",
+   "layout": "photo",
+   "kicker": "她任职的新加坡公司 Megaspeed",
+   "title": "芯片\n**转去中国？**",
+   "line": "她是新加坡公司高管，公司被查涉嫌转运芯片。",
+   "brief": "英伟达 GPU 芯片特写压暗，标题：芯片转去中国？",
+   "search": "Nvidia GPU chip",
+   "image": "media/s06.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:NVidia_GK107-860-A2.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Phiarc / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Phiarc / Wikimedia Commons / CC BY-SA 4.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:NVidia_GK107-860-A2.jpg",
+    "at": "2026-12-22T01:22:51"
+   }
+  },
+  {
+   "id": "s07",
+   "layout": "photo",
+   "kicker": "据《纽约时报》 · 美国官员的怀疑，未获官方证实",
+   "title": "与中国情报机构\n**有关？**",
+   "line": "报道称，美国官员怀疑她与中国情报机构有关。",
+   "tone": "压低声音",
+   "brief": "夜色中的国会大厦压暗，标题：与中国情报机构有关？",
+   "image": "media/keep/s07.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:US_Capitol_Building_at_night_Jan_2006.jpg",
+    "license": "Public domain",
+    "credit": "Diliff / Wikimedia Commons / Public domain"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:US_Capitol_Building_at_night_Jan_2006.jpg",
+    "at": "2026-12-22T00:35:59"
+   },
+   "search": "Capitol at night"
+  },
+  {
+   "id": "s08",
+   "layout": "photo",
+   "kicker": "复职公告",
+   "title": "“美国政府\n**高层**的意见”",
+   "line": "改口理由：听取了政府高层意见。",
+   "brief": "夜里的白宫压暗，标题引号：美国政府高层的意见",
+   "search": "Securities and Exchange Commission headquarters",
+   "image": "media/keep/s20.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:White_House_at_Night_(3415363676).jpg",
+    "license": "CC BY-SA 2.0",
+    "credit": "Kevin Burkett from Philadelphia, Pa., USA / Wikimedia Commons / CC BY-SA 2.0"
+   },
+   "credit": "Kevin Burkett from Philadelphia, Pa., USA / Wikimedia Commons / CC BY-SA 2.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:White_House_at_Night_(3415363676).jpg",
+    "at": "2026-12-22T00:35:59"
+   }
+  },
+  {
+   "id": "s09",
+   "layout": "split",
+   "kicker": "特朗普 · 据 Semafor",
+   "title": "亲自打进\n**董事会会议**",
+   "label": "他同天发文：没有理由认为他的回归有安全风险",
+   "line": "据Semafor，特朗普打进了董事会会议。",
+   "brief": "左边特朗普官方肖像，右边标题：亲自打进董事会会议",
+   "image": "media/keep/s11.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025).jpg",
+    "license": "Public domain",
+    "credit": "Daniel Torok / Wikimedia Commons / Public domain"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025).jpg",
+    "at": "2026-12-22T00:35:59"
+   },
+   "search": "Donald Trump official portrait 2025"
+  },
+  {
+   "id": "s10",
+   "layout": "number",
+   "kicker": "PART 02 · 12月1日 众议院",
+   "number": "近**12**小时",
+   "label": "闭门问询 · 笔录 **253** 页",
+   "line": "回来才是考试：众议院闭门问了他近十二小时。",
+   "brief": "黄昏的国会大厦压暗，金色大数字「近12小时」数上来",
+   "image": "media/keep/s14.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Capitol_at_Dusk_2.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Martin Falbisoner / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "credit": "Martin Falbisoner / Wikimedia Commons / CC BY-SA 3.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Capitol_at_Dusk_2.jpg",
+    "at": "2026-12-22T00:35:59"
+   },
+   "search": "Capitol at night",
+   "tone": "加重语气，转折"
+  },
+  {
+   "id": "s11",
+   "layout": "keyword",
+   "kicker": "笔录 · 据委员会统计",
+   "title": "不记得",
+   "label": "“我不记得” **138** 次 · “我不知道” **122** 次",
+   "line": "开头那句出自这份笔录，还有一百二十二次“不知道”。",
+   "search": "Jensen Huang",
+   "brief": "黄仁勋说话时的照片压暗，金属大字「不记得」，下方138次与122次",
+   "image": "media/keep2/s13.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_008.jpg",
+    "license": "CC BY 4.0",
+    "credit": "Anders Eidesvik / Wikimedia Commons / CC BY 4.0"
+   },
+   "credit": "Anders Eidesvik / Wikimedia Commons / CC BY 4.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_008.jpg",
+    "at": "2026-12-22T01:04:47"
+   }
+  },
+  {
+   "id": "s12",
+   "layout": "compare",
+   "title": "12月3日参议院：两党**难得一致**",
+   "line": "沃伦说他撒谎，里基茨一字不信。",
+   "items": [
+    {
+     "label": "沃伦 · 民主党",
+     "text": "“你对公众和投资者撒了谎”",
+     "image": "media/keep3/warren.jpg",
+     "tag": "资料图",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Elizabeth_Warren_8507557399_b50ed14f9b_h.jpg",
+      "license": "Public domain",
+      "credit": "Office of Senator Elizabeth Warren / Wikimedia Commons / Public domain"
+     }
+    },
+    {
+     "label": "里基茨 · 共和党",
+     "text": "“你说的话，我一个字都不信”",
+     "image": "media/keep3/ricketts.jpg",
+     "tag": "资料图",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Pete_Ricketts_(53491737563).jpg",
+      "license": "CC BY 2.0",
+      "credit": "Matt Johnson / Wikimedia Commons / CC BY 2.0"
+     }
+    }
+   ],
+   "brief": "两位参议员照片并排：沃伦（民主党）与里基茨（共和党），各配一句引语，中间一个加号：两党难得一致",
+   "vs": "+"
+  },
+  {
+   "id": "s13",
+   "layout": "qa",
+   "title": "芯片流进中国了吗？",
+   "label": "“确有装着我们芯片的电脑被走私”\n但“没卖给明知会转运的客户”",
+   "line": "他承认芯片被走私，但没明知故卖。",
+   "brief": "参议院听证现场照片压暗，问题「芯片流进中国了吗？」，随后亮出他的回答",
+   "search": "Jensen Huang testifying",
+   "image": "media/s14.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_testifying_before_the_COMMITTEE_ON_BANKING,_HOUSING,_AND_URBAN_AFFAIRS_(3_December_2026).jpg",
+    "license": "Public domain",
+    "credit": "U.S. Senate COMMITTEE ON BANKING, HOUSING, AND URBAN AFFAIRS / Wikimedia Commons / Public domain"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_testifying_before_the_COMMITTEE_ON_BANKING,_HOUSING,_AND_URBAN_AFFAIRS_(3_December_2026).jpg",
+    "at": "2026-12-22T01:22:51"
+   }
+  },
+  {
+   "id": "s14",
+   "layout": "photo",
+   "kicker": "他在参议院的回答 · 资料图",
+   "title": "“我不认为\n她是**间谍**”",
+   "line": "问到女高管，他不认为她是间谍。",
+   "search": "Jensen Huang",
+   "brief": "黄仁勋侧脸的照片压暗，标题：我不认为她是间谍",
+   "image": "media/keep2/s16.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_009.jpg",
+    "license": "CC BY 4.0",
+    "credit": "Anders Eidesvik / Wikimedia Commons / CC BY 4.0"
+   },
+   "credit": "Anders Eidesvik / Wikimedia Commons / CC BY 4.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_009.jpg",
+    "at": "2026-12-22T01:04:47"
+   }
+  },
+  {
+   "id": "s15",
+   "layout": "split",
+   "kicker": "特朗普 · 他离职期间",
+   "title": "来电 **2** 次",
+   "line": "特朗普来电两次，他不觉得对方图回报。",
+   "brief": "左边特朗普另一张肖像，右边：来电2次；图回报吗？他说不认为",
+   "search": "Donald Trump official portrait 2025",
+   "label": "图回报吗？他说：不认为",
+   "image": "media/s16.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025)_(3x4_close_cropped).jpg",
+    "license": "Public domain",
+    "credit": "Daniel Torok / Wikimedia Commons / Public domain"
+   },
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025)_(3x4_close_cropped).jpg",
+    "at": "2026-12-22T01:22:51"
+   }
+  },
+  {
+   "id": "s16",
+   "layout": "photo",
+   "kicker": "书面证词 · 12月1日",
+   "title": "卡住美国芯片\n= 给**华为**一个主场",
+   "line": "他反击：卡住芯片，只会帮华为。",
+   "tone": "语气坚定",
+   "search": "Huawei",
+   "brief": "华为的标志或园区压暗，标题：卡住美国芯片 = 给华为一个主场",
+   "image": "media/keep2/s18.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:20211213_Huawei_store_at_Yoyo_Park.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Windmemories / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Windmemories / Wikimedia Commons / CC BY-SA 4.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:20211213_Huawei_store_at_Yoyo_Park.jpg",
+    "at": "2026-12-22T01:07:42"
+   }
+  },
+  {
+   "id": "s17",
+   "layout": "quote",
+   "title": "直到最近，我才看清\n英伟达在**地缘政治**中的位置",
+   "line": "他说，直到最近才看清英伟达在地缘政治中的位置。",
+   "tone": "放慢，像在讲一句分量很重的话",
+   "items": [
+    {
+     "label": "黄仁勋",
+     "en": "Jensen Huang",
+     "text": "英伟达 CEO · 参议院 2026",
+     "search": "Jensen Huang",
+     "image": "media/keep/s22.1.jpg",
+     "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_Stanford_2026-04-30_010_(cropped).jpg",
+      "license": "CC BY-SA 4.0",
+      "credit": "Anderseidesvik / Wikimedia Commons / CC BY-SA 4.0"
+     },
+     "review": {
+      "verdict": "ok",
+      "page": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_Stanford_2026-04-30_010_(cropped).jpg",
+      "at": "2026-12-22T00:36:07"
+     }
+    }
+   ],
+   "search": "Nvidia GPU",
+   "brief": "压暗的芯片背景上的玻璃引语卡，右边黄仁勋照片和名牌",
+   "image": "media/keep/s22.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_G80_GPU_Core.jpg",
+    "license": "Public domain",
+    "credit": "Hyins / Wikimedia Commons / Public domain"
+   },
+   "credit": "Anderseidesvik / Wikimedia Commons / CC BY-SA 4.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_G80_GPU_Core.jpg",
+    "at": "2026-12-22T00:35:59"
+   }
+  },
+  {
+   "id": "s18",
+   "layout": "photo",
+   "kicker": "12月8日 · 纽约联邦检方",
+   "title": "三人\n**已被起诉**",
+   "line": "可案子没完：已有三人被起诉。",
+   "tone": "压低声音，转折",
+   "brief": "法槌特写压暗，标题：三人已被起诉",
+   "image": "media/keep/s23.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Legal_Gavel_(27571702173).jpg",
+    "license": "CC BY 2.0",
+    "credit": "Blogtrepreneur / Wikimedia Commons / CC BY 2.0"
+   },
+   "credit": "Blogtrepreneur / Wikimedia Commons / CC BY 2.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Legal_Gavel_(27571702173).jpg",
+    "at": "2026-12-22T00:35:59"
+   },
+   "search": "gavel"
+  },
+  {
+   "id": "s19",
+   "layout": "photo",
+   "kicker": "截至12月中旬 · 英伟达：正配合调查",
+   "title": "黄仁勋与英伟达\n**均未被指控**",
+   "line": "他和英伟达都未被指控。",
+   "search": "Nvidia headquarters",
+   "brief": "英伟达总部大楼另一角度，标题：黄仁勋与英伟达均未被指控",
+   "image": "media/keep2/s21.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Nvdia_Endeavor_Grand_Opening_entry.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Daniel J. Prostak; Crocodiletiger~commonswiki / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Daniel J. Prostak; Crocodiletiger~commonswiki / Wikimedia Commons / CC BY-SA 4.0",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Nvdia_Endeavor_Grand_Opening_entry.jpg",
+    "at": "2026-12-22T01:04:47"
+   }
+  },
+  {
+   "id": "s20",
+   "layout": "cover",
+   "title": "下一个被请来的\n是**董事会**",
+   "label": "据《财富》：参议院已要求多位英伟达董事作证",
+   "line": "改口的董事会，也被要求作证了。",
+   "tone": "放慢，总结，语气笃定",
+   "pause_after": 0.6,
+   "search": "Jensen Huang testifying",
+   "brief": "回到开头那张国会作证照片，金属大字：下一个被请来的，是董事会",
+   "image": "media/s21.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_testifying_before_the_COMMITTEE_ON_BANKING,_HOUSING,_AND_URBAN_AFFAIRS_(3_December_2026).jpg",
+    "license": "Public domain",
+    "credit": "U.S. Senate COMMITTEE ON BANKING, HOUSING, AND URBAN AFFAIRS / Wikimedia Commons / Public domain"
+   },
+   "focus": [
+    0.0,
+    0.35
+   ],
+   "zoom": 1.5,
+   "review": {
+    "verdict": "cut",
+    "page": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_testifying_before_the_COMMITTEE_ON_BANKING,_HOUSING,_AND_URBAN_AFFAIRS_(3_December_2026).jpg",
+    "at": "2026-12-22T01:22:24"
+   }
+  }
+ ]
+}

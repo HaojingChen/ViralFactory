@@ -35,6 +35,7 @@
 <table>
 <tr>
 <td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/chip-price.mp4"><img src="examples/chip-price.jpg" height="200" alt="为什么芯片这么贵"></a><br><sub>为什么芯片这么贵</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/huang-hearing.mp4"><img src="examples/huang-hearing.jpg" height="200" alt="辞职11天，他又回来了"></a><br><sub>辞职11天，他又回来了<br>（事实截至 2026-12-18）</sub></td>
 </tr>
 </table>
 

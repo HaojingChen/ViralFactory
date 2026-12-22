@@ -147,3 +147,4 @@ Besides the layouts above, any shot can use one of the 41 motion-graphics compon
 Finished scripts made with this skill: learn their look, their layouts and how a shot is built, never their words. One marked *older* was made before the opening and pace rules of references/story.md (its first seconds and its pace are slower than they now ask): take only its look.
 
 - `examples/chip-price.json` — 为什么芯片这么贵 (14 shots) *older*
+- `examples/huang-hearing.json` — 辞职11天，他又回来了 (20 shots)
