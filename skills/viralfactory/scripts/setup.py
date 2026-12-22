@@ -207,6 +207,9 @@ def check_tts(r: Report, install: bool, want: bool):
     py = Path(env) if env else tts_python()
     if install and want and not env:
         make_tts(tts_dir())
+    if install and want and shutil.which("ffmpeg"):
+        import voice as V
+        V.fetch_house()      # the default voice's recording (under 1 MB)
     if py.is_file() and version([str(py), "-c", "import qwen_tts, torch; print(torch.__version__)"]):
         r.ok("voice environment", str(py) + ("" if env else "  (found without VF_TTS_PYTHON)"))
     else:

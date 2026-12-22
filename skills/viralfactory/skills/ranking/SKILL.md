@@ -126,7 +126,7 @@ for others, the same on every tier shot). Voice Ryan (skill.json `languages.Engl
 ## Look and voice (already set by `vf new`)
 
 - style `bold` (撞色)
-- voice Vivian: 热情有活力，像在主持盘点节目，揭晓时加重语气; played at 1.24× (keep it); silence around lines cut (trim); loudness -14 LUFS
+- voice: 曼波, the default of every skill (a new project already has it: leave `--speaker` out; it is said one way, so `instruct` and `tone` do nothing). This skill's own voice, when the user asks for it: Vivian: 热情有活力，像在主持盘点节目，揭晓时加重语气; played at 1.24× (keep it); silence around lines cut (trim); loudness -14 LUFS
 - music under the voice: Voice Over Under — Kevin MacLeod (incompetech.com), CC BY 4.0, 22 dB under it (keep it, or `vf music` for another piece of the same kind)
 - subtitles at most 13 characters a line
 - 0.15 s between lines

@@ -208,6 +208,12 @@ Windows 上把 `python3` 换成 `py`，或者在 WSL2 里运行。缺什么，`s
 </details>
 
 <details>
+<summary><b>用的是什么配音？能换吗？</b></summary>
+<br>
+中文视频默认用网上流行的<b>曼波</b>配音。那段 3 秒的参考录音不在本仓库里，第一次配音时会自动从 <a href="https://github.com/Tsukimisaka/MamboTTS">MamboTTS</a> 的发布包里取。原项目没有说明这个声音的权利归属，本仓库的 MIT 协议也不包含它，商用前请自行确认。想换声音，在 <code>skills/viralfactory</code> 里运行：<code>python3 scripts/voice.py speakers</code> 列出所有声音，<code>voice.py default 名字</code> 设为所有新视频的默认，<code>voice.py default none</code> 恢复每个技能自己的声音，<code>voice.py add</code> 加入你自己的录音。
+</details>
+
+<details>
 <summary><b>图片从哪里来？</b></summary>
 <br>
 先用你自己的。不够再从 Wikimedia Commons 搜（NASA 的公有领域档案也在里面，不需要 key），或者用免费 key 接入 Pexels。每张图都记下出处和许可：每条片子旁边会生成一份 `cite.md`，按镜头列出所有出处；画面上不放署名，需要署名的写进发布说明。

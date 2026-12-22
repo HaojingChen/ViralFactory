@@ -127,7 +127,7 @@ English spelling (Zheng He, Dunhuang).
 ## Look and voice (already set by `vf new`)
 
 - style `cinema` (电影感): near-black, letterbox bars, film grain, serif type, gold accent
-- voice Uncle_Fu: 低沉醇厚，语速稍快，像纪录片旁白一样有故事感; played at 1.2× (keep it); the
+- voice: 曼波, the default of every skill (a new project already has it: leave `--speaker` out; it is said one way, so `instruct` and `tone` do nothing). This skill's own voice, when the user asks for it: Uncle_Fu: 低沉醇厚，语速稍快，像纪录片旁白一样有故事感; played at 1.2× (keep it); the
   silence around lines cut and pauses inside a line shortened (trim); the voice levelled to
   -14 LUFS
 - music: Finding Movement by Kevin MacLeod (incompetech.com, CC BY 4.0, credited), 20 dB under

@@ -50,8 +50,9 @@ subtitles carry the script over bright funk music. 16:9, 2–3.5 minutes.
 Shorts), when the user asks for 竖屏 or 配音, or for a premise that wants a fast telling: a voice holds a scrolling
 viewer where words alone do not. The story rules below all hold, tighter: 40–45 lines, 90–110 seconds, the
 first payoff by about 5 s. What changes:
-- **Voice on, for this project** (explainer.json `voice`, not the skill): drop `off`, `read_cps` and `read_min`; a
-  preset speaker who can tell a tall tale (Dylan, young and clear; or Vivian), `instruct` for the overall voice
+- **Voice on, for this project** (explainer.json `voice`, not the skill): drop `off`, `read_cps` and `read_min`; speaker
+  曼波, the default of every skill (`rate` 1.15, `trim: true`; it is said one way, so no `instruct` or `tone`). When the
+  user asks for another voice: a preset speaker who can tell a tall tale (Dylan, young and clear; or Vivian), `instruct` for the overall voice
   ("年轻男声，语速偏快，口语化，像在给朋友讲一个离谱又好玩的脑洞"), `rate` about 1.05–1.1, `trim: true`, `flow` left off
   (it slows a fast film), and a `tone` at each beat (the hook, the first payoff, the opponent's plan, the climb, the wall, each turn, the
   ending). Lines are written as said (百分之一, 第三百零四天); the subtitles show digits (`cn_digits.py`).

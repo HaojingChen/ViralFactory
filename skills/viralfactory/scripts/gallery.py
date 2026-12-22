@@ -344,7 +344,7 @@ class Studio:
             tpls.append({k: v for k, v in t.items() if k not in ("dir", "examples")}
                         | {"examples": ex, "cover": art, "cover_video": film, "mine": t["origin"] != "built-in",
                            "pack_mb": round(self.pack_size(t) / 1e6, 1)})
-        return {"skills": tpls, "voices": self.voices(), "works": self.work_list(editor.root),
+        return {"skills": tpls, "voices": self.voices(), "default_voice": V.default_speaker(), "works": self.work_list(editor.root),
                 "editor": editor.status(), "recording": bool(K.study_python())}
 
     def pack_size(self, t: dict) -> int:
@@ -578,7 +578,7 @@ def create(studio: Studio, editor: Editor, body: dict, agent_cmd: list | None) -
     ratio = str(body.get("ratio") or (t.get("ratios") or ["9:16"])[0])
     if ratio not in (t.get("ratios") or ["9:16"]):
         raise ValueError(f"这个技能支持的比例：{'、'.join(t.get('ratios') or [])}")
-    speaker = str(body.get("voice") or ((t.get("explainer") or {}).get("voice") or {}).get("speaker") or "Serena")
+    speaker = str(body.get("voice") or V.house_voice((t.get("explainer") or {}).get("voice") or {}).get("speaker") or ((t.get("explainer") or {}).get("voice") or {}).get("speaker") or "Serena")
     if speaker not in {n for n, _d, _l in V.SPEAKERS}:
         raise ValueError("没有这个音色")
     root = new_work_dir(studio)

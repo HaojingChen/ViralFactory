@@ -113,7 +113,7 @@ lines of 8–20 words; `brand` in English (the news header says "Daily Brief" wh
 
 - style `news` (新闻): light page, red bar with `brand`, a progress line; drawn layouts over
   a frosted picture
-- voice Serena: 像新闻主播一样字正腔圆，语速适中偏快，干脆利落; `rate` 1.0, `trim` on (pauses
+- voice: 曼波, the default of every skill (a new project already has it: leave `--speaker` out; it is said one way, so `instruct` and `tone` do nothing). This skill's own voice, when the user asks for it: Serena: 像新闻主播一样字正腔圆，语速适中偏快，干脆利落; `rate` 1.0, `trim` on (pauses
   inside a line 0.15 s), `gap` 0.15 between lines: about 5 characters a second
 - subtitles at most 15 characters a line; a see-through plate comes behind them by itself over
   light or busy pictures

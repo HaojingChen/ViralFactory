@@ -124,7 +124,7 @@ blood\n**needs** three hearts"). Voice Aiden (skill.json `languages.English`).
 ## Look and voice (already set by `vf new`)
 
 - style `pop` (波普)
-- voice Vivian: 语速稍快，带着好奇和惊喜，像在给朋友讲一个有趣的发现; played at 1.12× (keep it); silence around lines cut (trim); loudness -14 LUFS
+- voice: 曼波, the default of every skill (a new project already has it: leave `--speaker` out; it is said one way, so `instruct` and `tone` do nothing). This skill's own voice, when the user asks for it: Vivian: 语速稍快，带着好奇和惊喜，像在给朋友讲一个有趣的发现; played at 1.12× (keep it); silence around lines cut (trim); loudness -14 LUFS
 - music under the voice: Doobly Doo — Kevin MacLeod (incompetech.com), CC BY 4.0, 19 dB under it (keep it, or `vf music` for another piece of the same kind)
 - subtitles at most 14 characters a line
 - 0.2 s between lines

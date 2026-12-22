@@ -4467,7 +4467,11 @@ def new(root: Path, script: Path | None, size: str | None, speaker: str | None, 
         doc["request"] = topic
     doc["canvas"].update(w=w, h=h)
     if speaker and not recording:
+        if speaker == V.HOUSE or speaker in V.MINE:      # a cloned voice: its own pace, no instruct
+            doc["voice"] = V.house_voice(doc["voice"], speaker)
         doc["voice"]["speaker"] = speaker
+    elif not recording:
+        doc["voice"] = V.house_voice(doc["voice"])      # the user's own default speaker, when they set one
     doc["shots"] = [{"id": f"s{k:02d}", "line": ln, **({"span": spans[k - 1]} if spans else {}),
                      "layout": "cover" if k == 1 else "photo", "title": "", "image": "", "search": ""}
                     for k, ln in enumerate(lines, 1)]
@@ -4550,7 +4554,11 @@ def use(root: Path, skill: str, speaker: str | None = None) -> None:
     if exp.get("music"):   # the skill's music under the voice; a project's own music stays when the skill has none
         doc["music"] = json.loads(json.dumps(exp["music"]))
     if speaker and not recorded:
+        if speaker == V.HOUSE or speaker in V.MINE:      # a cloned voice: its own pace, no instruct
+            doc["voice"] = V.house_voice(doc["voice"], speaker)
         doc["voice"]["speaker"] = speaker
+    elif not recorded:
+        doc["voice"] = V.house_voice(doc["voice"])
     copy_look_files(Path(tpl["dir"]), root, doc.get("look"), exp.get("music"))
     doc["template"] = tpl["id"]
     save(root, doc)

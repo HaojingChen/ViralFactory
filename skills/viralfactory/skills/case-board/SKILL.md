@@ -38,7 +38,7 @@ Use `"layout":"board"` on every shot. Name the board once per shot with the same
 
 ## Look and voice
 
-The default paper look uses Serena, conversational and slightly quick, with a 0.15 s gap, short subtitles and light effects. Slow down before the clue that resolves the opening. Check the first and last frame of each board in the delivery ratio. The vertical camera reads down the board.
+The voice is 曼波, the default of every skill (leave `--speaker` out; `instruct` and `tone` do nothing to it); the skill's own is Serena, conversational and slightly quick. Keep a 0.15 s gap, short subtitles and light effects. Slow down before the clue that resolves the opening. Check the first and last frame of each board in the delivery ratio. The vertical camera reads down the board.
 
 ## Example
 

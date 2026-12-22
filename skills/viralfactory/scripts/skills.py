@@ -679,7 +679,12 @@ def _look_lines(e: dict) -> list[str]:
         out.append(f"no voice (voice.off): each line stays up {v.get('read_cps', 5.5)} characters a second, at least "
                    f"{v.get('read_min', 1.6)} s; music at full level")
     else:
-      out.append(f"voice {v.get('speaker', 'Serena')}" + (f": {v['instruct']}" if v.get("instruct") else "")
+      import voice as V
+      out.append((f"voice: {V.HOUSE}, the default of every skill (a new project already has it: leave `--speaker` out; it is "
+                  "said one way, so `instruct` and `tone` do nothing). This skill's own voice, when the user asks for it: "
+                  if v.get("mode", "preset") == "preset" and v.get("language", "Chinese") == "Chinese" and v.get("speaker") != V.HOUSE
+                  else "voice ")
+                 + f"{v.get('speaker', 'Serena')}" + (f": {v['instruct']}" if v.get("instruct") else "")
                  + (f"; played at {v['rate']}× (keep it)" if v.get("rate") and float(v["rate"]) != 1 else "")
                  + ("; silence around lines cut (trim)" if v.get("trim") else "")
                  + (f"; loudness {v['loudness']} LUFS" if v.get("loudness") is not None else ""))

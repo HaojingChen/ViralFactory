@@ -329,6 +329,13 @@ See also [motion graphics components](#motion-graphics-components) for additiona
   validates a look; `vf skill compare` puts a trial beside its reference.
 - `voice`: `voice.py speakers` lists the preset voices; `mode design` describes a new
   voice in words; `mode clone` copies a recording the user owns or has the right to use.
+  `voice.py add NAME --audio FILE --text "WHAT IT SAYS"` keeps such a recording as a speaker of the user's own,
+  picked by name like a preset (`--speaker NAME`, any skill); it stays on their computer. Every new
+  Chinese film starts with the speaker `曼波` (the high, soft meme voice popular online), whatever the skill: keep
+  it unless the user asks for another voice. Its 3-second recording is not in this repository: the first narration
+  fetches it from the MamboTTS project's release, and if that fails the skill's own voice speaks. Who may use that
+  voice for what is not stated there, so tell the user before they publish commercially. `voice.py default NAME`
+  sets another speaker for all new films, `voice.py default none` gives each skill its own back.
   Never clone a real person's voice without their consent. `voice.rate` (0.7–1.5) plays every
   line faster or slower with the pitch kept, for when `instruct` ("语速偏快") is not enough to
   match a pace; changing it re-times every shot but synthesizes nothing again. Keep it near 1

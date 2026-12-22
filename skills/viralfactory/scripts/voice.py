@@ -1,7 +1,16 @@
 #!/usr/bin/env python3
 """Voice-over: synthesize a project's lines with one voice and lay them out on a timeline.
 
-  voice.py speakers                          the preset voices
+  voice.py speakers                          the preset voices, and your own
+  voice.py add NAME --audio FILE --text "WHAT IT SAYS" [--about "…"] [--rate 1.15] [--language Chinese]
+                                             keep a recording as a voice of your own: from then on NAME is
+                                             a speaker like the presets, in every skill (kept in
+                                             $VF_HOME/voices/NAME on this computer, never in a skill
+                                             package). Only a voice you own or may use.
+  voice.py remove NAME                       forget it
+  voice.py default [NAME|none]               the speaker every new Chinese film on this computer starts with
+                                             (曼波 until you choose; none: each skill's own; --speaker picks
+                                             another for one film)
   voice.py make PROJECT_DIR [--via "PREFIX"] [--dry-run]
                                              synthesize what is missing, then lay out
   voice.py layout PROJECT_DIR                lay out again (after changing pauses)
@@ -50,13 +59,17 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import shlex
 import subprocess
 import sys
+import tempfile
 import time
+import urllib.request
 import wave
+import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -72,6 +85,180 @@ SPEAKERS = [  # Qwen3-TTS CustomVoice
     ("Ono_Anna", "日语女声，俏皮轻快", "Japanese"),
     ("Sohee", "韩语女声，温暖、富有感情", "Korean"),
 ]
+
+
+def voices_dir() -> Path:
+    return Path(os.environ.get("VF_HOME") or Path.home() / ".viralfactory") / "voices"
+
+
+def my_voices() -> dict:
+    """The user's own voices: name -> {about, language, ref_text, ref_audio, rate}."""
+    out = {}
+    for f in sorted(voices_dir().glob("*/voice.json")):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        ref = f.parent / "ref.wav"
+        if isinstance(d, dict) and ref.exists():
+            out[f.parent.name] = {**d, "ref_audio": str(ref)}
+    return out
+
+
+# The speaker every new Chinese film starts with. Its recording is not in this repository: it is fetched once, on
+# first use, from the project that publishes it, checked, and kept with the user's own voices.
+HOUSE = "曼波"
+HOUSE_ABOUT, HOUSE_RATE = "网上流行的曼波二创音，又尖又糯，搞笑解说", 1.15
+HOUSE_URL = "https://github.com/Tsukimisaka/MamboTTS/releases/download/v2.0.0/MamboTTS-v2.0.0-portable.zip"
+HOUSE_FILE = "MamboTTS/models/refer.wav"
+HOUSE_SHA = "bf34dc297248302d93f80371ac4b8e5973de07073c37b53a82062efa7bf727a2"
+HOUSE_TEXT = "有些人，见了面也不知该说些什么"
+
+MINE = my_voices()
+if HOUSE not in MINE:
+    SPEAKERS.append((HOUSE, HOUSE_ABOUT, "Chinese"))
+SPEAKERS += [(n, d.get("about") or "自己的声音", d.get("language") or "Chinese") for n, d in MINE.items()
+             if n.lower() not in {s[0].lower() for s in SPEAKERS}]
+
+
+class _Remote(io.RawIOBase):
+    """A file on the web read in pieces (HTTP ranges), so one small member of a large zip costs only itself."""
+    def __init__(self, url: str):
+        with self._get(url, "bytes=0-0") as r:
+            self.url, self.size, self.pos = r.geturl(), int(r.headers["Content-Range"].rsplit("/", 1)[1]), 0
+
+    @staticmethod
+    def _get(url: str, span: str):
+        r = urllib.request.urlopen(urllib.request.Request(url, headers={"Range": span}), timeout=30)
+        if r.status != 206:
+            r.close()
+            raise OSError("the server sends only the whole file")
+        return r
+
+    def seekable(self):
+        return True
+
+    def readable(self):
+        return True
+
+    def tell(self):
+        return self.pos
+
+    def seek(self, off, whence=0):
+        self.pos = (0, self.pos, self.size)[whence] + off
+        return self.pos
+
+    def readinto(self, b):
+        if self.pos >= self.size or not len(b):
+            return 0
+        with self._get(self.url, f"bytes={self.pos}-{min(self.pos + len(b), self.size) - 1}") as r:
+            data = r.read()
+        b[:len(data)] = data
+        self.pos += len(data)
+        return len(data)
+
+
+_house_failed = False      # not tried again within one run
+
+
+def fetch_house() -> bool:
+    """Fetch the house voice's recording if it is not here yet. False (and why, printed) when it cannot be had."""
+    global _house_failed
+    if HOUSE in MINE:
+        return True
+    if _house_failed:
+        return False
+    try:
+        with zipfile.ZipFile(io.BufferedReader(_Remote(HOUSE_URL), 65536)) as z:
+            data = z.read(HOUSE_FILE)
+        if hashlib.sha256(data).hexdigest() != HOUSE_SHA:
+            raise OSError("the recording is not the expected one")
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "ref.wav"
+            f.write_bytes(data)
+            add_voice(HOUSE, f, HOUSE_TEXT, HOUSE_ABOUT, HOUSE_RATE, "Chinese")
+    except (OSError, KeyError, ValueError, TypeError, zipfile.BadZipFile) as e:
+        print(f"note: the voice {HOUSE} could not be fetched ({e})", file=sys.stderr)
+        _house_failed = True
+        return False
+    print(f"voice {HOUSE}: from github.com/Tsukimisaka/MamboTTS, whose README asks users to make sure their use is "
+          "authorized; `voice.py default none` gives each skill its own voice back")
+    MINE.update(my_voices())
+    return HOUSE in MINE
+
+
+def default_speaker() -> str:
+    """The speaker all new films start with: the user's choice (voice.py default), else the house voice;
+    "" (voice.py default none) for each skill's own."""
+    try:
+        name = (voices_dir() / "default").read_text(encoding="utf-8").strip()
+    except OSError:
+        return HOUSE
+    return name if name in {s[0] for s in SPEAKERS} else ""
+
+
+def house_voice(v: dict, speaker: str = "") -> dict:
+    """A new film's voice settings with the default speaker (or `speaker`, a cloned one) in them: only over a
+    Chinese preset voice."""
+    d = speaker or default_speaker()
+    if not d or v.get("mode", "preset") != "preset" or v.get("off") or v.get("language", "Chinese") != "Chinese" or v.get("speaker") == d:
+        return v
+    out = {**{k: x for k, x in v.items() if k != "instruct"}, "speaker": d}   # the skill's instruct describes its own voice
+    pace = MINE[d].get("rate") if d in MINE else HOUSE_RATE if d == HOUSE else None
+    if pace:      # and its rate suits its own voice: a cloned voice has its own pace
+        out["rate"] = pace
+    if d == HOUSE:      # said instead if the recording cannot be fetched
+        out["fallback"] = {k: v[k] for k in ("speaker", "instruct", "rate") if v.get(k)}
+    return out
+
+
+def resolve(v: dict) -> dict:
+    """A voice of the user's own, named as a speaker, is a clone of its recording (one delivery: no instruct)."""
+    if v.get("mode") != "preset":
+        return v
+    if v.get("speaker") == HOUSE and not fetch_house():
+        own = {"speaker": "Serena", **(v.get("fallback") or {})}
+        print(f"note: the skill's own voice, {own['speaker']}, speaks instead", file=sys.stderr)
+        return {**{k: x for k, x in v.items() if k not in ("instruct", "rate", "fallback")}, **own}
+    d = MINE.get(v.get("speaker", ""))
+    if not d:
+        return v
+    out = {k: x for k, x in v.items() if k not in ("speaker", "instruct", "fallback")}
+    out.update(mode="clone", ref_audio=d["ref_audio"], ref_text=d.get("ref_text", ""))
+    if d.get("rate"):
+        out.setdefault("rate", d["rate"])
+    return out
+
+
+def add_voice(name: str, audio: Path, text: str, about: str, rate: float | None, language: str) -> None:
+    if not name.strip() or name != name.strip() or name.startswith(".") or any(c in name for c in '/\\:*?"<>|'):
+        sys.exit("error: the name is a folder name: no / \\ : * ? \" < > |, no dot first")
+    if name.lower() in {s[0].lower() for s in SPEAKERS if s[0] not in MINE and s[0] != HOUSE}:
+        sys.exit(f"error: {name} is a preset voice; pick another name")
+    if not audio.is_file():
+        sys.exit(f"error: {audio} not found")
+    if not text.strip():
+        sys.exit("error: --text: the words the recording says")
+    if rate is not None and not 0.7 <= rate <= 1.5:
+        sys.exit("error: --rate from 0.7 to 1.5")
+    d = voices_dir() / name
+    d.mkdir(parents=True, exist_ok=True)
+    tmp = d / "ref.new.wav"
+    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(audio), "-vn", "-t", "30", "-ac", "1", "-ar", "24000", str(tmp)],
+                       capture_output=True, text=True)
+    if r.returncode or not tmp.exists():
+        sys.exit(f"error: cannot read {audio}: {r.stderr.strip()[-200:]}")
+    with wave.open(str(tmp)) as w:
+        sec = w.getnframes() / w.getframerate()
+    if sec < 2.5:
+        tmp.unlink()
+        sys.exit(f"error: {sec:.1f} s is too short: 3 to 15 seconds of the voice alone")
+    os.replace(tmp, d / "ref.wav")
+    cfg = {"about": about, "language": language, "ref_text": text.strip(), **({"rate": rate} if rate else {})}
+    (d / "voice.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"voice {name}: {sec:.1f} s kept in {d}; use it with --speaker {name}")
+
+
 VOICE_KEYS = ("mode", "speaker", "instruct", "language", "ref_audio", "ref_text")
 
 
@@ -86,7 +273,8 @@ def load(root: Path) -> dict:
     if v["mode"] == "preset":
         v.setdefault("speaker", "Serena")
         if v["speaker"].lower() not in {s[0].lower() for s in SPEAKERS}:
-            sys.exit(f"error: unknown speaker {v['speaker']!r}; see voice.py speakers")
+            sys.exit(f"error: unknown speaker {v['speaker']!r}; see voice.py speakers (a voice of your own: voice.py add)")
+        v = cfg["voice"] = resolve(v)
     elif v["mode"] == "design" and not v.get("instruct"):
         sys.exit("error: mode design needs instruct (the voice described in words)")
     elif v["mode"] == "clone" and not v.get("ref_audio"):
@@ -434,12 +622,45 @@ def main():
     a.add_argument("--dry-run", action="store_true")
     b = sub.add_parser("layout")
     b.add_argument("project_dir")
+    c = sub.add_parser("add")
+    c.add_argument("name")
+    c.add_argument("--audio", required=True, help="3 to 15 seconds of the voice alone")
+    c.add_argument("--text", required=True, help="the words it says")
+    c.add_argument("--about", default="")
+    c.add_argument("--rate", type=float)
+    c.add_argument("--language", default="Chinese")
+    sub.add_parser("remove").add_argument("name")
+    sub.add_parser("default").add_argument("name", nargs="?")
     args = p.parse_args()
     if args.cmd == "speakers":
         for name, desc, lang in SPEAKERS:
-            print(f"{name:9} {desc}（{lang}）")
+            print(f"{name:9} {desc}（{lang}）" + ("  ← default" if name == default_speaker() else ""))
         print("Any speaker can speak any of the 10 languages; their own sounds best. "
-              "Other voices: mode design (described in words) or clone (a recording).")
+              "Other voices: mode design (described in words) or clone (a recording); "
+              "voice.py add keeps a recording as a speaker of your own.")
+    elif args.cmd == "add":
+        add_voice(args.name, Path(args.audio), args.text, args.about, args.rate, args.language)
+    elif args.cmd == "default":
+        f = voices_dir() / "default"
+        if args.name == "none":
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text("none\n", encoding="utf-8")
+        elif args.name:
+            if args.name not in {s[0] for s in SPEAKERS}:
+                sys.exit(f"error: unknown speaker {args.name}; see voice.py speakers")
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(args.name + "\n", encoding="utf-8")
+        print(f"default speaker: {default_speaker() or 'none (each skill keeps its own)'}")
+    elif args.cmd == "remove":
+        if args.name not in MINE:
+            sys.exit(f"error: no voice of your own called {args.name}")
+        for f in ("ref.wav", "voice.json"):
+            (voices_dir() / args.name / f).unlink(missing_ok=True)
+        try:
+            (voices_dir() / args.name).rmdir()
+        except OSError:
+            pass
+        print(f"voice {args.name}: removed")
     elif args.cmd == "make":
         make(Path(args.project_dir).resolve(), args.via, args.dry_run)
     else:

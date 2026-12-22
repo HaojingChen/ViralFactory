@@ -155,7 +155,7 @@ Incident); a `title` of 1–3 words, `label` what it means.
 ## Look and voice (already set by `vf new`)
 
 - its own look (`explainer.look` in skill.json), from style `cinema`; background image; fonts title sans, body sans, number sans; accent #c8102e; a picture window
-- voice Uncle_Fu: 嗓音低沉浑厚的中年男声，语气平稳，像在给朋友讲历史故事; played at 1.3× (keep it); silence around lines cut (trim); loudness -14 LUFS
+- voice: 曼波, the default of every skill (a new project already has it: leave `--speaker` out; it is said one way, so `instruct` and `tone` do nothing). This skill's own voice, when the user asks for it: Uncle_Fu: 嗓音低沉浑厚的中年男声，语气平稳，像在给朋友讲历史故事; played at 1.3× (keep it); silence around lines cut (trim); loudness -14 LUFS
 - music under the voice: Shenyang — Kevin MacLeod (incompetech.com), CC BY 4.0, 16 dB under it (keep it, or `vf music` for another piece of the same kind)
 - subtitles at most 8 characters a line
 - 0.25 s between lines

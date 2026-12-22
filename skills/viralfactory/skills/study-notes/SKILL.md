@@ -121,7 +121,7 @@ too. Titles of 1–4 words a row, the word to remember in `**…**`.
 ## Look and voice (already set by `vf new`)
 
 - style `paper` (手账): dotted paper, 霞鹜文楷, highlighter marks, pictures as taped polaroids
-- voice Serena: 温柔亲切，像学姐在分享自己的笔记，语速适中; played at 1.07× (keep it); `trim` on
+- voice: 曼波, the default of every skill (a new project already has it: leave `--speaker` out; it is said one way, so `instruct` and `tone` do nothing). This skill's own voice, when the user asks for it: Serena: 温柔亲切，像学姐在分享自己的笔记，语速适中; played at 1.07× (keep it); `trim` on
   (pauses inside a line 0.15 s); 0.25 s between lines: about 4.5 characters a second
 - subtitles at most 14 characters a line; a see-through plate comes behind them by itself over
   light or busy pictures

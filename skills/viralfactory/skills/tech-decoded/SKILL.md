@@ -148,7 +148,7 @@ the voice might read it as a word.
 ## Look and voice (already set by `vf new`)
 
 - style `neon` (霓虹)
-- voice Dylan: 年轻男声，语速稍快，干脆利落，带一点极客的兴奋; played at 1.01× (keep it); silence around lines cut (trim); loudness -14 LUFS
+- voice: 曼波, the default of every skill (a new project already has it: leave `--speaker` out; it is said one way, so `instruct` and `tone` do nothing). This skill's own voice, when the user asks for it: Dylan: 年轻男声，语速稍快，干脆利落，带一点极客的兴奋; played at 1.01× (keep it); silence around lines cut (trim); loudness -14 LUFS
 - music under the voice: Brain Dance — Kevin MacLeod (incompetech.com), CC BY 4.0, 18 dB under it, faded out over the last 1.2 s (keep it, or `vf music` for another piece of the same kind)
 - subtitles at most 15 characters a line
 - 0.2 s between lines

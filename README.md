@@ -208,6 +208,12 @@ Yes. Start a video with `--language English` (or set `"language": "English"` in 
 </details>
 
 <details>
+<summary><b>Which voice does it use? Can I change it?</b></summary>
+<br>
+Chinese videos use <b>曼波</b>, the meme voice popular on Chinese social media. Its 3-second recording is not in this repository: the first video fetches it from the <a href="https://github.com/Tsukimisaka/MamboTTS">MamboTTS</a> release. That project does not say who holds the rights to the voice, and this repository's MIT licence does not cover it, so check before commercial use. For another voice, run these in <code>skills/viralfactory</code>: <code>python3 scripts/voice.py speakers</code> lists them, <code>voice.py default NAME</code> sets one for all new videos, <code>voice.py default none</code> gives each skill its own, and <code>voice.py add</code> keeps a recording of your own.
+</details>
+
+<details>
 <summary><b>Where do the pictures come from?</b></summary>
 <br>
 Your own first. Then Wikimedia Commons, which also holds NASA's public-domain archive (no key needed), or Pexels with a free key. Every picture keeps its source and licence, and every film gets a `cite.md` beside it that lists them shot by shot; the picture itself stays clean, and the text to post with it carries the credits that are needed.

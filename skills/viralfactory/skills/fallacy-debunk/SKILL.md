@@ -146,7 +146,7 @@ too. The claim as a short question or exclamation ("0.999… = 1?"); a `kicker` 
 ## Look and voice (already set by `vf new`)
 
 - its own look (`explainer.look` in skill.json), from style `pop`; background crumple #0b0c0e; fonts title block, number block; accent #e3242b ('.' and '%' come from Noto, since the block font's are tiny)
-- voice Vivian: 语速偏快，俏皮又自信，像在当众揭穿一个数学魔术; played at 1.14× (keep it); silence around lines cut and pauses inside a line shortened to 0.15 s (trim); the voice is levelled to -13 LUFS
+- voice: 曼波, the default of every skill (a new project already has it: leave `--speaker` out; it is said one way, so `instruct` and `tone` do nothing). This skill's own voice, when the user asks for it: Vivian: 语速偏快，俏皮又自信，像在当众揭穿一个数学魔术; played at 1.14× (keep it); silence around lines cut and pauses inside a line shortened to 0.15 s (trim); the voice is levelled to -13 LUFS
 - music: Half Mystery by Kevin MacLeod (incompetech.com, CC BY 4.0, credited), 19 dB under the voice, fading out over the last 1.2 s
 - sound effects on: the page places them where things land, and a shot's own `sfx` adds the moments inside a drawn clip
 - the export brings the finished mix to -14 LUFS with peaks at or under -1 dBTP (left as mixed when it is already within 0.5 LU), adds 「ViralFactory」 at the top right, and puts a see-through plate under subtitles over light or busy pictures

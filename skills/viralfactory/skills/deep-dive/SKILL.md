@@ -129,7 +129,7 @@ a corner of every shot: `"presenter": {"image": "media/me.png", "corner": "br", 
 
 - style `gold` (黑金); offers `navy` (科技蓝), `hand` (手写), `terminal` (终端绿), `dossier` (档案), `ink` (水墨),
   `glass` (玻璃紫), `graphite` (石墨), `lime` (荧光绿), `night` (夜色插画), `pixel` (像素), `chalk` (黑板)
-- voice Uncle_Fu: 成熟男声，沉稳有力，语速适中，像财经纪录片的解说，关键数字加重语气; lines said a few at a time
+- voice: 曼波, the default of every skill (a new project already has it: leave `--speaker` out; it is said one way, so `instruct` and `tone` do nothing). This skill's own voice, when the user asks for it: Uncle_Fu: 成熟男声，沉稳有力，语速适中，像财经纪录片的解说，关键数字加重语气; lines said a few at a time
   as one passage (`flow`); silence around lines cut (trim); loudness -14 LUFS
 - music under the voice: Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0, 20 dB under it,
   faded out over the last 1.2 s

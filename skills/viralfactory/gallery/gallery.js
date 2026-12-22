@@ -286,7 +286,7 @@ function renderDetail(view, t) {
   ];
   if (styleName(t)) facts.push(['画面风格', styleName(t)]);
   if (ex.voice?.off) facts.push(['声音', '无配音：字幕讲故事，配音乐']);
-  else if (ex.voice?.speaker) facts.push(['默认音色', ex.voice.speaker.replace('_', ' ')]);
+  else if (ex.voice?.speaker) facts.push(['默认音色', (CAT.default_voice || ex.voice.speaker).replace('_', ' ')]);
   if (t.examples.length) facts.push(['示例片', h('span', {}, h('b', {}, t.examples.length), ' 条，点下面的缩略图切换')]);
   if (t.mine) facts.push(['来源', t.made_from ? `从你的作品「${t.made_from}」做成` : `导入的技能包${t.author && t.author !== '我' ? `，作者 ${t.author}` : ''}`]);
   const dl = $('.facts', view);
@@ -318,7 +318,7 @@ const PICS = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3
 function renderMake(form, t) {
   const ex = t.explainer || {};
   let ratio = (t.ratios || ['9:16'])[0];
-  let voice = ex.voice?.speaker || 'Serena';
+  let voice = CAT.default_voice || ex.voice?.speaker || 'Serena';
   let kind = 'topic';
   const HINT = { topic: (t.input || {}).hint || '写一个题目', script: '把稿子贴在这里。每句话会成为一个镜头，字一个不改。' };
   const NOTE = {
