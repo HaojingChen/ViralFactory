@@ -210,7 +210,7 @@ Yes. Start a video with `--language English` (or set `"language": "English"` in 
 <details>
 <summary><b>Which voice does it use? Can I change it?</b></summary>
 <br>
-Chinese videos use <b>曼波</b>, the meme voice popular on Chinese social media. Its 3-second recording is not in this repository: the first video fetches it from the <a href="https://github.com/Tsukimisaka/MamboTTS">MamboTTS</a> release. That project does not say who holds the rights to the voice, and this repository's MIT licence does not cover it, so check before commercial use. For another voice, run these in <code>skills/viralfactory</code>: <code>python3 scripts/voice.py speakers</code> lists them, <code>voice.py default NAME</code> sets one for all new videos, <code>voice.py default none</code> gives each skill its own, and <code>voice.py add</code> keeps a recording of your own.
+Chinese videos use <b>曼波</b>, the meme voice popular on Chinese social media. It is fetched the first time you make a video; <a href="cite.md">cite.md</a> says where from. For another voice, run these in <code>skills/viralfactory</code>: <code>python3 scripts/voice.py speakers</code> lists them, <code>voice.py default NAME</code> sets one for all new videos, <code>voice.py default none</code> gives each skill its own, and <code>voice.py add</code> keeps a recording of your own.
 </details>
 
 <details>

@@ -4,6 +4,11 @@
 
 The example films carry no credits on the picture. Every picture, clip and piece of music is listed here, shot by shot, with its author, licence and page. `vf make` writes the same cite.md beside every film it makes.
 
+## 默认配音 · Default voice
+
+- 中文视频默认的“曼波”音色，参考录音（3 秒）取自 MamboTTS v2.0.0 发布包，第一次配音时自动获取，不在本仓库里：<https://github.com/Tsukimisaka/MamboTTS>
+- 原项目没有说明这个声音的权利归属，本仓库的 MIT 协议不包含它，商用前请自行确认。The voice's rights are not stated there and this repository's MIT licence does not cover it: check before commercial use.
+
 ## 冷知识科普
 
 ### 3000年前的蜂蜜，现在还能吃吗？
