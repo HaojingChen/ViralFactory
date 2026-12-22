@@ -171,8 +171,8 @@
    "title": "辞职11天，他又回来了",
    "script": "examples/huang-hearing.json",
    "shots": 20,
-   "duration": 77.27,
-   "studio": "deep-dive--huang-hearing",
+   "duration": 53.47,
+   "studio": "deep-dive--huang-hearing-mambo",
    "timeline": [
     {
      "t": 0.0,
@@ -180,97 +180,97 @@
      "layout": "cover"
     },
     {
-     "t": 4.5,
+     "t": 2.73,
      "text": "他辞职五天后，董事长说：不考虑。",
      "layout": "photo"
     },
     {
-     "t": 8.8,
+     "t": 5.37,
      "text": "又过六天，董事会全票请他回来。",
      "layout": "keyword"
     },
     {
-     "t": 12.3,
+     "t": 7.87,
      "text": "消息一出，股价一天涨了三成。",
      "layout": "ticker"
     },
     {
-     "t": 15.53,
+     "t": 10.17,
      "text": "起因是《纽约时报》曝的一段关系。",
      "layout": "headline"
     },
     {
-     "t": 19.5,
+     "t": 12.53,
      "text": "她是新加坡公司高管，公司被查涉嫌转运芯片。",
      "layout": "photo"
     },
     {
-     "t": 24.37,
+     "t": 15.87,
      "text": "报道称，美国官员怀疑她与中国情报机构有关。",
      "layout": "photo"
     },
     {
-     "t": 28.07,
+     "t": 18.97,
      "text": "改口理由：听取了政府高层意见。",
      "layout": "photo"
     },
     {
-     "t": 31.53,
+     "t": 21.47,
      "text": "据Semafor，特朗普打进了董事会会议。",
      "layout": "split"
     },
     {
-     "t": 35.37,
+     "t": 24.23,
      "text": "回来才是考试：众议院闭门问了他近12小时。",
      "layout": "number"
     },
     {
-     "t": 39.5,
+     "t": 27.3,
      "text": "开头那句出自这份笔录，还有122次“不知道”。",
      "layout": "keyword"
     },
     {
-     "t": 44.83,
+     "t": 30.7,
      "text": "沃伦说他撒谎，里基茨一字不信。",
      "layout": "compare"
     },
     {
-     "t": 48.1,
+     "t": 33.07,
      "text": "他承认芯片被走私，但没明知故卖。",
      "layout": "qa"
     },
     {
-     "t": 51.77,
+     "t": 36.03,
      "text": "问到女高管，他不认为她是间谍。",
      "layout": "photo"
     },
     {
-     "t": 54.7,
+     "t": 38.27,
      "text": "特朗普来电两次，他不觉得对方图回报。",
      "layout": "split"
     },
     {
-     "t": 58.17,
+     "t": 40.87,
      "text": "他反击：卡住芯片，只会帮华为。",
      "layout": "photo"
     },
     {
-     "t": 63.17,
+     "t": 43.37,
      "text": "他说，直到最近才看清英伟达在地缘政治中的位置。",
      "layout": "quote"
     },
     {
-     "t": 68.57,
+     "t": 47.1,
      "text": "可案子没完：已有三人被起诉。",
      "layout": "photo"
     },
     {
-     "t": 71.53,
+     "t": 49.3,
      "text": "他和英伟达都未被指控。",
      "layout": "photo"
     },
     {
-     "t": 74.2,
+     "t": 50.83,
      "text": "改口的董事会，也被要求作证了。",
      "layout": "cover"
     }

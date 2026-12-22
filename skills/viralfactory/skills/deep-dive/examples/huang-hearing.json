@@ -8,9 +8,8 @@
  "theme": {},
  "voice": {
   "mode": "preset",
-  "speaker": "Uncle_Fu",
+  "speaker": "曼波",
   "language": "Chinese",
-  "instruct": "成熟男声，沉稳有力，语速适中，像财经纪录片的解说，关键数字加重语气",
   "loudness": -14,
   "rate": 1.2,
   "trim": true

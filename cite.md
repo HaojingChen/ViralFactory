@@ -542,6 +542,9 @@ The example films carry no credits on the picture. Every picture, clip and piece
 **配乐**
 - Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0
 
+**配音**
+- “曼波”音色，参考录音取自 MamboTTS 的发布包（原项目未说明声音的权利归属）：<https://github.com/Tsukimisaka/MamboTTS>
+
 ## 人文历史解说
 
 ### 敦煌莫高窟
