@@ -12,7 +12,20 @@
 
 ## 效果展示
 
-换角效果见项目主页（可拖动对比原片）：https://haojingchen.github.io/ViralFactory/
+点图可以有声播放完整对比，原片和换角后同步播放。
+
+<table>
+<tr>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-duel.mp4"><img src="examples/duel.jpg" height="200" alt="宿命对决"></a><br><sub>宿命对决<br>15 秒 · 3 个镜头 · 2 个角色</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-nol.mp4"><img src="examples/nol.jpg" height="200" alt="动画短片"></a><br><sub>动画短片<br>22 秒 · 5 个镜头 · 2 个角色</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-cxk.mp4"><img src="examples/cxk.jpg" height="200" alt="舞台与采访"></a><br><sub>舞台与采访<br>59 秒 · 9 个镜头 · 1 个角色</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-mj.mp4"><img src="examples/mj.jpg" height="200" alt="演唱会"></a><br><sub>演唱会<br>50 秒 · 27 个镜头 · 1 个角色</sub></td>
+</tr>
+</table>
+
+原片版权归各自的权利人，只用来演示换角效果，出处见仓库的 [cite.md](https://github.com/HaojingChen/ViralFactory/blob/main/cite.md)。
 
 ## 如何使用
 

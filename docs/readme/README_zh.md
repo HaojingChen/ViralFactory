@@ -73,7 +73,15 @@ ViralFactory（爆款工厂）给你的编程 Agent（Codex、Claude Code）一�
 <tr>
 <td valign="top"><a href="../../skills/viralfactory/skills/recast/DESCRIPTION.md"><img src="../assets/readme/skills/recast.webp" alt="真人换角：原片、两个角色和换角后的成片并排" width="100%"></a>
 <h3><a href="../../skills/viralfactory/skills/recast/DESCRIPTION.md">🎭 真人换角</a></h3>
-保留原片的镜头、节奏、运镜和声音，把里面的人换成你的角色。交给它一段视频和每个角色的图，Agent 逐镜排方案，用视频模型生成（自己的显卡或云端都行），再和原片对照检查，观众看得出的问题就重做。花钱之前，会先给你看方案和报价。<a href="../../skills/viralfactory/types/recast/README.md">换角是怎么做出来的</a>。<br><sub>任意比例 · 需要视频模型 · 只用你有权使用的视频</sub></td>
+保留原片的镜头、节奏、运镜和声音，把里面的人换成你的角色。交给它一段视频和每个角色的图，Agent 逐镜排方案，用视频模型生成（自己的显卡或云端都行），再和原片对照检查，观众看得出的问题就重做。花钱之前，会先给你看方案和报价。<a href="../../skills/viralfactory/types/recast/README.md">换角是怎么做出来的</a>。带声音的完整对比：<a href="https://haojingchen.github.io/ViralFactory/media/films/recast-duel.mp4">上面这条</a>，或点下面任意一条。<br><sub>任意比例 · 需要视频模型 · 只用你有权使用的视频</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-nol.mp4"><img src="../assets/readme/skills/recast-nol.webp" alt="动画短片：上为原片，下为换角后" width="100%"></a><br><b>动画短片</b><br><sub>22 秒 · 5 个镜头 · 2 个角色</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-cxk.mp4"><img src="../assets/readme/skills/recast-cxk.webp" alt="舞台与采访：上为原片，下为换角后" width="100%"></a><br><b>舞台与采访</b><br><sub>59 秒 · 9 个镜头 · 1 个角色</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-mj.mp4"><img src="../assets/readme/skills/recast-mj.webp" alt="演唱会：上为原片，下为换角后" width="100%"></a><br><b>演唱会</b><br><sub>50 秒 · 27 个镜头 · 1 个角色</sub></td>
 </tr>
 </table>
 

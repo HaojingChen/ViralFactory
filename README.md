@@ -73,7 +73,15 @@ A skill is one kind of video: its look, voice, pace and structure, with example 
 <tr>
 <td valign="top"><a href="skills/viralfactory/skills/recast/DESCRIPTION.md"><img src="docs/assets/readme/skills/recast.webp" alt="Recast: the original clip, the two characters, and the recast result side by side" width="100%"></a>
 <h3><a href="skills/viralfactory/skills/recast/DESCRIPTION.md">🎭 Recast</a></h3>
-Keep a clip's shots, timing, camera and sound, and put your own characters in it. Give it a clip and a picture of each character; the agent plans every shot, generates it with a video model (on your own GPU or hosted), checks it against the original and redoes what a viewer would notice. It shows you the plan and the price before anything is spent. <a href="skills/viralfactory/types/recast/README.md">How a recast is made</a>.<br><sub>Any shape · needs a video model · use footage you own or may use</sub></td>
+Keep a clip's shots, timing, camera and sound, and put your own characters in it. Give it a clip and a picture of each character; the agent plans every shot, generates it with a video model (on your own GPU or hosted), checks it against the original and redoes what a viewer would notice. It shows you the plan and the price before anything is spent. <a href="skills/viralfactory/types/recast/README.md">How a recast is made</a>. Full clips with sound, original and recast side by side: <a href="https://haojingchen.github.io/ViralFactory/media/films/recast-duel.mp4">the one above</a>, or click one below.<br><sub>Any shape · needs a video model · use footage you own or may use</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-nol.mp4"><img src="docs/assets/readme/skills/recast-nol.webp" alt="Animated short: original above, recast below" width="100%"></a><br><b>Animated short</b><br><sub>22 s · 5 shots · 2 characters</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-cxk.mp4"><img src="docs/assets/readme/skills/recast-cxk.webp" alt="Stage and interview: original above, recast below" width="100%"></a><br><b>Stage and interview</b><br><sub>59 s · 9 shots · 1 character</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-mj.mp4"><img src="docs/assets/readme/skills/recast-mj.webp" alt="Live concert: original above, recast below" width="100%"></a><br><b>Live concert</b><br><sub>50 s · 27 shots · 1 character</sub></td>
 </tr>
 </table>
 

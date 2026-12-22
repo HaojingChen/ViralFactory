@@ -27,5 +27,4 @@ cost are on it. Show the result side by side with the source.
 
 ## Examples
 
-No example films ship with this skill. Recasts made with it are on the project page:
-https://haojingchen.github.io/ViralFactory/
+Four finished recasts, each beside its original, are linked from DESCRIPTION.md.

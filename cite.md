@@ -9,6 +9,15 @@ The example films carry no credits on the picture. Every picture, clip and piece
 - 中文视频默认、本页中文配音示例片也在用的“曼波”音色，参考录音（3 秒）取自 MamboTTS v2.0.0 发布包，第一次配音时自动获取，不在本仓库里：<https://github.com/Tsukimisaka/MamboTTS>
 - 原项目没有说明这个声音的权利归属，本仓库的 MIT 协议不包含它，商用前请自行确认。The voice's rights are not stated there and this repository's MIT licence does not cover it: check before commercial use.
 
+## 真人换角 · Recast
+
+以下原片的画面、音乐和人物归各自的权利人所有，只用来演示换角效果，不在本仓库的 MIT 协议内。The original clips belong to their owners, are shown only to demonstrate recasting, and are not covered by this repository's MIT licence.
+
+- 宿命对决：Bilibili @Cmvvc / 抖音 @Jovvc（按画面署名）
+- 动画短片：《豆奶：非凡之爱【AI全民制作人】》，Bilibili @伍鸣石（按画面署名）
+- 舞台与采访：蔡徐坤《只因你太美》
+- 演唱会：Michael Jackson 演唱会现场片段
+
 ## 冷知识科普
 
 ### 3000年前的蜂蜜，现在还能吃吗？
