@@ -27,4 +27,4 @@ cost are on it. Show the result side by side with the source.
 
 ## Examples
 
-Four finished recasts, each beside its original, are linked from DESCRIPTION.md.
+Eight finished recasts, each beside its original, are linked from DESCRIPTION.md.
