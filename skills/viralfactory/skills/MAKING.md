@@ -5,12 +5,13 @@ second thing ViralFactory does, beside making videos: the user brings a video th
 describes a kind of video, and leaves with a skill that makes more like it on any topic, plus one
 finished trial video that proves it looks and moves like the reference.
 
-`vf` below is `python3 <viralfactory>/scripts/vf.py`. Three ways in:
+`vf` below is `python3 <viralfactory>/scripts/vf.py`. Four ways in:
 
 | The user has | Do |
 |---|---|
 | a finished video made here (我的作品) | `vf skill from-work DIR --id ID --name NAME`: done in seconds; then sharpen its "How to write it" (step 6) before it is shared |
 | **a reference video** (a hit they want the form of) | the whole of this guide |
+| **a link** ("做同款", "make one like this": YouTube, Bilibili, TikTok, X, Instagram, Facebook) | fetch it for study only: `yt-dlp -f "bv*[height<=1080]+ba/b" --merge-output-format mp4 -o "DIR/reference/reference.%(ext)s" URL`. No `yt-dlp`, or the site refuses: ask the user for the file, and do not sign in or work around the refusal. If a built-in skill already makes this kind of video, say so and offer it, with this video's hook and pace; otherwise steps 1–8, with the user's topic as the trial |
 | a description ("像发布会一样的极简科技讲解", "每条三个反常识") | skip steps 1–3; take the look and the beats from their words and the closest skill, then steps 4–8 |
 
 The gallery's 做技能 page starts the last two as a project open in the editor, with you started in

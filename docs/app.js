@@ -106,6 +106,114 @@
     v.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   });
 
+  // ---------------------------------------------------------------- this week's hits: a list per platform, and a request to copy
+  const hits = $('#hits');
+  if (hits) {
+    const zh = () => root.dataset.lang === 'zh';
+    const PLACES = {
+      youtube: { en: 'YouTube', zh: 'YouTube', at: /(^|\.)(youtube\.com|youtu\.be)$/ },
+      bilibili: { en: 'Bilibili', zh: 'B 站', at: /(^|\.)(bilibili\.com|b23\.tv)$/ },
+      tiktok: { en: 'TikTok', zh: 'TikTok', at: /(^|\.)tiktok\.com$/, hot: 'https://www.tiktok.com/explore' },
+      x: { en: 'X', zh: 'X', at: /(^|\.)(x\.com|twitter\.com)$/, hot: 'https://x.com/explore/tabs/trending' },
+      instagram: { en: 'Instagram', zh: 'Instagram', at: /(^|\.)instagram\.com$/, hot: 'https://www.instagram.com/reels/' },
+      facebook: { en: 'Facebook', zh: 'Facebook', at: /(^|\.)(facebook\.com|fb\.watch)$/, hot: 'https://www.facebook.com/reel/' },
+    };
+    const HOW = {
+      youtube: ['the most viewed videos that a fixed set of searches in several languages turned up. YouTube has no public chart of all videos, so a hit can be missing.',
+        '用多种语言的固定关键词检索，按播放量排出。YouTube 没有公开的全站榜，可能有漏掉的爆款。'],
+      bilibili: ['from Bilibili’s public ranking, by views.', '取自 B 站公开的全站排行榜，按播放量排。'],
+    };
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    const away = (href, cls, text) => { const n = el('a', cls, text); n.href = href; n.target = '_blank'; n.rel = 'noopener noreferrer'; return n; };
+    const clock = (s) => `${s >= 3600 ? `${Math.floor(s / 3600)}:` : ''}${String(Math.floor(s / 60) % 60).padStart(s >= 3600 ? 2 : 1, '0')}:${String(Math.round(s) % 60).padStart(2, '0')}`;
+    const many = (n) => (zh()
+      ? (n >= 1e8 ? `${(n / 1e8).toFixed(1)}亿` : `${Math.round(n / 1e4)}万`)
+      : (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : `${Math.round(n / 1e3)}K`));
+    const date = (d) => { const [, m, x] = d.split('-').map(Number); return zh() ? `${m}月${x}日` : `${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} ${x}`; };
+
+    let lists = null, failed = false, place = '';
+    const row = (v, i) => {
+      const li = el('li', 'hit'), pic = away(v.url, 'pic'), img = el('img'), body = el('div');
+      img.src = v.thumb; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+      img.addEventListener('error', () => img.remove());
+      pic.tabIndex = -1; pic.setAttribute('aria-hidden', 'true');
+      pic.append(img, el('span', '', clock(v.seconds)));
+      const m = el('p', 'm'); m.append(el('b', '', zh() ? `${many(v.views)}次播放` : `${many(v.views)} views`), document.createTextNode(zh() ? `，${v.by}，${date(v.date)}` : `, ${v.by}, ${date(v.date)}`));
+      const go = el('button', 'go', zh() ? '做同款' : 'Make one like it'); go.type = 'button';
+      go.setAttribute('aria-label', `${go.textContent}: ${v.title}`);
+      go.addEventListener('click', () => open({ ...v, place }));
+      body.append(away(v.url, 't', v.title), m, go);
+      li.append(el('span', 'no', i + 1), pic, body);
+      return li;
+    };
+    const draw = () => {
+      $$('.plat').forEach((b) => { const on = b.dataset.plat === place; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+      hits.setAttribute('aria-labelledby', `t-${place}`);
+      const P = PLACES[place], name = zh() ? P.zh : P.en, l = lists && lists[place];
+      if (P.hot) {
+        const box = el('div', 'nolist');
+        box.append(el('p', '', zh()
+          ? `${name} 没有公开的每周热门榜，所以这里不列排名。去它的热门页挑一条，把链接贴到上面的输入框，就能做同款。`
+          : `${name} publishes no weekly chart, so there is no ranking here. Pick a video on its trending page and paste the link in the box above.`),
+        away(P.hot, 'btn quiet', zh() ? `打开 ${name} 热门页` : `Open ${name}’s trending page`));
+        hits.replaceChildren(box);
+      } else if (l) {
+        const ol = el('ol', 'hits'); ol.append(...l.videos.map(row));
+        hits.replaceChildren(ol, el('p', 'how', zh()
+          ? `${date(l.from)}至${date(l.to)}发布的视频，${HOW[place][1]}不含直播、预告片、广告和 30 分钟以上的视频。`
+          : `Videos posted ${date(l.from)} to ${date(l.to)}: ${HOW[place][0]} No livestreams, trailers, adverts or videos over 30 minutes.`));
+      } else hits.replaceChildren(el('p', 'nolist', failed ? (zh() ? '榜单没有加载出来，刷新页面再试一次。' : 'The list did not load. Reload the page to try again.') : (zh() ? '正在加载…' : 'Loading…')));
+    };
+    const tabs = $$('.plat');
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => { place = b.dataset.plat; draw(); });
+      b.addEventListener('keydown', (e) => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault(); const n = tabs[(to + tabs.length) % tabs.length]; n.focus(); n.click();
+      });
+    });
+    place = zh() ? 'bilibili' : 'youtube'; draw();
+    fetch('trending.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw 0; return r.json(); })
+      .then((d) => { lists = d.lists; }).catch(() => { failed = true; }).finally(draw);
+
+    // the request
+    const box = $('#same'), topic = $('#topic'), ask = $('#ask'), copy = $('#askCopy');
+    let ref = null;
+    const words = () => {
+      const t = topic.value.trim(), P = PLACES[ref.place], from = zh() ? P.zh : P.en;
+      ask.value = zh()
+        ? `用 ViralFactory 做一条同款视频。\n参考视频：${ref.title ? `${ref.title}（${ref.by}，${from}）` : from}\n${ref.url}\n我的主题：${t || '（写上你的主题）'}\n\n先把参考视频拆解一遍：开头怎么抓人、节奏、画面、结构和声音。只学它的形式，不要用原片的画面、文字、音乐、人物和品牌。下载不了就告诉我，我把视频文件发给你。先给我看规划，我确认后再做。`
+        : `Use ViralFactory to make a video like this one.\nReference: ${ref.title ? `${ref.title} (${ref.by}, ${from})` : from}\n${ref.url}\nMy topic: ${t || '(write your topic)'}\n\nStudy the reference first: how it opens, its pace, pictures, structure and sound. Learn the form only; use none of its footage, words, music, people or brands. If you cannot download it, tell me and I will send you the file. Show me the plan before you make anything.`;
+    };
+    const open = (v) => {
+      ref = v; copy.classList.remove('ok');
+      $('#sameRef').textContent = v.title || v.url;
+      topic.placeholder = zh() ? topic.dataset.phZh : topic.dataset.phEn;
+      words(); box.showModal(); topic.focus();
+    };
+    topic.addEventListener('input', () => { copy.classList.remove('ok'); words(); });
+    topic.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); copy.click(); } });
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(ask.value); } catch { ask.focus(); ask.select(); if (!document.execCommand('copy')) return; }
+      copy.classList.add('ok');
+    });
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+    $('#sameStart').addEventListener('click', () => box.close());
+
+    const link = $('#link'), bad = $('#linkBad');
+    $('#paste').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const got = (link.value.match(/https?:\/\/[^\s，。）】]+/) || [link.value.trim() && `https://${link.value.trim()}`])[0];
+      let u = null; try { u = new URL(got); } catch { /* not a link */ }
+      const where = u && u.pathname.length > 1 && Object.keys(PLACES).find((k) => PLACES[k].at.test(u.hostname));
+      bad.hidden = !!where;
+      if (where) open({ url: u.href, place: where }); else link.focus();
+    });
+    link.addEventListener('input', () => { bad.hidden = true; });
+    $('#lang').addEventListener('click', draw);
+  }
+
   // ---------------------------------------------------------------- the skill shelf: subject chips, search, a moving cover
   const grid = $('#grid');
   if (grid) {
