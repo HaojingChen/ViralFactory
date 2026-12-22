@@ -84,22 +84,18 @@
   </div>
 
   <form class="wrap paste" id="paste" novalidate>
-    <label for="link"><span lang="en">Have a link already? Any of the six platforms works.</span><span lang="zh">已经有链接了？六个平台的都可以。</span></label>
+    <label for="link"><span lang="en">Have a video link already? Paste it here.</span><span lang="zh">已经有视频链接了？贴在这里。</span></label>
     <div class="paste-row">
       <input type="url" id="link" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://">
       <button class="btn" type="submit"><span lang="en">Make one like it</span><span lang="zh">做同款</span></button>
     </div>
-    <p class="paste-bad" id="linkBad" role="alert" hidden><span lang="en">That is not a video link from YouTube, Bilibili, TikTok, X, Instagram or Facebook.</span><span lang="zh">这不是 YouTube、B 站、TikTok、X、Instagram 或 Facebook 的视频链接。</span></p>
+    <p class="paste-bad" id="linkBad" role="alert" hidden><span lang="en">That does not look like a video link. Copy it from the video’s own page.</span><span lang="zh">这不像是视频链接，请从视频页面重新复制。</span></p>
   </form>
 
   <div class="wrap">
     <div class="plats" role="tablist" aria-label="Platform">
       <button type="button" class="plat" role="tab" id="t-youtube" data-plat="youtube" aria-controls="hits" aria-selected="false">YouTube</button>
       <button type="button" class="plat" role="tab" id="t-bilibili" data-plat="bilibili" aria-controls="hits" aria-selected="false"><span lang="en">Bilibili</span><span lang="zh">B 站</span></button>
-      <button type="button" class="plat" role="tab" id="t-tiktok" data-plat="tiktok" aria-controls="hits" aria-selected="false">TikTok</button>
-      <button type="button" class="plat" role="tab" id="t-x" data-plat="x" aria-controls="hits" aria-selected="false"><span lang="en">X</span><span lang="zh">X（推特）</span></button>
-      <button type="button" class="plat" role="tab" id="t-instagram" data-plat="instagram" aria-controls="hits" aria-selected="false">Instagram</button>
-      <button type="button" class="plat" role="tab" id="t-facebook" data-plat="facebook" aria-controls="hits" aria-selected="false">Facebook</button>
     </div>
     <div id="hits" role="tabpanel" aria-live="polite"></div>
   </div>

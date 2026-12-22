@@ -113,10 +113,10 @@
     const PLACES = {
       youtube: { en: 'YouTube', zh: 'YouTube', at: /(^|\.)(youtube\.com|youtu\.be)$/ },
       bilibili: { en: 'Bilibili', zh: 'B 站', at: /(^|\.)(bilibili\.com|b23\.tv)$/ },
-      tiktok: { en: 'TikTok', zh: 'TikTok', at: /(^|\.)tiktok\.com$/, hot: 'https://www.tiktok.com/explore' },
-      x: { en: 'X', zh: 'X', at: /(^|\.)(x\.com|twitter\.com)$/, hot: 'https://x.com/explore/tabs/trending' },
-      instagram: { en: 'Instagram', zh: 'Instagram', at: /(^|\.)instagram\.com$/, hot: 'https://www.instagram.com/reels/' },
-      facebook: { en: 'Facebook', zh: 'Facebook', at: /(^|\.)(facebook\.com|fb\.watch)$/, hot: 'https://www.facebook.com/reel/' },
+      tiktok: { en: 'TikTok', zh: 'TikTok', at: /(^|\.)tiktok\.com$/ },
+      x: { en: 'X', zh: 'X', at: /(^|\.)(x\.com|twitter\.com)$/ },
+      instagram: { en: 'Instagram', zh: 'Instagram', at: /(^|\.)instagram\.com$/ },
+      facebook: { en: 'Facebook', zh: 'Facebook', at: /(^|\.)(facebook\.com|fb\.watch)$/ },
     };
     const HOW = {
       youtube: ['the most viewed videos that a fixed set of searches in several languages turned up. YouTube has no public chart of all videos, so a hit can be missing.',
@@ -149,15 +149,8 @@
     const draw = () => {
       $$('.plat').forEach((b) => { const on = b.dataset.plat === place; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
       hits.setAttribute('aria-labelledby', `t-${place}`);
-      const P = PLACES[place], name = zh() ? P.zh : P.en, l = lists && lists[place];
-      if (P.hot) {
-        const box = el('div', 'nolist');
-        box.append(el('p', '', zh()
-          ? `${name} 没有公开的每周热门榜，所以这里不列排名。去它的热门页挑一条，把链接贴到上面的输入框，就能做同款。`
-          : `${name} publishes no weekly chart, so there is no ranking here. Pick a video on its trending page and paste the link in the box above.`),
-        away(P.hot, 'btn quiet', zh() ? `打开 ${name} 热门页` : `Open ${name}’s trending page`));
-        hits.replaceChildren(box);
-      } else if (l) {
+      const l = lists && lists[place];
+      if (l) {
         const ol = el('ol', 'hits'); ol.append(...l.videos.map(row));
         hits.replaceChildren(ol, el('p', 'how', zh()
           ? `${date(l.from)}至${date(l.to)}发布的视频，${HOW[place][1]}不含直播、预告片、广告和 30 分钟以上的视频。`
