@@ -8,12 +8,16 @@
  "theme": {},
  "voice": {
   "mode": "preset",
-  "speaker": "Dylan",
+  "speaker": "曼波",
   "language": "Chinese",
-  "instruct": "年轻男声，语速偏快，口语化，像在给朋友讲一个离谱又好玩的脑洞，带一点坏笑",
-  "rate": 1.08,
+  "rate": 1.15,
   "trim": true,
-  "loudness": -14
+  "loudness": -14,
+  "fallback": {
+   "speaker": "Dylan",
+   "instruct": "年轻男声，语速偏快，口语化，像在给朋友讲一个离谱又好玩的脑洞，带一点坏笑",
+   "rate": 1.08
+  }
  },
  "gap": 0.1,
  "subtitles": {

@@ -1,6 +1,6 @@
 ---
 name: vf-deep-dive
-description: "深度解读（ViralFactory 技能）：财经科技深度解读，把一件大事讲透。黑金、科技蓝等十二种高级画面风格（手写、终端绿、档案、水墨、玻璃紫、石墨、荧光绿、夜色插画、像素、黑板）：金属大标题、3D 倾斜的数据图、对比表、透视横幅、带数据气泡的地图和名人引语卡，沉稳男声。适合财经、科技、产业链、商业故事。 Makes a voice-over deep-dive explainer video (16:9 first, 9:16 too, MP4, 60–90 s) from a topic or the user's own script: a local TTS voice, real pictures, code-drawn premium shots and subtitles. Use it when the user asks for a 深度解读, 财经/科技解读, 高端大气的口播 or 知识讲解 video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf)."
+description: "深度解读（ViralFactory 技能）：财经科技深度解读，把一件大事讲透。黑金、科技蓝等十二种高级画面风格（手写、终端绿、档案、水墨、玻璃紫、石墨、荧光绿、夜色插画、像素、黑板）：金属大标题、3D 倾斜的数据图、对比表、透视横幅、带数据气泡的地图和名人引语卡。适合财经、科技、产业链、商业故事。 Makes a voice-over deep-dive explainer video (16:9 first, 9:16 too, MP4, 60–90 s) from a topic or the user's own script: a local TTS voice, real pictures, code-drawn premium shots and subtitles. Use it when the user asks for a 深度解读, 财经/科技解读, 高端大气的口播 or 知识讲解 video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf)."
 ---
 
 # 深度解读 (deep-dive) — a ViralFactory skill
@@ -43,7 +43,7 @@ Nothing costs money; only picture searches leave the machine.
 A deep dive takes one big question from money or technology (why is X so expensive, where does the money
 of Y go, how did Z win) and answers it the way a good financial documentary does: a figure that sounds
 wrong, then the bill, item by item, each bigger than the last, then the turn that reframes the whole bill.
-60–90 seconds in 20–28 lines, a calm, confident male voice. Every number on screen is real and sourced.
+60–90 seconds in 20–28 lines, the default voice (曼波). Every number on screen is real and sourced.
 
 **The story** (`<viralfactory>/references/story.md`, kind 科普 / 讲解): the hook is a price or a figure
 that sounds absurd next to something everyday ("指甲盖大的芯片卖两三万美元"); the obvious answer and why it

@@ -8,12 +8,16 @@
  "theme": {},
  "voice": {
   "mode": "preset",
-  "speaker": "Serena",
+  "speaker": "曼波",
   "language": "Chinese",
-  "instruct": "像新闻主播一样字正腔圆，语速适中偏快，干脆利落",
-  "rate": 1.0,
+  "rate": 1.15,
   "trim": true,
-  "loudness": -14
+  "loudness": -14,
+  "fallback": {
+   "speaker": "Serena",
+   "instruct": "像新闻主播一样字正腔圆，语速适中偏快，干脆利落",
+   "rate": 1.0
+  }
  },
  "gap": 0.15,
  "subtitles": {
@@ -134,7 +138,8 @@
     "license": "CC0",
     "credit": "Perituss / Wikimedia Commons / CC0"
    },
-   "active": 2
+   "active": 2,
+   "pause_after": 0.7
   },
   {
    "id": "s06",

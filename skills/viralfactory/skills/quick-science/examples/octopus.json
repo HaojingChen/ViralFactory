@@ -8,12 +8,16 @@
  "theme": {},
  "voice": {
   "mode": "preset",
-  "speaker": "Vivian",
+  "speaker": "曼波",
   "language": "Chinese",
-  "instruct": "语速稍快，带着好奇和惊喜，像在给朋友讲一个有趣的发现",
   "loudness": -14,
-  "rate": 1.12,
-  "trim": true
+  "rate": 1.15,
+  "trim": true,
+  "fallback": {
+   "speaker": "Vivian",
+   "instruct": "语速稍快，带着好奇和惊喜，像在给朋友讲一个有趣的发现",
+   "rate": 1.12
+  }
  },
  "gap": 0.2,
  "subtitles": {
@@ -162,7 +166,8 @@
      "label": "体心",
      "text": "送到全身"
     }
-   ]
+   ],
+   "pause_after": 0.8
   },
   {
    "id": "s07",

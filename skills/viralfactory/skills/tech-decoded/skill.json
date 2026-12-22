@@ -92,7 +92,7 @@
    "title": "撕掉三成，二维码照样能扫",
    "script": "examples/qrcode-tear.json",
    "shots": 16,
-   "duration": 43.57,
+   "duration": 41.0,
    "studio": "tech-decoded--qrcode-tear",
    "timeline": [
     {
@@ -101,77 +101,77 @@
      "layout": "photo"
     },
     {
-     "t": 3.07,
+     "t": 2.83,
      "text": "先撕：右下角整块扯掉。",
      "layout": "photo"
     },
     {
-     "t": 4.93,
+     "t": 5.0,
      "text": "一扫，一个字都没少。",
      "layout": "photo"
     },
     {
-     "t": 6.9,
+     "t": 6.6,
      "text": "你肯定猜：它存了好几份？",
      "layout": "split"
     },
     {
-     "t": 9.1,
+     "t": 8.87,
      "text": "错，那得印三倍大。",
      "layout": "photo"
     },
     {
-     "t": 11.0,
+     "t": 10.63,
      "text": "最高档的码，三分之二的格子都是备份。",
      "layout": "photo"
     },
     {
-     "t": 14.53,
+     "t": 13.43,
      "text": "多记两个点，错一个也能揪回来。",
      "layout": "split"
     },
     {
-     "t": 17.27,
+     "t": 16.47,
      "text": "可它不知道错在哪，修一个得花俩。",
      "layout": "photo"
     },
     {
-     "t": 20.63,
+     "t": 19.77,
      "text": "刚才那一撕，毁了54个，到头了！",
      "layout": "photo"
     },
     {
-     "t": 24.1,
+     "t": 22.53,
      "text": "所以商家敢把logo印在正中间。",
      "layout": "split"
     },
     {
-     "t": 27.17,
+     "t": 25.63,
      "text": "那挡一个角，为什么多半就废了？",
      "layout": "photo"
     },
     {
-     "t": 29.87,
+     "t": 28.3,
      "text": "因为这三个回字，是它的眼睛。",
      "layout": "split"
     },
     {
-     "t": 32.37,
+     "t": 30.97,
      "text": "手机先找到三只眼，才知道往哪读。",
      "layout": "photo"
     },
     {
-     "t": 35.3,
+     "t": 33.73,
      "text": "备份只能修数据，修不了眼睛。",
      "layout": "split"
     },
     {
-     "t": 38.03,
+     "t": 35.9,
      "text": "你每扫一次码，手机都在偷偷纠错。",
      "layout": "photo"
     },
     {
-     "t": 40.93,
+     "t": 38.47,
      "text": "扫不出来时，先看看那三只眼。",
      "layout": "headline"
     }
@@ -184,7 +184,7 @@
    "title": "AI 为什么离不开显卡",
    "script": "examples/gpu.json",
    "shots": 8,
-   "duration": 38.8,
+   "duration": 34.53,
    "studio": "tech-decoded--gpu",
    "timeline": [
     {
@@ -193,37 +193,37 @@
      "layout": "cover"
     },
     {
-     "t": 2.97,
+     "t": 2.43,
      "text": "CPU 像几个特别聪明的教授，GPU 像几千个只会算术的小学生。",
      "layout": "compare"
     },
     {
-     "t": 8.47,
+     "t": 7.03,
      "text": "而人工智能要算的，几乎全是矩阵乘法，也就是一大堆乘法和加法。",
      "layout": "photo"
     },
     {
-     "t": 14.0,
+     "t": 12.2,
      "text": "比如一张 RTX 4090，有1.6万多个核心，可以同时开工。",
      "layout": "number"
     },
     {
-     "t": 19.4,
+     "t": 16.57,
      "text": "这些乘法彼此不依赖，正好可以全部同时算，这就叫并行。",
      "layout": "photo"
     },
     {
-     "t": 24.6,
+     "t": 21.43,
      "text": "2012年，一个叫 AlexNet 的模型，用两张游戏显卡训练，一战成名。",
      "layout": "split"
     },
     {
-     "t": 30.07,
+     "t": 26.7,
      "text": "今天的大模型，要成千上万张显卡一起训练好几个月。",
      "layout": "photo"
     },
     {
-     "t": 34.43,
+     "t": 30.53,
      "text": "所以说，显卡不是更聪明，而是人多力量大。",
      "layout": "headline"
     }

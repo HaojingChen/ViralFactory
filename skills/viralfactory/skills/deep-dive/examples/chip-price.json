@@ -8,13 +8,16 @@
  "theme": {},
  "voice": {
   "mode": "preset",
-  "speaker": "Uncle_Fu",
+  "speaker": "曼波",
   "language": "Chinese",
-  "instruct": "成熟男声，沉稳有力，语速适中，像财经纪录片的解说，关键数字加重语气",
   "loudness": -14,
-  "rate": 1.0,
+  "rate": 1.15,
   "trim": true,
-  "flow": true
+  "fallback": {
+   "speaker": "Uncle_Fu",
+   "instruct": "成熟男声，沉稳有力，语速适中，像财经纪录片的解说，关键数字加重语气",
+   "rate": 1.0
+  }
  },
  "gap": 0.2,
  "subtitles": {
@@ -186,7 +189,8 @@
    "brief": "3D 倾斜的玻璃卡片上，五根金色柱子从 28 纳米长到 2 纳米，2 纳米上方标着「历史新高」",
    "show": {
     "三千美元": "3000美元"
-   }
+   },
+   "pause_after": 1.5
   },
   {
    "id": "s08",
@@ -234,7 +238,8 @@
     "verdict": "ok",
     "page": "https://commons.wikimedia.org/wiki/File:V11-wafer-dc328.jpg",
     "at": "2026-12-21T17:28:11"
-   }
+   },
+   "pause_after": 0.9
   },
   {
    "id": "s09",
@@ -367,7 +372,8 @@
     "verdict": "ok",
     "page": "https://commons.wikimedia.org/wiki/File:Earth%27s_City_Lights_by_DMSP,_1994-1995_(large).jpg",
     "at": "2026-12-21T17:28:11"
-   }
+   },
+   "pause_after": 1.6
   },
   {
    "id": "s13",

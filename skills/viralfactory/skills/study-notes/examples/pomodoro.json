@@ -8,12 +8,16 @@
  "theme": {},
  "voice": {
   "mode": "preset",
-  "speaker": "Serena",
+  "speaker": "曼波",
   "language": "Chinese",
-  "instruct": "温柔亲切，像学姐在分享自己的笔记，语速适中",
   "loudness": -14,
-  "rate": 1.07,
-  "trim": true
+  "rate": 1.15,
+  "trim": true,
+  "fallback": {
+   "speaker": "Serena",
+   "instruct": "温柔亲切，像学姐在分享自己的笔记，语速适中",
+   "rate": 1.07
+  }
  },
  "gap": 0.25,
  "subtitles": {
@@ -148,7 +152,8 @@
      "at": 3.9,
      "kind": "ding"
     }
-   ]
+   ],
+   "pause_after": 1.1
   },
   {
    "id": "s04",

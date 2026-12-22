@@ -96,12 +96,16 @@
  },
  "voice": {
   "mode": "preset",
-  "speaker": "Uncle_Fu",
+  "speaker": "曼波",
   "language": "Chinese",
-  "instruct": "嗓音低沉浑厚的中年男声，语气平稳，像在给朋友讲历史故事",
   "loudness": -14,
-  "rate": 1.3,
-  "trim": true
+  "rate": 1.15,
+  "trim": true,
+  "fallback": {
+   "speaker": "Uncle_Fu",
+   "instruct": "嗓音低沉浑厚的中年男声，语气平稳，像在给朋友讲历史故事",
+   "rate": 1.3
+  }
  },
  "gap": 0.25,
  "subtitles": {

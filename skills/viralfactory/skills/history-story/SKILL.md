@@ -1,11 +1,11 @@
 ---
 name: vf-history-story
-description: "人文历史解说（ViralFactory 技能）：电影感的旁白，讲一段历史或一个地方的故事。黑边银幕、胶片颗粒、衬线字和低沉旁白，用老照片和文物讲一个人、一处古迹、一段往事。 Makes a voice-over explainer video (9:16/16:9, MP4, about a minute) from a topic or the user's own script: a local TTS voice, real pictures, code-drawn shots and subtitles. Use it when the user asks for a 人文历史解说 video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf)."
+description: "人文历史解说（ViralFactory 技能）：用电影感的画面，讲一段历史或一个地方的故事。黑边银幕、胶片颗粒和衬线字，用老照片和文物讲一个人、一处古迹、一段往事。 Makes a voice-over explainer video (9:16/16:9, MP4, about a minute) from a topic or the user's own script: a local TTS voice, real pictures, code-drawn shots and subtitles. Use it when the user asks for a 人文历史解说 video, a video like its examples, or names this skill. Needs the ViralFactory runtime (vf)."
 ---
 
 # 人文历史解说 (history-story) — a ViralFactory skill
 
-电影感的旁白，讲一段历史或一个地方的故事。黑边银幕、胶片颗粒、衬线字和低沉旁白，用老照片和文物讲一个人、一处古迹、一段往事。
+用电影感的画面，讲一段历史或一个地方的故事。黑边银幕、胶片颗粒和衬线字，用老照片和文物讲一个人、一处古迹、一段往事。
 
 ## Make a video with it
 

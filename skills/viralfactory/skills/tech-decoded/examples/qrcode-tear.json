@@ -8,12 +8,16 @@
  "theme": {},
  "voice": {
   "mode": "preset",
-  "speaker": "Dylan",
+  "speaker": "曼波",
   "language": "Chinese",
-  "instruct": "年轻男声，语速稍快，干脆利落，带一点极客的兴奋",
   "loudness": -14,
-  "rate": 1.01,
-  "trim": true
+  "rate": 1.15,
+  "trim": true,
+  "fallback": {
+   "speaker": "Dylan",
+   "instruct": "年轻男声，语速稍快，干脆利落，带一点极客的兴奋",
+   "rate": 1.01
+  }
  },
  "gap": 0.2,
  "subtitles": {
@@ -133,7 +137,8 @@
      "at": 0.98,
      "kind": "pop"
     }
-   ]
+   ],
+   "pause_after": 0.5
   },
   {
    "id": "s05",
@@ -208,7 +213,8 @@
      "at": 2.25,
      "kind": "ding"
     }
-   ]
+   ],
+   "pause_after": 0.9
   },
   {
    "id": "s08",
@@ -234,7 +240,8 @@
      "at": 2.76,
      "kind": "pop"
     }
-   ]
+   ],
+   "pause_after": 0.9
   },
   {
    "id": "s09",
@@ -287,7 +294,8 @@
      "at": 2.52,
      "kind": "ding"
     }
-   ]
+   ],
+   "pause_after": 1.2
   },
   {
    "id": "s11",
@@ -343,7 +351,8 @@
      "at": 1.8,
      "kind": "pop"
     }
-   ]
+   ],
+   "pause_after": 0.6
   },
   {
    "id": "s13",

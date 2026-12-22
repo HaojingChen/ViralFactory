@@ -8,12 +8,16 @@
  "theme": {},
  "voice": {
   "mode": "preset",
-  "speaker": "Vivian",
+  "speaker": "曼波",
   "language": "Chinese",
-  "instruct": "热情有活力，像在主持盘点节目，揭晓时加重语气",
   "loudness": -14,
-  "rate": 1.24,
-  "trim": true
+  "rate": 1.15,
+  "trim": true,
+  "fallback": {
+   "speaker": "Vivian",
+   "instruct": "热情有活力，像在主持盘点节目，揭晓时加重语气",
+   "rate": 1.24
+  }
  },
  "gap": 0.15,
  "subtitles": {

@@ -8,12 +8,16 @@
  "theme": {},
  "voice": {
   "mode": "preset",
-  "speaker": "Vivian",
+  "speaker": "曼波",
   "language": "Chinese",
-  "instruct": "语速偏快，俏皮又自信，像在当众揭穿一个数学魔术",
   "loudness": -13,
-  "rate": 1.14,
-  "trim": true
+  "rate": 1.15,
+  "trim": true,
+  "fallback": {
+   "speaker": "Vivian",
+   "instruct": "语速偏快，俏皮又自信，像在当众揭穿一个数学魔术",
+   "rate": 1.14
+  }
  },
  "gap": 0.1,
  "subtitles": {
@@ -101,7 +105,8 @@
      "text": "3 × 0.333…"
     }
    ],
-   "active": 2
+   "active": 2,
+   "pause_after": 0.7
   },
   {
    "id": "s06",
@@ -208,7 +213,8 @@
     }
    ],
    "active": 4,
-   "label": "比任何正数都小，只能是 0"
+   "label": "比任何正数都小，只能是 0",
+   "pause_after": 0.6
   },
   {
    "id": "s12",
@@ -262,7 +268,8 @@
      "text": "小数部分正好抵消"
     }
    ],
-   "active": 2
+   "active": 2,
+   "pause_after": 0.7
   },
   {
    "id": "s15",
@@ -368,7 +375,8 @@
     }
    ],
    "active": 5,
-   "label": "和 0.999… 一个道理：正好是 **1**"
+   "label": "和 0.999… 一个道理：正好是 **1**",
+   "pause_after": 0.8
   }
  ],
  "look": {

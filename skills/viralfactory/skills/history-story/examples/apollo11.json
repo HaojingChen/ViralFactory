@@ -8,12 +8,16 @@
  "theme": {},
  "voice": {
   "mode": "preset",
-  "speaker": "Uncle_Fu",
+  "speaker": "曼波",
   "language": "Chinese",
-  "instruct": "低沉醇厚，语速稍快，像纪录片旁白一样有故事感",
   "loudness": -14,
-  "rate": 1.2,
-  "trim": true
+  "rate": 1.15,
+  "trim": true,
+  "fallback": {
+   "speaker": "Uncle_Fu",
+   "instruct": "低沉醇厚，语速稍快，像纪录片旁白一样有故事感",
+   "rate": 1.2
+  }
  },
  "gap": 0.35,
  "subtitles": {

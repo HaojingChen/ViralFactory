@@ -8,12 +8,16 @@
  "theme": {},
  "voice": {
   "mode": "preset",
-  "speaker": "Serena",
+  "speaker": "曼波",
   "language": "Chinese",
-  "instruct": "像新闻主播一样字正腔圆，语速适中偏快，干脆利落",
-  "rate": 1.0,
+  "rate": 1.15,
   "trim": true,
-  "loudness": -14
+  "loudness": -14,
+  "fallback": {
+   "speaker": "Serena",
+   "instruct": "像新闻主播一样字正腔圆，语速适中偏快，干脆利落",
+   "rate": 1.0
+  }
  },
  "gap": 0.15,
  "subtitles": {
@@ -201,7 +205,8 @@
     "page": "https://commons.wikimedia.org/wiki/File:Inter-grav.jpg",
     "license": "Public domain",
     "credit": "Gregory XIII (papal bull Inter gravissimas, 1582) / Wikimedia Commons / Public domain"
-   }
+   },
+   "pause_after": 0.8
   },
   {
    "id": "s08",

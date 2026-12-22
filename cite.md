@@ -6,7 +6,7 @@ The example films carry no credits on the picture. Every picture, clip and piece
 
 ## 默认配音 · Default voice
 
-- 中文视频默认的“曼波”音色，参考录音（3 秒）取自 MamboTTS v2.0.0 发布包，第一次配音时自动获取，不在本仓库里：<https://github.com/Tsukimisaka/MamboTTS>
+- 中文视频默认、本页中文配音示例片也在用的“曼波”音色，参考录音（3 秒）取自 MamboTTS v2.0.0 发布包，第一次配音时自动获取，不在本仓库里：<https://github.com/Tsukimisaka/MamboTTS>
 - 原项目没有说明这个声音的权利归属，本仓库的 MIT 协议不包含它，商用前请自行确认。The voice's rights are not stated there and this repository's MIT licence does not cover it: check before commercial use.
 
 ## 冷知识科普
@@ -546,9 +546,6 @@ The example films carry no credits on the picture. Every picture, clip and piece
 
 **配乐**
 - Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0
-
-**配音**
-- “曼波”音色，参考录音取自 MamboTTS 的发布包（原项目未说明声音的权利归属）：<https://github.com/Tsukimisaka/MamboTTS>
 
 ## 人文历史解说
 

@@ -1080,6 +1080,7 @@ REVEAL_GAP = 0.25        # seconds at least between two items coming up where th
 REVEAL_TIGHT = 0.15      # …and where unnamed ones must squeeze in before a named one (their ticks thin out: SFX_TICK_GAP)
 REVEAL_SLACK = 0.2       # a named item may come up this much after its word, to make room for the ones before it
 REVEAL_SPREAD = (0.08, 0.85)   # items the voice does not name: between the ones it does, or over this share of the shot
+REVEAL_REST = 0.8        # the last item the voice does not name is in, and stays on screen this long, before the shot ends (short shots: from 60%)
 REVEAL_LAST = 0.88       # no item comes up later than this share of the shot, nor so late that it is not in by its end:
 REVEAL_SETTLE = {"chart": 0.8, "number": 1.2}   # how long an item takes to come in (a chart's bar grows; the others: 0.45 s), at the look's speed
 REVEAL_SETTLE.update({name: spec.get("settle", 0.6) for name, spec in COMPONENTS.items()})
@@ -1228,7 +1229,7 @@ def reveal_times(doc: dict, s: dict, dur: float, heard: dict | None = None) -> l
     text or value heard in the line, numbers as digits; REVEAL_LEAD before the word), or at its own `at` when it
     has one; the items the voice does not name are spread between their neighbours (a route's stops by the length
     of their legs, a line's points by their x), over 8–85% of the shot when none is named or the voice was not
-    timed. REVEAL_GAP apart where there is room (REVEAL_TIGHT where unnamed ones squeeze in around a named one),
+    timed, and early enough that the last one is in and rests REVEAL_REST before the shot ends. REVEAL_GAP apart where there is room (REVEAL_TIGHT where unnamed ones squeeze in around a named one),
     none after REVEAL_LAST of the shot. None: not such a layout."""
     things = reveal_things(s) if s.get("layout") in REVEAL_LAYOUTS + ("number",) else []
     n = len(things)
@@ -1276,7 +1277,8 @@ def reveal_times(doc: dict, s: dict, dur: float, heard: dict | None = None) -> l
     def between(i: int, a: int, b: int, ta: float, tb: float) -> float:
         return ta + (tb - ta) * ((cw[i] - cw[a]) / (cw[b] - cw[a]) if cw[b] > cw[a] else (i - a) / max(1, b - a))
 
-    lo, hi = dur * REVEAL_SPREAD[0], min(last, dur * REVEAL_SPREAD[1])
+    rest = max(dur * 0.6, dur - REVEAL_SETTLE.get(s.get("layout"), 0.45) / spd - REVEAL_REST)
+    lo, hi = dur * REVEAL_SPREAD[0], min(last, dur * REVEAL_SPREAD[1], rest)
     known = [i for i in range(n) if t[i] is not None]
     if not known:
         t = [lo if n == 1 else between(i, 0, n - 1, lo, hi) for i in range(n)]

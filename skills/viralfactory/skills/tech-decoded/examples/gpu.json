@@ -8,12 +8,16 @@
  "theme": {},
  "voice": {
   "mode": "preset",
-  "speaker": "Dylan",
+  "speaker": "曼波",
   "language": "Chinese",
-  "instruct": "年轻男声，语速稍快，干脆利落，带一点极客的兴奋",
   "loudness": -14,
-  "rate": 1.01,
-  "trim": true
+  "rate": 1.15,
+  "trim": true,
+  "fallback": {
+   "speaker": "Dylan",
+   "instruct": "年轻男声，语速稍快，干脆利落，带一点极客的兴奋",
+   "rate": 1.01
+  }
  },
  "gap": 0.2,
  "subtitles": {
@@ -169,7 +173,8 @@
      "kind": "pop",
      "what": "并行 lands"
     }
-   ]
+   ],
+   "pause_after": 1.0
   },
   {
    "id": "s06",
