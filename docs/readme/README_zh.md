@@ -74,6 +74,10 @@ ViralFactory（爆款工厂）给你的编程 Agent（Codex、Claude Code）一�
 
 <table>
 <tr>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/deep-dive/DESCRIPTION.md"><img src="../assets/readme/skills/deep-dive.webp" alt="深度解读示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/deep-dive/DESCRIPTION.md">深度解读</a></b><br>财经科技深度解读，把一件大事讲透：金色大数字、倾斜图表、对比表和地图，十二种风格可选，从黑金、水墨到黑板、像素。<br><sub>横屏或竖屏</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/case-board/DESCRIPTION.md"><img src="../assets/readme/skills/case-board.webp" alt="推理画板示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/case-board/DESCRIPTION.md">推理画板</a></b><br>照片、票据、便签和小图表钉在同一块板上，用红线连起来，镜头跟着线索走。适合复盘事件、追踪一笔钱、讲清一个原理。<br><sub>横屏或竖屏</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="../../skills/viralfactory/skills/quick-science/DESCRIPTION.md"><img src="../assets/readme/skills/quick-science.webp" alt="冷知识科普示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/quick-science/DESCRIPTION.md">冷知识科普</a></b><br>一个好奇的问题，一分钟内讲明白。<br><sub>竖屏或横屏</sub></td>
 <td width="50%" valign="top"><a href="../../skills/viralfactory/skills/ranking/DESCRIPTION.md"><img src="../assets/readme/skills/ranking.webp" alt="排行盘点示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/ranking/DESCRIPTION.md">排行盘点</a></b><br>TOP 榜和从夯到拉，一个一个揭晓。<br><sub>竖屏或横屏</sub></td>
 </tr>
@@ -95,10 +99,6 @@ ViralFactory（爆款工厂）给你的编程 Agent（Codex、Claude Code）一�
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="../../skills/viralfactory/skills/shoot-along/DESCRIPTION.md"><img src="../assets/readme/skills/shoot-along.webp" alt="照着拍示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/shoot-along/DESCRIPTION.md">照着拍</a></b><br>照着拍摄卡用手机拍几段，自动剪成一条卡点 vlog：每段挑最好的一截、切点对上节拍、叠上字和配乐。<br><sub>竖屏</sub></td>
-<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/deep-dive/DESCRIPTION.md"><img src="../assets/readme/skills/deep-dive.webp" alt="深度解读示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/deep-dive/DESCRIPTION.md">深度解读</a></b><br>财经科技深度解读，把一件大事讲透：金色大数字、倾斜图表、对比表和地图，十二种风格可选，从黑金、水墨到黑板、像素。<br><sub>横屏或竖屏</sub></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/case-board/DESCRIPTION.md"><img src="../assets/readme/skills/case-board.webp" alt="推理画板示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/case-board/DESCRIPTION.md">推理画板</a></b><br>照片、票据、便签和小图表钉在同一块板上，用红线连起来，镜头跟着线索走。适合复盘事件、追踪一笔钱、讲清一个原理。<br><sub>横屏或竖屏</sub></td>
 <td width="50%" valign="top"><h3>＋ 你自己的技能</h3>做好后和这些内置技能放在一起用。见<a href="#做自己的技能">做自己的技能</a>。<h3>🧩 通用组件</h3>讲解类技能都能调用同一套<a href="../../skills/viralfactory/types/explainer/components/CATALOG.md">动态图形组件</a>：排名赛跑、仪表盘、关系图、飞线地图、聊天记录、文件、倒计时等，每个都有单独设计的横屏和竖屏版。</td>
 </tr>
 </table>
