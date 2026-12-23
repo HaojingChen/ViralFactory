@@ -46,7 +46,7 @@ ViralFactory（爆款工厂）给你的编程 Agent（Codex、Claude Code）一�
 
 <table>
 <tr>
-<td width="33%" valign="top"><h3>🖥️ 本机运行，零成本</h3>讲解类视频在无头浏览器里画、用本地模型配音。不要显卡，不要账号，每条视频不花钱。</td>
+<td width="33%" valign="top"><h3>🖥️ 本机运行，零成本</h3>讲解类视频在无头浏览器里画、用本地模型配音。不要显卡，不要账号，只花 Agent 的用量。</td>
 <td width="33%" valign="top"><h3>📦 技能就是数据</h3>一个技能是一个文件夹：JSON、Markdown 和示例片。导入别人的技能，不会在你的电脑上运行他们的任何代码。</td>
 <td width="33%" valign="top"><h3>📏 量出来，不是看出来</h3>从视频做出的技能要和原片对比：二十多项测量，原片和新片并排，直到看起来是同一个系列。</td>
 </tr>
@@ -60,7 +60,7 @@ ViralFactory（爆款工厂）给你的编程 Agent（Codex、Claude Code）一�
 <tr>
 <td valign="top"><a href="../../skills/viralfactory/skills/recast/DESCRIPTION.md"><img src="../assets/readme/skills/recast.webp" alt="真人换角：原片、两个角色和换角后的成片并排" width="100%"></a>
 <h3><a href="../../skills/viralfactory/skills/recast/DESCRIPTION.md">🎭 真人换角</a></h3>
-保留原片的镜头、节奏、运镜和声音，把里面的人换成你的角色。交给它一段视频和每个角色的图，Agent 逐镜排方案，用视频模型生成（自己的显卡或云端都行），再和原片对照检查，观众看得出的问题就重做。花钱之前，会先给你看方案和报价。<a href="../../skills/viralfactory/types/recast/README.md">换角是怎么做出来的</a>。带声音的完整对比：<a href="https://haojingchen.github.io/ViralFactory/media/films/recast-duel.mp4">上面这条</a>，或点下面任意一条。<br><sub>任意比例 · 需要视频模型 · 只用你有权使用的视频</sub></td>
+保留原片的镜头、节奏、运镜和声音，把里面的人换成你的角色。交给它一段视频和每个角色的图，Agent 逐镜排方案，用视频模型生成（自己的显卡或云端都行），再和原片对照检查，观众看得出的问题就重做。花钱之前，会先给你看方案和报价。<a href="../../skills/viralfactory/types/recast/README.md">换角是怎么做出来的</a>。带声音的完整对比：<a href="https://haojingchen.github.io/ViralFactory/media/films/recast-duel.mp4">上面这条</a>，或点下面任意一条。<br><sub>任意比例 · 需要视频模型 · 💰 <a href="#做一条要花多少钱">自己的显卡免费，云端按秒计费</a>，另加 Agent 用量 · 只用你有权使用的视频</sub></td>
 </tr>
 </table>
 
@@ -74,31 +74,31 @@ ViralFactory（爆款工厂）给你的编程 Agent（Codex、Claude Code）一�
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/deep-dive/DESCRIPTION.md"><img src="../assets/readme/skills/deep-dive.webp" alt="深度解读示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/deep-dive/DESCRIPTION.md">深度解读</a></b><br>财经科技深度解读，把一件大事讲透：金色大数字、倾斜图表、对比表和地图，十二种风格可选，从黑金、水墨到黑板、像素。<br><sub>横屏或竖屏</sub></td>
-<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/case-board/DESCRIPTION.md"><img src="../assets/readme/skills/case-board.webp" alt="推理画板示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/case-board/DESCRIPTION.md">推理画板</a></b><br>照片、票据、便签和小图表钉在同一块板上，用红线连起来，镜头跟着线索走。适合复盘事件、追踪一笔钱、讲清一个原理。<br><sub>横屏或竖屏</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/deep-dive/DESCRIPTION.md"><img src="../assets/readme/skills/deep-dive.webp" alt="深度解读示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/deep-dive/DESCRIPTION.md">深度解读</a></b><br>财经科技深度解读，把一件大事讲透：金色大数字、倾斜图表、对比表和地图，十二种风格可选，从黑金、水墨到黑板、像素。<br><sub>横屏或竖屏 · 💰 <a href="#做一条要花多少钱">约 0.3 元起</a></sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/case-board/DESCRIPTION.md"><img src="../assets/readme/skills/case-board.webp" alt="推理画板示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/case-board/DESCRIPTION.md">推理画板</a></b><br>照片、票据、便签和小图表钉在同一块板上，用红线连起来，镜头跟着线索走。适合复盘事件、追踪一笔钱、讲清一个原理。<br><sub>横屏或竖屏 · 💰 <a href="#做一条要花多少钱">约 0.3 元起</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/quick-science/DESCRIPTION.md"><img src="../assets/readme/skills/quick-science.webp" alt="冷知识科普示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/quick-science/DESCRIPTION.md">冷知识科普</a></b><br>一个好奇的问题，一分钟内讲明白。<br><sub>竖屏或横屏</sub></td>
-<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/ranking/DESCRIPTION.md"><img src="../assets/readme/skills/ranking.webp" alt="排行盘点示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/ranking/DESCRIPTION.md">排行盘点</a></b><br>TOP 榜和从夯到拉，一个一个揭晓。<br><sub>竖屏或横屏</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/quick-science/DESCRIPTION.md"><img src="../assets/readme/skills/quick-science.webp" alt="冷知识科普示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/quick-science/DESCRIPTION.md">冷知识科普</a></b><br>一个好奇的问题，一分钟内讲明白。<br><sub>竖屏或横屏 · 💰 <a href="#做一条要花多少钱">约 0.3 元起</a></sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/ranking/DESCRIPTION.md"><img src="../assets/readme/skills/ranking.webp" alt="排行盘点示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/ranking/DESCRIPTION.md">排行盘点</a></b><br>TOP 榜和从夯到拉，一个一个揭晓。<br><sub>竖屏或横屏 · 💰 <a href="#做一条要花多少钱">约 0.3 元起</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/one-minute/DESCRIPTION.md"><img src="../assets/readme/skills/one-minute.webp" alt="一分钟看懂示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/one-minute/DESCRIPTION.md">一分钟看懂</a></b><br>新闻快报的节奏，讲清一件事的来龙去脉。<br><sub>竖屏或横屏</sub></td>
-<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/tech-decoded/DESCRIPTION.md"><img src="../assets/readme/skills/tech-decoded.webp" alt="硬核科技拆解示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/tech-decoded/DESCRIPTION.md">硬核科技拆解</a></b><br>把一个技术拆开，讲清里面的原理。<br><sub>竖屏或横屏</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/one-minute/DESCRIPTION.md"><img src="../assets/readme/skills/one-minute.webp" alt="一分钟看懂示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/one-minute/DESCRIPTION.md">一分钟看懂</a></b><br>新闻快报的节奏，讲清一件事的来龙去脉。<br><sub>竖屏或横屏 · 💰 <a href="#做一条要花多少钱">约 0.3 元起</a></sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/tech-decoded/DESCRIPTION.md"><img src="../assets/readme/skills/tech-decoded.webp" alt="硬核科技拆解示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/tech-decoded/DESCRIPTION.md">硬核科技拆解</a></b><br>把一个技术拆开，讲清里面的原理。<br><sub>竖屏或横屏 · 💰 <a href="#做一条要花多少钱">约 0.3 元起</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/history-story/DESCRIPTION.md"><img src="../assets/readme/skills/history-story.webp" alt="人文历史解说示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/history-story/DESCRIPTION.md">人文历史解说</a></b><br>用电影感的画面，讲一个地方、一段航程或一个时代。<br><sub>竖屏或横屏</sub></td>
-<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/fallacy-debunk/DESCRIPTION.md"><img src="../assets/readme/skills/fallacy-debunk.webp" alt="谬误拆解示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/fallacy-debunk/DESCRIPTION.md">谬误拆解</a></b><br>一个看似成立的结论，用数字一步步推翻。<br><sub>横屏</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/history-story/DESCRIPTION.md"><img src="../assets/readme/skills/history-story.webp" alt="人文历史解说示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/history-story/DESCRIPTION.md">人文历史解说</a></b><br>用电影感的画面，讲一个地方、一段航程或一个时代。<br><sub>竖屏或横屏 · 💰 <a href="#做一条要花多少钱">约 0.3 元起</a></sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/fallacy-debunk/DESCRIPTION.md"><img src="../assets/readme/skills/fallacy-debunk.webp" alt="谬误拆解示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/fallacy-debunk/DESCRIPTION.md">谬误拆解</a></b><br>一个看似成立的结论，用数字一步步推翻。<br><sub>横屏 · 💰 <a href="#做一条要花多少钱">约 0.3 元起</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/history-film/DESCRIPTION.md"><img src="../assets/readme/skills/history-film.webp" alt="胶片冷知识示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/history-film/DESCRIPTION.md">胶片冷知识</a></b><br>历史人物的冷知识，配上古画，装进一格木纹胶片。<br><sub>竖屏</sub></td>
-<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/study-notes/DESCRIPTION.md"><img src="../assets/readme/skills/study-notes.webp" alt="手账知识笔记示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/study-notes/DESCRIPTION.md">手账知识笔记</a></b><br>像翻一页手账，把方法讲得好懂又好记。<br><sub>竖屏或 3:4</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/history-film/DESCRIPTION.md"><img src="../assets/readme/skills/history-film.webp" alt="胶片冷知识示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/history-film/DESCRIPTION.md">胶片冷知识</a></b><br>历史人物的冷知识，配上古画，装进一格木纹胶片。<br><sub>竖屏 · 💰 <a href="#做一条要花多少钱">约 0.3 元起</a></sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/study-notes/DESCRIPTION.md"><img src="../assets/readme/skills/study-notes.webp" alt="手账知识笔记示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/study-notes/DESCRIPTION.md">手账知识笔记</a></b><br>像翻一页手账，把方法讲得好懂又好记。<br><sub>竖屏或 3:4 · 💰 <a href="#做一条要花多少钱">约 0.3 元起</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/what-if/DESCRIPTION.md"><img src="../assets/readme/skills/what-if.webp" alt="假如推演示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/what-if/DESCRIPTION.md">假如推演</a></b><br>一个“假如”的设定，推成一场天马行空的冒险：有对手、有倒计时、从你的房间一路升级到太空，最后反转。扁平动画：横屏字幕配音乐，或者竖屏加配音。<br><sub>横屏或竖屏</sub></td>
-<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/lyric-mv/DESCRIPTION.md"><img src="../assets/readme/skills/lyric-mv.webp" alt="歌词MV示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/lyric-mv/DESCRIPTION.md">歌词MV</a></b><br>你的歌和歌词，做成逐字跟唱、大小混排的动态歌词 MV。整首歌就是声音。<br><sub>横屏或竖屏</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/what-if/DESCRIPTION.md"><img src="../assets/readme/skills/what-if.webp" alt="假如推演示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/what-if/DESCRIPTION.md">假如推演</a></b><br>一个“假如”的设定，推成一场天马行空的冒险：有对手、有倒计时、从你的房间一路升级到太空，最后反转。扁平动画：横屏字幕配音乐，或者竖屏加配音。<br><sub>横屏或竖屏 · 💰 <a href="#做一条要花多少钱">约 0.3 元起</a></sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/lyric-mv/DESCRIPTION.md"><img src="../assets/readme/skills/lyric-mv.webp" alt="歌词MV示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/lyric-mv/DESCRIPTION.md">歌词MV</a></b><br>你的歌和歌词，做成逐字跟唱、大小混排的动态歌词 MV。整首歌就是声音。<br><sub>横屏或竖屏 · 💰 <a href="#做一条要花多少钱">约 0.3 元起</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/shoot-along/DESCRIPTION.md"><img src="../assets/readme/skills/shoot-along.webp" alt="照着拍示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/shoot-along/DESCRIPTION.md">照着拍</a></b><br>照着拍摄卡用手机拍几段，自动剪成一条卡点 vlog：每段挑最好的一截、切点对上节拍、叠上字和配乐。<br><sub>竖屏</sub></td>
+<td width="50%" valign="top"><a href="../../skills/viralfactory/skills/shoot-along/DESCRIPTION.md"><img src="../assets/readme/skills/shoot-along.webp" alt="照着拍示例" width="100%"></a><br><b><a href="../../skills/viralfactory/skills/shoot-along/DESCRIPTION.md">照着拍</a></b><br>照着拍摄卡用手机拍几段，自动剪成一条卡点 vlog：每段挑最好的一截、切点对上节拍、叠上字和配乐。<br><sub>竖屏 · 💰 <a href="#做一条要花多少钱">约 0.3 元起</a></sub></td>
 <td width="50%" valign="top"><h3>＋ 你自己的技能</h3>做好后和这些内置技能放在一起用。见<a href="#做自己的技能">做自己的技能</a>。<h3>🧩 通用组件</h3>讲解类技能都能调用同一套<a href="../../skills/viralfactory/types/explainer/components/CATALOG.md">动态图形组件</a>：排名赛跑、仪表盘、关系图、飞线地图、聊天记录、文件、倒计时等，每个都有单独设计的横屏和竖屏版。</td>
 </tr>
 </table>
@@ -137,6 +137,16 @@ python3 scripts/vf.py skill install my-style.zip              # 对方导入
 **一个浏览器里的编辑器**。每条视频都在编辑器里打开：左边文稿，中间视频，右边 Agent，下面一排分镜。开始制作前，Agent 先在对话里给一份**创作规划**（见下图）：每一镜的画面预览、台词和说明，可以直接改台词、删镜并镜、要求换图，点「开始制作」才开工，之后边渲染边出画面。改一句字幕，镜头跟着变；可以换图、剪头尾、调顺序；也可以直接对 Agent 说「第 3 镜换一张图」。只重做改到的部分。打开方式：在网页（`vf.py studio`，http://localhost:8780）的「我的作品」里点「在编辑器打开」，编辑器在 http://localhost:8770。Agent 在聊天里做的视频也会出现在「我的作品」里。
 
 <img src="../assets/editor.jpg" alt="编辑器：右边 Agent 对话里是创作规划，每一镜有画面预览、台词和说明，下方是「要改」和「开始制作」" width="100%">
+
+## 做一条要花多少钱
+
+| | 出片 | Agent 用量（按 20 美元套餐折算） |
+|---|---|---|
+| **真人换角以外的所有技能**，40 秒到 3 分钟 | **0 元**：配音、配乐、找图、渲染都免费 | 顺利做完**约 0.3 元**；反复改稿打磨**约 1.5 元** |
+| **真人换角**，用自己的显卡 | **0 元**：一条 96 秒、141 个镜头的快剪片约 4 个 GPU 小时 | 这条片子做过两次，**约 2.5–5.5 元**；短片更少 |
+| **真人换角**，用云端视频模型 | **每 30 秒约 10–60 元**（1.5–8.5 美元），不含重做 | 同上 |
+
+Agent 用量是我们用 Claude Opus 实际做片时量的，再折算到每月 20 美元的 Claude 套餐，按套餐每月约等于 1200 美元的 API 用量来算。这个额度是用户估算，不是官方数字，也假设你把额度用满。如果用 API key 按量付费，同样的片子分别约 3 美元、10–13 美元和 20–45 美元。云端价格是 Runway 2026 年 12 月的标价（每秒 0.05–0.28 美元），别的模型价格不同。人民币按 1 美元约 7 元估算。换角要花钱之前，Agent 会先给整个方案报价（含重做的预留），你同意才开始。
 
 ## 快速开始
 
@@ -184,12 +194,6 @@ Windows 上把 `python3` 换成 `py`，或者在 WSL2 里运行。缺什么，`s
 <summary><b>需要显卡吗？</b></summary>
 <br>
 讲解类视频不需要：配音在 CPU 上跑，画面在浏览器里画。真人换角需要视频模型，可以用云端的（不需要显卡），也可以用自己的显卡。
-</details>
-
-<details>
-<summary><b>做一条要花多少钱？</b></summary>
-<br>
-讲解类视频除了 Agent 本身的用量，不花别的钱：配音、配乐、音效和搜图都是免费的。真人换角的费用取决于视频模型和镜头数；Agent 会先给整个方案报价（含重做的预留），得到你同意才花钱。
 </details>
 
 <details>

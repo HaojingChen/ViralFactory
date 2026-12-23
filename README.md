@@ -46,7 +46,7 @@ ViralFactory gives your coding agent (Codex, Claude Code) a set of **video skill
 
 <table>
 <tr>
-<td width="33%" valign="top"><h3>🖥️ Your computer, $0</h3>Explainers are drawn in a headless browser and narrated by a local voice model. No GPU, no account, no fee per video.</td>
+<td width="33%" valign="top"><h3>🖥️ Your computer, $0</h3>Explainers are drawn in a headless browser and narrated by a local voice model. No GPU, no account; all you pay for is your agent's usage.</td>
 <td width="33%" valign="top"><h3>📦 Skills are data</h3>A skill is a folder of JSON, Markdown and example films. Import someone else's and no code of theirs runs on your machine.</td>
 <td width="33%" valign="top"><h3>📏 Measured, not eyeballed</h3>A skill made from a video is tested against it: twenty-odd measurements of the original and a new film side by side, until they read as one series.</td>
 </tr>
@@ -60,7 +60,7 @@ A skill is one kind of video: its look, voice, pace and structure, with example 
 <tr>
 <td valign="top"><a href="skills/viralfactory/skills/recast/DESCRIPTION.md"><img src="docs/assets/readme/skills/recast.webp" alt="Recast: the original clip, the two characters, and the recast result side by side" width="100%"></a>
 <h3><a href="skills/viralfactory/skills/recast/DESCRIPTION.md">🎭 Recast</a></h3>
-Keep a clip's shots, timing, camera and sound, and put your own characters in it. Give it a clip and a picture of each character; the agent plans every shot, generates it with a video model (on your own GPU or hosted), checks it against the original and redoes what a viewer would notice. It shows you the plan and the price before anything is spent. <a href="skills/viralfactory/types/recast/README.md">How a recast is made</a>. Full clips with sound, original and recast side by side: <a href="https://haojingchen.github.io/ViralFactory/media/films/recast-duel.mp4">the one above</a>, or click one below.<br><sub>Any shape · needs a video model · use footage you own or may use</sub></td>
+Keep a clip's shots, timing, camera and sound, and put your own characters in it. Give it a clip and a picture of each character; the agent plans every shot, generates it with a video model (on your own GPU or hosted), checks it against the original and redoes what a viewer would notice. It shows you the plan and the price before anything is spent. <a href="skills/viralfactory/types/recast/README.md">How a recast is made</a>. Full clips with sound, original and recast side by side: <a href="https://haojingchen.github.io/ViralFactory/media/films/recast-duel.mp4">the one above</a>, or click one below.<br><sub>Any shape · needs a video model · 💰 <a href="#what-a-video-costs">free on your own GPU, or paid per second</a>, plus agent usage · use footage you own or may use</sub></td>
 </tr>
 </table>
 
@@ -74,31 +74,31 @@ Keep a clip's shots, timing, camera and sound, and put your own characters in it
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="skills/viralfactory/skills/deep-dive/DESCRIPTION.md"><img src="docs/assets/readme/skills/deep-dive.webp" alt="Deep Dive examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/deep-dive/DESCRIPTION.md">Deep Dive</a></b><br>One big business or tech story, explained in depth: big gold numbers, tilted charts, comparison tables and maps. Twelve looks, from black-gold and ink wash to chalkboard and pixel.<br><sub>Landscape or portrait</sub></td>
-<td width="50%" valign="top"><a href="skills/viralfactory/skills/case-board/DESCRIPTION.md"><img src="docs/assets/readme/skills/case-board.webp" alt="Case Board example" width="100%"></a><br><b><a href="skills/viralfactory/skills/case-board/DESCRIPTION.md">Case Board</a></b><br>Photos, receipts, notes and small charts pinned to one board and joined with red string, while the camera follows the clues. For untangling an event, a bill or a mechanism.<br><sub>Landscape or portrait</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/deep-dive/DESCRIPTION.md"><img src="docs/assets/readme/skills/deep-dive.webp" alt="Deep Dive examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/deep-dive/DESCRIPTION.md">Deep Dive</a></b><br>One big business or tech story, explained in depth: big gold numbers, tilted charts, comparison tables and maps. Twelve looks, from black-gold and ink wash to chalkboard and pixel.<br><sub>Landscape or portrait · 💰 <a href="#what-a-video-costs">from about 5¢</a></sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/case-board/DESCRIPTION.md"><img src="docs/assets/readme/skills/case-board.webp" alt="Case Board example" width="100%"></a><br><b><a href="skills/viralfactory/skills/case-board/DESCRIPTION.md">Case Board</a></b><br>Photos, receipts, notes and small charts pinned to one board and joined with red string, while the camera follows the clues. For untangling an event, a bill or a mechanism.<br><sub>Landscape or portrait · 💰 <a href="#what-a-video-costs">from about 5¢</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="skills/viralfactory/skills/quick-science/DESCRIPTION.md"><img src="docs/assets/readme/skills/quick-science.webp" alt="Quick Science examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/quick-science/DESCRIPTION.md">Quick Science</a></b><br>One curious question, answered in under a minute.<br><sub>Portrait or landscape</sub></td>
-<td width="50%" valign="top"><a href="skills/viralfactory/skills/ranking/DESCRIPTION.md"><img src="docs/assets/readme/skills/ranking.webp" alt="Rankings examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/ranking/DESCRIPTION.md">Rankings</a></b><br>Top lists and tier boards, revealed one entry at a time.<br><sub>Portrait or landscape</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/quick-science/DESCRIPTION.md"><img src="docs/assets/readme/skills/quick-science.webp" alt="Quick Science examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/quick-science/DESCRIPTION.md">Quick Science</a></b><br>One curious question, answered in under a minute.<br><sub>Portrait or landscape · 💰 <a href="#what-a-video-costs">from about 5¢</a></sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/ranking/DESCRIPTION.md"><img src="docs/assets/readme/skills/ranking.webp" alt="Rankings examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/ranking/DESCRIPTION.md">Rankings</a></b><br>Top lists and tier boards, revealed one entry at a time.<br><sub>Portrait or landscape · 💰 <a href="#what-a-video-costs">from about 5¢</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="skills/viralfactory/skills/one-minute/DESCRIPTION.md"><img src="docs/assets/readme/skills/one-minute.webp" alt="One-Minute Brief examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/one-minute/DESCRIPTION.md">One-Minute Brief</a></b><br>The background of one story, at a news pace.<br><sub>Portrait or landscape</sub></td>
-<td width="50%" valign="top"><a href="skills/viralfactory/skills/tech-decoded/DESCRIPTION.md"><img src="docs/assets/readme/skills/tech-decoded.webp" alt="Tech Decoded examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/tech-decoded/DESCRIPTION.md">Tech Decoded</a></b><br>One technology, taken apart and explained.<br><sub>Portrait or landscape</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/one-minute/DESCRIPTION.md"><img src="docs/assets/readme/skills/one-minute.webp" alt="One-Minute Brief examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/one-minute/DESCRIPTION.md">One-Minute Brief</a></b><br>The background of one story, at a news pace.<br><sub>Portrait or landscape · 💰 <a href="#what-a-video-costs">from about 5¢</a></sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/tech-decoded/DESCRIPTION.md"><img src="docs/assets/readme/skills/tech-decoded.webp" alt="Tech Decoded examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/tech-decoded/DESCRIPTION.md">Tech Decoded</a></b><br>One technology, taken apart and explained.<br><sub>Portrait or landscape · 💰 <a href="#what-a-video-costs">from about 5¢</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="skills/viralfactory/skills/history-story/DESCRIPTION.md"><img src="docs/assets/readme/skills/history-story.webp" alt="History Stories examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/history-story/DESCRIPTION.md">History Stories</a></b><br>A cinematic narration of a place, a voyage or an era.<br><sub>Portrait or landscape</sub></td>
-<td width="50%" valign="top"><a href="skills/viralfactory/skills/fallacy-debunk/DESCRIPTION.md"><img src="docs/assets/readme/skills/fallacy-debunk.webp" alt="Fallacy Debunk examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/fallacy-debunk/DESCRIPTION.md">Fallacy Debunk</a></b><br>A belief that feels right, taken apart with numbers.<br><sub>Landscape</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/history-story/DESCRIPTION.md"><img src="docs/assets/readme/skills/history-story.webp" alt="History Stories examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/history-story/DESCRIPTION.md">History Stories</a></b><br>A cinematic narration of a place, a voyage or an era.<br><sub>Portrait or landscape · 💰 <a href="#what-a-video-costs">from about 5¢</a></sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/fallacy-debunk/DESCRIPTION.md"><img src="docs/assets/readme/skills/fallacy-debunk.webp" alt="Fallacy Debunk examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/fallacy-debunk/DESCRIPTION.md">Fallacy Debunk</a></b><br>A belief that feels right, taken apart with numbers.<br><sub>Landscape · 💰 <a href="#what-a-video-costs">from about 5¢</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="skills/viralfactory/skills/history-film/DESCRIPTION.md"><img src="docs/assets/readme/skills/history-film.webp" alt="History Film examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/history-film/DESCRIPTION.md">History Film</a></b><br>Little-known facts about a historical figure, over classical paintings in a carved-wood film frame.<br><sub>Portrait</sub></td>
-<td width="50%" valign="top"><a href="skills/viralfactory/skills/study-notes/DESCRIPTION.md"><img src="docs/assets/readme/skills/study-notes.webp" alt="Study Notes examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/study-notes/DESCRIPTION.md">Study Notes</a></b><br>A method, explained like a page from a notebook.<br><sub>Portrait or 3:4</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/history-film/DESCRIPTION.md"><img src="docs/assets/readme/skills/history-film.webp" alt="History Film examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/history-film/DESCRIPTION.md">History Film</a></b><br>Little-known facts about a historical figure, over classical paintings in a carved-wood film frame.<br><sub>Portrait · 💰 <a href="#what-a-video-costs">from about 5¢</a></sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/study-notes/DESCRIPTION.md"><img src="docs/assets/readme/skills/study-notes.webp" alt="Study Notes examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/study-notes/DESCRIPTION.md">Study Notes</a></b><br>A method, explained like a page from a notebook.<br><sub>Portrait or 3:4 · 💰 <a href="#what-a-video-costs">from about 5¢</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="skills/viralfactory/skills/what-if/DESCRIPTION.md"><img src="docs/assets/readme/skills/what-if.webp" alt="What If examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/what-if/DESCRIPTION.md">What If</a></b><br>One impossible change turned into an adventure: a rival, a countdown, a climb from your room to outer space, and a twist. Flat cartoon scenes; landscape with captions over music, or a portrait cut with a voice.<br><sub>Landscape or portrait</sub></td>
-<td width="50%" valign="top"><a href="skills/viralfactory/skills/lyric-mv/DESCRIPTION.md"><img src="docs/assets/readme/skills/lyric-mv.webp" alt="Lyric MV examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/lyric-mv/DESCRIPTION.md">Lyric MV</a></b><br>Your song and its lyrics, set as moving type that comes in word by word as it is sung. The song is the whole sound.<br><sub>Landscape or portrait</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/what-if/DESCRIPTION.md"><img src="docs/assets/readme/skills/what-if.webp" alt="What If examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/what-if/DESCRIPTION.md">What If</a></b><br>One impossible change turned into an adventure: a rival, a countdown, a climb from your room to outer space, and a twist. Flat cartoon scenes; landscape with captions over music, or a portrait cut with a voice.<br><sub>Landscape or portrait · 💰 <a href="#what-a-video-costs">from about 5¢</a></sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/lyric-mv/DESCRIPTION.md"><img src="docs/assets/readme/skills/lyric-mv.webp" alt="Lyric MV examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/lyric-mv/DESCRIPTION.md">Lyric MV</a></b><br>Your song and its lyrics, set as moving type that comes in word by word as it is sung. The song is the whole sound.<br><sub>Landscape or portrait · 💰 <a href="#what-a-video-costs">from about 5¢</a></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="skills/viralfactory/skills/shoot-along/DESCRIPTION.md"><img src="docs/assets/readme/skills/shoot-along.webp" alt="Shoot Along examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/shoot-along/DESCRIPTION.md">Shoot Along</a></b><br>Film a few clips from the shooting card; they are cut into a beat-synced vlog: the best moment of each, on the beat, with titles and music on top.<br><sub>Portrait</sub></td>
+<td width="50%" valign="top"><a href="skills/viralfactory/skills/shoot-along/DESCRIPTION.md"><img src="docs/assets/readme/skills/shoot-along.webp" alt="Shoot Along examples" width="100%"></a><br><b><a href="skills/viralfactory/skills/shoot-along/DESCRIPTION.md">Shoot Along</a></b><br>Film a few clips from the shooting card; they are cut into a beat-synced vlog: the best moment of each, on the beat, with titles and music on top.<br><sub>Portrait · 💰 <a href="#what-a-video-costs">from about 5¢</a></sub></td>
 <td width="50%" valign="top"><h3>＋ Your own</h3>Any skill you make sits in the list beside these. See <a href="#make-your-own-skill">Make your own skill</a>.<h3>🧩 Shared components</h3>Every explainer skill can also use the <a href="skills/viralfactory/types/explainer/components/CATALOG.md">motion-graphics components</a>: races, gauges, relation maps, flight maps, chats, documents, countdowns and more, each designed for landscape and for portrait.</td>
 </tr>
 </table>
@@ -137,6 +137,16 @@ python3 scripts/vf.py skill install my-style.zip              # on the other sid
 **An editor in your browser.** Every video opens with the script on the left, the video in the middle, the agent on the right and the shots along the bottom. Before anything is made, the agent puts a **creation plan** in the chat (below): a still of every shot with its line and what happens. Change a line, delete or merge shots, or ask for another picture right there, then click 开始制作; the shots fill in as they render. Edit a line and its shot follows; swap a picture, trim, reorder; or ask the agent, "use another picture in shot 3". Only what changed is made again. To open it: on the web page (`vf.py studio`, http://localhost:8780) go to 我的作品 and click 在编辑器打开; it opens at http://localhost:8770. Videos your agent makes land in 我的作品 too.
 
 <img src="docs/assets/editor.jpg" alt="The editor with a creation plan in the agent chat: a still, line and note for every shot, with 要改 and 开始制作" width="100%">
+
+## What a video costs
+
+| | Making the film | Your agent's usage, on a $20 plan |
+|---|---|---|
+| **Every skill except Recast**, 40 s to 3 min | **$0**: voice, music, pictures and rendering are free | **about 5¢** for a plain run, **about 20¢** with several rounds of rewriting |
+| **Recast**, on your own GPU | **$0**: about 4 GPU-hours for a fast-cut 96-second film (141 shots) | **about 35–80¢** for that film, made twice; less for a short clip |
+| **Recast**, hosted video model | **about $1.5–8.5 per 30 seconds**, before redos | as above |
+
+Agent usage is measured on films we made with Claude Opus, then converted to a $20-a-month Claude plan, taking the plan as worth about $1,200 of API usage a month. That is a user estimate, not an official figure, and it assumes you use the plan fully. Paying by API key instead, the same films cost about $3, $10–13 and $20–45. Hosted prices are Runway's list prices in December 2026 ($0.05–0.28 per second); other models differ. Before a paid recast, the agent prices the whole plan, with a reserve for redos, and asks first.
 
 ## Quick start
 
@@ -184,12 +194,6 @@ A skill learns the form, not the content: no words, pictures, music, brands or p
 <summary><b>Do I need a GPU?</b></summary>
 <br>
 Not for explainers: the voice runs on the CPU and the shots are drawn in a browser. Recast needs a video model, either hosted (no GPU) or on your own GPU.
-</details>
-
-<details>
-<summary><b>What does a video cost?</b></summary>
-<br>
-Explainers cost nothing beyond your agent's usage: the voice, music, sound effects and picture search are free. A recast depends on the video model and the number of shots; the agent prices the whole plan, with a reserve for redos, and asks before it spends anything.
 </details>
 
 <details>
