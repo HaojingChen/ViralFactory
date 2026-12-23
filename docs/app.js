@@ -207,10 +207,34 @@
     $('#lang').addEventListener('click', draw);
   }
 
+  // ---------------------------------------------------------------- finished videos on Bilibili, from cases.json
+  const shelf = $('#caseGrid');
+  if (shelf) fetch('cases.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
+    const make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    const zh = () => root.dataset.lang === 'zh';
+    const plays = (n) => (zh() ? (n >= 1e4 ? `${(n / 1e4).toFixed(1)}万` : `${n}`) : (n >= 1e3 ? `${(n / 1e3).toFixed(1)}K` : `${n}`));
+    const two = (n) => String(n).padStart(2, '0');
+    const ICON = '<svg viewBox="0 0 20 16" width="16" height="13" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 5l5 3-5 3z" fill="currentColor"/></svg>';
+    const paint = () => shelf.replaceChildren(...d.videos.map((v) => {
+      const li = make('li'), a = make('a', 'case'), pic = make('span', 'shot-of'), img = make('img'), bar = make('span');
+      a.href = v.url; a.target = '_blank'; a.rel = 'noopener';
+      img.src = v.cover; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = 640; img.height = 360;
+      if (v.views >= 100) {          // a new upload has no plays worth showing yet
+        const n = make('i'); n.innerHTML = ICON;
+        n.append(plays(v.views), make('b', 'vh', zh() ? '次播放' : ' views')); bar.append(n);
+      }
+      if (v.seconds) bar.append(make('i', '', `${two(Math.floor(v.seconds / 60))}:${two(Math.round(v.seconds) % 60)}`));
+      pic.append(img, bar); a.append(pic, make('span', 't', v.title));
+      if (d.by) a.append(make('span', 'by', d.by));
+      li.append(a); return li;
+    }));
+    paint(); $('#lang').addEventListener('click', paint);
+  }).catch(() => { $('#cases').hidden = true; });
+
   // ---------------------------------------------------------------- the skill shelf: subject chips, search, a moving cover
   const grid = $('#grid');
   if (grid) {
-    const cards = $$('.card', grid), chips = $$('.chip'), find = $('#find'), none = $('#none'), found = $('#found');
+    const cards = $$('.card', grid), acts = $$('.act', grid), chips = $$('.chip'), find = $('#find'), none = $('#none'), found = $('#found');
     const play = (c) => {
       const v = $('video', c); if (!v || still || c.hidden) return;
       if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', () => { if (c.dataset.want) c.classList.add('on'); }); }
@@ -230,6 +254,7 @@
         c.hidden = !ok;
         if (ok) n++; else stop(c);
       });
+      acts.forEach((x) => { x.hidden = !!(tag || q); });
       none.hidden = n > 0;
       say(n);
     };
@@ -242,21 +267,12 @@
     const ph = () => { find.placeholder = root.dataset.lang === 'zh' ? find.dataset.phZh : find.dataset.phEn; };
     ph(); $('#lang').addEventListener('click', ph);
 
-    // with a mouse, a card plays its film while the pointer rests on it or it has focus;
-    // on a touch screen, only the card crossing the middle of the view plays
+    // with a mouse, a card plays its film while the pointer rests on it or it has focus
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       cards.forEach((c) => {
         c.addEventListener('mouseenter', () => play(c)); c.addEventListener('mouseleave', () => stop(c));
         c.addEventListener('focusin', () => play(c)); c.addEventListener('focusout', () => stop(c));
       });
-    } else if (!still) {
-      const crossing = new Set();
-      const middle = new IntersectionObserver((es) => {
-        es.forEach((e) => (e.isIntersecting ? crossing.add(e.target) : crossing.delete(e.target)));
-        const first = cards.find((c) => crossing.has(c) && !c.hidden);
-        cards.forEach((c) => (c === first ? play(c) : stop(c)));
-      }, { rootMargin: '-45% 0px -45% 0px' });
-      cards.forEach((c) => middle.observe(c));
     }
   }
 
