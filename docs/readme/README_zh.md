@@ -1,6 +1,7 @@
 <div align="center">
 
-<a href="https://haojingchen.github.io/ViralFactory/"><img src="../assets/banner.jpg" alt="ViralFactory：挑一个技能，出一条视频" width="100%"></a>
+<a href="https://haojingchen.github.io/ViralFactory/"><img src="../assets/readme/promo.webp" alt="ViralFactory 宣传片：挑一个技能，出一条视频" width="100%"></a><br>
+<sub><a href="https://haojingchen.github.io/ViralFactory/">点这里带声音看 46 秒完整版</a>。里面的片段都来自用内置技能做的成片。</sub>
 
 给编程 Agent 用的爆款视频技能库：给一个题目，在你自己的电脑上出一条成片。<br>
 看到喜欢的视频？把它的做法变成技能，分享给别人。
@@ -36,9 +37,6 @@
 ⭐ <em>觉得有用的话，点个 Star，让更多人看到 ViralFactory！</em>
 
 </div>
-
-<a href="https://haojingchen.github.io/ViralFactory/"><img src="../assets/readme/reel.webp" alt="示例片混剪：图表、地图、排行和历史故事，竖屏和横屏都有" width="100%"></a>
-<p align="center"><sub>剪自示例片，全部由内置技能做成。<a href="https://haojingchen.github.io/ViralFactory/">到项目主页带声音看完整版。</a></sub></p>
 
 ## ViralFactory
 

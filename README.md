@@ -1,6 +1,7 @@
 <div align="center">
 
-<a href="https://haojingchen.github.io/ViralFactory/"><img src="docs/assets/banner.jpg" alt="ViralFactory: pick a skill, get a video" width="100%"></a>
+<a href="https://haojingchen.github.io/ViralFactory/"><img src="docs/assets/readme/promo.webp" alt="The ViralFactory film: pick a skill, get a video" width="100%"></a><br>
+<sub><a href="https://haojingchen.github.io/ViralFactory/">Watch the 46-second film with sound</a>. The clips in it come from films made with the built-in skills.</sub>
 
 Viral-video skills for your coding agent: a topic in, a finished MP4 out, made on your own computer.<br>
 Saw a video you like? Turn its form into a skill and share it.
@@ -36,9 +37,6 @@ Saw a video you like? Turn its form into a skill and share it.
 ⭐ <em>Help more people find ViralFactory. Star this repo!</em>
 
 </div>
-
-<a href="https://haojingchen.github.io/ViralFactory/"><img src="docs/assets/readme/reel.webp" alt="A cut from the example films: charts, maps, rankings and history stories in portrait and landscape" width="100%"></a>
-<p align="center"><sub>A cut from the example films, all made by the built-in skills and narrated in Chinese. <a href="https://haojingchen.github.io/ViralFactory/">Watch them with sound on the project page.</a></sub></p>
 
 ## ViralFactory
 

@@ -9,6 +9,44 @@ The example films carry no credits on the picture. Every picture, clip and piece
 - 中文视频默认、本页中文配音示例片也在用的“曼波”音色，参考录音（3 秒）取自 MamboTTS v2.0.0 发布包，第一次配音时自动获取，不在本仓库里：<https://github.com/Tsukimisaka/MamboTTS>
 - 原项目没有说明这个声音的权利归属，本仓库的 MIT 协议不包含它，商用前请自行确认。The voice's rights are not stated there and this repository's MIT licence does not cover it: check before commercial use.
 
+## 宣传片 · Promo film
+
+画面、动效和音乐都是为这条宣传片做的，视频片段来自下列成片。The motion design and music were made for this film; its clips come from the films below.
+
+- **假如推演：** 《假如人类每天缩小1%》、《假如电池每天进步1%》、《假如人类每天少睡1%》
+- **深度解读：** 《为什么芯片这么贵》、《辞职11天，他又回来了》
+- **人文历史解说：** 《郑和下西洋》、《阿波罗11号（横屏，用自己的素材）》、《敦煌莫高窟》
+- **排行盘点：** 《太阳系最大的五颗行星（横屏）》、《水果维C从夯到拉》、《太阳系最大的五颗行星》
+- **硬核科技拆解：** 《撕掉三成，二维码照样能扫》、《AI 为什么离不开显卡》
+- **冷知识科普：** 《章鱼为什么有三颗心（横屏）》、《3000年前的蜂蜜，现在还能吃吗？》
+- **胶片冷知识：** 《苏东坡的冷知识》、《宋徽宗的冷知识》
+- **歌词MV：** 《Afterglow》、《每顆星球都在加速離去》
+- **谬误拆解：** 《0.999… 为什么等于 1》、《23 个人里，有人同一天生日？》
+- **手账知识笔记：** 《番茄工作法》、《艾宾浩斯遗忘曲线》
+- **一分钟看懂：** 《时区是怎么来的（横屏）》、《二月为什么只有28天》
+- **照着拍：** 《一次备好一周的菜》
+- **真人换角：** 《非凡之爱（双人动漫版）》《舞台与采访》
+- **推理画板：** 技能的组件演示画面
+
+这些成片里的图片、视频和音乐各自的来源，见本页各条片子的条目。
+
+「找图」一段直接展示了《辞职11天，他又回来了》用到的 12 张照片（只裁成 16:9）：
+
+- Crocodiletiger~commonswiki / Wikimedia Commons / CC BY-SA 4.0：<https://commons.wikimedia.org/wiki/File:Nvdia_Endeavor_Grand_Opening_entry_lawn.jpg>
+- Robert Scoble from Half Moon Bay, USA / Wikimedia Commons / CC BY 2.0：<https://commons.wikimedia.org/wiki/File:New_York_Times_Building_(new_style).jpg>
+- Diliff / Wikimedia Commons / Public domain（无需署名）：<https://commons.wikimedia.org/wiki/File:US_Capitol_Building_at_night_Jan_2006.jpg>
+- Prime Minister's Office / Wikimedia Commons / GODL-India：<https://commons.wikimedia.org/wiki/File:Jensen_Huang_(cropped).jpg>
+- Martin Falbisoner / Wikimedia Commons / CC BY-SA 3.0：<https://commons.wikimedia.org/wiki/File:Capitol_at_Dusk_2.jpg>
+- U.S. Senate COMMITTEE ON BANKING, HOUSING, AND URBAN AFFAIRS / Wikimedia Commons / Public domain（无需署名）：<https://commons.wikimedia.org/wiki/File:Jensen_Huang_testifying_before_the_COMMITTEE_ON_BANKING,_HOUSING,_AND_URBAN_AFFAIRS_(3_December_2026).jpg>
+- Kevin Burkett from Philadelphia, Pa., USA / Wikimedia Commons / CC BY-SA 2.0：<https://commons.wikimedia.org/wiki/File:White_House_at_Night_(3415363676).jpg>
+- Phiarc / Wikimedia Commons / CC BY-SA 4.0：<https://commons.wikimedia.org/wiki/File:NVidia_GK107-860-A2.jpg>
+- Hyins / Wikimedia Commons / Public domain（无需署名）：<https://commons.wikimedia.org/wiki/File:NVIDIA_G80_GPU_Core.jpg>
+- Daniel J. Prostak; Crocodiletiger~commonswiki / Wikimedia Commons / CC BY-SA 4.0：<https://commons.wikimedia.org/wiki/File:Nvdia_Endeavor_Grand_Opening_entry.jpg>
+- Windmemories / Wikimedia Commons / CC BY-SA 4.0：<https://commons.wikimedia.org/wiki/File:20211213_Huawei_store_at_Yoyo_Park.jpg>
+- Anders Eidesvik / Wikimedia Commons / CC BY 4.0：<https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_008.jpg>
+
+字体：得意黑（Smiley Sans，SIL OFL 1.1）、思源宋体、思源黑体（SIL OFL 1.1）。
+
 ## 真人换角 · Recast
 
 以下原片的画面、音乐和人物归各自的权利人所有，只用来演示换角效果，不在本仓库的 MIT 协议内。The original clips belong to their owners, are shown only to demonstrate recasting, and are not covered by this repository's MIT licence.
