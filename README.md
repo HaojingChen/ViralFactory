@@ -138,13 +138,17 @@ python3 scripts/vf.py skill install my-style.zip              # on the other sid
 
 ## What a video costs
 
-| | Making the film | Your agent's usage, on a $20 plan |
-|---|---|---|
-| **Every skill except Recast**, 40 s to 3 min | **$0**: voice, music, pictures and rendering are free | **about 5¢** for a plain run, **about 20¢** with several rounds of rewriting |
-| **Recast**, on your own GPU | **$0**: about 4 GPU-hours for a fast-cut 96-second film (141 shots) | **about 35–80¢** for that film, made twice; less for a short clip |
-| **Recast**, hosted video model | **about $1.5–8.5 per 30 seconds**, before redos | as above |
+Voice, music, pictures and rendering are free. You pay only for your agent's usage:
 
-Agent usage is measured on films we made with Claude Opus, then converted to a $20-a-month Claude plan, taking the plan as worth about $1,200 of API usage a month. That is a user estimate, not an official figure, and it assumes you use the plan fully. Paying by API key instead, the same films cost about $3, $10–13 and $20–45. Hosted prices are Runway's list prices in December 2026 ($0.05–0.28 per second); other models differ. Before a paid recast, the agent prices the whole plan, with a reserve for redos, and asks first.
+| | Claude, $20 plan | DeepSeek V4.1 Flash API |
+|---|---|---|
+| **One video**, plain run | about 5¢ | about 6¢ |
+| **One video**, several rewrites | about 20¢ | about 25¢ |
+| **Recast**, 96 seconds, 141 shots | about 35–80¢ | about 45¢–$1 |
+
+Recast also needs a video model: free on your own GPU, or about $1.5–8.5 per 30 seconds hosted. The agent quotes the price and asks first.
+
+<sub>Converted from our own usage: Claude on a $20 plan, DeepSeek at its off-peak API price.</sub>
 
 ## Quick start
 
