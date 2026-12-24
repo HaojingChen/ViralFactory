@@ -64,7 +64,7 @@ Keep a clip's shots, timing, camera and sound, and put your own characters in it
 
 <table>
 <tr>
-<td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-nol.mp4"><img src="docs/assets/readme/skills/recast-nol.webp" alt="Animated short: original above, recast below" width="100%"></a><br><b>Animated short</b><br><sub>22 s · 5 shots · 2 characters</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-nol-suit.mp4"><img src="docs/assets/readme/skills/recast-nol-suit.webp" alt="Animated short: original above, recast below" width="100%"></a><br><b>Animated short</b><br><sub>65 s · 19 shots · 2 characters</sub></td>
 <td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-cxk.mp4"><img src="docs/assets/readme/skills/recast-cxk.webp" alt="Stage and interview: original above, recast below" width="100%"></a><br><b>Stage and interview</b><br><sub>59 s · 9 shots · 1 character</sub></td>
 <td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-mj.mp4"><img src="docs/assets/readme/skills/recast-mj.webp" alt="Live concert: original above, recast below" width="100%"></a><br><b>Live concert</b><br><sub>50 s · 27 shots · 1 character</sub></td>
 </tr>

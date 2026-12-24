@@ -64,7 +64,7 @@ ViralFactory（爆款工厂）给你的编程 Agent（Codex、Claude Code）一�
 
 <table>
 <tr>
-<td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-nol.mp4"><img src="../assets/readme/skills/recast-nol.webp" alt="动画短片：上为原片，下为换角后" width="100%"></a><br><b>动画短片</b><br><sub>22 秒 · 5 个镜头 · 2 个角色</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-nol-suit.mp4"><img src="../assets/readme/skills/recast-nol-suit.webp" alt="动画短片：上为原片，下为换角后" width="100%"></a><br><b>动画短片</b><br><sub>65 秒 · 19 个镜头 · 2 个角色</sub></td>
 <td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-cxk.mp4"><img src="../assets/readme/skills/recast-cxk.webp" alt="舞台与采访：上为原片，下为换角后" width="100%"></a><br><b>舞台与采访</b><br><sub>59 秒 · 9 个镜头 · 1 个角色</sub></td>
 <td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-mj.mp4"><img src="../assets/readme/skills/recast-mj.webp" alt="演唱会：上为原片，下为换角后" width="100%"></a><br><b>演唱会</b><br><sub>50 秒 · 27 个镜头 · 1 个角色</sub></td>
 </tr>
