@@ -15,7 +15,7 @@ The example films carry no credits on the picture. Every picture, clip and piece
 
 - **假如推演：** 《假如人类每天缩小1%》、《假如电池每天进步1%》、《假如人类每天少睡1%》
 - **深度解读：** 《为什么芯片这么贵》、《辞职11天，他又回来了》
-- **人文历史解说：** 《郑和下西洋》、《阿波罗11号（横屏，用自己的素材）》
+- **人文历史解说：** 《郑和下西洋》、《阿波罗11号（横屏，用自己的素材）》、《敦煌莫高窟》
 - **排行盘点：** 《太阳系最大的五颗行星（横屏）》、《水果维C从夯到拉》、《太阳系最大的五颗行星》
 - **硬核科技拆解：** 《撕掉三成，二维码照样能扫》、《AI 为什么离不开显卡》
 - **冷知识科普：** 《章鱼为什么有三颗心（横屏）》、《3000年前的蜂蜜，现在还能吃吗？》
@@ -23,7 +23,7 @@ The example films carry no credits on the picture. Every picture, clip and piece
 - **歌词MV：** 《Afterglow》、《每顆星球都在加速離去》
 - **谬误拆解：** 《0.999… 为什么等于 1》、《23 个人里，有人同一天生日？》
 - **手账知识笔记：** 《番茄工作法》、《艾宾浩斯遗忘曲线》
-- **一分钟看懂：** 《时区是怎么来的（横屏）》
+- **一分钟看懂：** 《时区是怎么来的（横屏）》、《二月为什么只有28天》
 - **照着拍：** 《一次备好一周的菜》
 - **真人换角：** 《非凡之爱（双人动漫版）》《舞台与采访》
 - **推理画板：** 技能的组件演示画面
@@ -47,7 +47,7 @@ The example films carry no credits on the picture. Every picture, clip and piece
 - Windmemories / Wikimedia Commons / CC BY-SA 4.0：<https://commons.wikimedia.org/wiki/File:20211213_Huawei_store_at_Yoyo_Park.jpg>
 - Anders Eidesvik / Wikimedia Commons / CC BY 4.0：<https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_008.jpg>
 
-字体：得意黑（Smiley Sans，SIL OFL 1.1）、思源宋体、思源黑体（SIL OFL 1.1）。
+字体：MiSans（小米，按其字体许可协议使用）、Inter Tight（SIL OFL 1.1）、得意黑（Smiley Sans，SIL OFL 1.1）、思源宋体、思源黑体（SIL OFL 1.1）。
 
 ## 真人换角 · Recast
 

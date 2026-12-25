@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://haojingchen.github.io/ViralFactory/"><img src="docs/assets/readme/promo.webp" alt="The ViralFactory film: pick a skill, get a video" width="100%"></a><br>
-<sub><a href="https://haojingchen.github.io/ViralFactory/">Watch the 35-second film with sound</a>. The clips in it come from films made with the built-in skills.</sub>
+<sub><a href="https://haojingchen.github.io/ViralFactory/">Watch the 46-second film with sound</a>. The clips in it come from films made with the built-in skills.</sub>
 
 Viral-video skills for your coding agent: a topic in, a finished MP4 out, made on your own computer.<br>
 Saw a video you like? Turn its form into a skill and share it.
