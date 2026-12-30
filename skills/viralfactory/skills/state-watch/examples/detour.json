@@ -1,0 +1,696 @@
+{
+ "version": 1,
+ "template": "state-watch",
+ "title": "让 Claude 看《绕道》：她睁眼第一句话，他就露馅了",
+ "reader": "Claude",
+ "ratio": "9:16",
+ "clips": [
+  {
+   "src": "media/source/detour-3529-3712.webm",
+   "from": 7.446,
+   "to": 26.196
+  },
+  {
+   "src": "media/source/detour-3529-3712.webm",
+   "from": 28.166,
+   "to": 38.446
+  },
+  {
+   "src": "media/source/detour-1747-1753.mp4",
+   "from": 1.0,
+   "to": 5.467
+  },
+  {
+   "src": "media/source/detour-3529-3712.webm",
+   "from": 83.996,
+   "to": 89.596,
+   "sound_from": 85.446
+  }
+ ],
+ "states": [
+  {
+   "name": "松懈",
+   "color": "#8EC5B0"
+  },
+  {
+   "name": "冷眼",
+   "color": "#7FA3D9"
+  },
+  {
+   "name": "试探",
+   "color": "#A98FE0"
+  },
+  {
+   "name": "笃定",
+   "color": "#4FB3C4"
+  },
+  {
+   "name": "拿捏",
+   "color": "#C3D36B"
+  },
+  {
+   "name": "震惊",
+   "color": "#F0C05A"
+  },
+  {
+   "name": "心虚",
+   "color": "#F0925A"
+  },
+  {
+   "name": "硬撑",
+   "color": "#DD5F45"
+  },
+  {
+   "name": "心慌",
+   "color": "#D9598C"
+  },
+  {
+   "name": "认命",
+   "color": "#D8C7AE"
+  }
+ ],
+ "people": {
+  "al": {
+   "name": "艾尔"
+  },
+  "vera": {
+   "name": "薇拉"
+  },
+  "haskell": {
+   "name": "哈斯克尔"
+  }
+ },
+ "shots": [
+  {
+   "from": 0,
+   "to": 3.3,
+   "who": "al",
+   "face": "1a",
+   "zoom": 1.75,
+   "box": "left",
+   "read": [
+    {
+     "t": 0,
+     "intensity": 24,
+     "shares": {
+      "松懈": 52,
+      "心虚": 30,
+      "硬撑": 18
+     }
+    },
+    {
+     "t": 1.6,
+     "intensity": 19,
+     "shares": {
+      "松懈": 64,
+      "心虚": 22,
+      "硬撑": 14
+     }
+    },
+    {
+     "t": 3.2,
+     "intensity": 15,
+     "shares": {
+      "松懈": 78,
+      "心虚": 14,
+      "硬撑": 8
+     }
+    }
+   ]
+  },
+  {
+   "from": 3.3,
+   "to": 7.45,
+   "who": "vera",
+   "face": "1b",
+   "zoom": 1.9,
+   "box": "right",
+   "read": [
+    {
+     "t": 3.3,
+     "intensity": 38,
+     "shares": {
+      "冷眼": 74,
+      "试探": 16,
+      "笃定": 10
+     }
+    },
+    {
+     "t": 4.4,
+     "intensity": 46,
+     "shares": {
+      "冷眼": 80,
+      "试探": 12,
+      "笃定": 8
+     }
+    },
+    {
+     "t": 5.4,
+     "intensity": 62,
+     "shares": {
+      "冷眼": 62,
+      "试探": 26,
+      "笃定": 12
+     }
+    },
+    {
+     "t": 6.2,
+     "intensity": 80,
+     "shares": {
+      "试探": 58,
+      "冷眼": 24,
+      "笃定": 18
+     }
+    },
+    {
+     "t": 7.4,
+     "intensity": 84,
+     "shares": {
+      "试探": 62,
+      "笃定": 28,
+      "冷眼": 10
+     }
+    }
+   ]
+  },
+  {
+   "from": 7.45,
+   "to": 8.7,
+   "who": "al",
+   "face": "1a",
+   "zoom": 2.1,
+   "box": "left",
+   "read": [
+    {
+     "t": 7.45,
+     "intensity": 94,
+     "shares": {
+      "震惊": 84,
+      "心虚": 12,
+      "心慌": 4
+     }
+    },
+    {
+     "t": 8.7,
+     "intensity": 97,
+     "shares": {
+      "震惊": 76,
+      "心虚": 16,
+      "心慌": 8
+     }
+    }
+   ]
+  },
+  {
+   "from": 8.7,
+   "to": 10.167,
+   "who": "vera",
+   "face": "1b",
+   "zoom": 2.0,
+   "box": "right",
+   "read": [
+    {
+     "t": 8.7,
+     "intensity": 80,
+     "shares": {
+      "笃定": 47,
+      "试探": 41,
+      "冷眼": 12
+     }
+    },
+    {
+     "t": 9.3,
+     "intensity": 82,
+     "shares": {
+      "笃定": 54,
+      "试探": 36,
+      "冷眼": 10
+     }
+    },
+    {
+     "t": 10.1,
+     "intensity": 85,
+     "shares": {
+      "笃定": 66,
+      "试探": 24,
+      "冷眼": 10
+     }
+    }
+   ]
+  },
+  {
+   "from": 10.167,
+   "to": 12.3,
+   "who": "al",
+   "face": "2b",
+   "zoom": 2.1,
+   "box": "left",
+   "read": [
+    {
+     "t": 10.17,
+     "intensity": 90,
+     "shares": {
+      "心虚": 44,
+      "震惊": 38,
+      "硬撑": 12,
+      "心慌": 6
+     }
+    },
+    {
+     "t": 11.1,
+     "intensity": 86,
+     "shares": {
+      "心虚": 50,
+      "震惊": 26,
+      "硬撑": 18,
+      "心慌": 6
+     }
+    },
+    {
+     "t": 12.3,
+     "intensity": 82,
+     "shares": {
+      "心虚": 56,
+      "硬撑": 28,
+      "震惊": 10,
+      "心慌": 6
+     }
+    }
+   ]
+  },
+  {
+   "from": 12.3,
+   "to": 15.3,
+   "who": "vera",
+   "face": "2a",
+   "zoom": 2.1,
+   "box": "right",
+   "read": [
+    {
+     "t": 12.3,
+     "intensity": 78,
+     "shares": {
+      "笃定": 66,
+      "拿捏": 14,
+      "冷眼": 12,
+      "试探": 8
+     }
+    },
+    {
+     "t": 13.8,
+     "intensity": 82,
+     "shares": {
+      "笃定": 74,
+      "拿捏": 18,
+      "冷眼": 8
+     }
+    },
+    {
+     "t": 15.2,
+     "intensity": 86,
+     "shares": {
+      "笃定": 62,
+      "拿捏": 32,
+      "冷眼": 6
+     }
+    }
+   ]
+  },
+  {
+   "from": 15.3,
+   "to": 18.733,
+   "who": "al",
+   "face": "2b",
+   "zoom": 2.2,
+   "box": "left",
+   "read": [
+    {
+     "t": 15.3,
+     "intensity": 76,
+     "shares": {
+      "硬撑": 50,
+      "心虚": 38,
+      "心慌": 12
+     }
+    },
+    {
+     "t": 16.6,
+     "intensity": 72,
+     "shares": {
+      "硬撑": 70,
+      "心虚": 24,
+      "心慌": 6
+     }
+    },
+    {
+     "t": 17.8,
+     "intensity": 74,
+     "shares": {
+      "硬撑": 76,
+      "心虚": 18,
+      "心慌": 6
+     }
+    },
+    {
+     "t": 18.7,
+     "intensity": 82,
+     "shares": {
+      "硬撑": 62,
+      "心虚": 26,
+      "心慌": 12
+     }
+    }
+   ]
+  },
+  {
+   "from": 18.733,
+   "to": 23.3,
+   "who": "vera",
+   "face": "3a",
+   "zoom": 2.2,
+   "box": "right",
+   "read": [
+    {
+     "t": 18.73,
+     "intensity": 74,
+     "shares": {
+      "拿捏": 48,
+      "笃定": 43,
+      "冷眼": 9
+     }
+    },
+    {
+     "t": 19.8,
+     "intensity": 76,
+     "shares": {
+      "拿捏": 56,
+      "笃定": 36,
+      "冷眼": 8
+     }
+    },
+    {
+     "t": 21.4,
+     "intensity": 82,
+     "shares": {
+      "拿捏": 70,
+      "笃定": 26,
+      "冷眼": 4
+     }
+    },
+    {
+     "t": 23.2,
+     "intensity": 90,
+     "shares": {
+      "拿捏": 86,
+      "笃定": 14
+     }
+    }
+   ]
+  },
+  {
+   "from": 23.3,
+   "to": 29.0,
+   "who": "al",
+   "face": "3b",
+   "zoom": 2.4,
+   "box": "left",
+   "read": [
+    {
+     "t": 23.3,
+     "intensity": 88,
+     "shares": {
+      "震惊": 46,
+      "硬撑": 36,
+      "心虚": 18
+     }
+    },
+    {
+     "t": 24.3,
+     "intensity": 95,
+     "shares": {
+      "震惊": 66,
+      "硬撑": 18,
+      "心慌": 16
+     }
+    },
+    {
+     "t": 25.6,
+     "intensity": 97,
+     "shares": {
+      "震惊": 54,
+      "心慌": 38,
+      "硬撑": 8
+     }
+    },
+    {
+     "t": 26.8,
+     "intensity": 97,
+     "shares": {
+      "心慌": 60,
+      "震惊": 30,
+      "硬撑": 10
+     }
+    },
+    {
+     "t": 28.9,
+     "intensity": 99,
+     "shares": {
+      "心慌": 82,
+      "震惊": 14,
+      "认命": 4
+     }
+    }
+   ]
+  },
+  {
+   "from": 29.0,
+   "to": 33.467,
+   "who": "haskell",
+   "ring": false,
+   "read": [
+    {
+     "t": 29.0,
+     "intensity": 31,
+     "shares": {
+      "松懈": 52,
+      "冷眼": 30,
+      "笃定": 18
+     }
+    },
+    {
+     "t": 31.4,
+     "intensity": 38,
+     "shares": {
+      "冷眼": 46,
+      "松懈": 34,
+      "笃定": 20
+     }
+    },
+    {
+     "t": 33.4,
+     "intensity": 29,
+     "shares": {
+      "松懈": 58,
+      "笃定": 24,
+      "冷眼": 18
+     }
+    }
+   ]
+  },
+  {
+   "from": 33.467,
+   "to": 39.067,
+   "who": "al",
+   "face": "5a",
+   "zoom": 2.15,
+   "box": "right",
+   "change": true,
+   "read": [
+    {
+     "t": 33.467,
+     "intensity": 95,
+     "shares": {
+      "心慌": 44,
+      "认命": 26,
+      "震惊": 18,
+      "硬撑": 12
+     }
+    },
+    {
+     "t": 34.766999999999996,
+     "intensity": 96,
+     "shares": {
+      "认命": 46,
+      "心慌": 32,
+      "硬撑": 14,
+      "震惊": 8
+     }
+    },
+    {
+     "t": 36.667,
+     "intensity": 95,
+     "shares": {
+      "认命": 66,
+      "心慌": 20,
+      "硬撑": 14
+     }
+    },
+    {
+     "t": 38.97,
+     "intensity": 97,
+     "shares": {
+      "认命": 88,
+      "心慌": 7,
+      "硬撑": 5
+     }
+    }
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "from": 0,
+   "to": 3.2,
+   "at": "top",
+   "text": "他顶着死人的名字开车，捎上一个陌生女人"
+  }
+ ],
+ "chapters": [
+  {
+   "from": 29.0,
+   "to": 33.467,
+   "text": "死者生前",
+   "name": "哈斯克尔"
+  }
+ ],
+ "cards": [
+  {
+   "from": 29.0,
+   "to": 33.467,
+   "text": "真正的哈斯克尔生前说过：\n抓伤他的，是个搭车的女人",
+   "key": 2
+  }
+ ],
+ "subtitles": [
+  {
+   "from": 0.25,
+   "to": 2.95,
+   "zh": "冒充死人的这场噩梦，就快结束了",
+   "en": "This nightmare of being a dead man would be over."
+  },
+  {
+   "from": 3.35,
+   "to": 5.5,
+   "zh": "这女人是谁，反正也不关我的事",
+   "en": "Who the dame was, well, it was no business of mine."
+  },
+  {
+   "from": 6.1,
+   "to": 7.6,
+   "zh": "你把他的尸体扔哪儿了？",
+   "en": "Where did you leave his body?"
+  },
+  {
+   "from": 8.72,
+   "to": 10.15,
+   "zh": "这车的车主，你扔哪儿了？",
+   "en": "Where did you leave the owner of this car?"
+  },
+  {
+   "from": 10.5,
+   "to": 12.0,
+   "zh": "你骗不了人",
+   "en": "You're not fooling anyone."
+  },
+  {
+   "from": 12.35,
+   "to": 14.3,
+   "zh": "这车是一个叫哈斯克尔的人的",
+   "en": "This buggy belongs to a guy named Haskell."
+  },
+  {
+   "from": 14.32,
+   "to": 15.25,
+   "zh": "可不是你，先生",
+   "en": "That's not you, mister."
+  },
+  {
+   "from": 15.3,
+   "to": 16.4,
+   "zh": "你疯了吧",
+   "en": "You're out of your mind."
+  },
+  {
+   "from": 16.42,
+   "to": 17.82,
+   "zh": "我就叫查尔斯·哈斯克尔",
+   "en": "That's my name, Charles Haskell."
+  },
+  {
+   "from": 17.84,
+   "to": 18.72,
+   "zh": "我能证明",
+   "en": "I can prove it."
+  },
+  {
+   "from": 18.8,
+   "to": 20.65,
+   "zh": "揣着哈斯克尔的钱包，只会更糟",
+   "en": "Having Haskell's wallet only makes it worse."
+  },
+  {
+   "from": 21.05,
+   "to": 23.3,
+   "zh": "真巧，我搭过查理·哈斯克尔的车",
+   "en": "It just so happens I rode with Charlie Haskell"
+  },
+  {
+   "from": 23.35,
+   "to": 24.95,
+   "zh": "从路易斯安那一路坐过来",
+   "en": "all the way from Louisiana."
+  },
+  {
+   "from": 25.0,
+   "to": 26.8,
+   "zh": "他在什里夫波特城外捎上我的",
+   "en": "He picked me up outside of Shreveport."
+  },
+  {
+   "from": 27.1,
+   "to": 27.9,
+   "zh": "你坐过他的车？",
+   "en": "You rode...?"
+  },
+  {
+   "from": 27.95,
+   "to": 28.95,
+   "zh": "你没听错",
+   "en": "You heard me."
+  },
+  {
+   "from": 29.2,
+   "to": 31.95,
+   "zh": "跟我动手的，是世上最凶的动物",
+   "en": "I was tussling with the most dangerous animal in the world."
+  },
+  {
+   "from": 32.2,
+   "to": 33.4,
+   "zh": "女人",
+   "en": "A woman."
+  },
+  {
+   "from": 33.617,
+   "to": 34.967,
+   "zh": "这就是命",
+   "en": "That's life."
+  },
+  {
+   "from": 35.467,
+   "to": 38.967,
+   "zh": "不管往哪儿拐，命运都会伸脚绊你",
+   "en": "Whichever way you turn, fate sticks out a foot to trip you."
+  }
+ ]
+}

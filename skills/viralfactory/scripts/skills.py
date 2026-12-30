@@ -209,8 +209,8 @@ def check(d: Path) -> tuple[list[str], list[str]]:
     for k in ("name", "type", "tagline"):
         if not s.get(k):
             errs.append(f"skill.json: no {k}")
-    if s.get("type") not in ("explainer", "recast"):
-        errs.append("skill.json type: explainer or recast")
+    if s.get("type") not in ("explainer", "recast", "watch"):
+        errs.append("skill.json type: explainer, recast or watch")
     if s.get("type") == "explainer":
         bad = [r for r in s.get("ratios") or [] if r not in RATIOS]
         if not s.get("ratios") or bad:

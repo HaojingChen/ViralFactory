@@ -30,7 +30,7 @@ in the gallery, or under the id you give with `--as`.
 ## skill.json
 
     id          lowercase letters, digits and -, 2–41 characters (the folder's name)
-    name, version, type ("explainer" | "recast"), tagline, summary, tags [..], author
+    name, version, type ("explainer" | "recast" | "watch"), tagline, summary, tags [..], author
     input       {"hint": shown in the box, "accepts": ["topic", "script", "video", "pictures"]}
     ratios      ["9:16", "16:9"]           the first is the default
     styles      ["gold", "navy"]           optional: other looks the skill offers besides explainer.style

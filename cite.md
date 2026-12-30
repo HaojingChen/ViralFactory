@@ -1022,6 +1022,14 @@ The example films carry no credits on the picture. Every picture, clip and piece
 **配乐**
 - Carefree — Kevin MacLeod (incompetech.com) / Wikimedia Commons / CC BY 3.0：<https://commons.wikimedia.org/wiki/File:Carefree_(ISRC_USUAN1400037).mp3>
 
+## AI 看戏
+
+### 让 Claude 看《绕道》
+
+- 影片 / Film：《绕道》*Detour*（1945，导演 Edgar G. Ulmer，PRC），公有领域 / public domain（PD-US-not renewed）：<https://commons.wikimedia.org/wiki/File:Detour_(1945)_by_Edgar_G._Ulmer.webm>
+- 用到的片段 / Parts used：35:37.0–35:55.8、35:57.7–36:08.0、17:48.4–17:52.9、36:53.6–36:59.2（最后一段的声音取自 36:55.0–37:00.6）。画面裁成 4:3 并在镜头内推近，脸外加了圈和标签，画面里的人没有改动。
+- 找脸 / Face tracking：YuNet（MIT）、MediaPipe Face Landmarker（Apache-2.0），第一次使用时下载，不在本仓库里。
+
 ## 所有片子 · Every film
 
 - 音效：OpenGameArt、PDSounds 等处的 CC0 / 公有领域音效（详见项目主页）。Sound effects: CC0 and public-domain, listed on the project page.

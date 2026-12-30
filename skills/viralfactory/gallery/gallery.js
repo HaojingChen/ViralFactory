@@ -30,6 +30,13 @@ const STEPS = {
     ['质检重做', '逐镜检查，不对的镜头单独重做'],
     ['拼回原片', '按原时间线拼回去，配上原声，在编辑器里还能改'],
   ],
+  watch: [
+    ['找脸跟脸', '程序逐帧找到每张脸，切镜头也跟得上'],
+    ['读戏', 'agent 看着画面逐段写下角色的状态、占比和强度'],
+    ['画面板', '脸上的圈和标签、十种状态的占比、实时走势图，按时间画出来'],
+    ['检查', '标签太短、挡脸、数字不动都会提示，改到没有问题'],
+    ['出片', '配回原声，导出 1080P 成片'],
+  ],
 };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -191,7 +198,7 @@ function card(t) {
     t.mine ? h('span', { class: 'mine' }, '我的') : null);
   const a = h('a', { class: 'card', href: `#/t/${t.id}` }, frame,
     h('h3', {}, t.name), h('p', { class: 'line' }, t.tagline),
-    h('p', { class: 'meta' }, h('span', {}, minutesText(t)), h('span', {}, t.type === 'recast' ? '要上传原视频' : `${styleName(t, true)}风格`)));
+    h('p', { class: 'meta' }, h('span', {}, minutesText(t)), h('span', {}, t.type !== 'explainer' ? '要自带视频' : `${styleName(t, true)}风格`)));
   if (t.cover_video && !reduced) {
     let v = null;
     a.addEventListener('mouseenter', () => {
@@ -252,7 +259,7 @@ function renderDetail(view, t) {
   const renderScript = (e) => {
     const list = e.script || [];
     sc.hidden = !list.length;
-    $('h2', sc).textContent = t.type === 'recast' ? '这条片子的镜头' : '这条片子的文稿';
+    $('h2', sc).textContent = t.type !== 'explainer' ? '这条片子的镜头' : '这条片子的文稿';
     rows = list.map((r, i) => h('li', {},
       h('button', { type: 'button', onclick: () => { player.currentTime = r.t + 0.05; player.play().catch(() => {}); } },
         h('span', { class: 'at' }, mmss(r.t)),
@@ -279,7 +286,7 @@ function renderDetail(view, t) {
   const facts = [
     t.type === 'recast'
       ? ['出片时间', h('span', {}, minutesText(t).replace('出片', ''), '（一条 1 分钟左右的片子）')]
-      : ['渲染时间', h('span', {}, minutesText(t).replace('渲染', ''), '（1 分钟成片，在本机配音和渲染；agent 写稿、找图的时间另算）')],
+      : ['渲染时间', h('span', {}, minutesText(t).replace('渲染', ''), t.type === 'watch' ? '（1 分钟成片，在本机跟脸和渲染；agent 读戏的时间另算）' : '（1 分钟成片，在本机配音和渲染；agent 写稿、找图的时间另算）')],
     ['花费', (t.minute || {}).cost || ''],
     ['画面比例', (t.ratios || []).map((r) => RATIO[r] || r).join('、')],
     ['清晰度', '1080P'],
@@ -295,6 +302,7 @@ function renderDetail(view, t) {
   // make
   const form = $('.make', view);
   if (t.type === 'recast') { $('.make-panel .panel-title', view).textContent = '怎么开始'; renderRecastHow(form, t); }
+  else if (t.type === 'watch') { $('.make-panel .panel-title', view).textContent = '怎么开始'; renderWatchHow(form); }
   else renderMake(form, t);
 
   // share: the skill as one package
@@ -307,7 +315,7 @@ function renderDetail(view, t) {
 
   // steps
   const ol = $('.steps', view);
-  for (const [b, s] of STEPS[t.type === 'recast' ? 'recast' : 'explainer']) ol.append(h('li', {}, h('b', {}, b), h('span', {}, s)));
+  for (const [b, s] of STEPS[t.type] || STEPS.explainer) ol.append(h('li', {}, h('b', {}, b), h('span', {}, s)));
 }
 
 const MIC = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
@@ -515,6 +523,14 @@ function renderRecastHow(form, t) {
     h('p', {}, h('code', {}, '用 viralfactory 把 原视频.mp4 里的女主换成 照片1.jpg，男主换成 照片2.png')),
     h('p', { class: 'note' }, `agent 会先拆镜头、出一张确认卡片（谁换成谁、换哪些镜头、用哪个模型、花多少），你在编辑器里点确认才开始生成。${(t.minute || {}).cost || ''}。`),
     h('p', { class: 'note' }, '请用你自己拥有或已获授权的视频。ViralFactory 不去除水印、台标或平台标识：原片里有的，成片里也会有。')));
+}
+
+function renderWatchHow(form) {
+  form.replaceWith(h('div', { class: 'recast-how' },
+    h('p', {}, h('b', {}, '这个技能要从一段有脸的视频开始。'), ' 网页上传还没做好，现在在 Codex 或 Claude Code 里说一句就行，比如：'),
+    h('p', {}, h('code', {}, '用 viralfactory 的 AI 看戏，给 片段.mp4 做一条实时状态监测')),
+    h('p', { class: 'note' }, '全部在本机运行，不花钱，也不用显卡。占比是 AI 对表演的解读，不是心理测量，成片底部会写明。'),
+    h('p', { class: 'note' }, '请用你自己拍的、已获授权的，或者公有领域的影片。')));
 }
 
 function toggleSample(v, btn) {

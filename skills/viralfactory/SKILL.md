@@ -1,6 +1,6 @@
 ---
 name: viralfactory
-description: Short videos made with skills on the user's machine, a skill per kind of video. Explainer skills (冷知识科普, 一分钟看懂, 排行盘点, 人文历史解说, 手账知识笔记, 硬核科技拆解, 谬误拆解, 胶片冷知识, 深度解读, 推理画板, 假如推演, or the user's own) turn a topic, a script, the user's recorded voice, or their own photos and clips into a voiced portrait or landscape video: local voice, real pictures, code-drawn shots, subtitles, music. 歌词MV sets the user's own song and lyrics as moving type; 照着拍 gives a shooting card and cuts the user's phone clips into a beat-synced vlog. The recast skill (真人换角) puts the user's characters into an existing clip, keeping its motion and camera, on a model they choose. It also turns a video the user likes into a new skill (拆解爆款, 做同款) and packs skills to share. Videos stay editable in a web editor. Use it for any short video, explainer, 口播, 科普, 冷知识, 假如 / what-if, 财经 or 科技 deep dive, ranking or 从夯到拉 video, a lyric video (歌词MV) or a vlog from their phone clips (照着拍); choosing a topic or an angle (选题); a video from the user's script, voice, photos or clips (用我的素材做视频); a 横屏版 or 竖屏版; swapping people in a clip (视频换人); copying a viral video's form; sharing a skill; setting up ViralFactory; and whenever the folder holds ViralFactory's explainer.json, viralfactory.json or project.json. Not for lip-sync alone or editing a still.
+description: Short videos made with skills on the user's machine, a skill per kind of video. Explainer skills (冷知识科普, 一分钟看懂, 排行盘点, 人文历史解说, 手账知识笔记, 硬核科技拆解, 谬误拆解, 胶片冷知识, 深度解读, 推理画板, 假如推演, or the user's own) turn a topic, a script, the user's recorded voice, or their own photos and clips into a voiced portrait or landscape video: local voice, real pictures, code-drawn shots, subtitles, music. 歌词MV sets the user's own song and lyrics as moving type; 照着拍 gives a shooting card and cuts the user's phone clips into a beat-synced vlog. AI 看戏 (表情状态实时监测) puts a live panel of what the characters feel on a scene with faces. The recast skill (真人换角) puts the user's characters into an existing clip, keeping its motion and camera, on a model they choose. It also turns a video the user likes into a new skill (拆解爆款, 做同款) and packs skills to share. Videos stay editable in a web editor. Use it for any short video, explainer, 口播, 科普, 冷知识, 假如 / what-if, 财经 or 科技 deep dive, ranking or 从夯到拉 video, a lyric video (歌词MV) or a vlog from their phone clips (照着拍); choosing a topic or an angle (选题); a video from the user's script, voice, photos or clips (用我的素材做视频); a 横屏版 or 竖屏版; swapping people in a clip (视频换人); copying a viral video's form; sharing a skill; setting up ViralFactory; and whenever the folder holds ViralFactory's explainer.json, viralfactory.json or project.json. Not for lip-sync alone or editing a still.
 ---
 
 # ViralFactory: one skill per kind of video
@@ -33,6 +33,7 @@ a folder of the user's only when they name one, and then point them to `vf.py op
 | A video from a topic, a script, their recorded voice or their own pictures and clips: explainers, 冷知识, news, rankings, history, study notes, tech breakdowns | explainer | [types/explainer/README.md](types/explainer/README.md), then the skill's own SKILL.md |
 | The same video in another shape (横屏版 / 竖屏版) | explainer | `vf.py reframe` ([types/explainer/README.md](types/explainer/README.md), section 4) |
 | The same video with other people or characters | recast | [types/recast/README.md](types/recast/README.md) |
+| A scene with live state monitoring on the faces (AI 看戏, 表情状态实时监测) | watch | [skills/state-watch/SKILL.md](skills/state-watch/SKILL.md) |
 | A new skill: from a video they like (拆解爆款, 做同款), a description, or one of their own videos | making a skill | [skills/MAKING.md](skills/MAKING.md) |
 | To share or import a skill | packages | [skills/README.md](skills/README.md) |
 | To get a computer ready, or a tool is missing | setup | `python3 scripts/vf.py setup` (below) |
@@ -103,6 +104,7 @@ single still) is out of scope: say so.
 | `what-if` 假如推演 | a "what if" premise pushed into an adventure, told in subtitles over music |
 | `lyric-mv` 歌词MV | the user's own song and lyrics as moving type |
 | `shoot-along` 照着拍 | a shooting card for the user's phone, then their clips cut into a beat-synced vlog |
+| `state-watch` AI 看戏 | a film scene or the user's own clip, with a ring on the face and a live panel of what the character feels |
 | `recast` 真人换角 | the user's clip with their own people in it |
 
 When none fits, use the closest and say what differs, or make a new one (MAKING.md).

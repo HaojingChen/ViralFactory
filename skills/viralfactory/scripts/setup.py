@@ -310,6 +310,9 @@ def main() -> None:
     check_tts(r, a.install, a.tts)
     print("\nMaking skills from a reference video:")
     check_study(r, a.install, a.study)
+    print("\nReading faces in a scene (AI 看戏, optional):")
+    sys.stdout.flush()
+    subprocess.run([sys.executable, str(HERE / "watch.py"), "setup"])   # its own small environment
     print("\nAgent and extras:")
     if a.install:
         for ag in a.agent:

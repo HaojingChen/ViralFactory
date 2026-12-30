@@ -1,0 +1,20 @@
+{
+ "id": "state-watch",
+ "name": "AI 看戏",
+ "version": "1.0.0",
+ "type": "watch",
+ "tagline": "给一段戏装上实时监测：脸上圈出角色，下面跳动他此刻的心理状态",
+ "summary": "给一段有脸的戏（公有领域的老电影、你自己拍的短剧、已获授权的片段），程序逐帧跟住人脸，agent 看着表演写下每一刻的状态和占比。成片上半是原画面：脸上一个圈、一支箭头、一个写着状态和百分比的标签，颜色跟着状态变；下半是实时面板：情绪强度、十种状态的占比，还有一张随剧情往前画的走势图。最后一张脸可以加上程序实测的「表情变化」：脸几乎没动，心里已经翻了天。占比是 AI 对表演的解读，不是测量，片子底部写明。",
+ "tags": ["影视", "情绪", "解读"],
+ "author": "ViralFactory",
+ "input": {
+  "hint": "给一段 25–60 秒、有近景人脸的戏，说清谁是谁、之前发生了什么；没有素材就说想看哪种戏，agent 去找公有领域的老电影",
+  "accepts": ["video"]
+ },
+ "ratios": ["9:16", "16:9"],
+ "minute": {"minutes": [2, 4], "cost": "本地运行，免费"},
+ "accent": "#A98FE0",
+ "examples": [
+  {"slug": "detour", "title": "让 Claude 看《绕道》", "script": "examples/detour.json", "shots": 11, "duration": 39.1, "studio": "state-watch--detour", "poster": "examples/detour.jpg"}
+ ]
+}

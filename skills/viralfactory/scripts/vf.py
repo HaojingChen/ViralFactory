@@ -62,6 +62,12 @@ Filmed templates (照着拍: the user films, the template edits; scripts/shoot.p
                                             DIR/explainer.json and DIR/status.md; then vf.py make DIR
   vf.py shoot study VIDEO -o DIR [--sizes …] a reference's live-action form: camera support and moves, motion,
                                             the music's beats and the cuts on them, text layers
+Reading faces (AI 看戏, the state-watch skill: a scene with a live panel of what the character feels):
+
+  vf.py watch new DIR CLIP[@FROM-TO] … | check DIR | still DIR T … | make DIR | setup [--install]
+                                            scripts/watch.py: follows the faces, draws the agent's reading
+                                            (DIR/watch.json); see skills/state-watch/SKILL.md
+
   vf.py studio [STUDIO] [--port 8780]       the gallery: skills with examples, "make one", my works
                                             (default STUDIO: the last one served, else ~/.viralfactory/studio)
 
@@ -220,8 +226,11 @@ def status(root: Path) -> dict:
             st["built_shots"] = len(proj["tracks"]["main"]["elements"])
         except (OSError, ValueError, KeyError):
             pass
+    elif (root / "watch.json").is_file():
+        st.update(type="watch", template="state-watch", state="made" if (root / "final.mp4").is_file() else "writing",
+                  next=f"vf.py watch check {root}, then vf.py watch make {root} (skills/state-watch/SKILL.md)")
     else:
-        sys.exit(f"error: {root} is not a ViralFactory project (no explainer.json or shots.json)")
+        sys.exit(f"error: {root} is not a ViralFactory project (no explainer.json, watch.json or shots.json)")
     fin = root / "final.mp4"
     if fin.exists():
         st["final"] = {"path": str(fin), "seconds": duration(fin)}
@@ -230,6 +239,8 @@ def status(root: Path) -> dict:
                 st["final"]["stale"] = True      # changed in the editor after the last export
         except OSError:
             pass
+        if st.get("type") == "watch":                # no project.json to publish from: final.mp4 is what to post
+            return st
         import publish as PB
         st["final"]["publish"] = PB.state(root)      # none / done / stale: the package to post (vf.py publish)
     return st
@@ -245,6 +256,8 @@ def where_to_edit(root: Path) -> str:
 
 
 def main() -> None:
+    if sys.argv[1:2] == ["watch"]:       # scripts/watch.py has its own options and Python environment
+        sys.exit(run("watch.py", *sys.argv[2:]))
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("setup"); a.add_argument("--install", action="store_true"); a.add_argument("--tts", action="store_true")
@@ -511,9 +524,10 @@ def main() -> None:
         if st.get("final"):
             f = st["final"]
             print(f"  final.mp4 {f['seconds']} s{' (project.json changed after it; export again if those edits should be in it)' if f.get('stale') else ''}")
-            print({"done": f"  publish: {root / 'publish'} (titles, covers, subtitles, no-music version)",
-                   "stale": f"  publish: final.mp4 changed since; vf.py publish {root} again"}.get(
-                f.get("publish"), f"  publish: when the film is right, vf.py publish {root} (titles, covers, subtitles, no-music version)"))
+            if "publish" in f:
+                print({"done": f"  publish: {root / 'publish'} (titles, covers, subtitles, no-music version)",
+                       "stale": f"  publish: final.mp4 changed since; vf.py publish {root} again"}.get(
+                    f.get("publish"), f"  publish: when the film is right, vf.py publish {root} (titles, covers, subtitles, no-music version)"))
         if st.get("credits"):
             print("  credits (put them in the post's description):\n    " + "\n    ".join(st["credits"]))
         print(f"  next: {st['next']}")
