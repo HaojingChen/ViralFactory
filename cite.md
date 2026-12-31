@@ -320,6 +320,73 @@ The example films carry no credits on the picture. Every picture, clip and piece
 **配乐**
 - Voice Over Under — Kevin MacLeod (incompetech.com), CC BY 4.0：<https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600001>
 
+### 一口气，谁潜得最深？
+
+五位选手之间的比较，不是世界前五。A comparison of these five divers, not a world top five.
+
+**s01** 你猜抹香鲸潜得最深吗？
+- Gabriel Barathieu / Wikimedia Commons / CC BY-SA 2.0：<https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale.jpg>
+
+**s01b** 可它，只排第三！
+- Gabriel Barathieu / Wikimedia Commons / CC BY-SA 2.0：<https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale.jpg>
+
+**s02** 五位高手，只憋一口气，比深度。
+- Tim Sheerman-Chase / Wikimedia Commons / CC BY 2.0：<https://commons.wikimedia.org/wiki/File:Freediver_with_Two_Safety_Divers_Rapidly_Ascending.jpg>
+
+**s03** 人类官方纪录，两百一十四米。
+- jayhem / Flickr / CC BY 2.0：<https://www.flickr.com/photos/54452028@N00/1045709386>
+
+**s04** 第五名，帝企鹅，五百六十四米！
+- Discovering Antarctica / Wikimedia Commons / CC BY 3.0：<https://commons.wikimedia.org/wiki/File:Emperor_penguins_%E2%80%93_the_biggest_of_all.webm>
+
+**s05** 一只不会飞的鸟，是人类的两倍半还多！
+- Christopher Michel / Wikimedia Commons / CC BY 2.0：<https://commons.wikimedia.org/wiki/File:Penguin_in_Antarctica_jumping_out_of_the_water.jpg>
+
+**s06** 第四名，棱皮龟，一千三百四十四米！
+- Julien Renoult / Wikimedia Commons / CC BY 4.0：<https://commons.wikimedia.org/wiki/File:Dermochelys_coriacea_-_Julien_Renoult_-_12981952.jpeg>
+
+**s07** 它是唯一没有硬壳的海龟。
+- Rabon David, U.S. Fish and Wildlife Service / Wikimedia Commons / Public domain（无需署名）：<https://commons.wikimedia.org/wiki/File:Dermochelys_coriacea_leatherback_turtle.jpg>
+
+**s08** 第三名，抹香鲸，两千多米。
+- Buiobuione / Wikimedia Commons / CC BY-SA 4.0：<https://commons.wikimedia.org/wiki/File:Buiobuione-Norway_-Vesteralen_-Andenes_-_Physeter_macrocephalus_-_Capodoglio.jpg>
+
+**s09** 深海一片漆黑，它靠声波抓鱿鱼。
+- Ryan Somma / Flickr / CC BY-SA 2.0：<https://www.flickr.com/photos/14405058@N08/3125759608>
+
+**s10** 第二名，居然不是鲸！
+- Stefan Brending (2eight) / Wikimedia Commons / CC BY-SA 3.0 DE（虚化、调成蓝色）：<https://commons.wikimedia.org/wiki/File:2024_Mirounga_leonina_-_Suedlicher_See-Elefant_-_by_2eight_-_9SC0128.jpg>
+
+**s10b** 而是一只海豹！
+- Stefan Brending (2eight) / Wikimedia Commons / CC BY-SA 3.0 DE：<https://commons.wikimedia.org/wiki/File:2024_Mirounga_leonina_-_Suedlicher_See-Elefant_-_by_2eight_-_9SC0128.jpg>
+
+**s11** 南象海豹，两千三百八十八米！
+- Stefan Brending (2eight) / Wikimedia Commons / CC BY-SA 3.0 DE：<https://commons.wikimedia.org/wiki/File:2024_Mirounga_leonina_-_Suedlicher_See-Elefant_-_by_2eight_-_9SC0038.jpg>
+
+**s12** 三吨重的大胖子，居然潜过了抹香鲸！
+- Stefan Brending (2eight) / Wikimedia Commons / CC BY-SA 3.0 DE：<https://commons.wikimedia.org/wiki/File:2024_Mirounga_leonina_-_Suedlicher_See-Elefant_-_by_2eight_-_ZSC0562.jpg>
+
+**s13** 第一名，你可能没听过它的名字。
+- Laura (Laney) White, USGS / Wikimedia Commons / Public domain（无需署名）：<https://commons.wikimedia.org/wiki/File:Cuvier%E2%80%99s_Beaked_Whale_(Ziphius_cavirostris).jpg>
+
+**s14** 柯氏喙鲸，两千九百九十二米！
+- Charles Davies (Wanax01) / Wikimedia Commons / CC BY-SA 4.0：<https://commons.wikimedia.org/wiki/File:Ziphius_Ligurian_Sea.jpg>
+
+**s15** 三座半哈利法塔叠起来，都够不着它！
+- Vatsalaji / Wikimedia Commons / CC BY-SA 4.0：<https://commons.wikimedia.org/wiki/File:%E0%A4%8F%E0%A4%95_%E0%A4%87%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A4%A4_%E0%A4%9C%E0%A5%8B_%E0%A4%B8%E0%A4%AA%E0%A4%A8%E0%A5%8B_%E0%A4%95%E0%A5%8B_%E0%A4%B9%E0%A5%8C%E0%A4%B8%E0%A4%B2%E0%A4%BE_%E0%A4%A6%E0%A5%87%E0%A4%A4%E0%A5%80_%E0%A4%B9%E0%A5%88_%E0%A4%94%E0%A4%B0_%E0%A4%9C%E0%A4%9C%E0%A4%BC%E0%A5%8D%E0%A4%AC%E0%A5%8B_%E0%A4%95%E0%A5%8B_%E0%A4%B9%E0%A4%BF%E0%A4%AE%E0%A5%8D%E0%A4%AE%E0%A4%A4-_%E0%A4%AC%E0%A5%81%E0%A4%B0%E0%A5%8D%E0%A4%9C_%E0%A4%96%E0%A4%BC%E0%A4%B2%E0%A5%80%E0%A4%AB%E0%A4%BC%E0%A4%BE_-_UAE.jpg>
+
+**s17** 它浮上来换气，平均不到两分钟。
+- Francesca Grossi / Wikimedia Commons / CC BY 4.0：<https://commons.wikimedia.org/wiki/File:Ziphius_cavirostris_in_the_Ligurian_Sea.jpg>
+
+**s18** 还有一头，一口气憋了|两百二十二分钟！
+- Emmanuelbaltasar / Wikimedia Commons / CC BY-SA 4.0：<https://commons.wikimedia.org/wiki/File:Ziphius_cavirostris_Mar_Ligure.jpg>
+
+**s19** 两部电影放完，它才换气。
+- Horacio Cambeiro / Wikimedia Commons / CC BY-SA 3.0：<https://commons.wikimedia.org/wiki/File:Interior_de_Cinema_Pop_en_Encarnaci%C3%B3n_Paraguay.jpg>
+
+**配乐**
+- Voice Over Under — Kevin MacLeod (incompetech.com), CC BY 4.0：<https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600001>
+
 ## 一分钟看懂
 
 ### 二月为什么只有28天

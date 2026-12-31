@@ -112,6 +112,12 @@ def main() -> None:
         else:
             line(tool, "OK", f"{major or '?'} at {path}")
 
+    study = Path(os.environ.get("VF_STUDY_PYTHON") or Path(os.environ.get("VF_HOME") or Path.home() / ".viralfactory") / "study"
+                 / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
+    line("Explainer word times", "OK" if study.is_file() else "ADVISED",
+         f"{study} hears when each word is said" if study.is_file() else
+         "without the study environment names and figures can show before the voice says them, and subtitles only "
+         "roughly follow it: python3 scripts/vf.py setup --install --study")
     depth = os.environ.get("VIRALFACTORY_DEPTH_CMD", "")
     line("Structure video", "OPTIONAL", "VIRALFACTORY_DEPTH_CMD is set" if depth else
          "the control strategy needs a local video depth model such as Video Depth Anything")

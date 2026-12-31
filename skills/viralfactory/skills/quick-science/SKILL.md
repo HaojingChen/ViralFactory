@@ -93,7 +93,8 @@ Rules:
   (`video_start`). Reject footage that is soft where people look at it (a framed or full-frame
   clip enlarged more than about 1.3×), colour casts, burned-in text and channel logos (crop them
   out), and the faces of real living people. A moment inside a clip that the line points at
-  (the gill hearts lighting up) can get its own sound: `"sfx": [{"at": 1.85, "kind": "pop"}]`.
+  (the gill hearts lighting up) can get its own sound, at the words that point at it or at a second of the shot:
+  `"sfx": [{"at": "三颗心脏", "kind": "pop"}]`.
 - A `headline` picture or clip: give the shot `"focus": [x, 1.0]` and `"zoom": 1.01`, so it grows
   upward as it drifts; otherwise a thin strip of it shows under its shade.
 - Licences: only CC0, public domain, CC BY and CC BY-SA. Every picture and clip keeps its

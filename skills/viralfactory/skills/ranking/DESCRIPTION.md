@@ -19,6 +19,7 @@
 <td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/planets.mp4"><img src="examples/planets.jpg" height="200" alt="太阳系最大的五颗行星"></a><br><sub>太阳系最大的五颗行星</sub></td>
 <td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/planets-wide.mp4"><img src="examples/planets-wide.jpg" height="200" alt="太阳系最大的五颗行星（横屏）"></a><br><sub>太阳系最大的五颗行星（横屏）</sub></td>
 <td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/vitamin-c.mp4"><img src="examples/vitamin-c.jpg" height="200" alt="水果维C从夯到拉"></a><br><sub>水果维C从夯到拉</sub></td>
+<td align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/deep-divers.mp4"><img src="examples/deep-divers.jpg" height="200" alt="一口气，谁潜得最深？"></a><br><sub>一口气，谁潜得最深？</sub></td>
 </tr>
 </table>
 

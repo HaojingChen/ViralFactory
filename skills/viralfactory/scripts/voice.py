@@ -13,6 +13,10 @@
                                              another for one film)
   voice.py make PROJECT_DIR [--via "PREFIX"] [--dry-run]
                                              synthesize what is missing, then lay out
+                                             with the study environment every new line is listened to, and one
+                                             that does not say what is written (a syllable twice, a word dropped)
+                                             is said again, twice at most, the best take kept (said.py)
+  voice.py make PROJECT_DIR --again s03,s07  say these lines anew (a take you do not like), then lay out
   voice.py layout PROJECT_DIR                lay out again (after changing pauses)
 
 PROJECT_DIR/voice/voice.json (written by the agent or the editor):
@@ -66,6 +70,7 @@ import shlex
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.request
 import wave
@@ -473,8 +478,81 @@ def cut_recording(root: Path, cfg: dict, dry: bool) -> None:
     print(f"{len(cfg['lines'])} lines from the recording, {made} cut now")
 
 
-def make(root: Path, via: str | None, dry: bool, then_layout: bool = True) -> None:
-    """Voice the lines not voiced yet; then (then_layout) the timeline: voice/narration.wav and lines.json."""
+TAKES = 2           # how often a line that does not say what is written is said again
+TRIAL: set[str] = set()     # the lines (line_key) made in this run and not yet heard through: a take may still change
+SWAP = threading.RLock()    # held while a line's files are read into word times, or replaced by a better take
+
+
+def rows_of(item: dict) -> list[dict]:
+    return item.get("group", [item])
+
+
+def _doubts(root: Path, cfg: dict, rows: list[dict]) -> int:
+    """How many things in these takes were not said as written (said.doubts); 0 when nobody can listen."""
+    import explainer as X
+    import said
+    v = cfg["voice"]
+    rate, trim, cap = float(v.get("rate") or 1), bool(v.get("trim")), float(v.get("inner_pause") or INNER_PAUSE)
+    with SWAP:
+        files = {r["id"]: {"file": str(rated(Path(r["out"]), rate, trim, cap).relative_to(root))} for r in rows}
+        heard = X.speech_times(root, files, note=False)
+    return sum(len(said.doubts(r["text"], heard.get(r["id"]))) for r in rows)
+
+
+def _swap(take: Path, line: Path) -> None:
+    """A better take in a line's place; what was made from the old one (its pace, its level, its word times) goes."""
+    for f in line.parent.glob(f"{line.stem}-*"):
+        f.unlink(missing_ok=True)
+    line.with_suffix(".times.json").unlink(missing_ok=True)
+    side, new = line.with_suffix(".json"), take.with_suffix(".json")
+    if new.exists():
+        os.replace(new, side)
+    else:
+        side.unlink(missing_ok=True)
+    os.replace(take, line)
+
+
+def listen(root: Path, cfg: dict, items: list[dict], say) -> None:
+    """Every new line heard once; a passage with a doubtful line is said again (TAKES times at most), the take with
+    the fewest doubts kept. `say(items)` voices request items. Without the study environment: nothing."""
+    import skills as K
+    if not K.study_python():
+        return
+    bad = {k: n for k, it in enumerate(items) if (n := _doubts(root, cfg, rows_of(it)))}
+    for turn in range(1, TAKES + 1):
+        if not bad:
+            return
+        names = [r["text"][:18] for k in bad for r in rows_of(items[k])]
+        print(f"not said as written, said again ({turn}/{TAKES}): " + " / ".join(names[:6]) + (" …" if len(names) > 6 else ""), flush=True)
+        takes = {}
+        for k in bad:
+            it = json.loads(json.dumps(items[k]))
+            for r in rows_of(it):
+                r["id"] = f"{r['id']}.take{turn}"
+                r["out"] = str(Path(r["out"]).with_name(f"{Path(r['out']).stem}.take{turn}.wav"))
+            takes[k] = it
+        say(list(takes.values()))
+        for k, it in takes.items():
+            if not all(Path(r["out"]).exists() for r in rows_of(it)):
+                continue
+            n = _doubts(root, cfg, rows_of(it))
+            if n < bad[k]:
+                with SWAP:
+                    for r, old in zip(rows_of(it), rows_of(items[k])):
+                        _swap(Path(r["out"]), Path(old["out"]))
+                bad[k] = n
+            for r in rows_of(it):
+                for f in Path(r["out"]).parent.glob(f"{Path(r['out']).stem}*"):
+                    f.unlink(missing_ok=True)
+        bad = {k: n for k, n in bad.items() if n}
+    if bad:
+        print("listen to these, the voice may still not say them as written (said.py lists it; another wording often "
+              "helps): " + " / ".join(r["text"][:24] for k in bad for r in rows_of(items[k])), flush=True)
+
+
+def make(root: Path, via: str | None, dry: bool, then_layout: bool = True, again: set[str] | None = None) -> None:
+    """Voice the lines not voiced yet; then (then_layout) the timeline: voice/narration.wav and lines.json. `again`: ids
+    of lines to say anew though they are voiced."""
     cfg = load(root)
     v = cfg["voice"]
     vdir = root / "voice"
@@ -486,6 +564,13 @@ def make(root: Path, via: str | None, dry: bool, then_layout: bool = True) -> No
     ks, tn = keys(cfg), tones(cfg)
     for ln, key in zip(cfg["lines"], ks):
         ln["_file"] = vdir / "cache" / f"{key}.wav"
+    if again:
+        if unknown := again - {str(ln["id"]) for ln in cfg["lines"]}:
+            sys.exit(f"error: no line {', '.join(sorted(unknown))} in this project")
+        for ln in cfg["lines"]:
+            if str(ln["id"]) in again and not dry:      # its old take goes, with all made from it
+                for f in ln["_file"].parent.glob(f"{ln['_file'].stem}[.-]*"):
+                    f.unlink(missing_ok=True)
     uniq, seen, n_lines = [], set(), 0
     for group in passages(cfg):
         if all(cfg["lines"][k]["_file"].exists() for k in group) or ks[group[0]] in seen:
@@ -503,21 +588,27 @@ def make(root: Path, via: str | None, dry: bool, then_layout: bool = True) -> No
           + (f", {v.get('speaker')}" if v["mode"] == "preset" else "")
           + (f", in {len(uniq)} passages" if v.get("flow") and n_lines else "") + ")")
     if uniq and not dry:
-        req = {"voice": v, "items": uniq}
+        req = {"voice": v}
         if v["mode"] == "design":
             dk = hashlib.sha1(json.dumps([v.get("instruct"), v.get("language"), v.get("ref_text")],
                                          ensure_ascii=False).encode()).hexdigest()[:10]
             req["design_ref"] = str(vdir / f"design-{dk}.wav")
         rf = vdir / "request.json"
-        rf.write_text(json.dumps(req, ensure_ascii=False, indent=1), encoding="utf-8")
+
+        def say(items: list[dict]) -> None:
+            rf.write_text(json.dumps({**req, "items": items}, ensure_ascii=False, indent=1), encoding="utf-8")
+            r = subprocess.run(runner_cmd(via) + [str(rf)], cwd=str(root))
+            if r.returncode != 0:
+                sys.exit(f"error: the runner failed (exit {r.returncode})")
         t = time.time()
-        r = subprocess.run(runner_cmd(via) + [str(rf)], cwd=str(root))
-        if r.returncode != 0:
-            sys.exit(f"error: the runner failed (exit {r.returncode})")
+        TRIAL.update(r["id"] for u in uniq for r in rows_of(u))
+        say(uniq)
         missing = [r["id"] for u in uniq for r in u.get("group", [u]) if not Path(r["out"]).exists()]
         if missing:
             sys.exit(f"error: the runner made no file for {len(missing)} lines")
         print(f"synthesized {n_lines} lines in {time.time() - t:.0f} s")
+        listen(root, cfg, uniq, say)
+        TRIAL.clear()
     if not dry and then_layout:
         layout(root, cfg)
 
@@ -620,6 +711,7 @@ def main():
     a.add_argument("project_dir")
     a.add_argument("--via", help='prefix for the runner, e.g. "srun -p gpu --gres=gpu:1 --time=00:30:00"')
     a.add_argument("--dry-run", action="store_true")
+    a.add_argument("--again", help="ids of lines to say anew, e.g. s03,s07")
     b = sub.add_parser("layout")
     b.add_argument("project_dir")
     c = sub.add_parser("add")
@@ -662,7 +754,8 @@ def main():
             pass
         print(f"voice {args.name}: removed")
     elif args.cmd == "make":
-        make(Path(args.project_dir).resolve(), args.via, args.dry_run)
+        make(Path(args.project_dir).resolve(), args.via, args.dry_run,
+             again={x.strip() for x in args.again.split(",") if x.strip()} if args.again else None)
     else:
         layout(Path(args.project_dir).resolve())
 

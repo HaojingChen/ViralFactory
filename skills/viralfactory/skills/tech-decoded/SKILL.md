@@ -87,17 +87,18 @@ Drawn clips (most of the mechanism):
   code that still reads. Same look as the page: near-black `#05060b`, cyan `#3cf0ff`, pink
   `#ff3cac`, Noto Sans CJK, a glow on what is lit, the grid faint.
 - Real content only: a QR code that really decodes, sums that are right, counts as published.
-- Time each event to its words. After step 5 the word times of every line are in
-  `DIR/voice/cache/*.times.json` (the file `voice/lines.json` names for the line, without its
-  `-g…` part; seconds into the line, which starts at the cut). Bring a thing up 0.1–0.4 s
-  before its word.
+- Time each event to its words. In the script `import clips; C = clips.mine()`, then `C.cue("二十五")` is the second the
+  line says it and `C.seconds` the shot's length; after step 5 `python3 <viralfactory>/scripts/clips.py draw DIR sNN
+  draw.py media/sNN-name.mp4` runs it with the file to write. A thing is half visible on its word and not in the picture
+  before it: start a fade about 0.15 s ahead, a count so that it arrives. When the voice changes, `vf.py make` says which
+  clips to draw again.
 - Make the clip 0.3 s or more longer than its shot (the line's voice plus its `pause_after`, or
   plus the 0.2 s gap): then it plays at 1x and ends on a settled frame. A clip shorter than its
   shot is slowed down, then frozen.
 - Keep the layout's places free: the top left for `kicker` and `title` on `photo`, the
   subtitle band at the bottom (about the lowest fifth).
 - The page cannot see inside a clip: give the shot its own sounds at the clip's events,
-  `"sfx": [{"at": 2.15, "kind": "pop"}, {"at": 4.15, "kind": "ding"}]` (seconds into the shot;
+  `"sfx": [{"at": "四轮", "kind": "pop"}, {"at": "一轮", "kind": "ding"}]` (words of the line, or seconds into the shot;
   tick a step, pop a result, ding "done", whoosh a sweep; 0.6 s apart or more).
 - `source`: `"license": "public domain (own work: drawn by code for this film, no outside
   material)"`, an empty `credit`, and a `note` that says what the clip shows.

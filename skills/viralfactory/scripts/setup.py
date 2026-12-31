@@ -8,8 +8,9 @@
   setup.py --install --tts       also make the voice environment: a Python venv with torch (CPU) and
                                    qwen-tts in $VF_HOME/tts (default ~/.viralfactory/tts), about 2 GB;
                                    the voice models (about 4 GB each) download on first use
-  setup.py --install --study     also make the study environment, for making skills from a reference video
-                                   and for subtitles that follow the voice word by word:
+  setup.py --install --study     also make the study environment, which hears when each word is said: in an
+                                   explainer, words and figures come on screen as the voice names them and
+                                   subtitles follow it; also for making skills from a reference video:
                                    a Python venv with OpenCV, onnxruntime, sherpa-onnx and RapidOCR in
                                    $VF_HOME/study, about 500 MB; the speech models (about 230 MB) download
                                    on the first study
@@ -104,10 +105,10 @@ class Report:
     def ok(self, what, detail=""):
         print(f"  ok       {what}" + (f"  ({detail})" if detail else ""))
 
-    def miss(self, what, how, required=True):
+    def miss(self, what, how, required=True, mark="optional"):
         if required:
             self.missing += 1
-        print(f"  {'MISSING ' if required else 'optional'} {what}\n           → {how}")
+        print(f"  {'MISSING ' if required else mark} {what}\n           → {how}")
 
 
 def version(cmd: list[str]) -> str:
@@ -237,18 +238,20 @@ def make_study(base: Path):
     subprocess.run(pip + ["--force-reinstall", "--no-deps", "opencv-python-headless"], check=True)
 
 
-def check_study(r: Report, install: bool, want: bool):
+def check_study(r: Report, install: bool, want: bool) -> bool:
     env = os.environ.get("VF_STUDY_PYTHON")
     py = Path(env) if env else tts_python(study_dir())
     if install and want and not env:
         make_study(study_dir())
     if py.is_file() and version([str(py), "-I", "-c", STUDY_CHECK]):
-        r.ok("study environment (speech and on-screen text: making skills, subtitles timed to the voice)", str(py) + ("" if env else "  (found without VF_STUDY_PYTHON)"))
-    else:
-        r.miss("study environment (reads speech and on-screen text when you make a skill from a video; "
-               "without it subtitles are timed by their share of each line)",
-               "run: python scripts/vf.py setup --install --study   (about 500 MB, plus 230 MB of speech models on first use)",
-               required=False)
+        r.ok("study environment (hears when each word is said: words and figures come on screen as the voice names them)",
+             str(py) + ("" if env else "  (found without VF_STUDY_PYTHON)"))
+        return True
+    r.miss("study environment (hears when each word is said). Films are still made without it, but names and\n"
+           "           figures can show before the voice says them, and subtitles only roughly follow it",
+           "run: python scripts/vf.py setup --install --study   (about 500 MB, plus 230 MB of speech models on first use)",
+           required=False, mark="ADVISED ")
+    return False
 
 
 def install_agent(agent: str, copy: bool):
@@ -294,7 +297,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--install", action="store_true", help="also install what can be installed without admin rights")
     p.add_argument("--tts", action="store_true", help="with --install: make the voice environment")
-    p.add_argument("--study", action="store_true", help="with --install: make the study environment (making skills from videos)")
+    p.add_argument("--study", action="store_true", help="with --install: make the study environment (words on screen as they are said; making skills from videos)")
     p.add_argument("--agent", choices=sorted(AGENT_DIRS), action="append", default=[], help="with --install: put the skill here")
     p.add_argument("--copy", action="store_true", help="copy the skill instead of linking it")
     a = p.parse_args()
@@ -308,8 +311,13 @@ def main() -> None:
     check_chrome(r)
     get_fonts(r, a.install)
     check_tts(r, a.install, a.tts)
+    study = check_study(r, a.install, a.study)
     print("\nMaking skills from a reference video:")
-    check_study(r, a.install, a.study)
+    if study:
+        r.ok("the study environment above", "reads the video's speech and on-screen text")
+    else:
+        r.miss("the study environment above (reads the video's speech and on-screen text)",
+               "without it you get the cuts, the frames and the colours", required=False)
     print("\nReading faces in a scene (AI 看戏, optional):")
     sys.stdout.flush()
     subprocess.run([sys.executable, str(HERE / "watch.py"), "setup"])   # its own small environment

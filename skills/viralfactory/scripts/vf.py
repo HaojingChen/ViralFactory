@@ -4,9 +4,10 @@
 Two things come out of it: a video (an MP4, editable as a project), and a skill (a package
 that makes that kind of video, to keep or to give to someone else).
 
-  vf.py setup [--install] [--tts] [--agent claude|codex|agents]
+  vf.py setup [--install] [--tts] [--study] [--agent claude|codex|agents]
                                             get this computer ready (Linux, macOS, Windows): checks
-                                            ffmpeg, Node, a browser, fonts, the voice environment
+                                            ffmpeg, Node, a browser, fonts, the voice environment and
+                                            the one that hears when each word is said (--study)
   vf.py skills [--json]                     the skills, built-in and yours: id, name, type, ratios, voice
   vf.py voices [--json]                     the preset voices
   vf.py new [DIR] --skill ID|DIR (--topic TEXT [--title T] | --script FILE | --recording FILE) [--media FILES…]
@@ -495,6 +496,8 @@ def main() -> None:
                 print(X.qa_summary(json.loads((root / "render" / X.QA_FILE).read_text(encoding="utf-8"))).replace("DIR", str(root)))
             except (OSError, ValueError, KeyError):
                 pass
+        if rc == 0 and not args.no_export and (root / "explainer.json").is_file():
+            run("finished.py", str(root))       # the film itself, decoded once: a black or stuck stretch, a flash, a silence
         if rc == 0:
             print(where_to_edit(root))
         sys.exit(rc)

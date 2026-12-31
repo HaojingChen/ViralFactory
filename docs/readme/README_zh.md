@@ -170,11 +170,11 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/HaojingChen/V
 cd ViralFactory && git sparse-checkout set skills/viralfactory && cd skills/viralfactory
 
 python3 scripts/vf.py setup                                  # 检查已经有什么、还缺什么
-python3 scripts/vf.py setup --install --tts --agent codex     # 装好其余部分，并把技能装进 Codex（或者 --agent claude）
+python3 scripts/vf.py setup --install --tts --study --agent codex   # 装好其余部分，并把技能装进 Codex（或者 --agent claude）
 python3 scripts/vf.py studio                                # 打开网页 http://localhost:8780
 ```
 
-Windows 上把 `python3` 换成 `py`，或者在 WSL2 里运行。缺什么，`setup` 会给出你这个系统的安装命令。配音环境约 2 GB，每个配音模型第一次使用时再下载约 4 GB。
+Windows 上把 `python3` 换成 `py`，或者在 WSL2 里运行。缺什么，`setup` 会给出你这个系统的安装命令。配音环境约 2 GB，听词环境（让画面跟着念到的词出现）约 500 MB，每个配音模型第一次使用时再下载约 4 GB。
 
 然后对 Agent 说：
 

@@ -245,6 +245,123 @@
    "poster": "examples/vitamin-c.jpg",
    "film_url": "https://haojingchen.github.io/ViralFactory/media/films/vitamin-c.mp4",
    "checks": false
+  },
+  {
+   "slug": "deep-divers",
+   "title": "一口气，谁潜得最深？",
+   "script": "examples/deep-divers.json",
+   "shots": 21,
+   "duration": 50.4,
+   "studio": "ranking--deep-divers",
+   "timeline": [
+    {
+     "t": 0.0,
+     "text": "你猜抹香鲸潜得最深吗？",
+     "layout": "photo"
+    },
+    {
+     "t": 1.77,
+     "text": "可它，只排第三！",
+     "layout": "photo"
+    },
+    {
+     "t": 3.17,
+     "text": "五位高手，只憋一口气，比深度。",
+     "layout": "photo"
+    },
+    {
+     "t": 5.73,
+     "text": "人类官方纪录，214米。",
+     "layout": "split"
+    },
+    {
+     "t": 8.5,
+     "text": "第五名，帝企鹅，564米！",
+     "layout": "rank"
+    },
+    {
+     "t": 11.0,
+     "text": "一只不会飞的鸟，是人类的两倍半还多！",
+     "layout": "photo"
+    },
+    {
+     "t": 13.83,
+     "text": "第四名，棱皮龟，1344米！",
+     "layout": "rank"
+    },
+    {
+     "t": 16.67,
+     "text": "它是唯一没有硬壳的海龟。",
+     "layout": "split"
+    },
+    {
+     "t": 18.5,
+     "text": "第三名，抹香鲸，2000多米。",
+     "layout": "rank"
+    },
+    {
+     "t": 20.83,
+     "text": "深海一片漆黑，它靠声波抓鱿鱼。",
+     "layout": "split"
+    },
+    {
+     "t": 23.33,
+     "text": "第二名，居然不是鲸！",
+     "layout": "photo"
+    },
+    {
+     "t": 24.93,
+     "text": "而是一只海豹！",
+     "layout": "photo"
+    },
+    {
+     "t": 26.23,
+     "text": "南象海豹，2388米！",
+     "layout": "rank"
+    },
+    {
+     "t": 28.7,
+     "text": "3吨重的大胖子，居然潜过了抹香鲸！",
+     "layout": "photo"
+    },
+    {
+     "t": 31.4,
+     "text": "第一名，你可能没听过它的名字。",
+     "layout": "photo"
+    },
+    {
+     "t": 34.1,
+     "text": "柯氏喙鲸，2992米！",
+     "layout": "rank"
+    },
+    {
+     "t": 36.37,
+     "text": "三座半哈利法塔叠起来，都够不着它！",
+     "layout": "photo"
+    },
+    {
+     "t": 39.1,
+     "text": "跟人类比，柯氏喙鲸潜到了近14倍深。",
+     "layout": "chart"
+    },
+    {
+     "t": 42.4,
+     "text": "它浮上来换气，平均不到2分钟。",
+     "layout": "photo"
+    },
+    {
+     "t": 44.87,
+     "text": "还有一头，一口气憋了222分钟！",
+     "layout": "split"
+    },
+    {
+     "t": 47.5,
+     "text": "两部电影放完，它才换气。",
+     "layout": "cover"
+    }
+   ],
+   "poster": "examples/deep-divers.jpg",
+   "film_url": "https://haojingchen.github.io/ViralFactory/media/films/deep-divers.mp4"
   }
  ]
 }

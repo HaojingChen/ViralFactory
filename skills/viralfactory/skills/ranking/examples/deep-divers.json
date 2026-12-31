@@ -1,0 +1,550 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "bold",
+ "theme": {},
+ "voice": {
+  "mode": "preset",
+  "speaker": "曼波",
+  "language": "Chinese",
+  "loudness": -14,
+  "rate": 1.15,
+  "trim": true,
+  "fallback": {
+   "speaker": "Vivian",
+   "instruct": "热情有活力，像在主持盘点节目，揭晓时加重语气",
+   "rate": 1.24
+  }
+ },
+ "gap": 0.15,
+ "subtitles": {
+  "on": true,
+  "max_chars": 9
+ },
+ "sfx": {
+  "on": true,
+  "volume": 1.0
+ },
+ "music": {
+  "src": "media/music/voice-over-under.mp3",
+  "under": 22,
+  "fade": 1.2,
+  "credit": "Voice Over Under — Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "source": {
+   "page": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600001",
+   "license": "CC BY 4.0"
+  }
+ },
+ "template": "ranking",
+ "schema": "viralfactory/explainer/v1",
+ "title": "一口气，谁潜得最深？",
+ "request": "只憋一口气，谁潜得最深",
+ "shots": [
+  {
+   "id": "s01",
+   "layout": "photo",
+   "line": "你猜抹香鲸潜得最深吗？",
+   "title": "抹香鲸\n潜得**最深**？",
+   "cue": false,
+   "brief": "抹香鲸带着幼鲸游过，大字从第一帧就问“抹香鲸潜得最深？”",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale.jpg",
+    "license": "CC BY-SA 2.0",
+    "credit": "Gabriel Barathieu / Wikimedia Commons / CC BY-SA 2.0"
+   },
+   "credit": "Gabriel Barathieu / Wikimedia Commons / CC BY-SA 2.0",
+   "search": "sperm whale underwater",
+   "focus": [
+    0.0,
+    0.5
+   ],
+   "size": 120,
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale.jpg",
+    "at": "2026-12-30T23:50:22"
+   }
+  },
+  {
+   "id": "s01b",
+   "layout": "photo",
+   "line": "可它，只排第三！",
+   "title": "它只排\n**第 3**！",
+   "brief": "反转：抹香鲸只排第三，画面换到它身边的小鲸和尾巴。",
+   "image": "media/s01.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale.jpg",
+    "license": "CC BY-SA 2.0",
+    "credit": "Gabriel Barathieu / Wikimedia Commons / CC BY-SA 2.0"
+   },
+   "credit": "Gabriel Barathieu / Wikimedia Commons / CC BY-SA 2.0",
+   "search": "sperm whale underwater",
+   "focus": [
+    0.72,
+    0.5
+   ],
+   "size": 120,
+   "pause_after": 0.45,
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale.jpg",
+    "at": "2026-12-30T23:50:22"
+   },
+   "beat": "payoff"
+  },
+  {
+   "id": "s02",
+   "layout": "photo",
+   "line": "五位高手，只憋一口气，比深度。",
+   "title": "5 位高手\n只憋**一口气**",
+   "brief": "自由潜水员顺着绳子往上游，说清规则：不带气瓶，只憋一口气。",
+   "image": "media/s02.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Freediver_with_Two_Safety_Divers_Rapidly_Ascending.jpg",
+    "license": "CC BY 2.0",
+    "credit": "Tim Sheerman-Chase / Wikimedia Commons / CC BY 2.0"
+   },
+   "credit": "Tim Sheerman-Chase / Wikimedia Commons / CC BY 2.0",
+   "search": "freediver underwater",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Freediver_with_Two_Safety_Divers_Rapidly_Ascending.jpg",
+    "at": "2026-12-30T23:50:22"
+   },
+   "size": 110
+  },
+  {
+   "id": "s03",
+   "layout": "split",
+   "line": "人类官方纪录，两百一十四米。",
+   "title": "人类\n**214 米**",
+   "label": "“无限制”自由潜水 · 2007 年",
+   "brief": "先让人类下水当尺子：一个潜水员头朝下潜进蓝色深处，念到数字时 214 米出现。",
+   "image": "media/s03.jpg",
+   "source": {
+    "page": "https://www.flickr.com/photos/54452028@N00/1045709386",
+    "license": "CC BY 2.0",
+    "credit": "jayhem / Flickr / CC BY 2.0"
+   },
+   "credit": "jayhem / Flickr / CC BY 2.0",
+   "search": "freediving",
+   "focus": [
+    0.5,
+    0.2
+   ],
+   "review": {
+    "verdict": "ok",
+    "page": "https://www.flickr.com/photos/54452028@N00/1045709386",
+    "at": "2026-12-30T23:50:22"
+   }
+  },
+  {
+   "id": "s04",
+   "layout": "rank",
+   "rank": 5,
+   "line": "第五名，帝企鹅，五百六十四米！",
+   "title": "帝企鹅\n**564 米**",
+   "brief": "帝企鹅从海里蹿上冰面；名次、名字、数字依次跟着念出来。",
+   "image": "media/s04.jpg",
+   "video": "media/s04.mp4",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Emperor_penguins_%E2%80%93_the_biggest_of_all.webm",
+    "license": "CC BY 3.0",
+    "credit": "Discovering Antarctica / Wikimedia Commons / CC BY 3.0"
+   },
+   "credit": "Discovering Antarctica / Wikimedia Commons / CC BY 3.0",
+   "search": "emperor penguin",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Emperor_penguins_%E2%80%93_the_biggest_of_all.webm",
+    "at": "2026-12-30T23:50:22"
+   }
+  },
+  {
+   "id": "s05",
+   "layout": "photo",
+   "line": "一只不会飞的鸟，是人类的两倍半还多！",
+   "title": "不会飞的鸟\n人类的**两倍半**",
+   "brief": "跃出水面、像在飞的帝企鹅，配“人类的两倍半”。",
+   "image": "media/s05.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Penguin_in_Antarctica_jumping_out_of_the_water.jpg",
+    "license": "CC BY 2.0",
+    "credit": "Christopher Michel / Wikimedia Commons / CC BY 2.0"
+   },
+   "credit": "Christopher Michel / Wikimedia Commons / CC BY 2.0",
+   "search": "emperor penguin jumping",
+   "focus": [
+    0.86,
+    0.5
+   ],
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Penguin_in_Antarctica_jumping_out_of_the_water.jpg",
+    "at": "2026-12-30T23:50:22"
+   },
+   "size": 110,
+   "cue": {
+    "title": [
+     "不会飞的鸟",
+     "两倍半"
+    ]
+   }
+  },
+  {
+   "id": "s06",
+   "layout": "rank",
+   "rank": 4,
+   "line": "第四名，棱皮龟，一千三百四十四米！",
+   "title": "棱皮龟\n**1344 米**",
+   "brief": "沙滩上的棱皮龟，第四名。",
+   "image": "media/s06.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Dermochelys_coriacea_-_Julien_Renoult_-_12981952.jpeg",
+    "license": "CC BY 4.0",
+    "credit": "Julien Renoult / Wikimedia Commons / CC BY 4.0"
+   },
+   "credit": "Julien Renoult / Wikimedia Commons / CC BY 4.0",
+   "search": "leatherback sea turtle",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Dermochelys_coriacea_-_Julien_Renoult_-_12981952.jpeg",
+    "at": "2026-12-30T23:50:22"
+   }
+  },
+  {
+   "id": "s07",
+   "layout": "split",
+   "line": "它是唯一没有硬壳的海龟。",
+   "title": "唯一\n**没有硬壳**",
+   "label": "背上是一层像皮革的皮肤",
+   "brief": "近看它的背：一道道棱，外面是皮，不是硬壳。",
+   "image": "media/s07.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Dermochelys_coriacea_leatherback_turtle.jpg",
+    "license": "Public domain",
+    "credit": "Rabon David, U.S. Fish and Wildlife Service / Wikimedia Commons / Public domain"
+   },
+   "search": "leatherback turtle",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Dermochelys_coriacea_leatherback_turtle.jpg",
+    "at": "2026-12-30T23:50:22"
+   }
+  },
+  {
+   "id": "s08",
+   "layout": "rank",
+   "rank": 3,
+   "line": "第三名，抹香鲸，两千多米。",
+   "title": "抹香鲸\n**2000 多米**",
+   "brief": "抹香鲸竖起尾巴往下潜：呼应开头，第三名。",
+   "image": "media/s08.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Buiobuione-Norway_-Vesteralen_-Andenes_-_Physeter_macrocephalus_-_Capodoglio.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Buiobuione / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Buiobuione / Wikimedia Commons / CC BY-SA 4.0",
+   "search": "sperm whale tail",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Buiobuione-Norway_-Vesteralen_-Andenes_-_Physeter_macrocephalus_-_Capodoglio.jpg",
+    "at": "2026-12-30T23:50:22"
+   }
+  },
+  {
+   "id": "s09",
+   "layout": "split",
+   "line": "深海一片漆黑，它靠声波抓鱿鱼。",
+   "title": "靠**声波**\n抓鱿鱼",
+   "brief": "博物馆里抹香鲸大战巨型鱿鱼的模型，画面几乎全黑。",
+   "image": "media/s09.jpg",
+   "source": {
+    "page": "https://www.flickr.com/photos/14405058@N08/3125759608",
+    "license": "CC BY-SA 2.0",
+    "credit": "Ryan Somma / Flickr / CC BY-SA 2.0"
+   },
+   "credit": "Ryan Somma / Flickr / CC BY-SA 2.0",
+   "search": "sperm whale giant squid model",
+   "review": {
+    "verdict": "ok",
+    "page": "https://www.flickr.com/photos/14405058@N08/3125759608",
+    "at": "2026-12-30T23:50:22"
+   }
+  },
+  {
+   "id": "s10",
+   "layout": "photo",
+   "line": "第二名，居然不是鲸！",
+   "title": "第 2 名\n不是**鲸**！",
+   "brief": "下一张照片虚化成蓝色剪影，只看得出一团东西：第二名，不是鲸。答案留到下一镜。",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:2024_Mirounga_leonina_-_Suedlicher_See-Elefant_-_by_2eight_-_9SC0128.jpg",
+    "at": "2026-12-31T00:10:16"
+   },
+   "size": 120,
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:2024_Mirounga_leonina_-_Suedlicher_See-Elefant_-_by_2eight_-_9SC0128.jpg",
+    "license": "CC BY-SA 3.0 DE",
+    "credit": "Stefan Brending (2eight) / Wikimedia Commons / CC BY-SA 3.0 DE（虚化、调成蓝色）"
+   },
+   "credit": "Stefan Brending (2eight) / Wikimedia Commons / CC BY-SA 3.0 DE（虚化、调成蓝色）",
+   "search": "southern elephant seal",
+   "focus": [
+    0.42,
+    0.5
+   ],
+   "image": "media/s10-silhouette.jpg"
+  },
+  {
+   "id": "s10b",
+   "layout": "photo",
+   "line": "而是一只海豹！",
+   "title": "是**海豹**！",
+   "brief": "一只海豹昂头坐在沙滩上，一脸得意：答案和照片一起亮出来。",
+   "image": "media/s10.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:2024_Mirounga_leonina_-_Suedlicher_See-Elefant_-_by_2eight_-_9SC0128.jpg",
+    "license": "CC BY-SA 3.0 DE",
+    "credit": "Stefan Brending (2eight) / Wikimedia Commons / CC BY-SA 3.0 DE"
+   },
+   "credit": "Stefan Brending (2eight) / Wikimedia Commons / CC BY-SA 3.0 DE",
+   "search": "southern elephant seal",
+   "focus": [
+    0.42,
+    0.5
+   ],
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:2024_Mirounga_leonina_-_Suedlicher_See-Elefant_-_by_2eight_-_9SC0128.jpg",
+    "at": "2026-12-31T00:10:16"
+   },
+   "size": 120,
+   "pause_after": 0.45
+  },
+  {
+   "id": "s11",
+   "layout": "rank",
+   "rank": 2,
+   "line": "南象海豹，两千三百八十八米！",
+   "title": "南象海豹\n**2388 米**",
+   "brief": "雄性南象海豹的大头照，念到数字时 2388 米出现。",
+   "image": "media/s11.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:2024_Mirounga_leonina_-_Suedlicher_See-Elefant_-_by_2eight_-_9SC0038.jpg",
+    "license": "CC BY-SA 3.0 DE",
+    "credit": "Stefan Brending (2eight) / Wikimedia Commons / CC BY-SA 3.0 DE"
+   },
+   "credit": "Stefan Brending (2eight) / Wikimedia Commons / CC BY-SA 3.0 DE",
+   "search": "southern elephant seal bull",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:2024_Mirounga_leonina_-_Suedlicher_See-Elefant_-_by_2eight_-_9SC0038.jpg",
+    "at": "2026-12-30T23:50:22"
+   }
+  },
+  {
+   "id": "s12",
+   "layout": "photo",
+   "line": "三吨重的大胖子，居然潜过了抹香鲸！",
+   "title": "**3 吨重**\n的大胖子",
+   "brief": "趴在地上像一座小山的象海豹，反差笑点。",
+   "image": "media/s12.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:2024_Mirounga_leonina_-_Suedlicher_See-Elefant_-_by_2eight_-_ZSC0562.jpg",
+    "license": "CC BY-SA 3.0 DE",
+    "credit": "Stefan Brending (2eight) / Wikimedia Commons / CC BY-SA 3.0 DE"
+   },
+   "credit": "Stefan Brending (2eight) / Wikimedia Commons / CC BY-SA 3.0 DE",
+   "search": "southern elephant seal",
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:2024_Mirounga_leonina_-_Suedlicher_See-Elefant_-_by_2eight_-_ZSC0562.jpg",
+    "at": "2026-12-30T23:50:22"
+   },
+   "size": 120
+  },
+  {
+   "id": "s13",
+   "layout": "photo",
+   "line": "第一名，你可能没听过它的名字。",
+   "title": "第 1 名\n是**谁**？",
+   "pause_after": 0.45,
+   "brief": "从空中往下看，深蓝海水里有个模糊的影子；留半秒悬念。",
+   "image": "media/s13.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Cuvier%E2%80%99s_Beaked_Whale_(Ziphius_cavirostris).jpg",
+    "license": "Public domain",
+    "credit": "Laura (Laney) White, USGS / Wikimedia Commons / Public domain"
+   },
+   "search": "Cuvier's beaked whale from the air",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Cuvier%E2%80%99s_Beaked_Whale_(Ziphius_cavirostris).jpg",
+    "at": "2026-12-30T23:50:22"
+   },
+   "size": 120
+  },
+  {
+   "id": "s14",
+   "layout": "rank",
+   "rank": 1,
+   "line": "柯氏喙鲸，两千九百九十二米！",
+   "title": "柯氏喙鲸\n**2992 米**",
+   "transition": "flash",
+   "brief": "闪白揭晓第一名：浮在海面的柯氏喙鲸，2992 米。",
+   "image": "media/s14.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ziphius_Ligurian_Sea.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Charles Davies (Wanax01) / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Charles Davies (Wanax01) / Wikimedia Commons / CC BY-SA 4.0",
+   "search": "Cuvier's beaked whale",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Ziphius_Ligurian_Sea.jpg",
+    "at": "2026-12-30T23:50:22"
+   }
+  },
+  {
+   "id": "s15",
+   "layout": "photo",
+   "line": "三座半哈利法塔叠起来，都够不着它！",
+   "title": "三座半\n**哈利法塔**",
+   "brief": "黄昏里的哈利法塔剪影，用它当尺子。",
+   "image": "media/s15.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:%E0%A4%8F%E0%A4%95_%E0%A4%87%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A4%A4_%E0%A4%9C%E0%A5%8B_%E0%A4%B8%E0%A4%AA%E0%A4%A8%E0%A5%8B_%E0%A4%95%E0%A5%8B_%E0%A4%B9%E0%A5%8C%E0%A4%B8%E0%A4%B2%E0%A4%BE_%E0%A4%A6%E0%A5%87%E0%A4%A4%E0%A5%80_%E0%A4%B9%E0%A5%88_%E0%A4%94%E0%A4%B0_%E0%A4%9C%E0%A4%9C%E0%A4%BC%E0%A5%8D%E0%A4%AC%E0%A5%8B_%E0%A4%95%E0%A5%8B_%E0%A4%B9%E0%A4%BF%E0%A4%AE%E0%A5%8D%E0%A4%AE%E0%A4%A4-_%E0%A4%AC%E0%A5%81%E0%A4%B0%E0%A5%8D%E0%A4%9C_%E0%A4%96%E0%A4%BC%E0%A4%B2%E0%A5%80%E0%A4%AB%E0%A4%BC%E0%A4%BE_-_UAE.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Vatsalaji / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Vatsalaji / Wikimedia Commons / CC BY-SA 4.0",
+   "search": "Burj Khalifa",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:%E0%A4%8F%E0%A4%95_%E0%A4%87%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A4%A4_%E0%A4%9C%E0%A5%8B_%E0%A4%B8%E0%A4%AA%E0%A4%A8%E0%A5%8B_%E0%A4%95%E0%A5%8B_%E0%A4%B9%E0%A5%8C%E0%A4%B8%E0%A4%B2%E0%A4%BE_%E0%A4%A6%E0%A5%87%E0%A4%A4%E0%A5%80_%E0%A4%B9%E0%A5%88_%E0%A4%94%E0%A4%B0_%E0%A4%9C%E0%A4%9C%E0%A4%BC%E0%A5%8D%E0%A4%AC%E0%A5%8B_%E0%A4%95%E0%A5%8B_%E0%A4%B9%E0%A4%BF%E0%A4%AE%E0%A5%8D%E0%A4%AE%E0%A4%A4-_%E0%A4%AC%E0%A5%81%E0%A4%B0%E0%A5%8D%E0%A4%9C_%E0%A4%96%E0%A4%BC%E0%A4%B2%E0%A5%80%E0%A4%AB%E0%A4%BC%E0%A4%BE_-_UAE.jpg",
+    "at": "2026-12-30T23:50:22"
+   },
+   "size": 120,
+   "cue": {
+    "title": [
+     "三座半",
+     "哈利法塔"
+    ]
+   }
+  },
+  {
+   "id": "s16",
+   "layout": "chart",
+   "line": "跟人类比，柯氏喙鲸潜到了|近十四倍深。",
+   "title": "一口气的深度",
+   "unit": "米",
+   "active": 5,
+   "pause_after": 0.5,
+   "items": [
+    {
+     "label": "人类",
+     "value": 214
+    },
+    {
+     "label": "帝企鹅",
+     "value": 564
+    },
+    {
+     "label": "棱皮龟",
+     "value": 1344
+    },
+    {
+     "label": "抹香鲸",
+     "value": 2000,
+     "unit": "多米"
+    },
+    {
+     "label": "南象海豹",
+     "value": 2388
+    },
+    {
+     "label": "柯氏喙鲸",
+     "value": 2992
+    }
+   ],
+   "brief": "把人类和五位选手放进一张图，柯氏喙鲸那根最长。"
+  },
+  {
+   "id": "s17",
+   "layout": "photo",
+   "line": "它浮上来换气，平均不到两分钟。",
+   "title": "换气\n不到**两分钟**",
+   "brief": "柯氏喙鲸在海面喷气，转眼又下去：难怪没人认识它。",
+   "image": "media/s17.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ziphius_cavirostris_in_the_Ligurian_Sea.jpg",
+    "license": "CC BY 4.0",
+    "credit": "Francesca Grossi / Wikimedia Commons / CC BY 4.0"
+   },
+   "credit": "Francesca Grossi / Wikimedia Commons / CC BY 4.0",
+   "search": "Cuvier's beaked whale blow",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Ziphius_cavirostris_in_the_Ligurian_Sea.jpg",
+    "at": "2026-12-30T23:50:22"
+   },
+   "size": 120
+  },
+  {
+   "id": "s18",
+   "layout": "split",
+   "line": "还有一头，一口气憋了|两百二十二分钟！",
+   "kicker": "最长的一次",
+   "title": "憋了\n**222 分钟**",
+   "brief": "海面上只露出一道背鳍；最后一个惊喜：222 分钟。",
+   "image": "media/s18.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ziphius_cavirostris_Mar_Ligure.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Emmanuelbaltasar / Wikimedia Commons / CC BY-SA 4.0"
+   },
+   "credit": "Emmanuelbaltasar / Wikimedia Commons / CC BY-SA 4.0",
+   "search": "Cuvier's beaked whale",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Ziphius_cavirostris_Mar_Ligure.jpg",
+    "at": "2026-12-30T23:50:22"
+   }
+  },
+  {
+   "id": "s19",
+   "layout": "cover",
+   "line": "两部电影放完，它才换气。",
+   "kicker": "彩蛋",
+   "title": "两部电影\n**才换气**",
+   "transition": "zoom",
+   "pause_after": 0.8,
+   "brief": "空荡荡的电影院，换成观众的时间感收尾。",
+   "image": "media/s19.jpg",
+   "source": {
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_de_Cinema_Pop_en_Encarnaci%C3%B3n_Paraguay.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Horacio Cambeiro / Wikimedia Commons / CC BY-SA 3.0"
+   },
+   "credit": "Horacio Cambeiro / Wikimedia Commons / CC BY-SA 3.0",
+   "search": "cinema interior",
+   "review": {
+    "verdict": "ok",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_de_Cinema_Pop_en_Encarnaci%C3%B3n_Paraguay.jpg",
+    "at": "2026-12-30T23:50:22"
+   }
+  }
+ ]
+}

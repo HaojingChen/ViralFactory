@@ -65,7 +65,8 @@ shot per entry, from the last place up to No. 1 → a `chart` of all of them →
    line teases No. 1 with a figure ("第一名大到能装下一千多个地球"). Give it a moving clip of No. 1.
 2. Each entry: `rank` (5 … 1), `title` the name, `label` its figure as printed, the number
    marked ("约 **4.95 万** 公里，地球的近 4 倍"). The line says rank, name, figure:
-   "第四名，海王星，直径大约四万九千五百公里，是地球的近四倍。" The picture sits in a frame, so a
+   "第四名，海王星，直径大约四万九千五百公里，是地球的近四倍。" Each comes on screen at its word, so
+   say in the line every figure the `label` prints. The picture sits in a frame, so a
    wide clip fits (a planet turning beats a still).
 3. No. 1: `pause_after` 0.45 on the shot before it (a beat) and `transition: "flash"` on it.
 4. `chart`: the entries in the same countdown order, `active` = No. 1 (its bar fills last and
@@ -90,8 +91,8 @@ hook → one `tier` shot per entry → a `split` payoff.
    A line under 3 s gets `pause_after` 0.3 so the tile settles before the cut.
 3. Keep the best for last: the top entry lands in the last tier shot, with `pause_after` 0.45
    on the shot before it and `transition: "flash"`; its full board is the summary. Its verdict
-   word may get a shot's own sound: `"sfx": [{"at": 3.9, "kind": "hit"}]` on "直接夯爆！"
-   (seconds into the shot).
+   word may get a shot's own sound: `"sfx": [{"at": "夯爆", "kind": "hit"}]` on "直接夯爆！"
+   (words of the line, or seconds into the shot).
 4. Payoff: a `split` with a clip, the title answering the hook ("补维C\n别只盯着**橙子**"), the
    data source as `kicker` ("数据：美国农业部"), `pause_after` 0.8.
 
@@ -101,7 +102,8 @@ Rules:
   ratios the lines claim ("四倍多", "十一倍多").
 - Write numbers in the line as they are said (一万两千七百多公里); the subtitle shows digits
   (12700多公里). Where a subtitle and the words on screen would show one figure two ways, add
-  `show` ({"近四倍": "近4倍"}, {"五颗": "5颗"}).
+  `show` ({"近四倍": "近4倍"}, {"五颗": "5颗"}). A subtitle holding both the name and its figure
+  shows the figure early: `"subtitles": {"max_chars": 9}` gives the figure a subtitle of its own.
 - End on the payoff, never on "评论区告诉我" or "关注我".
 - Pictures are real: NASA (images.nasa.gov, public domain) for space, Wikimedia Commons for food,
   animals and places. Give the hook, No. 1 and the payoff a clip where the thing moves (a planet
@@ -143,3 +145,4 @@ Finished scripts made with this skill: learn their look, their layouts and how a
 - `examples/planets.json` — 太阳系最大的五颗行星 (8 shots) *older*
 - `examples/planets-wide.json` — 太阳系最大的五颗行星（横屏） (8 shots) *older*
 - `examples/vitamin-c.json` — 水果维C从夯到拉 (9 shots) *older*
+- `examples/deep-divers.json` — 一口气，谁潜得最深？ (21 shots)

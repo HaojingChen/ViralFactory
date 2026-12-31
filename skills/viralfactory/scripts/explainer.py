@@ -47,7 +47,7 @@ code-drawn layout over a picture, subtitles on top. Built from PROJECT/explainer
                                          synthesize the lines (voice.py), cached per line
   explainer.py render PROJECT_DIR [--only s01,s02] [--jobs 2]
                                          draw each shot to fit its line, with its voice
-  explainer.py still PROJECT_DIR SHOT [--at S]
+  explainer.py still PROJECT_DIR SHOT [--at S|WORDS]
                                          one frame of a shot as a JPG, to look at
   explainer.py plan PROJECT_DIR          the creation plan: a still per shot, storyboard sheets, a card
                                          (waits for check, the skill's checks and the picture verdicts)
@@ -98,7 +98,9 @@ explainer.json (format and layouts: types/explainer/README.md):
               "beat": "payoff",          where the shot stands in story.md: hook, payoff (the first surprise:
                                             checked to start early), turn, wall, ending
               "show": {"三分之一": "1/3"},       a piece of the line its subtitle shows as written here
-              "sfx": [{"at": 1.2, "kind": "pop"}]}]}
+              "cue": {"title": "哈利法塔"},      the words of the line a text waits for, when its own are not
+                                            in it; false: the shot's texts keep the layout's own time
+              "sfx": [{"at": "words of the line, or seconds", "kind": "pop"}]}]}
                                             a shot's own sounds (seconds into the shot): tick, pop, ding,
                                             whoosh, hit, for what the page cannot tell (a clip drawn by code)
 
@@ -106,6 +108,8 @@ The items of steps, line, route, chart, timeline and the bullets of a list come 
 them (their label, text or value heard in the line; speech_times), the rest spread between; an item's
 "at" (seconds into the shot) puts it there instead. Their sounds land on the same moments. The number
 layout's figure counts up as the voice says it (its value heard in the line), or from the shot's own "at".
+A shot's kicker, title, number and label come in at their own words in the line (cues.py), and with them the
+layout's sound; "cues": false at the top leaves the whole film on the layouts' own time.
 
 A shot lasts as long as its line plus its pause; a shot without a line needs "duration".
 Renders are cached by everything that shapes them, so a rebuild redoes only what changed; when
@@ -154,6 +158,9 @@ import cn_digits as CN  # noqa: E402
 import icons as IC  # noqa: E402
 import case_board  # noqa: E402
 import components as MG  # noqa: E402
+import cues as CUE  # noqa: E402
+import said as SAID  # noqa: E402
+import clips as CLIP  # noqa: E402
 
 SCHEMA = "viralfactory/explainer/v1"
 NEEDS = {"cover": ["title"], "photo": ["image"], "number": ["number"], "quote": ["title"],
@@ -507,11 +514,18 @@ def skill_explainer(tpl: dict, en: bool = False) -> dict:
     return exp
 
 
+class Doc(dict):
+    """explainer.json as loaded, with the project folder it came from (`root`): what a shot's length needs to look up
+    when its line's words are said (reading_hold)."""
+    root: Path | None = None
+
+
 def load(root: Path) -> dict:
     f = root / "explainer.json"
     if not f.exists():
         sys.exit(f"error: {f} not found (explainer.py new makes one)")
-    doc = json.loads(f.read_text(encoding="utf-8"))
+    doc = Doc(json.loads(f.read_text(encoding="utf-8")))
+    doc.root = Path(root)
     for k, v in DEFAULT.items():
         if english(doc) and k in EN_DEFAULT:      # an English film: an English voice and subtitle lines unless it says otherwise
             v = {**v, **EN_DEFAULT[k]}
@@ -667,9 +681,12 @@ def check(root: Path, doc: dict) -> list[str]:
         if any(isinstance(it, dict) and "at" in it and not sec(it["at"]) for it in s.get("items") or []):
             probs.append(f"{w}: an item's `at` is when it comes up, in seconds into the shot (0 or more)")
         sx = s.get("sfx")
-        if sx is not None and not (isinstance(sx, list) and all(isinstance(x, dict) and sec(x.get("at")) and x.get("kind") in SFX_NAMES
-                                                              for x in sx)):
-            probs.append(f'{w}: sfx is a list of sounds, [{{"at": seconds into the shot, "kind": "{"|".join(SFX_NAMES)}"}}]')
+        if sx is not None and not (isinstance(sx, list) and all(isinstance(x, dict) and (sec(x.get("at")) or isinstance(x.get("at"), str))
+                                                              and x.get("kind") in SFX_NAMES for x in sx)):
+            probs.append(f'{w}: sfx is a list of sounds, [{{"at": seconds into the shot or words of its line, "kind": "{"|".join(SFX_NAMES)}"}}]')
+        else:
+            probs += [f"{w}: a sound waits for “{x['at']}”, which its line does not say" for x in sx or []
+                      if isinstance(x["at"], str) and CLIP.when(doc, s, None, 1.0, x["at"]) is None]
         if s.get("transition") and s["transition"] not in LOOK_ENUMS["transition"]:
             probs.append(f"{w}: transition must be one of {', '.join(LOOK_ENUMS['transition'])}")
         z = s.get("zoom")
@@ -1057,10 +1074,31 @@ def shot_timing(doc: dict, s: dict, audio: dict) -> tuple[float, dict | None]:
         return round(d, 3), {"id": s["id"], "text": line, "duration": d, "file": None}
     a = audio.get(s["id"])
     if a and a["text"].strip() == spoken(s.get("line", "")).strip():   # the pause after it as the voice step laid it
-        return round(a["duration"] + float(a["pause"] if "pause" in a else s.get("pause_after", doc["gap"])), 3), a
+        d = a["duration"] + float(a["pause"] if "pause" in a else s.get("pause_after", doc["gap"]))
+        return round(d + reading_hold(doc, s, a, d), 3), a
     if str(s.get("line", "")).strip():
         sys.exit(f"error: shot {s['id']} has no voice for its current line; run explainer.py voice")
     return float(s.get("duration", 3)), None
+
+
+HOLD_MAX = 0.6      # seconds at most that a shot waits for a text that came in with its last words
+
+
+def reading_need(text: str, said: bool, en: bool = False) -> float:
+    """How long a text must stand to be read: one the voice says as it comes in is heard too, and needs less."""
+    n = len(re.sub(r"\W", "", text)) / (2.4 if en else 1)
+    return max(0.6, 0.25 + n / 12) if said else max(0.8, 0.3 + n / 9)
+
+
+def reading_hold(doc: dict, s: dict, a: dict, dur: float) -> float:
+    """How much longer than its line and pause (`dur`) a shot stays, so that a text bound to one of the last words is
+    not cut away before it is read: up to HOLD_MAX. 0 without word times, or with the binding off."""
+    root = getattr(doc, "root", None)
+    heard = heard_of(root, a) if root and a.get("file") else None
+    if not heard or s.get("layout") == "lyric":
+        return 0.0
+    late = [c["t"] + c["need"] for c in CUE.reads(doc, s, dur, heard)]
+    return round(min(HOLD_MAX, max(0.0, max(late, default=0.0) - dur)), 3)
 
 
 def shot_images(s: dict) -> list[str]:
@@ -1076,6 +1114,7 @@ def shot_files(s: dict) -> list[str]:
 
 REVEAL_LAYOUTS = ("list", "timeline", "chart", "line", "steps", "route", "table", "map") + tuple(COMPONENTS)   # the ones that bring their items up one by one
 REVEAL_LEAD = 0.1        # an item comes up this long before its first word is heard (a subtitle: SUB_LEAD)
+REVEAL_LAND = {"chart": 0.4, "map": 0.4}   # a figure that grows starts this long before its word, so that it stands when it is said
 REVEAL_GAP = 0.25        # seconds at least between two items coming up where there is room…
 REVEAL_TIGHT = 0.15      # …and where unnamed ones must squeeze in before a named one (their ticks thin out: SFX_TICK_GAP)
 REVEAL_SLACK = 0.2       # a named item may come up this much after its word, to make room for the ones before it
@@ -1242,6 +1281,7 @@ def reveal_times(doc: dict, s: dict, dur: float, heard: dict | None = None) -> l
     t: list = [min(last, max(0.0, float(th["at"]))) if own[i] else None for i, th in enumerate(things)]
     line = re.sub(r"\*\*", "", spoken(s.get("line", "")))
     times = char_times(line, heard, float((heard or {}).get("duration") or dur)) if heard and line.strip() else None
+    lead = REVEAL_LAND.get(s.get("layout"), REVEAL_LEAD) if CUE.on(doc, s) else REVEAL_LEAD
     if times:
         form, src = said_form(line, s.get("show") if isinstance(s.get("show"), dict) else None)
         core = [0]                      # how many word characters (char_times) come before each place of the line
@@ -1253,7 +1293,7 @@ def reveal_times(doc: dict, s: dict, dur: float, heard: dict | None = None) -> l
             edge = lambda a, b: ((src[a] == 0 or not line[src[a] - 1].isalnum())
                                  and re.match(r"(?:['’]?s|es)?(?![^\W_])", line[src[b - 1] + 1:]) is not None)
             worth = lambda a, b: min(4, 2 + 2 * bool(re.search(r"\s", line[src[a]:src[b - 1] + 1])))
-        opts = [[(min(last, max(0.0, times[core[src[a]]] - REVEAL_LEAD)), a, b) for a, b in spans if core[src[a]] < len(times)
+        opts = [[(min(last, max(0.0, times[core[src[a]]] - lead)), a, b) for a, b in spans if core[src[a]] < len(times)
                  and (not en or edge(a, b))]
                 for spans in named_spans(things, form, en)]
         for i, got in enumerate(reveal_pick(opts, t, tight, last, worth)):
@@ -1414,9 +1454,16 @@ def shot_data(root: Path, doc: dict, s: dict, dur: float, heard: dict | None = N
     reveal = reveal_times(doc, s, dur, heard)
     if reveal:
         shot["reveal"] = reveal
+    cues = CUE.cues_of(doc, s, dur, heard)       # when the words that name each text are said: the page brings it in then
+    if cues:
+        shot["cues"] = cues
+    if heard and CUE.on(doc, s):
+        shot["cued"] = True
     if s.get("image"):
         shot["image"] = str((root / s["image"]).resolve())
     if s.get("video"):
+        if s.get("drawn") and shot["layout"] == "cover":
+            shot["drawn"] = True               # a clip drawn for it: the cover's paper stays off it, down to the title
         shot["video"] = {"src": s["video"], "start": float(s.get("video_start") or 0)}
         if s.get("video_speed") is not None:   # a set speed (shoot.py fit); without it the clip plays as before
             shot["video"]["speed"] = float(s["video_speed"])
@@ -1613,6 +1660,7 @@ def draw(root: Path, doc: dict, s: dict, dur: float, heard: dict | None = None) 
     can be drawn as soon as the line's length is known: render/<id>-<key>.video.mp4, without sound.
     Returns the file, the key and whether it was drawn now. `heard`: the line's speech times (its items come up
     as they are said)."""
+    CLIP.refresh(root, doc, s, dur, heard)          # a clip drawn to the words of a voice since changed
     data, _, vkey = shot_keys(root, doc, s, dur, None, heard)
     rdir = root / "render"
     rdir.mkdir(exist_ok=True)
@@ -1649,6 +1697,7 @@ def render_one(root: Path, doc: dict, s: dict, audio: dict, heard: dict | None =
     dur, a = shot_timing(doc, s, audio)
     afile = root / a["file"] if a and a.get("file") else None
     heard = heard if heard is not None else heard_of(root, a)
+    CLIP.refresh(root, doc, s, dur, heard)
     data, key, vkey = shot_keys(root, doc, s, dur, afile, heard)
     rdir = root / "render"
     rdir.mkdir(exist_ok=True)
@@ -1752,7 +1801,7 @@ def said_wav(root: Path, s: dict, v: dict) -> Path | None:
     f = root / "voice" / "cache" / f"{V.line_key(v, line, s.get('span'))}.wav"
     if not f.exists():          # the runner writes each line whole (a rename), so there means finished
         return None
-    return V.rated(f, float(v.get("rate") or 1), bool(v.get("trim")))
+    return V.rated(f, float(v.get("rate") or 1), bool(v.get("trim")), float(v.get("inner_pause") or V.INNER_PAUSE))
 
 
 def early_duration(root: Path, doc: dict, s: dict, v: dict) -> float | None:
@@ -1764,7 +1813,7 @@ def early_duration(root: Path, doc: dict, s: dict, v: dict) -> float | None:
     said = said_wav(root, s, v)
     if said is None:
         return None
-    return shot_timing(doc, s, {s["id"]: {"text": line, "duration": V.seconds(said)}})[0]
+    return shot_timing(doc, s, {s["id"]: {"text": line, "duration": V.seconds(said), "file": str(said.relative_to(root))}})[0]
 
 
 def build(root: Path, doc: dict, via: str | None, only: set[str] | None, jobs: int) -> dict:
@@ -1810,9 +1859,14 @@ def _build(root: Path, doc: dict, via: str | None, only: set[str] | None, jobs: 
                     ready.append((s, dur))
                     waiting.remove(s)
             if ready:     # when their words are said, timed together (one start of the listener)
-                said = {s["id"]: said_wav(root, s, v) for s, _ in ready}
-                heard = speech_times(root, {sid: {"file": str(f.relative_to(root))} for sid, f in said.items() if f}, note=False)
+                with V.SWAP:
+                    said = {s["id"]: said_wav(root, s, v) for s, _ in ready}
+                    heard = speech_times(root, {sid: {"file": str(f.relative_to(root))} for sid, f in said.items() if f})
                 for s, dur in ready:
+                    if not finished and V.line_key(v, spoken(s.get("line", "")), s.get("span")) in V.TRIAL and SAID.doubts(spoken(s["line"]), heard.get(s["id"])):
+                        waiting.append(s)       # this take is about to be said again (voice.listen)
+                        continue
+                    dur = early_duration(root, doc, s, v) or dur       # its words are timed now: with its reading hold
                     live.voiced(s["id"], dur, heard.get(s["id"]))
                     futs.append(ex.submit(draw, root, doc, s, dur, heard.get(s["id"])))
                     futs[-1].add_done_callback(lambda f, sid=s["id"]: f.exception() or live.drawn(sid, f.result()[0]))
@@ -2277,8 +2331,8 @@ def number_figure(s: dict) -> tuple[float, float] | None:
     return float(m.group(2).replace(",", "")), 10.0 ** -(len(m.group(2).split(".")[1]) if "." in m.group(2) else 0)
 
 
-def number_lands(s: dict, dur: float, reveal: list | None = None, spd: float = 1.0) -> float:
-    """When the number layout's figure stops changing: layout.html counts it up for min(1.2 s, 45% of the shot) at the
+def number_lands(s: dict, dur: float, reveal: list | None = None, spd: float = 1.0, count: float = 1.2) -> float:
+    """When the number layout's figure stops changing: layout.html counts it up for min(`count` s, 45% of the shot) at the
     look's speed, easing out, from when the voice says it (reveal_times: shot.reveal), else from 0.1 s, so its last
     digit settles before the end. A figure shown whole is in by 0.3 s."""
     got = number_figure(s)
@@ -2289,27 +2343,35 @@ def number_lands(s: dict, dur: float, reveal: list | None = None, spd: float = 1
         return 0.3
     start = reveal[0] * spd if reveal and len(reveal) == 1 else 0.1        # in the look's time, as layout.html
     # ease(x) = 1 - (1 - x)^3 comes within half a step of the last digit at this x
-    return (start + min(1.2, dur * 0.45) * (1 - min(1.0, step / 2 / target) ** (1 / 3))) / spd
+    return (start + min(count, dur * 0.45) * (1 - min(1.0, step / 2 / target) ** (1 / 3))) / spd
 
 
-def shot_cues(doc: dict, s: dict, dur: float, reveal: list | None = None) -> list[tuple[float, str]]:
+CUE_SOUND = {"cover": ("title", "hit"), "headline": ("title", "hit"), "keyword": ("title", "pop"), "number": ("number", "pop"),
+             "rank": ("title", "ding"), "qa": ("label", "ding")}      # the text a layout's sound belongs to
+
+
+def shot_cues(doc: dict, s: dict, dur: float, reveal: list | None = None, said: dict | None = None) -> list[tuple[float, str]]:
     """(seconds into the shot, sound) for what the shot's page reveals, timed as layout.html draws it (an entrance
     at `start` comes in at start / the look's speed): the title of a cover or a headline comes in (hit); a keyword
     lands, a figure stops counting, the chart's highlighted bar is full, the VS of a compare (pop); a ranking
     entry is named, a tier tile drops into its row, the answer comes (ding); each point of a list, timeline or
     grid, each card of steps (tick); the drawn line or route reaches a point (pen_cues). `reveal`: when a one-by-one
-    layout brings up its items (reveal_times, as the page has them): its sounds land on those (reveal_cues)."""
+    layout brings up its items (reveal_times, as the page has them): its sounds land on those (reveal_cues). `said`: when
+    the voice names each text of the shot (cues.said_at; None: not timed): a text's sound comes with it, at its word."""
     spd = max(0.25, min(4.0, float((doc.get("look") or {}).get("speed") or 1)))
     lay, items = s.get("layout", "photo"), s.get("items") or []
     n = len(items)
+    field, kind = CUE_SOUND.get(lay, (None, None))
+    if said and field in said:
+        return [(round(said[field], 3), kind)]
     if reveal and lay in REVEAL_LAYOUTS:
-        return [(round(t, 3), kind) for t, kind in reveal_cues(s, reveal, spd)]
+        return [(round(t, 3), kind) for t, kind in reveal_cues(s, reveal, spd, 0.45 if said is not None else 0.8)]
     if lay in ("cover", "headline", "banner"):
         out = [(0.2, "hit")]
     elif lay == "keyword":
         out = [(0.22, "pop")]          # the word first reaches its size (then overshoots and shakes)
     elif lay == "number":
-        out = [(number_lands(s, dur, reveal, spd), "pop")]
+        out = [(number_lands(s, dur, reveal, spd, 0.45 if said is not None else 1.2), "pop")]
     elif lay == "chart" and n:
         a, vals = s.get("active"), [float(it.get("value") or 0) for it in items]
         hi = int(a) if isinstance(a, (int, float)) and not isinstance(a, bool) and 0 <= int(a) < n else vals.index(max(vals))
@@ -2340,7 +2402,7 @@ def shot_cues(doc: dict, s: dict, dur: float, reveal: list | None = None) -> lis
     return [(round(t / spd, 3), kind) for t, kind in out]
 
 
-def reveal_cues(s: dict, rv: list[float], spd: float) -> list[tuple[float, str]]:
+def reveal_cues(s: dict, rv: list[float], spd: float, grow: float = 0.8) -> list[tuple[float, str]]:
     """The sounds of a one-by-one layout whose items come up at `rv` (seconds into the shot), as layout.html draws
     them: a tick as each step, date, point of a list or bar of a chart comes up, and a pop when the chart's
     highlighted bar is full (`active`, else the largest); a line's value as the pen reaches it (tick; the `active`
@@ -2360,15 +2422,22 @@ def reveal_cues(s: dict, rv: list[float], spd: float) -> list[tuple[float, str]]
     if lay == "chart":
         vals = [float(it.get("value") or 0) if isinstance(it, dict) and finite(it.get("value")) else 0.0 for it in reveal_things(s)]
         hi = act if act is not None else vals.index(max(vals))
-        out.append((rv[hi] + 0.6 / spd, "pop"))       # its bar grows over 0.8 s at the look's speed, eased: all but full
+        out.append((rv[hi] + 0.75 * grow / spd, "pop"))       # its bar grows over `grow` s at the look's speed, eased: all but full
     return out
 
 
-def shot_sfx(s: dict) -> list[tuple[float, str]]:
+def shot_sfx(s: dict, when=None) -> list[tuple[float, str]]:
     """A shot's own sounds, its `sfx` [{"at": seconds into the shot, "kind": "tick"}]: for what the page cannot tell,
-    such as the moments of a clip drawn by code."""
-    return [(float(x["at"]), x["kind"]) for x in s.get("sfx") or [] if isinstance(x, dict) and x.get("kind") in SFX_NAMES
-            and finite(x.get("at")) and not isinstance(x.get("at"), bool) and float(x["at"]) >= 0]
+    such as the moments of a clip drawn by code. `at` may be words of the line instead ("二十五"; "番茄#2" the second
+    time they are said): `when` gives their second, so the sound stays on them when the voice changes."""
+    out = []
+    for x in s.get("sfx") or []:
+        if not isinstance(x, dict) or x.get("kind") not in SFX_NAMES:
+            continue
+        t = when(x["at"]) if when and isinstance(x.get("at"), str) else x.get("at")
+        if finite(t) and not isinstance(t, (bool, str)) and float(t) >= 0:
+            out.append((float(t), x["kind"]))
+    return out
 
 
 def pen_cues(doc: dict, s: dict, ds: float) -> list[tuple[float, str]]:
@@ -2409,7 +2478,7 @@ def sfx_track(root: Path, doc: dict, placed: list, total: float, old_tracks: lis
     """(media entries, audio tracks, how many sounds): sound effects on their own track (音效), placed anew at every
     build: a soft whoosh into every cut, a sound where a shot reveals something (shot_cues) and the shot's own
     (shot_sfx), at most one in SFX_GAP seconds but ticks SFX_TICK_GAP apart (a shot's own sounds all stay),
-    levelled under the voice. `placed`: (shot, start, duration[, reveal times]) on the timeline. The user's own
+    levelled under the voice. `placed`: (shot, start, duration, reveal times, when its texts are said, its line's speech times) on the timeline. The user's own
     audio stays, and so do their changes to a placed sound: its volume (as a share of the level it was given),
     a move (the same nudge from its moment) and a delete (it stays gone)."""
     cfg = doc.get("sfx") or {}
@@ -2418,10 +2487,10 @@ def sfx_track(root: Path, doc: dict, placed: list, total: float, old_tracks: lis
     track = next((tr for tr in keep if tr.get("id") == "sfx"), None)
     lib = sfx_library() if cfg.get("on", True) and total > 0 else {}
     cues = []
-    for k, (s, start, dur, *reveal) in enumerate(placed):
-        count = {}
-        mine = [(off, kind, "own-") for off, kind in shot_sfx(s)]
-        auto = [] if song_of(doc) else ([(0.0, "whoosh")] if k else []) + shot_cues(doc, s, dur, reveal[0] if reveal else None)
+    for k, (s, start, dur, reveal, texts_said, h) in enumerate(placed):
+        count, timed = {}, (reveal, texts_said)
+        mine = [(off, kind, "own-") for off, kind in shot_sfx(s, lambda w: CLIP.when(doc, s, h, dur, w))]
+        auto = [] if song_of(doc) else ([(0.0, "whoosh")] if k else []) + shot_cues(doc, s, dur, *timed)
         for off, kind, own in sorted([(off, kind, "") for off, kind in auto] + mine):
             count[own + kind] = count.get(own + kind, 0) + 1
             if kind in lib and 0 <= off < dur:
@@ -2492,7 +2561,8 @@ def still_data(root: Path, doc: dict, s: dict, at: float | None, frames_dir: Pat
     else:
         dur, a = float(s.get("duration", 3)), None
     data = shot_data(root, doc, s, dur, speech_times(root, {sid: a}, note=False).get(sid) if a and a.get("file") else None)
-    t = at if at is not None else min(dur - 0.05, max(1.5, dur * 0.6))
+    said = max((p["t"] for c in data["shot"].get("cues") or [] for p in c["parts"]), default=-1.0)
+    t = at if at is not None else min(dur - 0.05, max(1.5, dur * 0.6, said + 0.5))      # with all its words on screen
     if at is None and s.get("layout") in COMPONENTS:
         data["still"] = True
         t = max(0.0, dur - 1 / doc["canvas"].get("fps", 30)) if s.get("video") else dur
@@ -3321,10 +3391,22 @@ def heard_of(root: Path, a: dict | None) -> dict | None:
         return None
 
 
+UNTIMED = ("note: words and figures come on screen by the layout's own clock, maybe before the voice says them, and subtitles "
+           "are timed by their share of each line: ")
+_noted: set[str] = set()
+
+
+def note_once(text: str) -> None:
+    if text not in _noted:
+        _noted.add(text)
+        print(text, flush=True)
+
+
 def speech_times(root: Path, audio: dict, note: bool = True) -> dict:
     """Per line: when the voice says each token (runners/speech_times.py in the study environment), cached
     next to the line's audio as <audio>.times.json (times_file). {} for the lines it cannot time: their subtitles
-    are then timed by their share of the characters, and a layout's items spread over the shot."""
+    are then timed by their share of the characters, the words on screen keep the layout's own clock, and a layout's
+    items are spread over the shot. `note`: say so, once a run."""
     have, want = {}, []
     for lid, a in audio.items():
         tj, f = times_file(root / a["file"])
@@ -3336,16 +3418,15 @@ def speech_times(root: Path, audio: dict, note: bool = True) -> dict:
         py = K.study_python()
         if not py:
             if note:
-                print("note: subtitles timed by their share of characters; for subtitles that follow the voice word by word, "
-                      "install the study environment (vf.py setup --install --study)")
+                note_once(UNTIMED + "the study environment, which hears when each word is said, is not installed "
+                          "(python3 scripts/vf.py setup --install --study, then make the film again)")
         else:
             rf = root / "voice" / "times-request.json"
             rf.write_text(json.dumps({"items": [w for _, w in want]}, ensure_ascii=False), encoding="utf-8")
             r = subprocess.run([str(py), str(SPEECH_TIMES), str(rf)], capture_output=True, text=True)
             rf.unlink(missing_ok=True)
             if r.returncode != 0:
-                print(f"note: could not time the voice ({(r.stderr.strip().splitlines() or ['?'])[-1][:200]}); "
-                      "subtitles timed by their share of characters")
+                note_once(UNTIMED + f"the voice could not be timed ({(r.stderr.strip().splitlines() or ['?'])[-1][:200]})")
             have.update({lid: Path(w["out"]) for lid, w in want if Path(w["out"]).exists()})
     out = {}
     for lid, tj in have.items():
@@ -3406,17 +3487,71 @@ def shown_line(doc: dict, s: dict) -> str:
     return "".join(shown(doc, s, [line])) if line.strip() else line
 
 
+SUB_AHEAD = 0.35    # seconds a subtitle may show a word the screen keeps for its moment before that word is said
+_ABOUT = "(?:大约|大概|差不多|将近|接近|超过|多达|高达|不到|不足|足足|整整|只有|约|近|达|共|仅|才|就|有)+"
+ABOUT, ABOUT_ON = re.compile(_ABOUT + "$"), re.compile(_ABOUT)
+SUB_BEAT = 0.45     # and the least each half of a piece cut for it stays
+
+
+def cut_at_cues(parts: list[str], times: list[float], cues: list[tuple[float, bool]]) -> list[str]:
+    """The subtitle pieces, a piece cut in two where it would give away a word the screen brings in later (第五名，帝企鹅:
+    the name is read before it is said): after the punctuation before that word, or right before a figure. `times`:
+    when each character of the line is said (no punctuation), `cues`: (when a text comes in, whether it is a figure)."""
+    out, at = [], 0
+    for p in parts:
+        n = len(re.sub(r"\W", "", p))
+        ts = times[at:at + n]
+        at += n
+        if len(ts) < n or n < 4:
+            out.append(p)
+            continue
+        rest, first, end = p, 0, (times[at] if at < len(times) else times[-1] + 0.25)
+        while True:
+            # where each of its characters stands in the piece; a cut is before a character
+            pos = [m.start() for m in re.finditer(r"\w", rest)]
+            t0, best = ts[first], None
+            for t, figure in sorted(cues):
+                k = next((i for i in range(len(pos)) if ts[first + i] >= t - 0.02), None)      # the character it comes in at
+                if k is None or t < t0 or t - t0 <= SUB_AHEAD:
+                    continue
+                marks = [i for i in range(1, k + 1) if re.search(r"[，。！？；：、,.!?;:…—]", rest[pos[i - 1] + 1:pos[i]])]
+                cut = marks[-1] if marks else None
+                j = k + len(m.group()) if (m := ABOUT_ON.match(rest[pos[k]:])) else k
+                if cut is None and figure and j < len(pos) and rest[pos[j]] in NUMERAL and rest[pos[k] - 1] not in NUMERAL:   # right before the figure…
+                    m = ABOUT.search(rest[:pos[k]])         # … with its 大约, 近, 不到
+                    cut = k - len(re.sub(r"\W", "", m.group())) if m else k
+                    if cut < 3 or rest[pos[cut] - 1] in NO_END or rest[pos[cut] - 1] == "第":
+                        cut = None
+                if cut and ts[first + cut] - t0 >= SUB_BEAT and end - ts[first + cut] >= SUB_BEAT and len(pos) - cut >= 2:
+                    best = cut
+                    break
+            if best is None:
+                out.append(rest)
+                break
+            head = rest[:pos[best]]
+            keep = re.search(r"[“‘《「（(\"']+$", head.rstrip())      # an opening quote goes with what it opens
+            if keep:
+                head, tail = head[:keep.start()], head[keep.start():] + rest[pos[best]:]
+            else:
+                tail = rest[pos[best]:]
+            out.append(re.sub(r"[，。、；：,.;:\s]+$", "", head))
+            rest, first = tail, first + best
+    return out
+
+
 def subtitle_elements(doc: dict, s: dict, start: float, a: dict | None, heard: dict | None = None) -> list[dict]:
     if not a or not doc["subtitles"].get("on", True) or s.get("subtitles") is False or s.get("layout") == "lyric":
         return []     # a lyric shot sets its words itself
     parts = (chunks_en if english(doc) else chunks)(s["line"], int(doc["subtitles"].get("max_chars", 14)), sub_fit(doc))
     if not parts:
         return []
+    times = char_times(s["line"], heard, a["duration"]) if heard else None
+    if times and CUE.on(doc, s):
+        parts = cut_at_cues(parts, times, [(c["t"], c["figure"]) for c in CUE.reads(doc, s, a["duration"], heard) if c["said"]])
     weights = [max(1, len(re.sub(r"\W", "", p))) for p in parts]
     total, dur = sum(weights), a["duration"]
     # each piece from its share of the characters; with the voice timed, from when its first word is heard
     bounds = [dur * sum(weights[:k]) / total for k in range(len(parts))] + [dur]
-    times = char_times(s["line"], heard, dur) if heard else None
     if times and len(times) == total:
         heard_b = [0.0] + [max(0.0, times[sum(weights[:k])] - SUB_LEAD) for k in range(1, len(parts))] + [dur]
         if all(y - x >= SUB_MIN for x, y in zip(heard_b, heard_b[1:])):
@@ -3470,7 +3605,7 @@ def text_layer_elements(doc: dict, starts: dict, total: float) -> list[dict]:
 
 def write_project(root: Path, doc: dict, rendered: dict, jobs: int = 3) -> Path:
     audio = line_audio(root)
-    heard = speech_times(root, audio, note=doc["subtitles"].get("on", True))   # the subtitles and the reveals' sounds
+    heard = speech_times(root, audio)   # the subtitles and the reveals' sounds
     media, elements, subs, t, placed = {}, [], [], 0.0, []
     for n, s in enumerate(doc["shots"], 1):
         rel = rendered.get(s["id"])
@@ -3483,7 +3618,8 @@ def write_project(root: Path, doc: dict, rendered: dict, jobs: int = 3) -> Path:
             drawn = shot_timing(doc, s, audio)[0]      # the length the shot was drawn for: its items came up by it
         except SystemExit:
             drawn = dur
-        placed.append((s, round(t, 4), dur, reveal_times(doc, s, drawn, heard.get(s["id"]))))
+        h = heard.get(s["id"])
+        placed.append((s, round(t, 4), dur, reveal_times(doc, s, drawn, h), CUE.said_at(doc, s, drawn, h), h))
         a = shot_timing(doc, s, audio)[1] if silent(doc) else audio.get(s["id"])
         elements.append({"id": s["id"], "type": "video", "name": f"第 {n} 镜", "mediaId": mid, "startTime": round(t, 4),
                          "duration": dur, "trimStart": 0.0, "trimEnd": 0.0, "volume": 1.0,
@@ -3494,7 +3630,7 @@ def write_project(root: Path, doc: dict, rendered: dict, jobs: int = 3) -> Path:
         subs += subtitle_elements(doc, s, t, a, heard.get(s["id"]))
         t += dur
     # words over the film on their own layer ("texts"; none in most films)
-    layers = text_layer_elements(doc, {x["id"]: (t0, t0 + d) for x, t0, d, _ in placed}, t) if doc.get("texts") else []
+    layers = text_layer_elements(doc, {x["id"]: (t0, t0 + d) for x, t0, d, *_ in placed}, t) if doc.get("texts") else []
     out = root / "project.json"
     with P.project_lock(root):
         old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
@@ -4597,7 +4733,7 @@ def main():
         if c in ("render", "build"):
             b.add_argument("--only"); b.add_argument("--jobs", type=int, default=2)
         if c == "still":
-            b.add_argument("shot"); b.add_argument("--at", type=float)
+            b.add_argument("shot"); b.add_argument("--at", help="seconds into the shot, or words of its line: the picture as they are said")
         if c == "plan":
             b.add_argument("--draft", action="store_true", help="the stills, the sheets and the opening, no card yet")
     a = sub.add_parser("qa", help="measure the text of the shots drawn before the check (render/qa.json)")
@@ -4648,7 +4784,15 @@ def main():
             sys.exit("error: give a QUERY to search, or --pick N")
         return
     if args.cmd == "still":
-        print(still(root, doc, args.shot, args.at))
+        at = args.at
+        if at is not None and not re.fullmatch(r"\d+(\.\d+)?", at):
+            s = next((x for x in doc["shots"] if x["id"] == args.shot), None) or sys.exit(f"error: no shot {args.shot}")
+            dur, a = shot_timing(doc, s, line_audio(root))
+            at = CLIP.when(doc, s, heard_of(root, a), dur, at)
+            if at is None:
+                sys.exit(f"error: shot {args.shot} does not say “{args.at}”")
+            at = min(dur - 0.04, at + 0.05)
+        print(still(root, doc, args.shot, None if at is None else float(at)))
         return
     if args.cmd == "qa":
         print(qa_summary(qa_measure(root, doc, set(args.only.split(",")) if args.only else None)))

@@ -381,6 +381,7 @@ if (window.__DATA__?.components) {
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
   const back = (x) => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const CUED = !!S.cued;    // the narration was heard and nothing opted out (scripts/cues.py): figures settle at once, on their word
   const SPD = Math.max(0.25, Math.min(4, +LK.speed || 1));       // a look's entrances faster (> 1) or slower
   const prog = (t, start, d = 0.45) => clamp((t - start / SPD) / (d / SPD));   // linear 0 → 1
   const px = (n) => `${n * u}px`;
@@ -1259,7 +1260,10 @@ if (window.__DATA__?.components) {
     const bg = S.image ? img(S.image, 'bgimg') : null;
     // dark where the title sits: low in portrait, the left side in landscape (a busy picture otherwise eats the words)
     const mid = LT.valign === 'middle';
-    const shade = bg ? el('div', 'shade', { background: light ? 'linear-gradient(180deg, rgba(255,255,255,0) 20%, var(--bg) 78%)'
+    // a clip drawn for the shot (`drawn`) keeps its colours down to the title: over a photo the paper may start higher
+    const clear = light && portrait && S.drawn && !mid;
+    const shade = bg ? el('div', 'shade', { background: clear ? 'linear-gradient(180deg, transparent 44%, var(--bg) 55%)'
+      : light ? 'linear-gradient(180deg, rgba(255,255,255,0) 20%, var(--bg) 78%)'
       : mid ? 'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,0,0,.6) 0%, rgba(0,0,0,.35) 100%), linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,.55) 100%)'
       : portrait ? 'linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.42) 38%, rgba(0,0,0,.8) 58%, rgba(0,0,0,.9) 100%)'
       : 'linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.6) 42%, rgba(0,0,0,.12) 78%), linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,.6) 100%)' }) : null;
@@ -1271,7 +1275,7 @@ if (window.__DATA__?.components) {
     const y = portrait ? H * 0.54 : 200 * u;
     const k = S.kicker ? el('div', 'kicker t', { left: px(72), top: `${y}px`, fontSize: px(36) }, esc(S.kicker)) : null;
     const t = el('div', 'title t', { left: px(72), right: px(72), top: `${y + 96 * u}px`, fontSize: px(S.size || 108) }, mark(S.title));
-    const b = el('div', 'bar', { left: px(72), height: px(10), top: 0 });
+    const b = el('div', 'bar', { left: px(72), height: px(10), top: 0 }); b.dataset.with = 'title';      // comes with the title's last words (bindCues)
     let placed = !mid;
     return (tt) => { if (bg) motion(tt, bg, S.motion || 'push', 0.1);
       if (!placed) {   // the kicker and the title as one block in the middle of the space above the subtitles
@@ -1350,7 +1354,7 @@ if (window.__DATA__?.components) {
     return (tt) => { if (bd) bd(tt);
       const kh = k ? (KSC > 1 ? Math.max(84 * u, k.offsetHeight + 18 * u) : 84 * u) : 0;   // a big label kicker needs room; the others keep the old place
       n.style.top = `${stackTop(kh + n.offsetHeight + 30 * u + lab.offsetHeight) + kh}px`;
-      const p = ease(prog(tt, c0, Math.min(1.2, dur * 0.45)));
+      const p = ease(prog(tt, c0, Math.min(CUED ? 0.45 : 1.2, dur * 0.45)));
       n.innerHTML = target == null ? whole() : hl(`${esc(pre)}${fmt(target * p)}<span class="${ucls}">${esc(post)}</span>`);
       enter(n, prog(tt, nIn, 0.35));
       if (k) { k.style.top = `${n.offsetTop - kh}px`; enter(k, prog(tt, 0)); }
@@ -1483,7 +1487,11 @@ if (window.__DATA__?.components) {
       : { right: px(70), top: `${fy}px`, width: `${W * 0.45}px`, height: `${fh}px` }) : [null, null];
     const t = el('div', 'title t', { left: px(64), right: px(64), fontSize: px(96), maxWidth: portrait ? 'none' : `${W * 0.45}px` }, mark(S.title || ''));
     const lab = S.label ? el('div', 'body muted t', { left: px(66), right: px(64), fontSize: px(44), maxWidth: portrait ? 'none' : `${W * 0.45}px` }, mark(S.label)) : null;
-    return (tt) => { enter(r, prog(tt, 0, 0.45)); if (f) { enter(f, prog(tt, 0.15, 0.5)); drift(tt, im); }
+    // the picture gives the name away as well: out of focus until the voice says it (the title bound to its word, shot.cues)
+    const named = ((Array.isArray(S.cues) ? S.cues : []).find((c) => c.f === 'title') || { parts: [] }).parts[0], openAt = named && named.t > 0.45 ? named.t + (+D.lead || 0) : 0;
+    const focus = (tt) => { if (!openAt || !im) return; const p = ease(prog(tt, openAt - 0.12, 0.3)); im.style.filter = p < 1 ? `blur(${(1 - p) * 34 * u}px) brightness(${0.8 + 0.2 * p}) saturate(${0.85 + 0.15 * p})` : ''; im.style.scale = p < 1 ? String(1.14 - 0.14 * p) : '';      // larger while it is soft: a blur fades out at a picture's edge
+      f.style.transform += p > 0 && p < 1 ? ` scale(${1 + 0.035 * Math.sin(p * Math.PI)})` : ''; };
+    return (tt) => { enter(r, prog(tt, 0, 0.45)); if (f) { enter(f, prog(tt, 0.15, 0.5)); drift(tt, im); focus(tt); }
       const y = portrait ? (f ? fy + fh + (D.style === 'paper' ? 100 : 60) * u : H * 0.42) : r.offsetTop + r.offsetHeight + 40 * u;
       t.style.top = `${y}px`; enter(t, prog(tt, 0.3, 0.5)); sweep(t, prog(tt, 0.7, 0.5));
       if (lab) { lab.style.top = `${y + t.offsetHeight + 24 * u}px`; enter(lab, prog(tt, 0.5, 0.5)); } };
@@ -1594,7 +1602,7 @@ if (window.__DATA__?.components) {
         const top = stackTop(tb + 80 * u + plotH + 24 * u + labH()), by = top + tb + 80 * u + plotH;
         if (t) { t.style.top = `${top}px`; enter(t, prog(tt, 0, 0.45)); }
         base.style.top = `${by}px`; base.style.opacity = ease(prog(tt, 0.2, 0.4));
-        rows.forEach((r, i) => { const p = ease(prog(tt, TB(i), 0.8)), h = plotH * (r.v / max) * p;
+        rows.forEach((r, i) => { const p = ease(prog(tt, TB(i), S.cued ? 0.45 : 0.8)), h = plotH * (r.v / max) * p;
           Object.assign(r.bar.style, { left: `${r.cx - cw / 2}px`, width: `${cw}px`, top: `${by - h}px`, height: `${Math.max(0, h)}px` });
           count(r, p); r.val.style.left = `${r.cx - r.val.offsetWidth / 2}px`; r.val.style.top = `${by - h - r.val.offsetHeight - 16 * u}px`; r.val.style.opacity = clamp(p * 3);
           r.lab.style.top = `${by + 24 * u}px`; r.lab.style.opacity = ease(prog(tt, TB(i) - 0.1, 0.4)); glow(r, tt); }); };
@@ -1608,7 +1616,7 @@ if (window.__DATA__?.components) {
       let y = t ? top + t.offsetHeight + 80 * u * fk : top;
       rows.forEach((r, i) => { r.lab.style.top = `${y}px`; y += r.lab.offsetHeight + 14 * u * fk;
         Object.assign(r.track.style, { top: `${y}px`, width: `${bw}px`, height: `${bh}px` });
-        const p = ease(prog(tt, TB(i), 0.8)), w = bw * (r.v / max) * p;
+        const p = ease(prog(tt, TB(i), S.cued ? 0.45 : 0.8)), w = bw * (r.v / max) * p;
         Object.assign(r.bar.style, { left: px(72), top: `${y}px`, height: `${bh}px`, width: `${Math.max(0, w)}px` });
         count(r, p); r.val.style.left = `${72 * u + w + 20 * u}px`; r.val.style.top = `${y + (bh - r.val.offsetHeight) / 2}px`; r.val.style.opacity = clamp(p * 3);
         enter(r.lab, prog(tt, TB(i) - 0.1, 0.4)); glow(r, tt); y += bh + 46 * u * fk; }); };
@@ -2751,7 +2759,7 @@ if (window.__DATA__?.components) {
       if (unit) unit.style.opacity = ease(prog(tt, 0.3, 0.4)); if (cite) cite.style.opacity = ease(prog(tt, 0.5, 0.5));
       grid.forEach((g, i) => { g.style.opacity = ease(prog(tt, 0.15 + i * 0.05, 0.4)); });
       const { y0, base } = G;
-      rows.forEach((r, i) => { const p = ease(prog(tt, TB(i), 0.8)), h = (base - y0) * (r.v / max) * p;
+      rows.forEach((r, i) => { const p = ease(prog(tt, TB(i), S.cued ? 0.45 : 0.8)), h = (base - y0) * (r.v / max) * p;
         Object.assign(r.bar.style, { left: `${r.cx - r.bw / 2}px`, width: `${r.bw}px`, top: `${base - h}px`, height: `${Math.max(0, h)}px`, opacity: p > 0 ? 1 : 0 });
         r.val.textContent = commas(r.v * p, r.dec);
         r.val.style.left = `${r.cx - r.val.offsetWidth / 2}px`; r.val.style.top = `${base - h - r.val.offsetHeight - 16 * u}px`; r.val.style.opacity = clamp(p * 3);
@@ -2966,7 +2974,7 @@ if (window.__DATA__?.components) {
         q.halo.setAttribute('r', since > 0 ? ((12 + 26 * ease(ph)) * u).toFixed(2) : 0); q.halo.style.opacity = since > 0 ? (0.8 * (1 - ph)).toFixed(3) : 0;
         q.lineE.style.strokeDashoffset = `${(q.len + 1) * (1 - ease(pl))}`; q.lineE.style.opacity = pl > 0 ? 0.85 : 0;
         q.b.style.opacity = clamp(pb * 3); q.b.style.transform = `scale(${(0.6 + 0.4 * back(pb)).toFixed(4)})`;
-        q.v.innerHTML = q.fig(ease(prog(tt, T + 0.2, 0.7)));
+        q.v.innerHTML = q.fig(ease(prog(tt, T + (S.cued ? 0 : 0.2), S.cued ? 0.45 : 0.7)));
         enter(q.name, prog(tt, T + 0.4, 0.4)); }); };
   };
   // the three layouts of the deep-dive looks, in another look: a plain drawing of the same words
@@ -3289,9 +3297,98 @@ if (window.__DATA__?.components) {
   window.__ready = Promise.all([
     ...imgs.map((i) => (i.complete ? Promise.resolve() : new Promise((r) => { i.onload = i.onerror = r; }))),
     ...fams.map((f) => document.fonts.load(`700 64px ${f}`, '字').catch(() => null)),
-  ]).then(() => document.fonts.ready).then(keepPhrases).then(() => { try { clearCorner(); } catch (e) { console.warn('corner', e); } });
+  ]).then(() => document.fonts.ready).then(keepPhrases).then(() => { try { clearCorner(); } catch (e) { console.warn('corner', e); } })
+    .then(() => { try { bindCues(); } catch (e) { console.warn('cues', e); BIND = []; } });
+
+  // Cue binding: every piece of text is half visible when the voice says the words that name it (shot.cues, scripts/cues.py).
+  // draw(t) is a pure function of t, so a text's own entrance is moved by drawing the page at another moment and keeping
+  // that text's style from there; a text named in parts shows each part at its own word.
+  const LAND = 0.5, LEAD = +D.lead || 0;      // the film's first shot starts LEAD into its page time
+  let BIND = [];
+  const squeeze = (x) => String(x ?? '').replace(/\s+/g, '');
+  const seen = (n) => { let v = n.style.opacity === '' ? 1 : +n.style.opacity;
+    const m = /inset\(\S+\s+([\d.]+)%/.exec(n.style.clipPath || ''); if (m) v = Math.min(v, 1 - m[1] / 100); return v; };
+  const bindCues = () => {
+    const CU = (Array.isArray(S.cues) ? S.cues : []).map((c) => ({ ...c, parts: c.parts.map((p) => ({ ...p, t: p.t + LEAD })) })); if (!CU.length) return;
+    const STEP = 1 / 30, N = Math.max(2, Math.floor(Math.min(dur, 3) / STEP));
+    draw(dur);
+    const all = [...stage.querySelectorAll('*')].filter((x) => x.nodeName !== 'SVG' && !(x.closest && x.closest('svg')));
+    const free = new Set(all), want = [];
+    for (const c of CU) {
+      const hits = c.f === 'rank' ? all.filter((x) => free.has(x) && x.classList.contains('num') && squeeze(x.textContent).endsWith(squeeze(c.rank)))
+        : all.filter((x) => free.has(x) && squeeze(x.textContent) === c.text);
+      if (hits.length) { want.push([c, hits]); }
+      const top = hits[0]; if (top) all.forEach((x) => { if (x === top || top.contains(x)) free.delete(x); });
+    }
+    const track = new Map(want.flatMap(([, h]) => h).map((n) => [n, []]));
+    for (let k = 0; k <= N; k++) { draw(k * STEP); track.forEach((v, n) => v.push(seen(n))); }
+    for (const [c, hits] of want) {
+      // the piece that makes the entrance: the outermost with this text whose own opacity (or wipe) changes; else the text itself
+      let n = hits.find((h) => { const v = track.get(h); return Math.min(...v) < 0.5 && Math.max(...v) >= 0.5; });
+      const v = n ? track.get(n) : null, h0 = n ? v.findIndex((x) => x >= 0.5) * STEP : null;
+      if (!n) n = hits[hits.length - 1];
+      const first = Math.min(...c.parts.map((p) => p.t));
+      const at = c.count ? Math.max(0, first - LAND) : first;
+      const b = { n, count: !!c.count, after: !!c.after, shift: h0 === null ? null : c.after ? Math.max(0, at - h0) : at - h0, at, parts: [] };      // after: its own time, but not before `at`
+      if (!c.count && c.parts.length > 1) {     // the parts said later wait for their own words
+        const walk = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
+        let k = 0;
+        for (const tn of nodes) {
+          const runs = [], hl = tn.parentNode.closest('mark'); let run = null;
+          for (const ch of tn.data) { const blank = /\s/.test(ch), i = blank ? null : k++;
+            const p = blank ? (run ? run.p : null) : c.parts.findIndex((q) => i >= q.a && i < q.b);
+            if (!run || p !== run.p) { run = { p, s: '' }; runs.push(run); } run.s += ch; }
+          if (runs.every((r) => r.p === null || r.p < 0 || c.parts[r.p].t <= first + 0.05)) continue;
+          // a marked piece brings its highlighter (or box) along: the mark itself waits for the first of its words
+          const waits = runs.filter((r) => r.p !== null && r.p >= 0).map((r) => c.parts[r.p].t), own = hl && n.contains(hl) && n !== hl && !b.parts.some((p) => p.n === hl) ? Math.min(...waits) : 0;
+          if (own > first + 0.05) {
+            b.parts.push({ n: hl, t: own, mark: true, text: runs.filter((r) => r.p !== null && r.p >= 0 && c.parts[r.p].t === own).map((r) => r.s).join('') });
+            if (waits.every((w) => w === own)) continue;
+          }
+          const frag = document.createDocumentFragment();
+          for (const r of runs) { const sp = document.createElement('span'); sp.textContent = r.s; frag.append(sp);
+            if (r.p !== null && r.p >= 0 && c.parts[r.p].t > first + 0.05 && c.parts[r.p].t !== own) b.parts.push({ n: sp, t: c.parts[r.p].t }); }
+          const whole = document.createElement('span'); whole.append(frag); tn.replaceWith(whole);      // one box: in a flex label two pieces would lose the space between them
+        }
+      }
+      BIND.push(b);
+      // what belongs to this text without being text (data-with): with its last words, on the same clock
+      if (b.shift !== null && !b.count) stage.querySelectorAll(`[data-with="${c.f}"]`).forEach((w) => BIND.push({ n: w, after: true, own: true, lead: b, late: Math.max(...c.parts.map((p) => p.t)) - first, at, parts: [], shift: b.shift }));
+    }
+    // Look at the page itself: when is each text really half visible (a figure: standing at its value), and move it by what is left over.
+    const eff = (n) => { let v = 1; for (let x = n; x && x !== stage; x = x.parentElement) v *= seen(x); return v; };
+    const look = () => {
+      const all2 = BIND.filter((b) => !b.after).flatMap((b) => [{ b, n: b.n, word: b.count ? b.at + LAND : b.at }, ...b.parts.map((p) => ({ b, p, n: p.n, word: p.t }))]).map((q) => ({ ...q, at: null }));
+      drawBound(dur); const last = new Map(all2.map((q) => [q, squeeze(q.n.textContent)]));
+      for (let k = 0, M = Math.round(dur * 60); k <= M && all2.some((q) => q.at === null); k++) { drawBound(k / 60);
+        for (const q of all2) if (q.at === null && eff(q.n) >= 0.5 && (!q.b.count || squeeze(q.n.textContent) === last.get(q))) q.at = k / 60; }
+      return all2; };
+    let seenAt = look();
+    for (let r = 0; r < 2; r++) { let moved = false;
+      for (const q of seenAt) { const off = q.at === null ? 0 : q.at - q.word; if (Math.abs(off) < 0.04 || q.at === 0 && off > 0) continue;
+        if (q.p) { q.p.fix = (q.p.fix || 0) - off; moved = true; } else if (q.b.shift !== null && !(q.at <= 0.02 && off < 0)) { q.b.shift -= off; moved = true; } else if (q.b.shift === null) { q.b.fix = (q.b.fix || 0) - off; moved = true; } }
+      for (const w of BIND) if (w.lead) w.shift = w.lead.shift + w.late;
+      if (!moved) break; seenAt = look(); }
+    for (const w of BIND) if (w.lead) w.shift = w.lead.shift + w.late;
+    window.__cues = () => seenAt.map((q) => ({ text: (q.p && q.p.text) || q.n.textContent, word: +(q.word - LEAD).toFixed(3), seen: q.at === null ? null : +(q.at - LEAD).toFixed(3) }));
+  };
+  const drawBound = (tt) => {
+    const keep = [];
+    for (const sh of new Set(BIND.filter((b) => b.shift !== null).map((b) => b.shift))) {
+      const at = tt - sh, off = at < 0; if (!off) draw(Math.min(at, dur));
+      for (const b of BIND) if (b.shift === sh) keep.push([b, off ? null : b.n.style.cssText, !off && b.count ? b.n.innerHTML : null]);
+    }
+    draw(tt);
+    for (const [b, css, html] of keep) { const { left, right, top, bottom, width, height, fontSize } = b.n.style;
+      if (css === null) b.n.style.opacity = 0;
+      else { b.n.style.cssText = css; if (b.own) b.n.style.opacity = 1; else Object.assign(b.n.style, { left, right, top, bottom, width, height, fontSize }); if (html !== null) b.n.innerHTML = html; } }
+    for (const b of BIND) {
+      if (b.shift === null) b.n.style.opacity = ease(clamp((tt - b.at - (b.fix || 0) + 0.08) / 0.4));
+      for (const p of b.parts) { p.n.style.opacity = ease(clamp((tt - p.t - (p.fix || 0) + 0.08) / 0.4)).toFixed(3);
+        if (p.mark && D.style === 'paper') p.n.style.setProperty('--hl', `${ease(clamp((tt - p.t - (p.fix || 0) - 0.1) / 0.5)) * 100}%`); } }
+  };
   const frameAt = (tt) => `${FR.dir}/${String(clamp(Math.floor(tt * FR.fps + 1e-6) - (FR.first || 0), 0, FR.n - 1) + 1).padStart(5, '0')}.jpg`;
-  window.renderAt = (t) => { const tt = clamp(t, 0, dur); if (groundAt) groundAt(tt); if (decor) decor(tt); draw(tt); for (const f of ticks) f(tt); transit(tt); if (hudAt) hudAt(tt);
+  window.renderAt = (t) => { const tt = clamp(t, 0, dur); if (groundAt) groundAt(tt); if (decor) decor(tt); if (BIND.length) drawBound(tt); else draw(tt); for (const f of ticks) f(tt); transit(tt); if (hudAt) hudAt(tt);
     if (!FR || !movers.length) return undefined;
     const want = frameAt(tt);
     return Promise.all(movers.map((m) => { if (m.dataset.frame === want) return null; m.dataset.frame = want; m.src = want; return m.decode().catch(() => null); }));

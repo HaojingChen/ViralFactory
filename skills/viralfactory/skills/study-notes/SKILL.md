@@ -80,16 +80,17 @@ Rules:
 - Motion carries this look: at least half the shots carry a clip, and no two shots use the
   same picture. Use a free clip where one fits; draw the rest.
 - A drawn clip is a page `media/<name>.html` whose `window.renderAt(t)` sets the whole picture
-  for any moment (no timers or CSS animations), rendered with `node
-  <viralfactory>/runners/render_html/render.cjs media/<name>.html media/sNN-<name>.mp4
-  --duration S --width 1080 --height 1920`, a second longer than the shot; `--still T --jpg
-  media/sNN-<name>.jpg` makes its `image`. Draw it like the page: #f6efe1 with a dot grid, ink
-  #2b2620, orange #d9480f, 霞鹜文楷 (`<viralfactory>/types/explainer/fonts/LXGWWenKai-Medium.ttf`).
-  Under a `cover`, keep it in the top half and 60 px from the sides and the top (the cover
-  shows the clip 4% larger and sets its title below). Its key moment lands as the line says
-  it; after that something keeps moving (a pulse, a tick) until the cut. Say what it shows in
+  for any moment (no timers or CSS animations), drawn after the voice is made with `python3
+  <viralfactory>/scripts/clips.py draw DIR sNN media/<name>.html` (→ media/sNN-<name>.mp4);
+  `clips.py still DIR sNN media/<name>.html "LAST WORD+0.6s" media/sNN-<name>.jpg` makes its `image`. Draw it like the page:
+  #f6efe1 with a dot grid, ink #2b2620, orange #d9480f, 霞鹜文楷 (`font-family: "LXGW WenKai"`, there by name).
+  Under a `cover`, keep it above y 840 of 1920 and 60 px from the sides and the top (the cover shows the clip 4% larger,
+  its title starts at y 1040, and the paper comes in between), and set the shot's `drawn`: without it the paper starts at y 390.
+  Look at the shot, not only at the clip: `explainer.py still DIR sNN --at 4.5`. Its key moment lands as the line says
+  it: the page asks `cue('二十五')` for the second, or marks the thing `data-cue="二十五"` (types/explainer/README.md,
+  "A clip drawn by code"), so the clip follows when the voice changes; after that something keeps moving (a pulse, a tick) until the cut. Say what it shows in
   the shot's `drawn`, and give its moments sounds with the shot's `sfx`
-  (`[{"at": 1.3, "kind": "tick"}]`; tick, pop, ding, whoosh).
+  (`[{"at": "二十五", "kind": "tick"}]`, words of the line or seconds; tick, pop, ding, whoosh).
 - Pictures: real study and daily-life photos (desks, notebooks, hands, timers) and
   public-domain portraits of the people named, from Wikimedia Commons: CC0, public domain,
   CC BY or CC BY-SA, each with the `credit` and `source` that `vf pick` writes (a picture or

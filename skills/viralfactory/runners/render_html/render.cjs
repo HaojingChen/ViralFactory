@@ -4,6 +4,8 @@
 //   node render.cjs PAGE.html OUT.mp4 --duration S [--width 1080] [--height 1920] [--fps 30]
 //                   [--data DATA.json] [--still T --jpg OUT.jpg]
 //   node render.cjs --batch LIST.json [--width W --height H]   many stills, one browser
+//   --words FILE [--cues OUT.json] [--sheet OUT.jpg]: the words of the shot the page is a clip for (scripts/clips.py
+//     draws it): the page asks cue('…'), and what it marks data-cue is measured against its word (wordClock, below)
 //   --qa FILE (a video or a still): the text on the page measured (qaMeasure, below) into FILE
 //
 // The page defines window.renderAt(t) (t in seconds), which sets the whole picture for
@@ -176,7 +178,115 @@ function qaMeasure() {
     }
     out.push(f);
   });
-  return { w: W, h: H, texts: out };
+  return { w: W, h: H, texts: out, ...(window.__cues ? { cues: window.__cues() } : {}) };      // cues: when each text bound to a word is really seen
+}
+
+// --words FILE: a page drawn for one shot of a film, timed by what its line says (scripts/clips.py, which explains it
+// to the one who writes the page). Put into the page before its scripts run; find() in clips.py looks a phrase up in
+// the same way.
+function wordClock(C) {
+  const asked = [], letters = (x) => Array.from(String(x).toLowerCase()).filter((c) => /[\p{L}\p{N}]/u.test(c));
+  const digit = (c) => c !== undefined && /\p{Nd}/u.test(c);
+  window.shotSeconds = C.seconds;
+  for (const f of C.fonts || []) document.fonts.add(new FontFace(f.name, `url("${f.url}")`, f.more));      // the library's faces, by name
+  window.cue = (phrase) => {
+    const later = /\s*([+-]\d*\.?\d+)s$/.exec(String(phrase)), plain = later ? String(phrase).slice(0, later.index) : String(phrase);
+    const [w, n] = plain.split('#'), want = letters(w), nth = /^\d+$/.test(n || '') ? +n : 1;
+    for (const list of want.length ? ['chars', 'form'] : []) {
+      const rows = C[list];
+      for (let i = 0, seen = 0; i + want.length <= rows.length; i++) {
+        const end = i + want.length;
+        if (!rows[i][2] || want.some((c, j) => rows[i + j][0] !== c)) continue;
+        if ((digit(want[0]) && i && digit(rows[i - 1][0])) || (digit(want[want.length - 1]) && end < rows.length && digit(rows[end][0]))) continue;
+        if (++seen === nth) {
+          const t = later ? Math.max(0, +(rows[i][1] + +later[1]).toFixed(3)) : rows[i][1];
+          if (!asked.some((a) => a.w === String(phrase))) asked.push({ w: String(phrase), list, i, t });
+          return t;
+        }
+      }
+    }
+    throw new Error(`the line does not say “${phrase}”: ${C.line}`);
+  };
+  const things = () => (things.all ||= [...document.querySelectorAll('[data-cue]')].map((e) => ({ e, w: e.dataset.cue, t: window.cue(e.dataset.cue), rows: [] })));
+  const smooth = (x) => { const p = Math.min(1, Math.max(0, x)); return p * p * (3 - 2 * p); };
+  window.__clip = {
+    ready: () => { if (!window.renderAt && document.querySelector('[data-cue][data-in]')) window.renderAt = () => {}; return things().length; },
+    // what is marked data-in comes in by itself, half visible on its word
+    enter: (t) => things().forEach(({ e, t: at }) => {
+      const how = e.dataset.in;
+      if (how === undefined) return;
+      const p = smooth((t - at) / 0.3 + 0.5), html = e instanceof HTMLElement;
+      e.style.opacity = p;
+      if (html && how === 'pop') e.style.scale = String(0.6 + 0.4 * p + 0.18 * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - at) / 0.35))));
+      if (html && how === 'rise') e.style.translate = `0 ${(1 - p) * 0.5}em`;
+    }),
+    look: () => things().forEach((x) => {
+      let o = 1;
+      for (let n = x.e; n && n.nodeType === 1 && o > 0.02; n = n.parentElement) {
+        const cs = getComputedStyle(n);
+        o = cs.display === 'none' || (n === x.e && cs.visibility === 'hidden') ? 0 : o * +cs.opacity;
+      }
+      const r = x.e.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      x.rows.push([o, cx < 0 || cy < 0 || cx > innerWidth || cy > innerHeight ? 0 : Math.max(r.width, r.height)]);
+    }),
+    // the frame each marked thing is first half visible in: half its opacity, half its size, inside the picture
+    done: (fps) => {
+      const cues = asked.map((a) => ({ ...a }));
+      things().forEach((x) => {
+        const big = Math.max(...x.rows.map((r) => r[1]), 1), k = x.rows.findIndex((r) => r[0] >= 0.5 && r[1] >= big / 2);
+        const c = cues.find((a) => a.w === x.w), seen = k < 0 ? null : +(k / fps).toFixed(3);
+        if (c && x.rows.length && (c.seen === undefined || seen === null || (c.seen !== null && Math.abs(seen - c.t) > Math.abs(c.seen - c.t)))) c.seen = seen;
+      });
+      return cues.sort((a, b) => a.t - b.t);
+    },
+  };
+}
+
+// The share of pixels that differ between two frames of the same moment (a page must draw a moment the same each time).
+async function differs(browser, a, b) {
+  if (a.equals(b)) return 0;
+  const p = await browser.newPage();
+  const share = await p.evaluate(async (x, y) => {
+    const px = async (u) => {
+      const i = new Image(); i.src = 'data:image/jpeg;base64,' + u; await i.decode();
+      const c = new OffscreenCanvas(i.width, i.height), g = c.getContext('2d'); g.drawImage(i, 0, 0);
+      return g.getImageData(0, 0, i.width, i.height).data;
+    };
+    const m = await px(x), n = await px(y); let k = 0;
+    for (let i = 0; i < m.length; i += 4) if (Math.abs(m[i] - n[i]) + Math.abs(m[i + 1] - n[i + 1]) + Math.abs(m[i + 2] - n[i + 2]) > 48) k++;
+    return k / (m.length / 4);
+  }, a.toString('base64'), b.toString('base64'));
+  await p.close();
+  return share;
+}
+
+// The moments to look at: each word's picture just before it is said and just after, side by side, on one JPG.
+async function wordSheet(browser, p, moment, shot, cues, last, out) {
+  const cells = [];
+  for (const c of cues.slice(0, 8)) {
+    const pair = [];
+    for (const t of [Math.max(0, c.t - 0.2), Math.min(last, c.t + 0.25)]) { await moment(t); pair.push({ t, src: 'data:image/jpeg;base64,' + Buffer.from(await shot()).toString('base64') }); }
+    cells.push({ w: c.w, at: c.t, pair });
+  }
+  if (!cells.length) return;
+  const q = await browser.newPage();
+  await q.setViewport({ width: 1720, height: 400 });
+  await q.setContent('<body style="margin:0;background:#fff;font:600 20px sans-serif;display:flex;flex-wrap:wrap;gap:16px;padding:16px;width:1688px"></body>');
+  await q.evaluate(async (cs) => {
+    for (const c of cs) {
+      const d = document.createElement('div');
+      d.innerHTML = '<div style="padding:4px 0"></div><div style="display:flex;gap:4px"></div>';
+      d.firstChild.textContent = `“${c.w}” ${c.at.toFixed(2)} s`;
+      for (const x of c.pair) {
+        const f = document.createElement('div'); f.innerHTML = '<img style="max-height:480px;max-width:410px;display:block;border:1px solid #bbb"><div style="font:15px sans-serif"></div>';
+        f.firstChild.src = x.src; f.lastChild.textContent = x.t.toFixed(2) + ' s'; d.lastChild.append(f);
+      }
+      document.body.append(d);
+    }
+    await Promise.all([...document.images].map((i) => i.decode()));
+  }, cells);
+  fs.writeFileSync(out, await q.screenshot({ type: 'jpeg', quality: 86, fullPage: true }));
+  await q.close();
 }
 
 // --batch LIST.json: many stills with one browser. LIST is [{page, jpg, t?, data?, width?, height?, full?, qa?}]:
@@ -231,17 +341,32 @@ async function batch(browser, list, W, H) {
   p.on('pageerror', (e) => errors.push(e.message));
   p.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   if (data) await p.evaluateOnNewDocument((d) => { window.__DATA__ = d; }, data);
+  const words = o.words ? JSON.parse(fs.readFileSync(o.words, 'utf8')) : null;
+  if (words) {
+    await p.evaluateOnNewDocument(wordClock, words);
+    // such a page is drawn again by itself when the voice changes: it draws from the project's files alone, never the network
+    await p.setRequestInterception(true);
+    p.on('request', (r) => {
+      if (/^(file|data|blob|about):/.test(r.url())) return r.continue();
+      errors.push(`it loads ${r.url().slice(0, 120)}: a clip uses files of the project only`);
+      return r.abort();
+    });
+  }
   await p.goto('file://' + path.resolve(page), { waitUntil: 'load' });
   await p.evaluate(async () => { await document.fonts.ready; if (window.__ready) await window.__ready; });
+  if (words && !errors.length) await p.evaluate(() => window.__clip.ready());
   const has = await p.evaluate(() => typeof window.renderAt === 'function');
   if (!has) throw new Error('the page has no window.renderAt(t)' + (errors.length ? ': ' + errors.join('; ') : ''));
   const shot = () => p.screenshot({ type: 'jpeg', quality: 94, clip: { x: 0, y: 0, width: W, height: H }, optimizeForSpeed: true });
+  const moment = (t, look) => (words ? p.evaluate(async (t, look) => { await window.renderAt(t); window.__clip.enter(t); if (document.body.offsetWidth) await document.fonts.ready; if (look) window.__clip.look(); }, t, !!look)
+    : p.evaluate((t) => window.renderAt(t), t));
 
   if (o.still !== undefined) {
-    await p.evaluate((t) => window.renderAt(t), +o.still);
+    await moment(+o.still);
     fs.writeFileSync(o.jpg || out, await shot());
     if (o.qa) fs.writeFileSync(o.qa, JSON.stringify({ moments: [{ t: +o.still, ...(await p.evaluate(qaMeasure)) }] }));
     await browser.close();
+    if (o.cues) fs.writeFileSync(o.cues, JSON.stringify({ cues: [], errors }));
     if (errors.length) console.error('page errors:\n  ' + errors.join('\n  '));
     return;
   }
@@ -259,9 +384,11 @@ async function batch(browser, list, W, H) {
   const lead = data && +data.lead > 0 ? +data.lead : 0;
   // the text is measured (--qa) as the shot settles, on its last frame, after that frame is saved
   const qaAt = o.qa ? new Set([n - 1]) : new Set(), moments = [];
+  const kept = new Map([[0, null], [Math.floor(n * 0.6), null]]);      // two frames drawn again at the end (below)
   for (let i = 0; i < n; i++) {
-    await p.evaluate((t) => window.renderAt(t), i / fps + lead);
+    await moment(i / fps + lead, words);
     const buf = await shot();
+    if (words && kept.has(i)) kept.set(i, Buffer.from(buf));
     if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
     if (qaAt.has(i)) moments.push({ t: +(i / fps).toFixed(3), ...(await p.evaluate(qaMeasure)) });
   }
@@ -269,6 +396,16 @@ async function batch(browser, list, W, H) {
   await done;
   fs.renameSync(tmp, out);
   if (o.qa) fs.writeFileSync(o.qa, JSON.stringify({ moments }));
+  if (words) {      // drawn again from the end: a page that keeps something from frame to frame shows here
+    let impure = false;
+    for (const [i, was] of [...kept].reverse()) {
+      await moment(i / fps + lead);
+      impure ||= (await differs(browser, was, Buffer.from(await shot()))) > 0.002;
+    }
+    const cues = await p.evaluate((f) => window.__clip.done(f), fps);
+    if (o.sheet) await wordSheet(browser, p, moment, shot, cues, (n - 1) / fps, o.sheet);
+    if (o.cues) fs.writeFileSync(o.cues, JSON.stringify({ cues, impure, errors }));
+  }
   await browser.close();
   const s = (Date.now() - t0) / 1000;
   console.log(JSON.stringify({ out, frames: n, seconds: +(n / fps).toFixed(3), render_s: +s.toFixed(1), errors }));

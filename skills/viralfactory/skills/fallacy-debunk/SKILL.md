@@ -124,7 +124,7 @@ crumpled black):
   - bright and simple (the page darkens it), calm in the middle and under the subtitles.
   The other option is a darkened picture: a balance scale behind "0.999… = 1", a calculator
   behind "10x = 9.999…". A drawn clip needs no credit. Give the moments in it a sound with the
-  shot's `"sfx": [{"at": 1.23, "kind": "ding"}]`.
+  shot's `"sfx": [{"at": "等于一", "kind": "ding"}]` (words of its line, or seconds into the shot).
 - Licences: CC0 and public domain need no credit. CC BY and CC BY-SA pictures, clips and music
   need their credit in `source.credit` and in the shot's `credit`, which goes in cite.md beside the film
   (`vf pick` writes both). Never use anything without a free licence.

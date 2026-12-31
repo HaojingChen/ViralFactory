@@ -63,10 +63,28 @@ it with the next or ask for another picture, and send 「按修改重出规划�
 lines, deletes and merges into explainer.json and leaves each picture request on its shot as `picture_note`),
 fix the briefs and pictures of those shots, and `vf.py plan DIR` again for a new card.
 
+**A thing comes on screen when the voice names it.** A viewer who has read the answer has no reason to wait for it. With
+the study environment (`vf.py setup`) the layouts see to this: each phrase of a shot's title, kicker, label and number
+comes in at its own word in the shot's line, and a figure that counts or a bar that grows stands at its value on that
+word. So let the line say what the shot shows, and voice it early (`explainer.py voice DIR`): `cues.py check DIR` then
+lists what comes in at which second and what the line never says (put it in the line, or name the words it waits for:
+`"cue": {"title": "哈利法塔"}`). A clip you draw never has a word's second written in it: draw it with
+`clips.py draw DIR SHOT PAGE`, and the page asks `cue('二十五')`, or marks a thing `data-cue="二十五"` (`"二十五+0.2s"` a little later; with `data-in="pop"` it
+comes in by itself). It measures each marked thing against its word, makes a sheet of the picture just before and at
+every word (look at it), and when the voice changes `vf.py make` draws the clip again. A sound of the shot's own waits
+for words too: `"sfx": [{"at": "二十五", "kind": "pop"}]`. A shot that names something late opens on what is known already, not on a bare page. A picture gives
+an answer away as well: keep it for the shot whose line says it. After making, `cues.py verify DIR` lists what is more
+than 0.2 s from its word. `"cue": false` on a shot, or `"cues": false` for the film, leaves the timing to the layout.
+
+**The voice is listened to.** With the study environment `voice.py make` compares every new line with what was heard of
+it; a line with a syllable twice or a word dropped is said again (twice at most, the best take kept), and what is still
+doubtful is printed: listen to it, or change its wording. A take you or the user do not like: `voice.py make DIR --again s03`.
+
 **Check the words on screen after making.** Making measures every shot's text (cut off, out of the frame, under the
 subtitles, covered, running into other text) into `DIR/render/qa.json`; `vf.py make` prints it and `vf.py status`
 lists the shots. Fix each (shorter words or another layout), `vf.py make DIR --only s03,s07`, and look at a still of
-each before handing the film over.
+each before handing the film over. The exported film is then looked over once from end to end (`finished.py DIR`): an
+empty first frame, a black or stuck stretch, a flash at a cut, a silence, sound and picture of two lengths.
 
 **After export: the post.** When the user is happy with the film, `vf.py publish DIR`. The first run prints what to
 write into `DIR/publish.json` (5 titles, which one goes on the cover, a 简介 ending with a question, 3-8 hashtags): write
@@ -129,7 +147,9 @@ When none fits, use the closest and say what differs, or make a new one (MAKING.
 browser, the fonts, the voice environment and the agent's skill folder, and prints the
 install command for this system (Linux, macOS or Windows) for anything missing.
 `--install` does what needs no admin rights (the renderer's driver, the fonts); `--tts` adds
-the voice environment in `$VF_HOME/tts`, found without any variable; `--agent codex|claude|
+the voice environment in `$VF_HOME/tts`, found without any variable; `--study` adds the study
+environment, which hears when each word is said (words and figures come in as the voice names
+them, subtitles follow it; also needed to make a skill from a video); `--agent codex|claude|
 agents` puts the skill where that agent looks. On Windows use `py` for `python3`. A missing
 system program is the one thing to stop and ask the user about; say what to install in one
 plain sentence.
@@ -175,6 +195,10 @@ your eyes disagree, the frames win and the disagreement becomes a finding.
 | `voice.py speakers / make / layout` | Voice-over: preset, described or cloned voice (Qwen3-TTS, local), each line cached; `voice/lines.json` (timings) and `voice/narration.wav` |
 | `search_media.py images / videos / providers` | Stock pictures and clips (Pexels with a key in PEXELS_API_KEY_FILE; pictures also from Wikimedia Commons, no key), downloaded with their credit and license, and a numbered sheet to look at before picking |
 | `explainer.py new / skills / mine / reframe / check / pictures / pick / review / voice / render / still / plan / apply-plan / qa / build` | The explainer type: start with a skill (`--skill ID|DIR`; `--media` the user's own pictures and clips), search and pick pictures for every slot at once (`s03=mine:2` puts the user's own), then from `explainer.json` to rendered shots with their voice (a drawn chart, curve, list, steps, route or timeline brings each item up as the voice names it) and a `project.json` with subtitles and sound effects |
+| `cues.py sheet / check / verify / at` | When each word of each line is said; which text on screen is bound to which word; after making, how far each is from it |
+| `clips.py draw / still / check` | A clip drawn by code (an HTML page or a Python script) timed by the words of its shot's line; one moment of it, named by a word; which clips are off their words or older than the voice |
+| `said.py PROJECT` | Lines the voice does not say as written (`voice.py make` runs it on new lines) |
+| `finished.py PROJECT` | The exported film looked over from end to end (`vf.py make` runs it) |
 | `cn_digits.py PROJECT` | The explainer's subtitles show numbers as digits (一九〇〇年 → 1900年, 百分之五十点七 → 50.7%) while the voice says them: every line whose subtitle changes, and the numerals kept as words; `--test` checks the rules |
 | `gallery.py prepare / serve` | The gallery: skills by category with their example films, "用这个技能做视频" → a new project open in the editor with the agent started; download a skill as a package, import one, download a work's MP4, turn a work into a skill |
 | `check_project.py prep / final` | Files, frame counts, the plan, prompts against inputs, the agreement, review verdicts; exit 1 on any FAIL |

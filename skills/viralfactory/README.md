@@ -60,13 +60,16 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/HaojingChen/V
 cd ViralFactory && git sparse-checkout set skills/viralfactory
 cd skills/viralfactory
 python3 scripts/vf.py setup                              # check only: what is there, what is missing
-python3 scripts/vf.py setup --install --tts --agent codex   # browser driver, fonts, voice env, skill for Codex
+python3 scripts/vf.py setup --install --tts --study --agent codex   # browser driver, fonts, voice and study env, skill for Codex
 ```
 
 On Windows type `py` instead of `python3`. `--install` downloads the renderer's driver
 (`npm install`, about 60 MB), two display fonts (SIL OFL, about 28 MB) and, with `--tts`, a
 Python environment with CPU PyTorch and Qwen3-TTS in `~/.viralfactory/tts` (about 2 GB). The
 voice models (about 4 GB each, from Hugging Face) download the first time a voice is used.
+`--study` adds the environment that hears when each word is said (about 500 MB, in
+`~/.viralfactory/study`), so that names and figures come on screen as the voice says them; films are
+made without it too, on the page's own timing.
 `--agent claude|codex|agents` puts the skill where that agent looks (a link on Linux and
 macOS, a copy on Windows or with `--copy`).
 

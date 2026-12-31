@@ -456,7 +456,7 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/HaojingChen/V
 cd ViralFactory &amp;&amp; git sparse-checkout set skills/viralfactory &amp;&amp; cd skills/viralfactory
 
 <span class="c"><span lang="en"># 3. everything else, and the skill for Codex (or: --agent claude)</span><span lang="zh"># 3. 装好其余部分，并把技能装进 Codex（或者 --agent claude）</span></span>
-python3 scripts/vf.py setup --install --tts --agent codex
+python3 scripts/vf.py setup --install --tts --study --agent codex
 
 <span class="c"><span lang="en"># 4. open the studio at http://localhost:8780</span><span lang="zh"># 4. 打开网页 http://localhost:8780</span></span>
 python3 scripts/vf.py studio ~/my-videos</code></pre>
@@ -468,7 +468,7 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/HaojingChen/V
 cd ViralFactory &amp;&amp; git sparse-checkout set skills/viralfactory &amp;&amp; cd skills/viralfactory
 
 <span class="c"><span lang="en"># 3. everything else, and the skill for Codex (or: --agent claude)</span><span lang="zh"># 3. 装好其余部分，并把技能装进 Codex（或者 --agent claude）</span></span>
-python3 scripts/vf.py setup --install --tts --agent codex
+python3 scripts/vf.py setup --install --tts --study --agent codex
 
 <span class="c"><span lang="en"># 4. open the studio at http://localhost:8780</span><span lang="zh"># 4. 打开网页 http://localhost:8780</span></span>
 python3 scripts/vf.py studio ~/my-videos</code></pre>
@@ -483,12 +483,12 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/HaojingChen/V
 cd ViralFactory; git sparse-checkout set skills/viralfactory; cd skills/viralfactory
 
 <span class="c"><span lang="en"># 3. everything else, and the skill for Codex (or: --agent claude)</span><span lang="zh"># 3. 装好其余部分，并把技能装进 Codex（或者 --agent claude）</span></span>
-py scripts/vf.py setup --install --tts --agent codex
+py scripts/vf.py setup --install --tts --study --agent codex
 
 <span class="c"><span lang="en"># 4. open the studio at http://localhost:8780</span><span lang="zh"># 4. 打开网页 http://localhost:8780</span></span>
 py scripts/vf.py studio $HOME\my-videos</code></pre>
   </div>
-  <p class="fine"><span lang="en">The voice environment is about 2 GB, and each voice model downloads about 4 GB the first time it is used. If something is missing, <code>vf setup</code> prints the command for your system. Tested on Linux so far; macOS and Windows are supported by the code but have not been run yet, so please open an issue if something breaks.</span><span lang="zh">配音环境约 2 GB，每个配音模型第一次使用时再下载约 4 GB。缺什么，<code>vf setup</code> 会给出你这个系统的安装命令。目前只在 Linux 上实测过；macOS 和 Windows 代码已支持，但还没有实际跑过，遇到问题欢迎提 issue。</span></p>
+  <p class="fine"><span lang="en">The voice environment is about 2 GB, the one that hears when each word is said about 500 MB, and each voice model downloads about 4 GB the first time it is used. If something is missing, <code>vf setup</code> prints the command for your system. Tested on Linux so far; macOS and Windows are supported by the code but have not been run yet, so please open an issue if something breaks.</span><span lang="zh">配音环境约 2 GB，听词环境（让画面跟着念到的词出现）约 500 MB，每个配音模型第一次使用时再下载约 4 GB。缺什么，<code>vf setup</code> 会给出你这个系统的安装命令。目前只在 Linux 上实测过；macOS 和 Windows 代码已支持，但还没有实际跑过，遇到问题欢迎提 issue。</span></p>
 
   <div class="ask">
     <h3><span lang="en">Then ask your agent</span><span lang="zh">然后对 Agent 说</span></h3>
@@ -569,6 +569,27 @@ py scripts/vf.py studio $HOME\my-videos</code></pre>
 <li><a href="https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg">Ivar Leidus, CC BY-SA 4.0（抠图）</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Psidium_guajava,_deursnit_van_vrug,_Pretoria,_a.jpg">JMK, CC BY-SA 4.0（抠图）</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Strawberries_by_Mikani.webm">Mikani, CC BY-SA 4.0</a></li>
+<li><span lang="en">Music: </span><span lang="zh">配乐：</span>Voice Over Under — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
+</ul></div>
+<div class="film-credits"><h4><span lang="en">Rankings: who dives deepest on one breath?</span><span lang="zh">排行盘点：一口气，谁潜得最深？</span></h4><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale.jpg">Gabriel Barathieu / Wikimedia Commons / CC BY-SA 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Freediver_with_Two_Safety_Divers_Rapidly_Ascending.jpg">Tim Sheerman-Chase / Wikimedia Commons / CC BY 2.0</a></li>
+<li><a href="https://www.flickr.com/photos/54452028@N00/1045709386">jayhem / Flickr / CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Emperor_penguins_%E2%80%93_the_biggest_of_all.webm">Discovering Antarctica / Wikimedia Commons / CC BY 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Penguin_in_Antarctica_jumping_out_of_the_water.jpg">Christopher Michel / Wikimedia Commons / CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Dermochelys_coriacea_-_Julien_Renoult_-_12981952.jpeg">Julien Renoult / Wikimedia Commons / CC BY 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Dermochelys_coriacea_leatherback_turtle.jpg">Rabon David, U.S. Fish and Wildlife Service / Wikimedia Commons / Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Buiobuione-Norway_-Vesteralen_-Andenes_-_Physeter_macrocephalus_-_Capodoglio.jpg">Buiobuione / Wikimedia Commons / CC BY-SA 4.0</a></li>
+<li><a href="https://www.flickr.com/photos/14405058@N08/3125759608">Ryan Somma / Flickr / CC BY-SA 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:2024_Mirounga_leonina_-_Suedlicher_See-Elefant_-_by_2eight_-_9SC0128.jpg">Stefan Brending (2eight) / Wikimedia Commons / CC BY-SA 3.0 DE（虚化、调成蓝色）</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:2024_Mirounga_leonina_-_Suedlicher_See-Elefant_-_by_2eight_-_9SC0038.jpg">Stefan Brending (2eight) / Wikimedia Commons / CC BY-SA 3.0 DE</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:2024_Mirounga_leonina_-_Suedlicher_See-Elefant_-_by_2eight_-_ZSC0562.jpg">Stefan Brending (2eight) / Wikimedia Commons / CC BY-SA 3.0 DE</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Cuvier%E2%80%99s_Beaked_Whale_(Ziphius_cavirostris).jpg">Laura (Laney) White, USGS / Wikimedia Commons / Public domain</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Ziphius_Ligurian_Sea.jpg">Charles Davies (Wanax01) / Wikimedia Commons / CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:%E0%A4%8F%E0%A4%95_%E0%A4%87%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A4%A4_%E0%A4%9C%E0%A5%8B_%E0%A4%B8%E0%A4%AA%E0%A4%A8%E0%A5%8B_%E0%A4%95%E0%A5%8B_%E0%A4%B9%E0%A5%8C%E0%A4%B8%E0%A4%B2%E0%A4%BE_%E0%A4%A6%E0%A5%87%E0%A4%A4%E0%A5%80_%E0%A4%B9%E0%A5%88_%E0%A4%94%E0%A4%B0_%E0%A4%9C%E0%A4%9C%E0%A4%BC%E0%A5%8D%E0%A4%AC%E0%A5%8B_%E0%A4%95%E0%A5%8B_%E0%A4%B9%E0%A4%BF%E0%A4%AE%E0%A5%8D%E0%A4%AE%E0%A4%A4-_%E0%A4%AC%E0%A5%81%E0%A4%B0%E0%A5%8D%E0%A4%9C_%E0%A4%96%E0%A4%BC%E0%A4%B2%E0%A5%80%E0%A4%AB%E0%A4%BC%E0%A4%BE_-_UAE.jpg">Vatsalaji / Wikimedia Commons / CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Ziphius_cavirostris_in_the_Ligurian_Sea.jpg">Francesca Grossi / Wikimedia Commons / CC BY 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Ziphius_cavirostris_Mar_Ligure.jpg">Emmanuelbaltasar / Wikimedia Commons / CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Interior_de_Cinema_Pop_en_Encarnaci%C3%B3n_Paraguay.jpg">Horacio Cambeiro / Wikimedia Commons / CC BY-SA 3.0</a></li>
 <li><span lang="en">Music: </span><span lang="zh">配乐：</span>Voice Over Under — Kevin MacLeod (incompetech.com), CC BY 4.0</li>
 </ul></div>
 <div class="film-credits"><h4><span lang="en">One-Minute Brief: where time zones came from</span><span lang="zh">一分钟看懂：时区是怎么来的</span></h4><ul>

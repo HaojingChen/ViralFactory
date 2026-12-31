@@ -170,11 +170,11 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/HaojingChen/V
 cd ViralFactory && git sparse-checkout set skills/viralfactory && cd skills/viralfactory
 
 python3 scripts/vf.py setup                                  # checks what is there and what is missing
-python3 scripts/vf.py setup --install --tts --agent codex     # the rest, and the skill for Codex (or --agent claude)
+python3 scripts/vf.py setup --install --tts --study --agent codex   # the rest, and the skill for Codex (or --agent claude)
 python3 scripts/vf.py studio                                # the web page at http://localhost:8780
 ```
 
-On Windows, type `py` instead of `python3`, or use WSL2. If something is missing, `setup` prints the install command for your system. The voice environment is about 2 GB, and each voice model downloads about 4 GB the first time it is used.
+On Windows, type `py` instead of `python3`, or use WSL2. If something is missing, `setup` prints the install command for your system. The voice environment is about 2 GB, the one that hears when each word is said about 500 MB, and each voice model downloads about 4 GB the first time it is used.
 
 Then ask your agent:
 

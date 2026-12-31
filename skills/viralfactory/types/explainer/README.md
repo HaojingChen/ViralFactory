@@ -35,6 +35,7 @@ Starting points:
   the angle ([references/topics.md](../../references/topics.md)), the hook and frame 0, the first payoff by 8 s, what
   pushes back, the turn, the ending; then the lines, checked against its checks. Facts stay right; what is built from
   them is told to be watched to the end.
+- The words on a shot come in as its line says them (§2, "Words on cue"), so the line names what the shot shows.
 - One line = one shot = one picture: mostly 8–16 Chinese characters (2–3 s said), a new picture every 2–3 seconds.
   Split longer sentences, each half with its own picture. Mark the shot where the first surprise lands
   `"beat": "payoff"` (vf plan checks it starts early; the skill's `checks` say how early).
@@ -85,11 +86,11 @@ See also [motion graphics components](#motion-graphics-components) for additiona
 
 | layout | for | needs | optional |
 |---|---|---|---|
-| `cover` | the hook, the ending, a chapter title | `title` | `kicker`, `label`, `image` (darkened behind) |
+| `cover` | the hook, the ending, a chapter title | `title` | `kicker`, `label`, `image` (behind; shaded where the title sits: dark, or paper in a light look, which leaves a clip marked `drawn` clear down to the title) |
 | `photo` | showing the thing being said | `image` | `kicker`, `title`, `motion` |
 | `split` | a picture with its explanation | `image`, `title` | `kicker`, `label` |
 | `headline` | a news item: picture on top, headline under it | `title` | `image`, `kicker` (快讯), `label` (one line of detail) |
-| `number` | one figure that matters | `number` ("500克", "2,250,000,000杯", "37%"; a formula or "0.333…" is shown whole, without counting up; `**50.7%**` counts up in the mark's colour, `**1** − 0.493` marks a part; it counts up as the voice says it, its value heard in the line as digits, else from the start; the shot's `"at": 3.1` sets when; a figure said later than 0.6 s in stays hidden until then, so no "0" waits on screen) | `kicker`, `label`, `image` or `video` (behind the figure), `at` |
+| `number` | one figure that matters | `number` ("500克", "2,250,000,000杯", "37%"; a formula or "0.333…" is shown whole, without counting up; `**50.7%**` counts up in the mark's colour, `**1** − 0.493` marks a part; it stands at its value as the voice says it (heard in the line as digits), else counts up from the start; the shot's `"at": 3.1` sets when; a figure said later than 0.6 s in stays hidden until then, so no "0" waits on screen) | `kicker`, `label`, `image` or `video` (behind the figure), `at` |
 | `keyword` | one word or term that lands with a punch | `title` (1–4 characters is best) | `kicker`, `label` (what it means), `image` or `video` (behind) |
 | `quote` | a saying, a punchline, a definition | `title` (the quote) | `label` (who said it), `image` or `video` (behind); in the deep-dive looks (`gold`, `navy` and the ten after them in the style table) also `items` [{`image` (their photo), `label` (name), `en` (the name in Latin letters), `text` (title · year)}], one: the quote on a framed glass card beside their picture in a metal ring and a name tag |
 | `qa` | a question, then its answer | `title` (the question), `label` (the answer) | `image` or `video` (behind) |
@@ -230,6 +231,16 @@ See also [motion graphics components](#motion-graphics-components) for additiona
   edge, then anywhere); a line a little too wide gets up to 14% smaller rather than break.
   Inside a phrase the page cannot see words (it will happily split 罗马 / 人), so put
   a comma, or the `\n` yourself, at the word boundary where a long phrase should break.
+- **Words on cue.** Each phrase of a shot's `kicker`, `title`, `number` and `label` comes in at its own word in the
+  shot's line, matched like the items below (numbers as digits): a name and its figure at two moments when they are
+  said at two. What the line does not say keeps the layout's time; a `label` it does not say waits for its title. The
+  film's opening title stands from frame 0. `python3 scripts/cues.py check PROJECT` (after `explainer.py voice`) lists
+  it all. `"cue": {"title": "哈利法塔"}` on a shot names the words a field waits for (a list: one per row of it);
+  `"cue": false` on a shot, or `"cues": false` at the top, leaves the timing to the layout. A text bound to the last
+  words of a line keeps its shot up to 0.6 s longer, so that it can be read; a `rank` shot's picture is out of focus until
+  the name is said, and a subtitle is cut so that it does not give a figure away before its moment. All this needs the study
+  environment (`vf.py setup --install --study`); without it every text comes in by the layout's own clock, maybe before
+  it is said.
   Subtitles are cut at punctuation first too, so a long `line` reads better with a comma
   where a viewer would pause. Where no comma belongs, a `|` in the line marks where its
   subtitle may break; it is not read aloud and not shown ("派人从江南|一船一船往京城运"). With short
@@ -378,7 +389,7 @@ See also [motion graphics components](#motion-graphics-components) for additiona
   tick for each point of a `list`, `timeline` or `grid`, each card of `steps` and each value or stop of a
   `line` or `route`, on the moments those come up. At most one sound in 0.6 s, but a tick may come 0.25 s
   after another (of two closer than that, the first in hit, ding, pop, whoosh, tick stays), each about 16 dB
-  under the voice (ticks 19). A shot's own `"sfx": [{"at": 1.2, "kind": "pop"}]` (seconds into the shot;
+  under the voice (ticks 19). A shot's own `"sfx": [{"at": "二十五", "kind": "pop"}]` (words of its line, "番茄#2" the second time they are said, or seconds into the shot;
   `tick`, `pop`, `ding`, `whoosh`, `hit`) adds sounds the page cannot know of, such as the moments of a
   clip drawn by code; those always stay. `{"volume": 0.5}` makes them all 6 dB
   quieter (0–4); `"sfx": false` leaves them out (a skill can say either in its `explainer` block). A
@@ -639,7 +650,39 @@ nothing of it. A film made before is never shown this way: a rebuild leaves the 
 
 Look at a still of every new layout, style or theme before building everything. After `build`,
 look at a frame of each shot (the editor's strip, or `frames.py board`): text that
-overflows, a face cut off, a picture that does not match the line.
+overflows, a face cut off, a picture that does not match the line. `cues.py verify PROJECT` lists the words
+on screen that came more than 0.2 s from the voice, those in clips drawn with `clips.py` included.
+
+**A clip drawn by code** for a shot (`video`) is a page `media/<name>.html`, drawn once the line is voiced:
+`python3 scripts/clips.py draw PROJECT s03 media/focus.html` writes `media/s03-focus.mp4` (the film's size, half a second
+longer than the shot). The page has no second of a word in it; it asks for them:
+
+```html
+<div data-cue="二十五" data-in="pop">25:00</div>      <!-- comes in by itself, half visible on the word (fade, pop, rise) -->
+<div data-cue="番茄+0.2s" data-in="pop">🍅</div>      <!-- a little after a word: things that come one after another -->
+<g data-cue="任何">…</g>                              <!-- the page moves it itself; measured against the word -->
+<script>
+  const a = cue('专注'), b = cue('番茄#2');           // seconds into the clip; #2: the second time it is said
+  window.renderAt = (t) => { … };                     // the whole picture for any moment, from t alone (shotSeconds: the shot's length)
+</script>
+```
+
+A phrase is written as the line has it (二十五) or as its subtitle shows it (25, or what the shot's `show` says);
+the same phrase works in a sound's `at`, `explainer.py still --at` and `cues.py at PROJECT s03 番茄#2` (prints its second).
+The library's typefaces are there by name (`font-family: "LXGW WenKai"`, "Smiley Sans"…; the list is at the top of
+layout.html), pictures by a path from the page. `data-in` also works beside a `renderAt`: it sets that thing's opacity (and
+size or place, but not in an SVG, where a thing only fades).
+
+It prints how far each marked thing is from its word, makes `review/clip-s03-focus.jpg` (the picture 0.2 s before and
+0.25 s after every word: look at it), and warns when the page draws one moment two ways (state kept from frame to frame,
+Math.random()). A phrase the line does not say is an error. Then give it to the shot: `video`, `drawn` (a few words: what it
+shows), `image` (`clips.py still`, below), and take the `credit` and `source` of an earlier clip away. **Look at it in the
+shot too** (`explainer.py still PROJECT s03 --at 4.5`, a second or a phrase): the layout lies over it. A clip that is the whole
+picture wants `cover` (title below the middle: draw in the upper 44% of the frame) or `photo` (title at the top); `cycle`
+and other card layouts cover it with their cards. A Python script does the same with `import clips;
+C = clips.mine(); C.cue("二十五"), C.seconds`. When the voice or the line changes, `vf.py make` draws an HTML clip
+again; for a script it prints the command. `clips.py still PROJECT s03 PAGE 二十五+0.6s OUT.jpg`: one picture of it (on the
+word itself its thing is only half there). `cues.py check PROJECT` lists the second each of a shot's own sounds lands on.
 
 The voice runs where the TTS environment is (`vf.py setup --install --tts` makes one and it is found by itself; or VF_TTS_PYTHON); on a CPU a line takes about
 5–10 seconds, so `--via` (a GPU through a scheduler) only pays for long scripts. Every encoder
