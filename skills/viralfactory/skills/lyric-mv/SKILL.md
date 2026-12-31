@@ -13,25 +13,21 @@ The runtime is `vf`: `python3 <viralfactory>/scripts/vf.py`, where `<viralfactor
 `viralfactory` skill (installed beside this one, or wherever `$VF_ROOT` points). If it is
 missing, tell the user this skill needs ViralFactory installed; do not imitate it by hand.
 
+The work goes as in "The order of work" of the explainer guide (`<viralfactory>/types/explainer/README.md`). Where a
+rule below differs from it, the rule below wins.
+
 1. Start: `vf new --skill lyric-mv --song SONG --lyrics LYRICS.txt` (or `--lrc FILE.lrc`)
    `--title "…" --artist "…"`, and `--start S --end S` for the stretch of the song (seconds). `--ratio` one of
    16:9, 9:16. Not installed? Pass this folder's path to `--skill` instead of the id. It copies the song
    in, measures it (beats; with the study environment, what is sung) and writes one timed `lyric` shot per line.
 2. Check the timing: `python3 <viralfactory>/scripts/lyrics.py DIR --check`, line by line (below).
-3. Set each shot by the rules below and the explainer guide (`<viralfactory>/types/explainer/README.md`,
-   "Lyric videos"): its key words (`**…**`), `form`, `label`, picture, clip or backdrop.
-4. Check it: `python3 <viralfactory>/scripts/explainer.py check DIR`, and look at a few shots:
-   `python3 <viralfactory>/scripts/explainer.py still DIR s05 --at 3` (a JPG in `DIR/render/`).
-5. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
-   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/` and a 创作规划 card
-   in the editor's chat. Show the user the storyboard (outside the editor, the sheets' paths) and end your
-   turn: make nothing before their yes (the card's 开始制作, or yes in words, recorded with `card.py decide`).
-   On 要改, change what they asked and plan again.
-6. Make it: `vf make DIR` → `DIR/final.mp4` (render, the song, export; a few minutes).
-   `vf open DIR` is the editor: preview, change any shot, chat, export again.
-
-Nothing costs money; only picture searches leave the machine, never the song. Show the user the film and the
-timing table when done.
+3. Set each shot by the rules below and the lyric guide
+   (`<viralfactory>/types/explainer/guides/lyrics.md`): its key words (`**…**`), `form`, `label`, picture, clip or backdrop.
+4. Check: `python3 <viralfactory>/scripts/explainer.py check DIR`, and a still of a few shots
+   (`explainer.py still DIR s05 --at 3`).
+5. Plan: `vf plan DIR`; make nothing before the user's yes.
+6. Make: `vf make DIR`, fix what it reports, and look at a frame of every shot before you hand it over, with the
+   timing table. The song never leaves the machine.
 
 ## How to write it
 

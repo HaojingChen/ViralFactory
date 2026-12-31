@@ -14,36 +14,25 @@ The runtime is `vf`: `python3 <viralfactory>/scripts/vf.py`, where `<viralfactor
 `viralfactory` skill (installed beside this one, or wherever `$VF_ROOT` points). If it is
 missing, tell the user this skill needs ViralFactory installed; do not imitate it by hand.
 
-1. Start: `vf new --skill deep-dive` with `--topic "…"` (you write the script) or `--script FILE`
-   (the user's own words, kept word for word). `--ratio 16:9` (default) or `9:16`; `--style ID` for another look than 黑金 (`gold`, the
-   default): one of "The looks" below, chosen for the topic, or the one the user names (用水墨 → `ink`); `--speaker` one of `vf voices`. Not installed? Pass this
-   folder's path to `--skill` instead of the id.
-2. With `--topic`, choose the angle first (`<viralfactory>/references/topics.md`; propose a few when the
-   topic is broad), then outline the story in `DIR/story.md` by `<viralfactory>/references/story.md` (the
-   hook and frame 0, the first payoff by 8 s, what pushes back, the turn, the ending) and pass its checks; put the facts
-   and where each comes from under it. Then write `DIR/explainer.json` by the rules below and the explainer
-   guide (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the words on
-   screen, a picture search, and a `tone` at each beat of the story. Facts must be right.
-3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`. Look at
-   each pick in its shot (`python3 <viralfactory>/scripts/explainer.py still DIR sNN`) and record a verdict:
-   `vf review DIR s01=ok s03=cut:0.4,0.3 s05=alt:2 s07=search:"…"`; `vf plan` waits for every verdict.
-4. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
-   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/`, the first three
-   seconds (`DIR/plan/opening.jpg`) and a 创作规划 card in the editor's chat. With a script you wrote, first
-   `vf plan DIR --draft` and have a fresh viewer judge it (`<viralfactory>/references/viewer-review.md`); fix
-   what it flags, then plan. Show the user the storyboard and end your turn: make nothing before their yes. On 要改,
-   change what they asked and plan again; on 按修改重出规划, `vf apply-plan DIR`, then plan again.
-5. Make it: `vf make DIR` → `DIR/final.mp4`. `vf open DIR` is the editor. Look at a frame of every shot
-   (the text QA list `vf make` prints, then the frames) before you hand it over.
+The work goes as in "The order of work" of the explainer guide (`<viralfactory>/types/explainer/README.md`): read
+that page first. Where a rule below differs from it, the rule below wins. For this skill:
 
-Nothing costs money; only picture searches leave the machine.
+1. Start: `vf new --skill deep-dive` with `--topic "…"` or `--script FILE`; `--ratio` one of 16:9 (default), 9:16;
+   `--style ID` for another look than 黑金 (`gold`): one of "The looks" below, chosen for the topic, or the one the user
+   names (用水墨 → `ink`). Not
+   installed? Pass this folder's path to `--skill` instead of the id.
+2. With `--topic`: the angle, `DIR/story.md` and its checks (`<viralfactory>/references/topics.md`,
+   `story.md`), then `DIR/explainer.json` by the rules below. Facts must be right.
+3. Pictures: `vf pictures DIR`, the sheet, `vf pick`, a verdict for every pick (`vf review`).
+4. Plan: `vf plan DIR --draft` and a fresh viewer, then `vf plan DIR`; make nothing before the user's yes.
+5. Make: `vf make DIR`, fix what it reports, and look at a frame of every shot before you hand it over.
 
 ## How to write it
 
 A deep dive takes one big question from money or technology (why is X so expensive, where does the money
 of Y go, how did Z win) and answers it the way a good financial documentary does: a figure that sounds
 wrong, then the bill, item by item, each bigger than the last, then the turn that reframes the whole bill.
-60–90 seconds in 20–28 lines, the default voice (曼波). Every number on screen is real and sourced.
+60–80 seconds: 300–400 characters in 22–30 lines, the default voice (曼波). Every number on screen is real and sourced.
 
 **The story** (`<viralfactory>/references/story.md`, kind 科普 / 讲解): the hook is a price or a figure
 that sounds absurd next to something everyday ("指甲盖大的芯片卖两三万美元"); the obvious answer and why it
@@ -52,7 +41,7 @@ each bigger in scale (one machine → one factory → the whole world); the wall
 (Moore's law, a monopoly, a law of physics), said by the person who named it on a quote card; the turn:
 what you are really paying for; the ending comes back to the hook's object in one short line.
 
-Structure (beats, 18–30 shots in all; ~4.4 characters a second as heard, so 8–16 characters a line, a new picture
+Structure (beats, 18–30 shots in all; 8–16 characters a line, a new picture
 every 2–3 seconds, `<viralfactory>/references/story.md` "Pace"; mark the shot where the first surprise lands
 `"beat": "payoff"`, starting by 8 s):
 
@@ -123,24 +112,24 @@ kept). Pictures: `terminal`, `graphite` and `lime` show them in one colour, `ink
 pixelated, `dossier` in sepia; every look darkens them behind words (`ink` lightens them: its words are ink on
 paper). The map: a dark one (NASA's night lights) in every look; `ink` turns it into ink dots on paper. A presenter avatar (the user's own picture, never anyone else's) can sit in
 a corner of every shot: `"presenter": {"image": "media/me.png", "corner": "br", "name": "主讲 · 名字"}`
-(types/explainer/README.md); none by default.
+(types/explainer/guides/extras.md); none by default.
 
 ## Look and voice (already set by `vf new`)
 
 - style `gold` (黑金); offers `navy` (科技蓝), `hand` (手写), `terminal` (终端绿), `dossier` (档案), `ink` (水墨),
   `glass` (玻璃紫), `graphite` (石墨), `lime` (荧光绿), `night` (夜色插画), `pixel` (像素), `chalk` (黑板)
-- voice: 曼波, the default of every skill (a new project already has it: leave `--speaker` out; it is said one way, so `instruct` and `tone` do nothing). This skill's own voice, when the user asks for it: Uncle_Fu: 成熟男声，沉稳有力，语速适中，像财经纪录片的解说，关键数字加重语气; lines said a few at a time
-  as one passage (`flow`); silence around lines cut (trim); loudness -14 LUFS
+- voice: 曼波, the default of every skill (a new project already has it: leave `--speaker` out; it is said one way, so `instruct` and `tone` do nothing). This skill's own voice, when the user asks for it: Uncle_Fu: 成熟男声，沉稳有力，语速适中，像财经纪录片的解说，关键数字加重语气; silence around lines cut (trim); loudness -14 LUFS
 - music under the voice: Finding Movement — Kevin MacLeod (incompetech.com), CC BY 4.0, 20 dB under it,
   faded out over the last 1.2 s
 - subtitles at most 16 characters a line, low and centred, in the look's own colours (bold white with a soft shadow
   in 黑金; ink on paper in 水墨, black on a lime band in 荧光绿, a dark band in 像素, 霞鹜文楷 in 手写 and 黑板)
 - 0.2 s between lines; sound effects on (a hit on cover and banner titles, ticks as bars, rows and bubbles come up)
 
-
 ## Motion-graphics components
 
-Besides the layouts above, any shot can use one of the 41 motion-graphics components (number roll, ring, pie, race, gauge, VS, before/after, funnel, clock, calendar, relation map, flow, mind map, flight map, chat, post, news card, document, search box, danmaku, name card, split screen, checklist, highlight, photo callout, phone frame and more). Each has its own landscape and portrait design and follows the film's look. Put the component name in the shot's `layout` and fill its fields; the [component catalog](../../types/explainer/components/CATALOG.md) lists every one with its fields and limits. Preview with `python3 scripts/components.py sheet --style <look> --ratio <16:9|9:16> --only <names> -o sheet.jpg`. Pick a component when it says the beat better than a photo: a share, a ranking, a before/after, a conversation, a document. Don't use the same one more than twice in a film.
+Any shot can use a motion-graphics component ([catalog](../../types/explainer/components/CATALOG.md),
+[how](../../types/explainer/guides/components.md)): its name in `layout`, its fields on the shot. Pick one when it says the
+beat better than a photo (a share, a ranking, a before/after, a conversation, a document), none more than twice in a film.
 
 ## Examples
 

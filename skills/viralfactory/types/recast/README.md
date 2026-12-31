@@ -11,7 +11,7 @@ the real files.
 
 Commands below run inside the project folder with its own `scripts/` (copied there by
 `init_project.py`); `<skill>` is the ViralFactory skill folder. The scripts table is in the
-skill's [SKILL.md](../../SKILL.md#scripts).
+skill's [scripts.md](../../references/scripts.md).
 
 ## How the method is built
 

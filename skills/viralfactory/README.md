@@ -40,7 +40,7 @@ agents that read skills.
 
 ViralFactory runs on one ordinary computer: Linux, macOS or Windows. Explainer videos need no
 GPU (the voice runs on the CPU, the pictures are drawn by a browser). Recasting people needs a
-video model: a GPU machine you can reach, or a paid API (see [Models](#models)).
+video model: a GPU machine you can reach, or a paid API (see [Video models](#video-models-recast)).
 
 **1. Programs from your system's package manager** (`vf setup` prints the right command if one
 is missing):
@@ -174,9 +174,11 @@ names; check it before sharing.
 ## Contents
 
 ```text
-SKILL.md                    entry point: the routes, the skills, setup, the scripts
+SKILL.md                    entry point: the routes, the skills, setup
 types/recast/README.md      the recast procedure: principles, stages, what to read when, deliverables
-types/explainer/README.md   the explainer type: layouts, styles, writing, pictures, voice
+types/explainer/README.md   the explainer type, all an ordinary film needs: the order of work, script, layouts, pictures
+types/explainer/guides/     one page per special case: scenes, looks, sound, drawn clips, English, lyrics, board…
+references/scripts.md       every command, one line each
 references/method.md        what is constant and what is data: roles, strategies, evidence
 references/models.md        cards and channels, choosing, the probe, adding a model
 references/workflow.md      the full procedure, stage by stage
@@ -194,7 +196,7 @@ editor/, gallery/           the web editor and the skills gallery
 scripts/                    init_project, doctor, models, shots, audit, frames, plan, conform,
                             agreement, run, assemble, check_project, build_replay, trace;
                             vf (one command), skills, explainer, voice, search_media, project,
-                            editor, gallery, card; setup (one computer, any OS); _compat
+                            editor, gallery, card; setup (one computer, any OS); docs_check (the guides themselves); _compat
 runners/                    qwen3_tts.py (the voice), render_html/ (draws pages into video)
 scripts/adapters/           openai_videos, dashscope, minimax, ark, runway, comfyui, command
 agents/openai.yaml          Codex display metadata

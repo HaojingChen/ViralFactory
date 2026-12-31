@@ -13,35 +13,17 @@ The runtime is `vf`: `python3 <viralfactory>/scripts/vf.py`, where `<viralfactor
 `viralfactory` skill (installed beside this one, or wherever `$VF_ROOT` points). If it is
 missing, tell the user this skill needs ViralFactory installed; do not imitate it by hand.
 
-1. Start: `vf new --skill quick-science` with `--topic "…"` (you write the script) or
-   `--script FILE` (the user's own words, kept word for word). `--ratio` one of
-   9:16, 16:9; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
-   `--skill` instead of the id.
-2. With `--topic`, choose the angle first (`<viralfactory>/references/topics.md`; propose a few when the
-   topic is broad), then outline the story in `DIR/story.md` by `<viralfactory>/references/story.md` (the
-   hook and frame 0, the first payoff by 8 s, what pushes back, the turn, the ending) and pass its checks. Then
-   write `DIR/explainer.json` by the rules below and the explainer guide
-   (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
-   words on screen and a picture search, and a `tone` at each beat of the story (how the voice
-   says it: the hook, each turn, the twist, the ending). Facts must be right.
-3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
-   Clips the same way: `vf pictures DIR --videos --only s04,s07`, look at the sheet, pick.
-   Then look at each pick in its shot (`python3 <viralfactory>/scripts/explainer.py still DIR sNN`) and
-   record a verdict: `vf review DIR s01=ok s03=cut:0.4,0.3 s05=alt:2 s07=search:"…"` (fits / frame it on
-   its subject / another candidate / search again with these words); `vf plan` waits for every pick's verdict.
-4. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
-   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/`, the first three
-   seconds (`DIR/plan/opening.jpg`) and a 创作规划 card in the editor's chat. With a script you wrote, first
-   `vf plan DIR --draft` and have a fresh viewer judge it (`<viralfactory>/references/viewer-review.md`); fix
-   what it flags, then plan. Show the user the storyboard (outside the editor, the sheets' paths) and end your
-   turn: make nothing before their yes (the card's 开始制作, or yes in words, recorded with `card.py decide`).
-   On 要改, change what they asked and plan again. On 按修改重出规划 (their edits on the shots), run
-   `vf apply-plan DIR`, give the changed shots their briefs and pictures, and plan again.
-5. Make it: `vf make DIR` → `DIR/final.mp4` (voice, render, subtitles, export; a few minutes).
-   `vf open DIR` is the editor: preview, change any shot, chat, export again.
+The work goes as in "The order of work" of the explainer guide (`<viralfactory>/types/explainer/README.md`): read
+that page first. Where a rule below differs from it, the rule below wins. For this skill:
 
-Nothing costs money; only picture searches leave the machine. Show the user the film and the
-script shot by shot when done.
+1. Start: `vf new --skill quick-science` with `--topic "…"` or `--script FILE`; `--ratio` one of 9:16, 16:9. Not
+   installed? Pass this folder's path to `--skill` instead of the id.
+2. With `--topic`: the angle, `DIR/story.md` and its checks (`<viralfactory>/references/topics.md`,
+   `story.md`), then `DIR/explainer.json` by the rules below. Facts must be right.
+3. Pictures: `vf pictures DIR`, the sheet, `vf pick`, a verdict for every pick (`vf review`). Clips the same way:
+   `vf pictures DIR --videos --only s04,s07`.
+4. Plan: `vf plan DIR --draft` and a fresh viewer, then `vf plan DIR`; make nothing before the user's yes.
+5. Make: `vf make DIR`, fix what it reports, and look at a frame of every shot before you hand it over.
 
 ## How to write it
 
@@ -113,13 +95,8 @@ Rules:
   writes what its recogniser heard next to each line (`voice/cache/*.times.json`, "text"); a
   wrong word there (三颗心 → 三颗星) means: say it another way.
 
-**In English** (`vf new --skill quick-science --language English …`): the voice, the subtitle
-lines and the timing switch to English by themselves; the rules above hold, counted in words
-("English films" in `types/explainer/README.md`): a count of Chinese characters is about two-thirds
-as many English words (a line of 15 characters ≈ 10 words), a title row of 2–8 characters ≈ 1–4
-words. Write plain spoken English, numbers in digits as they should be shown (500 million, 1,300,
-3.9%), units as words (kilometers, not km); `kicker`, `title`, `label` and item names in English
-too. Hook: "An octopus has\n**three hearts**" (`kicker` "Fun fact"); payoff in one sentence ("Blue
+**In English** (`vf new --skill quick-science --language English …`; the rules are in
+`<viralfactory>/types/explainer/guides/english.md`). Hook: "An octopus has\n**three hearts**" (`kicker` "Fun fact"); payoff in one sentence ("Blue
 blood\n**needs** three hearts"). Voice Aiden (skill.json `languages.English`).
 
 ## Look and voice (already set by `vf new`)
@@ -130,36 +107,19 @@ blood\n**needs** three hearts"). Voice Aiden (skill.json `languages.English`).
 - subtitles at most 14 characters a line
 - 0.2 s between lines
 - sound effects on (a whoosh into each cut, ticks and pops where things land); the export brings
-  the mix to -14 LUFS with peaks at or under -1 dBTP and marks it 「ViralFactory」
+  the mix to -14 LUFS with peaks at or under -1 dBTP
 
-## Other looks: 黑金, 科技蓝 and the other deep-dive looks
+## Other looks
 
-This skill's look is `pop` (above, and its examples). It also offers the premium deep-dive looks, for
-a 冷知识 about money, industry or technology, or when the user asks for 高端 / 高级感 / 大气:
-
-- `gold` (黑金): near-black, metallic gold serif titles and figures, glass-dark panels in hairline frames
-  with corner brackets, a tilted chart card;
-- `navy` (科技蓝): deep navy, a perspective grid floor, cyan-white chrome type, orange for the highlight.
-- and ten more with the same layouts: `hand` (手写: white handwriting on black, paper cards, red; opinion, a
-  person's story), `terminal` (终端绿: phosphor HUD, scanlines, radar; security, chips, intelligence), `dossier` (档案:
-  typed paper on a dark desk, a red stamp; investigations, scandals), `ink` (水墨: rice paper, brush titles, ink
-  mountains; Chinese history and culture), `glass` (玻璃紫: frosted glass over violet light; consumer tech, AI
-  products), `graphite` (石墨: quiet grey, one gradient; product launches, sober analysis), `lime` (荧光绿: black and
-  acid lime poster type; youth, sport, hot takes), `night` (夜色插画: a flat night illustration, cream cards; lifestyle,
-  gentle topics), `pixel` (像素: a retro game screen; games, internet culture), `chalk` (黑板: a chalkboard; teaching).
-  The `deep-dive` skill's SKILL.md has the full table.
-
-Start with `vf new --skill quick-science --style gold …` (or `--style navy`, `--style ink`, …), or set `"style": "gold"` in an existing
-project's explainer.json and make it again (the voice is kept). Everything in "How to write it" holds; in these
-looks `chart` sits on a tilted card (give the key bars a `tag` and the chart a `cite`), `quote` can show who said
-it (`items`: their photo, name, title), and three more layouts are there: `table` (then vs now, the last column
-lit), `banner` (a chapter card) and `map` (data bubbles on a dark map); see `types/explainer/README.md` and the
-`deep-dive` skill. Pictures with a dark area behind the words suit these looks best.
-
+This skill's look is `pop` (above, and its examples). It also offers twelve premium looks (`gold` 黑金, `navy` 科技蓝, `ink` 水墨, `terminal` 终端绿 …), for a 冷知识 about money, industry or technology, or when the user asks for 高端 / 高级感 / 大气. What each looks like and fits, and the layouts they add (`table`, `banner`, `map`):
+[looks](../../types/explainer/guides/looks.md). Start with `vf new --skill quick-science --style gold …`; everything in "How to
+write it" holds.
 
 ## Motion-graphics components
 
-Besides the layouts above, any shot can use one of the 41 motion-graphics components (number roll, ring, pie, race, gauge, VS, before/after, funnel, clock, calendar, relation map, flow, mind map, flight map, chat, post, news card, document, search box, danmaku, name card, split screen, checklist, highlight, photo callout, phone frame and more). Each has its own landscape and portrait design and follows the film's look. Put the component name in the shot's `layout` and fill its fields; the [component catalog](../../types/explainer/components/CATALOG.md) lists every one with its fields and limits. Preview with `python3 scripts/components.py sheet --style <look> --ratio <16:9|9:16> --only <names> -o sheet.jpg`. Pick a component when it says the beat better than a photo: a share, a ranking, a before/after, a conversation, a document. Don't use the same one more than twice in a film.
+Any shot can use a motion-graphics component ([catalog](../../types/explainer/components/CATALOG.md),
+[how](../../types/explainer/guides/components.md)): its name in `layout`, its fields on the shot. Pick one when it says the
+beat better than a photo (a share, a ranking, a before/after, a conversation, a document), none more than twice in a film.
 
 ## Examples
 

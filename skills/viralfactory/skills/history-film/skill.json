@@ -33,7 +33,8 @@
   "brief": true,
   "hook_chars": 16,
   "payoff_by": 8,
-  "median_shot": 3.2
+  "median_shot": 3.2,
+  "seconds": [45, 66]
  },
  "minute": {
   "minutes": [

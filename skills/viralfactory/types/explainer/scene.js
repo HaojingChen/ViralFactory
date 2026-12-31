@@ -7,7 +7,7 @@
   speech bubbles, and a screen (a report board whose number counts up and whose curve draws itself). The whole
   picture comes slowly closer over the shot; people walk, wave and breathe; props drift when told to.
 
-  Fields (types/explainer/README.md, "scene"): set, sign, planet, people, props, tags, screen, title, kicker.
+  Fields (types/explainer/guides/scenes.md): set, sign, planet, people, props, tags, screen, title, kicker.
   Places are shares of the frame: x from the left, y from the top; a person's y is where their feet are.
 
   A tall frame (H > W, a 9:16 film) is composed for itself: the floor higher (0.76, so the subtitles sit on it and the

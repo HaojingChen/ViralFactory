@@ -1,7 +1,7 @@
 MG.register({
   "name": "board",
   "zh": "推理画板",
-  "purpose": "Follow clues on a continuous board. Items arrive in order. Refer to earlier card ids for marks, stamps and links. See [the board guide](../README.md#reasoning-board).",
+  "purpose": "Follow clues on a continuous board. Items arrive in order. Refer to earlier card ids for marks, stamps and links. See [the board guide](../guides/board.md).",
   "reveal": "items",
   "settle": 1.16,
   "fields": {

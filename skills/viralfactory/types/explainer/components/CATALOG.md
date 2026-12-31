@@ -89,7 +89,7 @@ Wipe from the first reading to a split view. Optional photos fill each side.
 
 ## board · 推理画板
 
-Follow clues on a continuous board. Items arrive in order. Refer to earlier card ids for marks, stamps and links. See [the board guide](../README.md#reasoning-board).
+Follow clues on a continuous board. Items arrive in order. Refer to earlier card ids for marks, stamps and links. See [the board guide](../guides/board.md).
 
 - `board` (string, required, max 18 characters, consecutive shots share this id, max 5 shots and 6 cards per board)
 - `surface` (string, optional, max 5 characters, desk / cork / glass, first board shot of film, default cork)

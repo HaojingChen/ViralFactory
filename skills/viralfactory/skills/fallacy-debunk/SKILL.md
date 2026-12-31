@@ -13,34 +13,16 @@ The runtime is `vf`: `python3 <viralfactory>/scripts/vf.py`, where `<viralfactor
 `viralfactory` skill (installed beside this one, or wherever `$VF_ROOT` points). If it is
 missing, tell the user this skill needs ViralFactory installed; do not imitate it by hand.
 
-1. Start: `vf new --skill fallacy-debunk` with `--topic "…"` (you write the script) or
-   `--script FILE` (the user's own words, kept word for word). `--ratio` one of
-   16:9; `--speaker` one of `vf voices`. Not installed? Pass this folder's path to
-   `--skill` instead of the id.
-2. With `--topic`, choose the angle first (`<viralfactory>/references/topics.md`; propose a few when the
-   topic is broad), then outline the story in `DIR/story.md` by `<viralfactory>/references/story.md` (the
-   hook and frame 0, the first payoff by 8 s, what pushes back, the turn, the ending) and pass its checks. Then
-   write `DIR/explainer.json` by the rules below and the explainer guide
-   (`<viralfactory>/types/explainer/README.md`): one shot per spoken line, its layout, the
-   words on screen and a picture search, and a `tone` at each beat of the story (how the voice
-   says it: the hook, each turn, the twist, the ending). Facts must be right.
-3. Pictures: `vf pictures DIR`, look at `DIR/media/search/sheet.jpg`, then `vf pick DIR s01=2 …`.
-   Then look at each pick in its shot (`python3 <viralfactory>/scripts/explainer.py still DIR sNN`) and
-   record a verdict: `vf review DIR s01=ok s03=cut:0.4,0.3 s05=alt:2 s07=search:"…"` (fits / frame it on
-   its subject / another candidate / search again with these words); `vf plan` waits for every pick's verdict.
-4. Plan: give each shot a `brief` (one plain sentence in the user's language: what is on screen and what
-   happens), then `vf plan DIR`: a still of every shot, storyboard sheets in `DIR/plan/`, the first three
-   seconds (`DIR/plan/opening.jpg`) and a 创作规划 card in the editor's chat. With a script you wrote, first
-   `vf plan DIR --draft` and have a fresh viewer judge it (`<viralfactory>/references/viewer-review.md`); fix
-   what it flags, then plan. Show the user the storyboard (outside the editor, the sheets' paths) and end your
-   turn: make nothing before their yes (the card's 开始制作, or yes in words, recorded with `card.py decide`).
-   On 要改, change what they asked and plan again. On 按修改重出规划 (their edits on the shots), run
-   `vf apply-plan DIR`, give the changed shots their briefs and pictures, and plan again.
-5. Make it: `vf make DIR` → `DIR/final.mp4` (voice, render, subtitles, export; a few minutes).
-   `vf open DIR` is the editor: preview, change any shot, chat, export again.
+The work goes as in "The order of work" of the explainer guide (`<viralfactory>/types/explainer/README.md`): read
+that page first. Where a rule below differs from it, the rule below wins. For this skill:
 
-Nothing costs money; only picture searches leave the machine. Show the user the film and the
-script shot by shot when done.
+1. Start: `vf new --skill fallacy-debunk` with `--topic "…"` or `--script FILE`; `--ratio` one of 16:9. Not
+   installed? Pass this folder's path to `--skill` instead of the id.
+2. With `--topic`: the angle, `DIR/story.md` and its checks (`<viralfactory>/references/topics.md`,
+   `story.md`), then `DIR/explainer.json` by the rules below. Facts must be right.
+3. Pictures: `vf pictures DIR`, the sheet, `vf pick`, a verdict for every pick (`vf review`).
+4. Plan: `vf plan DIR --draft` and a fresh viewer, then `vf plan DIR`; make nothing before the user's yes.
+5. Make: `vf make DIR`, fix what it reports, and look at a frame of every shot before you hand it over.
 
 ## How to write it
 
@@ -88,7 +70,7 @@ Structure (beats, 18–30 shots in all). A new picture every 2–3 seconds (`<vi
    picture again, or the opening question answered. No channel name, no "关注我".
 
 Lines and pace:
-- About 5 characters a second: the voice plays at 1.14× and its pauses are cut. Lines are 8–16
+- About 5 characters a second over the film, the voice's pauses cut: 230–280 characters. Lines are 8–16
   characters, a few hook lines shorter. 20–26 lines make 45–55 seconds.
 - Start the first line with a word, not a number. A numeral at the very start was misheard
   (二十三 → 十三), so write "只要二十三个人，…".
@@ -134,13 +116,8 @@ Facts:
   zero, a conditional probability). Say "严格来说" where a step is only informally true.
 - No made-up history or quotes. A named mathematician or a date needs a source you are sure of.
 
-**In English** (`vf new --skill fallacy-debunk --language English …`): the voice, the subtitle
-lines and the timing switch to English by themselves; the rules above hold, counted in words
-("English films" in `types/explainer/README.md`): a count of Chinese characters is about two-thirds
-as many English words (a line of 15 characters ≈ 10 words), a title row of 2–8 characters ≈ 1–4
-words. Write plain spoken English, numbers in digits as they should be shown (500 million, 1,300,
-3.9%), units as words (kilometers, not km); `kicker`, `title`, `label` and item names in English
-too. The claim as a short question or exclamation ("0.999… = 1?"); a `kicker` names what follows
+**In English** (`vf new --skill fallacy-debunk --language English …`; the rules are in
+`<viralfactory>/types/explainer/guides/english.md`). The claim as a short question or exclamation ("0.999… = 1?"); a `kicker` names what follows
 ("1/3 as a decimal:").
 
 ## Look and voice (already set by `vf new`)
@@ -149,14 +126,15 @@ too. The claim as a short question or exclamation ("0.999… = 1?"); a `kicker` 
 - voice: 曼波, the default of every skill (a new project already has it: leave `--speaker` out; it is said one way, so `instruct` and `tone` do nothing). This skill's own voice, when the user asks for it: Vivian: 语速偏快，俏皮又自信，像在当众揭穿一个数学魔术; played at 1.14× (keep it); silence around lines cut and pauses inside a line shortened to 0.15 s (trim); the voice is levelled to -13 LUFS
 - music: Half Mystery by Kevin MacLeod (incompetech.com, CC BY 4.0, credited), 19 dB under the voice, fading out over the last 1.2 s
 - sound effects on: the page places them where things land, and a shot's own `sfx` adds the moments inside a drawn clip
-- the export brings the finished mix to -14 LUFS with peaks at or under -1 dBTP (left as mixed when it is already within 0.5 LU), adds 「ViralFactory」 at the top right, and puts a see-through plate under subtitles over light or busy pictures
+- the export brings the finished mix to -14 LUFS with peaks at or under -1 dBTP (left as mixed when it is already within 0.5 LU), and puts a see-through plate under subtitles over light or busy pictures
 - subtitles at most 12 characters a line
 - 0.1 s between lines
 
-
 ## Motion-graphics components
 
-Besides the layouts above, any shot can use one of the 41 motion-graphics components (number roll, ring, pie, race, gauge, VS, before/after, funnel, clock, calendar, relation map, flow, mind map, flight map, chat, post, news card, document, search box, danmaku, name card, split screen, checklist, highlight, photo callout, phone frame and more). Each has its own landscape and portrait design and follows the film's look. Put the component name in the shot's `layout` and fill its fields; the [component catalog](../../types/explainer/components/CATALOG.md) lists every one with its fields and limits. Preview with `python3 scripts/components.py sheet --style <look> --ratio <16:9|9:16> --only <names> -o sheet.jpg`. Pick a component when it says the beat better than a photo: a share, a ranking, a before/after, a conversation, a document. Don't use the same one more than twice in a film.
+Any shot can use a motion-graphics component ([catalog](../../types/explainer/components/CATALOG.md),
+[how](../../types/explainer/guides/components.md)): its name in `layout`, its fields on the shot. Pick one when it says the
+beat better than a photo (a share, a ranking, a before/after, a conversation, a document), none more than twice in a film.
 
 ## Examples
 

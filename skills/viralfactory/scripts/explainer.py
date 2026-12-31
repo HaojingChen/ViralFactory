@@ -728,14 +728,15 @@ def check(root: Path, doc: dict) -> list[str]:
 # beat, may be short), whether the story is outlined in story.md first and whether every shot has its `brief`;
 # and the opening and the pace (references/story.md): the first line's length (hook_chars), when the shot marked
 # "beat": "payoff" starts (payoff_by, seconds), and the middle shot's length (median_shot, seconds), as estimated
-# before the voice is made.
+# before the voice is made; and how long the film is (seconds), which a film's own "seconds": [least, most] in
+# explainer.json replaces when the user asked for another length.
 # `vf plan` shows no card while one fails; `explainer.py check` reports them. Shots and the story count only for a
 # script you write from a topic (a user's own script keeps its sentences); line lengths not for a recording, a song
 # or an English film (its words wrap by themselves).
 
 CHECK_KEYS = {"shots": "a range [least, most]", "line_chars": "a range [least, most]", "story": "true or false",
               "brief": "true or false", "hook_chars": "a whole number of characters", "payoff_by": "seconds",
-              "median_shot": "seconds"}
+              "median_shot": "seconds", "seconds": "a range [least, most]"}
 BEATS = ("hook", "payoff", "turn", "wall", "ending")   # a shot's "beat": where it stands in the story outline
 
 
@@ -755,7 +756,7 @@ def checks_problems(checks) -> list[str]:
         elif k in ("payoff_by", "median_shot"):
             if not (isinstance(v, (int, float)) and not isinstance(v, bool) and 1 <= v <= 60):
                 out.append(f"checks.{k}: {CHECK_KEYS[k]}, 1–60")
-        elif k in ("shots", "line_chars"):
+        elif k in ("shots", "line_chars", "seconds"):
             if not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, int) and not isinstance(x, bool) and x >= 1 for x in v)
                     and v[0] <= v[1]):
                 out.append(f"checks.{k}: {CHECK_KEYS[k]} of whole numbers from 1, the least first")
@@ -792,7 +793,42 @@ def shape_problems(doc: dict, checks: dict, wrote: bool = True) -> list[str]:
                              "before or after (only the last line may be this short)")
     if wrote and not english(doc) and (doc.get("voice") or {}).get("mode") != "recording" and not song_of(doc):
         probs += pace_problems(doc, checks)
+    if wrote and (doc.get("voice") or {}).get("mode") != "recording" and not song_of(doc):
+        probs += length_problems(doc, checks)
     return probs
+
+
+def film_seconds(doc: dict) -> float:
+    """How long the whole film will be, before the voice is made."""
+    return sum(est_seconds(doc, s) for s in doc.get("shots") or [])
+
+
+def film_size(doc: dict) -> str:
+    """The script's length in plain numbers, counted (a writer's own count is often out by a fifth)."""
+    lines = [spoken(s.get("line") or "") for s in doc.get("shots") or []]
+    n = sum(len(x.split()) for x in lines) if english(doc) else sum(line_chars(x) for x in lines)
+    return f"{len(lines)} shots, {n} {'words' if english(doc) else 'characters'}, about {film_seconds(doc):.0f} seconds"
+
+
+def length_problems(doc: dict, checks: dict) -> list[str]:
+    """The film's length against the skill's range, or the film's own `seconds` when the user asked for another."""
+    rng = doc.get("seconds") or checks.get("seconds")
+    if not (isinstance(rng, list) and len(rng) == 2 and all(isinstance(x, (int, float)) for x in rng) and doc.get("shots")):
+        return []
+    t = film_seconds(doc)
+    if rng[0] <= t <= rng[1]:
+        return []
+    lines = [spoken(s.get("line") or "") for s in doc["shots"]]
+    n = sum(len(x.split()) for x in lines) if english(doc) else sum(line_chars(x) for x in lines)
+    unit = "words" if english(doc) else "characters"
+    aim = rng[0] + (rng[1] - rng[0]) * (0.25 if t < rng[0] else 0.75)      # well inside: writers stop at the first pass
+    by = max(1, round(abs(aim / t - 1) * n)) if t else 0
+    own = "the length asked for" if doc.get("seconds") else "this kind of film"
+    return [f"about {t:.0f} seconds ({n} {unit}); {own} is {rng[0]:g}–{rng[1]:g}: "
+            + (f"about {by} {unit} more, as new shots that each add a fact, a consequence or an example (never padding)"
+               if t < rng[0] else f"about {by} {unit} fewer: cut the shots the story does without")
+            + ("" if doc.get("seconds") else '; if the user wants another length (or cut shots on the card), put it in explainer.json as '
+               '"seconds": [least, most]')]
 
 
 def pace_problems(doc: dict, checks: dict) -> list[str]:
@@ -2761,6 +2797,7 @@ def qa_measure(root: Path, doc: dict, only: set[str] | None = None) -> dict:
 
 PLAN_DIR = "plan"
 SPEAK_CPS = 4.6        # Chinese characters a second the voice reads, about (English: EN_SPEAK_CPS letters)
+SPEAK_CPS_OF = {"曼波": 5.05}      # measured: 24 films made with the default voice (at the rate each was made with)
 EN_SPEAK_CPS = 14
 
 
@@ -2779,7 +2816,8 @@ def est_seconds(doc: dict, s: dict) -> float:
         return max(0.5, float(b) - float(a))
     n = len(re.sub(r"\W", "", re.sub(r"\*\*", "", line)))
     rate = float((doc.get("voice") or {}).get("rate") or 1) or 1.0
-    return n / ((EN_SPEAK_CPS if english(doc) else SPEAK_CPS) * rate) + float(s.get("pause_after", doc.get("gap", 0.3)))
+    cps = EN_SPEAK_CPS if english(doc) else SPEAK_CPS_OF.get((doc.get("voice") or {}).get("speaker"), SPEAK_CPS)
+    return n / (cps * rate) + float(s.get("pause_after", doc.get("gap", 0.3)))
 
 
 SET_ZH = {"plain": "空白", "room": "房间", "shop": "商店", "office": "办公室", "lab": "实验室", "city": "城市",
@@ -4810,6 +4848,8 @@ def main():
         probs += skill_problems(root, doc)
     if args.cmd == "plan":       # no card while the skill's checks fail, a picked picture has no verdict, or the
         probs += plan_problems(root, doc)       # user's edits on the last card are not in yet
+    if args.cmd == "check" and doc.get("shots"):
+        print(film_size(doc) + ("" if probs else ", fine"), flush=True)
     if probs:
         sys.exit("error:\n  " + "\n  ".join(probs))
     if args.cmd == "plan":
@@ -4838,7 +4878,6 @@ def main():
               "run vf make. On 要改: change explainer.json and run plan again.")
         return
     if args.cmd == "check":
-        print(f"{len(doc['shots'])} shots, fine")
         for p in plan_problems(root, doc):
             if not p.startswith("skill "):
                 print(f"note: before the plan: {p}")

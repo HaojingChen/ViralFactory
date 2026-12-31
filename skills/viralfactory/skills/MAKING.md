@@ -133,7 +133,7 @@ The project is the workbench; the skill gets the look once it works.
 
 1. Start from `look-draft.json`: it holds what was measured (colours, subtitles' place, size,
    colour and outline, background kind, a window, bars). Check each value against the frames.
-2. Add what only the eye can tell, from the [look table](../types/explainer/README.md#2-explainerjson):
+2. Add what only the eye can tell, from the [look table](../types/explainer/guides/looks.md#the-look-block):
    `base` (the closest style), `fonts`, `title` (weight, italic, stroke, shadow, align, valign,
    scale), `number`, `keyword`, `mark`, `kicker`, `picture` (dim, saturate, shade: keep photos as
    bright as the reference's), `decor`, `enter` (from the strips), `speed`, `transition`. Keep what the reference does not have out: a look with fewer things is closer.
@@ -304,3 +304,23 @@ shots, and its one-breath retell), the last
 `compare-01.jpg` (reference left, trial right), what was left out from the reference, the credits
 the trial owes (`vf status DIR` lists them), and that it is in 技能 marked 我的, where 下载技能包
 gives it to someone else.
+
+## Changing a skill that already works
+
+A rule added because one film went wrong can spoil the films that were right. The writer of a rule cannot tell
+which: guesses about one's own change run high every time. So measure it.
+
+1. **Is it the skill?** One bad film is chance until it happens again: the same model on the same topic writes a
+   different script each time. Make the plan again twice (up to `vf plan`, no voice, no render). What goes wrong in at
+   least two of the three is a fault of the rules; what goes wrong once is not a reason to change them.
+2. **What kind of fault?** A step in the wrong order: move it. Two rules that ask for different things: keep one. A
+   rule for one layout or one look that is written as a rule for all: name what it is for. A rule that is missing: only
+   then add one. Look first whether the page already says it somewhere it is not seen.
+3. **One change at a time**, and the smallest that could do it.
+4. **Count both ways.** Plan the topics that failed and two that were right before, by the old text and the new. Write
+   down what got fixed and what got broken, for each thing you check by itself (length, layouts, items named in the
+   line, the turn): a total hides that one went up and another down. More than about one broken for five fixed: make
+   the change narrower, or take it back.
+5. **Then shorten.** Rules pile up at the end of a page; once the change holds, fold it into the place where the rule
+   belongs, cut what now says it twice, and run `python3 scripts/docs_check.py`. Shortened text is a change too: step 4
+   once more.

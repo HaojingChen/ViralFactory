@@ -42,8 +42,8 @@ all of this:
 - **A new picture every 2–3 seconds** in a voiced film. A shot is one picture, so a line is one
   clause, not a paragraph: most lines 8–16 characters (about 2–3 s said), none over the skill's
   limit. When a thought needs more words, split it into two shots, each with its own picture.
-- **Speech of about 5 characters a second** in Chinese explainers: put the pace in the voice's
-  instruct ("语速偏快，口语化") and keep `rate` near 1.0–1.1; leave pauses only before a reveal.
+- **Speech of about 5 characters a second** in Chinese explainers, over the whole film: the default voice does this as
+  it is set. Leave pauses only before a reveal.
 - **Neighbouring shots do different jobs** (a claim, then a picture of it, then a number, then a
   reaction); the same background or layout three times running reads as a slideshow.
 - **Words on screen add, they do not repeat.** The title on a shot is the number, the contrast or
